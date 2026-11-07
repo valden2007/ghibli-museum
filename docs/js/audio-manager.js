@@ -1,0 +1,134 @@
+let audioData = null;
+let globalAudio = null;
+let muted = localStorage.getItem('ghibli.muted') === '1';
+let started = false;
+let fading = false;
+
+const GLOBAL_VOLUME = 0.25;
+const FADE_MS = 1500;
+
+async function loadData() {
+  if (audioData) return audioData;
+  try {
+    const res = await fetch('data/audio.json');
+    audioData = await res.json();
+  } catch (e) {
+    audioData = { global: { theme_file: 'audio/global/mononoke_theme.mp3', volume_default: 0.25, loop: true }, films: {} };
+  }
+  return audioData;
+}
+
+function globalSrc() {
+  return (audioData?.global?.theme_file) || 'audio/global/mononoke_theme.mp3';
+}
+
+function globalVolume() {
+  return audioData?.global?.volume_default ?? GLOBAL_VOLUME;
+}
+
+function ensureGlobal() {
+  if (globalAudio) return globalAudio;
+  globalAudio = new Audio(globalSrc());
+  globalAudio.loop = audioData?.global?.loop !== false;
+  globalAudio.volume = muted ? 0 : globalVolume();
+  globalAudio.preload = 'auto';
+  return globalAudio;
+}
+
+function fade(audio, from, to, ms, onDone) {
+  if (!audio) { onDone?.(); return; }
+  fading = true;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / ms);
+    audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
+    if (t < 1) requestAnimationFrame(tick);
+    else { fading = false; onDone?.(); }
+  };
+  requestAnimationFrame(tick);
+}
+
+export function isMuted() { return muted; }
+
+export function setMuted(v) {
+  muted = Boolean(v);
+  localStorage.setItem('ghibli.muted', muted ? '1' : '0');
+  if (globalAudio) globalAudio.volume = muted ? 0 : globalVolume();
+  document.dispatchEvent(new CustomEvent('ghibli:mute', { detail: { muted } }));
+  updateMuteButton();
+}
+
+export function toggleMute() { setMuted(!muted); }
+
+export async function playGlobal() {
+  await loadData();
+  const a = ensureGlobal();
+  if (muted) { a.volume = 0; }
+  try {
+    a.volume = 0;
+    await a.play();
+    fade(a, 0, muted ? 0 : globalVolume(), FADE_MS);
+    started = true;
+  } catch (e) { /* autoplay blocked */ }
+}
+
+export function fadeOutGlobal(ms = FADE_MS) {
+  if (!globalAudio || globalAudio.paused) return;
+  fade(globalAudio, globalAudio.volume, 0, ms, () => {
+    try { globalAudio.pause(); globalAudio.currentTime = 0; } catch (e) {}
+  });
+}
+
+export function fadeInGlobal(ms = FADE_MS) {
+  const a = ensureGlobal();
+  a.volume = 0;
+  a.play().then(() => fade(a, 0, muted ? 0 : globalVolume(), ms)).catch(() => {});
+}
+
+export function getGlobalAudio() { return globalAudio; }
+
+function updateMuteButton() {
+  const btn = document.getElementById('mute-toggle');
+  if (!btn) return;
+  btn.textContent = muted ? 'Muted' : 'Sound';
+  btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
+
+export function initAudioManager() {
+  loadData().then(() => {
+    // mute button
+    const btn = document.getElementById('mute-toggle');
+    if (btn) {
+      btn.addEventListener('click', toggleMute);
+      updateMuteButton();
+    }
+    const isIndex = /index\.html$/.test(location.pathname) || location.pathname.endsWith('/');
+    const isFilm = /film\.html$/.test(location.pathname);
+    if (isIndex) {
+      const startOnce = () => {
+        if (!started) playGlobal();
+        document.removeEventListener('pointerdown', startOnce);
+        document.removeEventListener('keydown', startOnce);
+      };
+      document.addEventListener('pointerdown', startOnce, { once: true });
+      document.addEventListener('keydown', startOnce, { once: true });
+      // fade out on navigation to film
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (a && /film\.html/.test(a.getAttribute('href') || '')) {
+          e.preventDefault();
+          fadeOutGlobal();
+          setTimeout(() => { window.location.href = a.href; }, FADE_MS);
+        }
+      });
+    }
+    if (isFilm) {
+      // fade out if a global was playing (best-effort: none on fresh load)
+      // register mute for film player later via event
+    }
+  });
+}
+
+// auto-init
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAudioManager);
+else initAudioManager();

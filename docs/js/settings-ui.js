@@ -101,7 +101,7 @@ export function initSettingsUI() {
 
   const initialSettings = getSettings();
   sync(initialSettings);
-  audio.setThemeTrack(initialSettings.themeTrack || 'audio/main-theme.mp3');
+  audio.setThemeTrack(initialSettings.themeTrack);
   subscribeSettings(sync);
 
   soundToggle.addEventListener('click', () => {
@@ -153,7 +153,7 @@ export function initSettingsUI() {
   subscribeSettings((s) => {
     audio.setEnabled(s.sound);
     audio.setVolume(s.volume);
-    audio.setThemeTrack(s.themeTrack || 'audio/main-theme.mp3');
+    audio.setThemeTrack(s.themeTrack);
     if (s.sound) audio.playAmbient();
     else audio.stopAmbient();
   });

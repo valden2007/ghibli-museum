@@ -11,7 +11,7 @@ const defaults = () => {
     volume: 0.5,
     effects,
     lang: (document.documentElement.lang === 'en') ? 'en' : 'ru',
-    themeTrack: 'audio/main-theme.mp3',
+    themeTrack: null,
   };
 };
 
