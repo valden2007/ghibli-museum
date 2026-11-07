@@ -61,9 +61,11 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
       img.sizes = '(max-width: 600px) calc(100vw - 48px), (max-width: 1100px) 30vw, 390px';
     }
     img.src = imageInfo.file;
-    if (imageInfo?.crop) {
-      img.style.transform = imageInfo.crop;
-      img.style.transformOrigin = 'center top';
+    if (imageInfo?.crop && typeof imageInfo.crop === 'object') {
+      const c = imageInfo.crop;
+      if (c.scale && c.scale !== 1) img.style.transform = `scale(${c.scale})`;
+      img.style.objectPosition = `${c.positionX || 'center'} ${c.positionY || 'center'}`;
+      img.style.transformOrigin = 'center center';
     }
     img.addEventListener('error', () => {
       img.remove();

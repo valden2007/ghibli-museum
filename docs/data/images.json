@@ -110,7 +110,7 @@
     "decor": null,
     "crop": {
       "scale": 1.3,
-      "positionY": "top",
+      "positionY": "bottom",
       "positionX": "center"
     }
   },
@@ -190,7 +190,7 @@
     "decor": null,
     "crop": {
       "scale": 1.3,
-      "positionY": "top",
+      "positionY": "bottom",
       "positionX": "center"
     }
   },
