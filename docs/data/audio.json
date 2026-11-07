@@ -1,0 +1,31 @@
+{
+  "global": {
+    "theme_file": "audio/global/mononoke_theme.mp3",
+    "volume_default": 0.25,
+    "loop": true
+  },
+  "films": {
+    "nausicaa": {
+      "main_track_id": "track_01",
+      "tracks": [
+        { "id": "track_01", "title": "Kaze No Tani No Nausicaa", "file": "audio/nausicaa/kaze_no_tani_nausicaa.mp3", "is_main": true },
+        { "id": "track_02", "title": "Ohmu no Bousou", "file": "audio/nausicaa/ohmu_no_bousou.mp3" },
+        { "id": "track_03", "title": "Kaze no Tani", "file": "audio/nausicaa/kaze_no_tani.mp3" },
+        { "id": "track_04", "title": "Mushi Mezuru Hime", "file": "audio/nausicaa/mushi_mezuru_hime.mp3" },
+        { "id": "track_05", "title": "Kushana no Shinryaku", "file": "audio/nausicaa/kushana_no_shinryaku.mp3" },
+        { "id": "track_06", "title": "Sentou", "file": "audio/nausicaa/sentou.mp3" },
+        { "id": "track_07", "title": "Ohmu to no Kouryuu", "file": "audio/nausicaa/ohmu_to_no_kouryuu.mp3" },
+        { "id": "track_08", "title": "Fukai nite", "file": "audio/nausicaa/fukai_nite.mp3" },
+        { "id": "track_09", "title": "Pejite no Zenmetsu", "file": "audio/nausicaa/pejite_no_zenmetsu.mp3" },
+        { "id": "track_10", "title": "Mehve To Korubetto No Tatakai", "file": "audio/nausicaa/mehve_to_korubetto_no_tatakai.mp3" },
+        { "id": "track_11", "title": "Yomigaeru Kyoshinhei", "file": "audio/nausicaa/yomigaeru_kyoshinhei.mp3" },
+        { "id": "track_12", "title": "Naushika ~ Rekuiemu", "file": "audio/nausicaa/naushika_rekuiemu.mp3" },
+        { "id": "track_13", "title": "Tori no Hito ~Ending~", "file": "audio/nausicaa/tori_no_hito_ending.mp3" }
+      ]
+    },
+    "totoro": {
+      "main_track_id": null,
+      "tracks": []
+    }
+  }
+}
