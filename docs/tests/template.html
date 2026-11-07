@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene template</title>
+<style>
+  body { margin: 0; background: #e8e4d7; font-family: system-ui, sans-serif; }
+  #scene { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+  <div id="scene"></div>
+  <script type="module">
+    import { mountScene } from '../scenes/_template/scene.js';
+    mountScene(document.getElementById('scene'));
+  </script>
+</body>
+</html>

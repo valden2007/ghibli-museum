@@ -1,0 +1,8 @@
+GSAP 3.12.5
+https://gsap.com/
+
+Standard 'no charge' license: https://gsap.com/standard-license.
+Club GSAP members get more: https://gsap.com/licensing/.
+
+This software is subject to GreenSock's standard license. See the URL above for full terms.
+The downloaded dist files (gsap.min.js, ScrollTrigger.min.js) are included under that license.

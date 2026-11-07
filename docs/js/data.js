@@ -43,3 +43,12 @@ export async function loadI18n() {
   }
   return response.json();
 }
+
+export async function loadScenes() {
+  const response = await fetch('data/scenes.json');
+  if (!response.ok) {
+    throw new Error('Не удалось загрузить scenes.json');
+  }
+  const data = await response.json();
+  return Array.isArray(data?.scenes) ? data.scenes : [];
+}

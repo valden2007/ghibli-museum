@@ -1,27 +1,4 @@
-[
-  {
-    "id": "station-bg",
-    "role": "background",
-    "world": "spirited",
-    "file": "img/scenes/station-bg.png",
-    "alt": "Station surrounded by water",
-    "blend": "normal"
-  },
-  {
-    "id": "train",
-    "role": "train",
-    "world": "spirited",
-    "file": "img/scenes/train.png",
-    "alt": "Train",
-    "blend": "multiply",
-    "holdMs": 0
-  },
-  {
-    "id": "castle-howl",
-    "role": "castle-howl",
-    "world": "spirited",
-    "file": "img/scenes/castle-howl.png",
-    "alt": "Howl's castle in the mountains",
-    "blend": "multiply"
-  }
-]
+{
+  "_schema": "design-v2 scene manifest. scenes:[] пока пусто; каждый элемент: { id, title:{ru,en}, layers:[{name,kind:background|decor|event|reading-plate, source:procedural|png-slot|css, params, colorHint, raf:false|true, maxParticles?}], signature:{ru,en}, fonts?:{heading?,body?}, cursor?, divider?, plate? }",
+  "scenes": []
+}
