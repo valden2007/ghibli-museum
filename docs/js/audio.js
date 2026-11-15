@@ -56,7 +56,7 @@ function ensureMedia() {
       media.pause();
       themeTrack = null;
       notifyTrack();
-      if (enabled) playAmbient();
+      // Do not fall back to synth ambient; new audio system handles global/film tracks.
     });
   }
   return media;
@@ -162,6 +162,7 @@ function makeImpulse() {
 
 export function playAmbient() {
   if (!enabled || !ctx) return;
+  if (!themeTrack) return false; // disable legacy synth ambient
   if (themeTrack) {
     const target = new URL(themeTrack, document.baseURI).href;
     if (!media || media.paused || media.src !== target) playTrack(themeTrack);
