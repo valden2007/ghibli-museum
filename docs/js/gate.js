@@ -210,7 +210,7 @@ export async function initGate() {
     audio.init();
     audio.setEnabled(selectedSound);
     audio.setVolume(getSettings().volume || 0.5);
-    if (selectedSound) setTimeout(() => audio.playAmbient(), 300);
+    // global ambient is managed by audio-manager.js (no legacy synth ambient)
     if (selectedEffects === 'off') {
       overlay.style.transition = 'opacity 0.2s ease';
       overlay.style.opacity = '0';

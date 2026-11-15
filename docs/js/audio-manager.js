@@ -1,8 +1,11 @@
+import { get as getSettings, set as setSettings } from './settings.js';
+
 let audioData = null;
 let globalAudio = null;
 let muted = localStorage.getItem('ghibli.muted') === '1';
 let started = false;
 let fading = false;
+let applyingMuted = false;
 
 const GLOBAL_VOLUME = 0.25;
 const FADE_MS = 1500;
@@ -53,21 +56,43 @@ export function isMuted() { return muted; }
 export function setMuted(v) {
   muted = Boolean(v);
   localStorage.setItem('ghibli.muted', muted ? '1' : '0');
-  if (globalAudio) globalAudio.volume = muted ? 0 : globalVolume();
+  if (globalAudio) {
+    if (muted) globalAudio.volume = 0;
+    else setVolume(getSettings().volume);
+  }
   document.dispatchEvent(new CustomEvent('ghibli:mute', { detail: { muted } }));
   updateMuteButton();
+  if (!applyingMuted) {
+    applyingMuted = true;
+    try { setSettings({ sound: !muted }); } catch (e) {}
+    applyingMuted = false;
+  }
 }
 
 export function toggleMute() { setMuted(!muted); }
 
+export function setVolume(v) {
+  if (!globalAudio) return;
+  if (muted) { globalAudio.volume = 0; return; }
+  const base = globalVolume();
+  const factor = (typeof v === 'number' ? v : 0.5) / 0.5;
+  globalAudio.volume = Math.max(0, Math.min(1, base * factor));
+}
+
 export async function playGlobal() {
+  if (muted || started) return;
   await loadData();
   const a = ensureGlobal();
-  if (muted) { a.volume = 0; }
   try {
     a.volume = 0;
     await a.play();
-    fade(a, 0, muted ? 0 : globalVolume(), FADE_MS);
+    setVolume(getSettings().volume);
+    if (!applyingMuted) {
+      applyingMuted = true;
+      try { setSettings({ sound: true }); } catch (e) {}
+      applyingMuted = false;
+    }
+    fade(a, 0, a.volume, FADE_MS);
     started = true;
   } catch (e) { /* autoplay blocked */ }
 }
@@ -95,6 +120,7 @@ function updateMuteButton() {
 }
 
 export function initAudioManager() {
+  window.audioManager = { setMuted, toggleMute, playGlobal, fadeOutGlobal, isMuted, setVolume };
   loadData().then(() => {
     // mute button
     const btn = document.getElementById('mute-toggle');

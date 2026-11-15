@@ -107,16 +107,6 @@ export function initSettingsUI() {
   soundToggle.addEventListener('click', () => {
     const s = getSettings();
     setSettings({ sound: !s.sound });
-    if (!s.sound) {
-      audio.init();
-      audio.setEnabled(true);
-      audio.setVolume(getSettings().volume || 0.5);
-      audio.playAmbient();
-      setSettings({ sound: true });
-    } else {
-      audio.stopAmbient();
-      audio.setEnabled(false);
-    }
   });
 
   volSlider.addEventListener('input', () => {
@@ -154,8 +144,18 @@ export function initSettingsUI() {
     audio.setEnabled(s.sound);
     audio.setVolume(s.volume);
     audio.setThemeTrack(s.themeTrack);
-    if (s.sound) audio.playAmbient();
-    else audio.stopAmbient();
+    if (window.audioManager) {
+      window.audioManager.setMuted(!s.sound);
+      window.audioManager.setVolume(s.volume);
+    }
+    if (s.sound) {
+      audio.init();
+      if (/index\.html$/.test(location.pathname) || location.pathname.endsWith('/')) {
+        window.audioManager?.playGlobal?.();
+      }
+    } else if (window.audioManager) {
+      window.audioManager.fadeOutGlobal?.();
+    }
   });
 }
 
