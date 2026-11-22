@@ -1,3 +1,5 @@
+import { get as getSettings } from './settings.js';
+
 const AUDIO_JSON = 'data/audio.json';
 
 function filmIdFromUrl() {
@@ -7,22 +9,43 @@ function filmIdFromUrl() {
 class FilmAudioPlayer extends HTMLElement {
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' });
     this.state = { tracks: [], current: null, playing: false, open: false };
     this.audio = null;
+    this.filmId = null;
+    this.compact = false;
   }
 
   connectedCallback() {
-    const id = this.getAttribute('film-id') || filmIdFromUrl();
+    this.filmId = this.getAttribute('film-id') || filmIdFromUrl();
+    this.compact = this.hasAttribute('compact');
     this.renderShell();
-    this.load(id);
+    this.load(this.filmId);
     document.addEventListener('visibilitychange', this.onVisibility);
+    document.addEventListener('ghibli:mute', this.onMute);
+    document.addEventListener('settings:change', this.onSettings);
+    window.addEventListener('ghibli-audio-play', this.onAudioPlay);
+    this._stopClick = (e) => { e.preventDefault(); };
+    this.addEventListener('click', this._stopClick, true);
   }
 
   disconnectedCallback() {
     document.removeEventListener('visibilitychange', this.onVisibility);
+    document.removeEventListener('ghibli:mute', this.onMute);
+    document.removeEventListener('settings:change', this.onSettings);
+    window.removeEventListener('ghibli-audio-play', this.onAudioPlay);
+    this.removeEventListener('click', this._stopClick, true);
     if (this.audio) { try { this.audio.pause(); } catch (e) {} }
   }
+
+  onMute = (e) => {
+    if (!this.audio) return;
+    this.audio.muted = !!e.detail?.muted;
+    if (e.detail?.muted) {
+      this.audio.pause();
+      this.state.playing = false;
+      this.updatePlay();
+    }
+  };
 
   onVisibility = () => {
     if (!this.audio) return;
@@ -34,40 +57,130 @@ class FilmAudioPlayer extends HTMLElement {
     }
   };
 
+  onAudioPlay = (e) => {
+    if (!this.audio || e?.detail?.id === this.filmId) return;
+    try { this.audio.pause(); } catch (e) { /* ignore */ }
+    this.state.playing = false;
+    this.updatePlay();
+  };
+
+  onSettings = (e) => {
+    if (!this.audio) return;
+    const s = e?.detail || {};
+    this.audio.volume = (typeof s.volume === 'number') ? s.volume : getSettings().volume;
+    if (s.sound === false) {
+      try { this.audio.pause(); } catch (e) { /* ignore */ }
+      this.state.playing = false;
+      this.updatePlay();
+    }
+  };
+
   renderShell() {
-    this.shadowRoot.innerHTML = `
-      <style>
-        :host { position: fixed; right: 16px; bottom: 16px; z-index: 60; font-family: system-ui, sans-serif; }
-        .widget { background: rgba(20,24,20,0.85); color: #e8e4d7; border-radius: 12px; padding: 10px 12px; min-width: 220px; box-shadow: 0 8px 24px rgba(0,0,0,.35); backdrop-filter: blur(6px); }
-        .row { display: flex; align-items: center; gap: 10px; }
-        .play { width: 40px; height: 40px; border-radius: 50%; border: none; background: #4a7c59; color: #fff; font-size: 16px; cursor: pointer; }
-        .play.playing { animation: pulse 1.4s ease-in-out infinite; }
-        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-        .title { flex: 1; font-size: 13px; line-height: 1.2; }
-        .arrow { background: none; border: none; color: #e8e4d7; cursor: pointer; font-size: 14px; }
-        .list { margin-top: 8px; max-height: 220px; overflow: auto; display: none; flex-direction: column; gap: 4px; }
-        .widget.open .list { display: flex; }
-        .item { background: none; border: none; color: #e8e4d7; text-align: left; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-        .item:hover { background: rgba(255,255,255,.08); }
-        .item.active { background: rgba(74,124,89,.35); }
-        .placeholder { font-size: 12px; opacity: .7; }
-        .error { font-size: 12px; color: #ffb3b3; }
-      </style>
-      <div class="widget" id="widget">
-        <div class="row">
-          <button class="play" id="play">▶</button>
-          <div class="title" id="title">Loading…</div>
-          <button class="arrow" id="arrow">▾</button>
+    if (this.compact) {
+      this.innerHTML = `
+        <div class="fap-compact">
+          <button class="fap-play" type="button" aria-label="Play">▶</button>
+          <div class="fap-title">Loading…</div>
+          <button class="fap-arrow" type="button" aria-label="Tracks" aria-expanded="false">Треки ▾</button>
         </div>
-        <div class="list" id="list"></div>
-      </div>
-    `;
-    this.widget = this.shadowRoot.getElementById('widget');
-    this.playBtn = this.shadowRoot.getElementById('play');
-    this.titleEl = this.shadowRoot.getElementById('title');
-    this.listEl = this.shadowRoot.getElementById('list');
-    this.playBtn.addEventListener('click', () => this.togglePlay());
-    this.shadowRoot.getElementById('arrow').addEventListener('click', () => this.toggleList());
+        <div class="fap-progress">
+          <input class="fap-seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+          <span class="fap-time">0:00 / 0:00</span>
+        </div>
+        <div class="fap-list-wrap">
+          <div class="fap-list"></div>
+        </div>
+      `;
+    } else {
+      this.innerHTML = `
+        <div class="fap-widget">
+          <div class="fap-row">
+            <button class="fap-play" type="button">▶</button>
+            <div class="fap-title">Loading…</div>
+            <button class="fap-arrow" type="button">▾</button>
+          </div>
+          <div class="fap-progress">
+            <input class="fap-seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="fap-time">0:00 / 0:00</span>
+          </div>
+          <div class="fap-list"></div>
+        </div>
+      `;
+    }
+    this.playBtn = this.querySelector('.fap-play');
+    this.titleEl = this.querySelector('.fap-title');
+    this.listEl = this.querySelector('.fap-list');
+    this.seekEl = this.querySelector('.fap-seek');
+    this.timeEl = this.querySelector('.fap-time');
+    this._scrubbing = false;
+    this.playBtn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.togglePlay(); });
+    const arrow = this.querySelector('.fap-arrow');
+    if (arrow) arrow.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.toggleList(); });
+    if (this.seekEl) {
+      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((ev) => {
+        this.seekEl.addEventListener(ev, (e) => { e.stopPropagation(); });
+      });
+      this.seekEl.addEventListener('input', () => { this._scrubbing = true; });
+      this.seekEl.addEventListener('change', () => {
+        if (this.audio && Number.isFinite(this.audio.duration)) {
+          this.audio.currentTime = (Number(this.seekEl.value) / 1000) * this.audio.duration;
+        }
+        this._scrubbing = false;
+        this.updateProgress();
+      });
+    }
+    const progressWrap = this.querySelector('.fap-progress');
+    if (progressWrap) {
+      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((ev) => {
+        progressWrap.addEventListener(ev, (e) => { e.stopPropagation(); });
+      });
+    }
+    this.initDrag();
+  }
+
+  initDrag() {
+    const widget = this.querySelector('.fap-widget') || this.querySelector('.fap-compact');
+    if (!widget) return;
+    widget.style.touchAction = 'none';
+    let dragging = false;
+    let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+    widget.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, input, select, a, .fap-list')) return;
+      dragging = true;
+      try { widget.setPointerCapture(e.pointerId); } catch (err) {}
+      const rect = widget.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
+      widget.style.right = 'auto';
+      widget.style.bottom = 'auto';
+      widget.style.left = startLeft + 'px';
+      widget.style.top = startTop + 'px';
+      e.preventDefault();
+    });
+    widget.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      widget.style.left = (startLeft + (e.clientX - startX)) + 'px';
+      widget.style.top = (startTop + (e.clientY - startY)) + 'px';
+    });
+    const finish = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { widget.releasePointerCapture(e.pointerId); } catch (err) {}
+      try { localStorage.setItem('ghibli-audio-player-pos', JSON.stringify({ left: widget.style.left, top: widget.style.top })); } catch (err) {}
+    };
+    widget.addEventListener('pointerup', finish);
+    widget.addEventListener('pointercancel', finish);
+    try {
+      const saved = JSON.parse(localStorage.getItem('ghibli-audio-player-pos') || 'null');
+      if (saved && saved.left && saved.top) {
+        widget.style.right = 'auto';
+        widget.style.bottom = 'auto';
+        widget.style.left = saved.left;
+        widget.style.top = saved.top;
+      }
+    } catch (e) {}
   }
 
   async load(filmId) {
@@ -77,7 +190,10 @@ class FilmAudioPlayer extends HTMLElement {
       const info = data.films?.[filmId];
       const tracks = info?.tracks || [];
       if (!tracks.length) {
-        this.widget.innerHTML = '<div class="placeholder">Soundtrack coming soon</div>';
+        this.titleEl.textContent = 'Soundtrack coming soon';
+        this.playBtn.disabled = true;
+        const arrow = this.querySelector('.fap-arrow');
+        if (arrow) arrow.disabled = true;
         return;
       }
       this.state.tracks = tracks;
@@ -86,15 +202,29 @@ class FilmAudioPlayer extends HTMLElement {
       this.state.current = main;
       this.titleEl.textContent = main.title;
       this.buildList();
-      this.audio = new Audio(main.file);
+      this.audio = new Audio();
+      if (this.filmId === 'laputa') this.audio.preload = 'none';
+      this.audio.src = main.file;
+      this.audio.volume = getSettings().volume;
       this.audio.addEventListener('error', () => {
         this.playBtn.disabled = true;
         this.titleEl.textContent = main.title + ' (file missing)';
         this.playBtn.classList.remove('playing');
       });
       this.audio.addEventListener('ended', () => { this.state.playing = false; this.updatePlay(); });
+      this.audio.addEventListener('timeupdate', () => this.updateProgress());
+      this.audio.addEventListener('loadedmetadata', () => this.updateProgress());
+
+      if (!this.compact && getSettings().sound && !(window.audioManager && window.audioManager.isMuted && window.audioManager.isMuted())) {
+        this.audio.play().then(() => {
+          this.state.playing = true;
+          this.updatePlay();
+          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+        }).catch(() => { this.state.playing = false; this.updatePlay(); });
+      }
     } catch (e) {
-      this.widget.innerHTML = '<div class="error">Audio manifest missing</div>';
+      this.titleEl.textContent = 'Audio manifest missing';
+      this.playBtn.disabled = true;
     }
   }
 
@@ -102,16 +232,25 @@ class FilmAudioPlayer extends HTMLElement {
     this.listEl.innerHTML = '';
     this.state.tracks.forEach((t) => {
       const btn = document.createElement('button');
-      btn.className = 'item' + (t.id === this.state.current?.id ? ' active' : '');
+      btn.className = 'fap-item' + (t.id === this.state.current?.id ? ' active' : '');
+      btn.type = 'button';
       btn.textContent = t.title;
-      btn.addEventListener('click', () => this.selectTrack(t));
+      btn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.selectTrack(t); });
       this.listEl.append(btn);
     });
   }
 
   toggleList() {
+    if (!this.state.tracks.length) return;
     this.state.open = !this.state.open;
-    this.widget.classList.toggle('open', this.state.open);
+    this.classList.toggle('fap-open', this.state.open);
+    const wrap = this.querySelector('.fap-list-wrap');
+    if (wrap) wrap.classList.toggle('open', this.state.open);
+    const arrow = this.querySelector('.fap-arrow');
+    if (arrow) {
+      arrow.setAttribute('aria-expanded', this.state.open ? 'true' : 'false');
+      arrow.textContent = this.state.open ? 'Скрыть ▴' : 'Треки ▾';
+    }
   }
 
   selectTrack(track) {
@@ -122,7 +261,13 @@ class FilmAudioPlayer extends HTMLElement {
       this.audio.pause();
       this.audio.src = track.file;
       this.audio.load();
-      if (wasPlaying) this.audio.play().catch(() => {});
+      if (wasPlaying) {
+        this.audio.play().then(() => {
+          this.state.playing = true;
+          this.updatePlay();
+          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+        }).catch(() => {});
+      }
     }
     this.buildList();
   }
@@ -133,7 +278,11 @@ class FilmAudioPlayer extends HTMLElement {
       this.audio.pause();
       this.state.playing = false;
     } else {
-      this.audio.play().then(() => { this.state.playing = true; this.updatePlay(); }).catch(() => {});
+      this.audio.play().then(() => {
+        this.state.playing = true;
+        this.updatePlay();
+        window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+      }).catch(() => {});
       this.state.playing = true;
     }
     this.updatePlay();
@@ -142,6 +291,22 @@ class FilmAudioPlayer extends HTMLElement {
   updatePlay() {
     this.playBtn.textContent = this.state.playing ? '⏸' : '▶';
     this.playBtn.classList.toggle('playing', this.state.playing);
+  }
+
+  formatTime(sec) {
+    if (!Number.isFinite(sec)) return '0:00';
+    const s = Math.max(0, Math.floor(sec));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  updateProgress() {
+    if (!this.audio || !this.seekEl || !this.timeEl) return;
+    const dur = this.audio.duration;
+    const cur = this.audio.currentTime;
+    if (!this._scrubbing && Number.isFinite(dur) && dur > 0) {
+      this.seekEl.value = String(Math.round((cur / dur) * 1000));
+    }
+    this.timeEl.textContent = this.formatTime(cur) + ' / ' + this.formatTime(dur);
   }
 }
 

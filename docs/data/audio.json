@@ -8,24 +8,220 @@
     "nausicaa": {
       "main_track_id": "track_01",
       "tracks": [
-        { "id": "track_01", "title": "Kaze No Tani No Nausicaa", "file": "audio/nausicaa/kaze_no_tani_nausicaa.mp3", "is_main": true },
-        { "id": "track_02", "title": "Ohmu no Bousou", "file": "audio/nausicaa/ohmu_no_bousou.mp3" },
-        { "id": "track_03", "title": "Kaze no Tani", "file": "audio/nausicaa/kaze_no_tani.mp3" },
-        { "id": "track_04", "title": "Mushi Mezuru Hime", "file": "audio/nausicaa/mushi_mezuru_hime.mp3" },
-        { "id": "track_05", "title": "Kushana no Shinryaku", "file": "audio/nausicaa/kushana_no_shinryaku.mp3" },
-        { "id": "track_06", "title": "Sentou", "file": "audio/nausicaa/sentou.mp3" },
-        { "id": "track_07", "title": "Ohmu to no Kouryuu", "file": "audio/nausicaa/ohmu_to_no_kouryuu.mp3" },
-        { "id": "track_08", "title": "Fukai nite", "file": "audio/nausicaa/fukai_nite.mp3" },
-        { "id": "track_09", "title": "Pejite no Zenmetsu", "file": "audio/nausicaa/pejite_no_zenmetsu.mp3" },
-        { "id": "track_10", "title": "Mehve To Korubetto No Tatakai", "file": "audio/nausicaa/mehve_to_korubetto_no_tatakai.mp3" },
-        { "id": "track_11", "title": "Yomigaeru Kyoshinhei", "file": "audio/nausicaa/yomigaeru_kyoshinhei.mp3" },
-        { "id": "track_12", "title": "Naushika ~ Rekuiemu", "file": "audio/nausicaa/naushika_rekuiemu.mp3" },
-        { "id": "track_13", "title": "Tori no Hito ~Ending~", "file": "audio/nausicaa/tori_no_hito_ending.mp3" }
+        {
+          "id": "track_01",
+          "title": "Kaze No Tani No Nausicaa",
+          "file": "audio/nausicaa/kaze_no_tani_nausicaa.mp3",
+          "is_main": true
+        },
+        {
+          "id": "track_02",
+          "title": "Ohmu no Bousou",
+          "file": "audio/nausicaa/ohmu_no_bousou.mp3"
+        },
+        {
+          "id": "track_03",
+          "title": "Kaze no Tani",
+          "file": "audio/nausicaa/kaze_no_tani.mp3"
+        },
+        {
+          "id": "track_04",
+          "title": "Mushi Mezuru Hime",
+          "file": "audio/nausicaa/mushi_mezuru_hime.mp3"
+        },
+        {
+          "id": "track_05",
+          "title": "Kushana no Shinryaku",
+          "file": "audio/nausicaa/kushana_no_shinryaku.mp3"
+        },
+        {
+          "id": "track_06",
+          "title": "Sentou",
+          "file": "audio/nausicaa/sentou.mp3"
+        },
+        {
+          "id": "track_07",
+          "title": "Ohmu to no Kouryuu",
+          "file": "audio/nausicaa/ohmu_to_no_kouryuu.mp3"
+        },
+        {
+          "id": "track_08",
+          "title": "Fukai nite",
+          "file": "audio/nausicaa/fukai_nite.mp3"
+        },
+        {
+          "id": "track_09",
+          "title": "Pejite no Zenmetsu",
+          "file": "audio/nausicaa/pejite_no_zenmetsu.mp3"
+        },
+        {
+          "id": "track_10",
+          "title": "Mehve To Korubetto No Tatakai",
+          "file": "audio/nausicaa/mehve_to_korubetto_no_tatakai.mp3"
+        },
+        {
+          "id": "track_11",
+          "title": "Yomigaeru Kyoshinhei",
+          "file": "audio/nausicaa/yomigaeru_kyoshinhei.mp3"
+        },
+        {
+          "id": "track_12",
+          "title": "Naushika ~ Rekuiemu",
+          "file": "audio/nausicaa/naushika_rekuiemu.mp3"
+        },
+        {
+          "id": "track_13",
+          "title": "Tori no Hito ~Ending~",
+          "file": "audio/nausicaa/tori_no_hito_ending.mp3"
+        }
       ]
     },
     "totoro": {
       "main_track_id": null,
       "tracks": []
+    },
+    "laputa": {
+      "main_track_id": "track_02",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "01 Prologue-Flaptors Attack",
+          "file": "audio/laputa/track_01.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_02",
+          "title": "02 The Girl Who Fell From the Sky (Main Theme)",
+          "file": "audio/laputa/track_02.mp3",
+          "is_main": true
+        },
+        {
+          "id": "track_03",
+          "title": "03 The Levitation Crystal",
+          "file": "audio/laputa/track_03.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_04",
+          "title": "04 Morning in the Mining Village",
+          "file": "audio/laputa/track_04.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_05",
+          "title": "05 Pazu's Fanfare",
+          "file": "audio/laputa/track_05.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_06",
+          "title": "06 The Legend of Laputa",
+          "file": "audio/laputa/track_06.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_07",
+          "title": "07 A Street Brawl",
+          "file": "audio/laputa/track_07.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_08",
+          "title": "08 The Chase",
+          "file": "audio/laputa/track_08.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_09",
+          "title": "09 Floating With the Crystal",
+          "file": "audio/laputa/track_09.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_10",
+          "title": "10 Memories of Gondoa",
+          "file": "audio/laputa/track_10.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_11",
+          "title": "11 Stones Glowing in the Darkness",
+          "file": "audio/laputa/track_11.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_12",
+          "title": "12 Disheartend Pazu",
+          "file": "audio/laputa/track_12.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_13",
+          "title": "13 Robot Soldiers-Resurrection-Rescue",
+          "file": "audio/laputa/track_13.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_14",
+          "title": "14 Dola and the Pirates",
+          "file": "audio/laputa/track_14.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_15",
+          "title": "15 Confessions in the Moonlight",
+          "file": "audio/laputa/track_15.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_16",
+          "title": "16 The Dragon's Nest",
+          "file": "audio/laputa/track_16.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_17",
+          "title": "17 The Lost Paradise",
+          "file": "audio/laputa/track_17.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_18",
+          "title": "18 The Forgotten Robot Soldier",
+          "file": "audio/laputa/track_18.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_19",
+          "title": "19 The Invasion of Goliath",
+          "file": "audio/laputa/track_19.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_20",
+          "title": "20 Pazu Fights Back",
+          "file": "audio/laputa/track_20.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_21",
+          "title": "21 The Final Showdown",
+          "file": "audio/laputa/track_21.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_22",
+          "title": "22 The Destruction of Laputa (Choral Version)",
+          "file": "audio/laputa/track_22.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_23",
+          "title": "23 The Eternal Tree of Life",
+          "file": "audio/laputa/track_23.mp3",
+          "is_main": false
+        }
+      ]
     }
   }
 }

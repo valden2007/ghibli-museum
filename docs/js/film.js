@@ -107,13 +107,17 @@ function resetScene() {
 }
 
 async function mountFilmScene(film) {
-  if (!heroBg) return;
+  if (!heroEl) return;
   resetScene();
   document.body.classList.add('film-page');
   document.body.dataset.filmWorld = film.id;
-  heroBg.classList.add('film-scene-root');
-  if (heroBg.parentElement !== document.body) document.body.prepend(heroBg);
-  heroBg.style.background = `linear-gradient(155deg, ${(film.palette || []).join(', ')})`;
+  if (heroBg) {
+    heroBg.classList.add('film-scene-root');
+    if (heroBg.parentElement !== document.body) document.body.prepend(heroBg);
+  }
+  if (film.id !== 'nausicaa' && heroBg) {
+    heroBg.style.background = `linear-gradient(155deg, ${(film.palette || []).join(', ')})`;
+  }
   loadFilmTheme(film.id);
 
   const settings = getSettings();
@@ -122,7 +126,7 @@ async function mountFilmScene(film) {
     try {
       const module = await import(sceneModules[film.id]);
       activeSceneModule = module.default || module;
-      const ctx = { root: heroBg, palette: film.palette, settings: { get: getSettings, subscribe: subscribeSettings }, audio: sceneAudio, kit: sceneKit };
+      const ctx = { root: heroEl, palette: film.palette, settings: { get: getSettings, subscribe: subscribeSettings }, audio: sceneAudio, kit: sceneKit };
       const result = await activeSceneModule.mount(ctx);
       activeScene = result || activeSceneModule;
       activeScene?.onEffects?.(effectLevel);
@@ -219,11 +223,13 @@ function renderText() {
   const worldEl = document.getElementById('film-world');
   const worldText = film.world && (film.world[lang] || film.world.ru);
   if (worldText) { worldEl.textContent = worldText; showSection('world'); } else hideSection('world');
+  const actWorld = document.getElementById('act2-world'); if (actWorld && worldText) actWorld.textContent = worldText;
 
   // plot
   const plotEl = document.getElementById('film-plot');
   const plotText = film.plot && (film.plot[lang] || film.plot.ru);
   if (plotText) { plotEl.textContent = plotText; showSection('plot'); } else hideSection('plot');
+  const actPlot = document.getElementById('act2-plot'); if (actPlot && plotText) actPlot.textContent = plotText;
 
   // characters
   const charsEl = document.getElementById('film-characters');
@@ -306,7 +312,11 @@ function renderText() {
   // soundtrack player
   const soundtrack = Array.isArray(film.soundtrack) ? film.soundtrack : [];
   const musicSlot = document.getElementById('film-music-player');
-  if (soundtrack.length && musicSlot) {
+  if (film.id === 'laputa' && musicSlot) {
+    showSection('music');
+    musicPlayerHandle?.destroy();
+    musicPlayerHandle = null;
+  } else if (soundtrack.length && musicSlot) {
     showSection('music');
     if (!musicPlayerHandle) musicPlayerHandle = mountMusicPlayer(musicSlot, soundtrack, lang, () => {});
     else musicPlayerHandle.setLang(lang);
@@ -536,7 +546,38 @@ async function init() {
   if (emptyEl) emptyEl.hidden = true;
 
   renderText();
-  onLangChange(renderText);
+  const syncAct2 = () => {
+    if (!currentFilm) return;
+    const lang = getLang();
+    const wt = currentFilm.world && (currentFilm.world[lang] || currentFilm.world.ru);
+    const pt = currentFilm.plot && (currentFilm.plot[lang] || currentFilm.plot.ru);
+    const aw = document.getElementById('act2-world');
+    if (aw && wt) aw.textContent = wt;
+    const ap = document.getElementById('act2-plot');
+    if (ap && pt) ap.textContent = pt;
+  };
+  syncAct2();
+
+  // highlight active section in subnav
+  const subnav = document.getElementById('film-subnav');
+  if (subnav && 'IntersectionObserver' in window) {
+    const links = [...subnav.querySelectorAll('a[href^="#"]')];
+    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const sections = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const link = map.get(e.target.id);
+        if (!link) return;
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sections.forEach((sec) => io.observe(sec));
+  }
+
+  onLangChange(() => { renderText(); syncAct2(); });
 }
 
 init().catch((error) => console.error(error));
