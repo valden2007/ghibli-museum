@@ -277,36 +277,22 @@
     ],
     "era": "1980s",
     "motif": "clouds",
-    "note": "Смотри на руины: они говорят о цивилизации, которая умела летать, но не умела жить.",
-    "fx": {
-      "base": {
-        "type": "clouds",
-        "params": {
-          "count": 30,
-          "speed": 0.2,
-          "size": 3
-        },
-        "colorHint": "#c9d6e8"
-      },
-      "accent": {
-        "type": "light-rays",
-        "params": {
-          "count": 8,
-          "speed": 0.1,
-          "size": 2
-        },
-        "colorHint": "#8fb3d9"
-      },
-      "silhouette": {
-        "type": "floating-island",
-        "params": {
-          "count": 1,
-          "speed": 0,
-          "size": 80
-        },
-        "colorHint": "#4a6fa5"
-      }
+    "scene": {
+      "manifestId": "laputa",
+      "art": "img/scenes/laputa-bg.webp",
+      "parallaxScrub": 0.22,
+      "backgroundFit": "cover",
+      "ambientRaf": 0,
+      "maxConcurrentEvents": 1,
+      "eventIntervalSeconds": [45, 75],
+      "deferWhenReading": true,
+      "overlayLayers": ["cloud-depth", "light-rays", "floating-island-in-art"],
+      "signature": "crystal-wave",
+      "cursor": "img/scenes/laputa-crystal.svg",
+      "divider": "img/scenes/laputa-gear.svg"
     },
+    "note": "Смотри на руины: они говорят о цивилизации, которая умела летать, но не умела жить.",
+    "fx": null,
     "characters": [
       {
         "id": "sheeta",

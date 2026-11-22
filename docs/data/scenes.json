@@ -1,4 +1,122 @@
 {
-  "_schema": "design-v2 scene manifest. scenes:[] пока пусто; каждый элемент: { id, title:{ru,en}, layers:[{name,kind:background|decor|event|reading-plate, source:procedural|png-slot|css, params, colorHint, raf:false|true, maxParticles?}], signature:{ru,en}, fonts?:{heading?,body?}, cursor?, divider?, plate? }",
-  "scenes": []
+  "_schema": "design-v2 scene manifest. Each scene has id, title, layers, signature, optional fonts, cursor, divider, plate, and source assets.",
+  "scenes": [
+    {
+      "id": "laputa",
+      "title": {
+        "ru": "Лапута — небесный архив",
+        "en": "Laputa — the sky archive"
+      },
+      "layers": [
+        {
+          "name": "official-art",
+          "kind": "background",
+          "source": "png-slot",
+          "params": {
+            "file": "img/scenes/laputa-bg.webp",
+            "objectFit": "cover",
+            "parallaxScrub": 0.22,
+            "containsFaces": false
+          },
+          "colorHint": "#263e4c",
+          "raf": true
+        },
+        {
+          "name": "cloud-depth",
+          "kind": "decor",
+          "source": "css",
+          "params": {
+            "treatment": "broad layered mist over official art",
+            "motion": "transform-opacity CSS only"
+          },
+          "colorHint": "#dfe9ec",
+          "raf": false
+        },
+        {
+          "name": "light-rays",
+          "kind": "decor",
+          "source": "css",
+          "params": {
+            "treatment": "low-opacity rays over official art"
+          },
+          "colorHint": "#ead7a3",
+          "raf": false
+        },
+        {
+          "name": "floating-island",
+          "kind": "decor",
+          "source": "png-slot",
+          "params": {
+            "integratedInArt": true,
+            "separateProceduralSilhouette": false
+          },
+          "colorHint": "#45634f",
+          "raf": false
+        },
+        {
+          "name": "airship-and-lantern",
+          "kind": "event",
+          "source": "css",
+          "params": {
+            "intervalSeconds": [45, 75],
+            "deferWhenReading": true,
+            "maxConcurrent": 1
+          },
+          "colorHint": "#d8c282",
+          "raf": true,
+          "maxParticles": 0
+        },
+        {
+          "name": "reading-plate",
+          "kind": "reading-plate",
+          "source": "css",
+          "params": {
+            "material": "brass glass",
+            "background": "rgba(131, 103, 47, 0.55)",
+            "backdropFilter": "blur(6px) saturate(0.9)",
+            "contrastTarget": 4.5,
+            "softEdges": true,
+            "cornerRivets": true
+          },
+          "colorHint": "#f2efe6",
+          "raf": false
+        }
+      ],
+      "signature": {
+        "ru": "Кристалл посылает волну света по небу.",
+        "en": "The crystal sends a wave of light across the sky."
+      },
+      "fonts": {
+        "heading": "system-serif with measured tracking",
+        "body": "system-ui"
+      },
+      "cursor": "img/scenes/laputa-crystal.svg",
+      "divider": "img/scenes/laputa-gear.svg",
+      "plate": {
+        "material": "brass-glass",
+        "rivets": "corners",
+        "mask": "soft-edge"
+      },
+      "assets": [
+        {
+          "file": "img/scenes/laputa-bg.webp",
+          "source": "https://www.ghibli.jp/gallery/laputa036.jpg",
+          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-map.webp",
+          "source": "https://www.ghibli.jp/gallery/laputa039.jpg",
+          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        }
+      ],
+      "motion": {
+        "rafMax": 1,
+        "ambientRaf": 0,
+        "eventIntervalSeconds": [45, 75],
+        "deferWhenReading": true
+      }
+    }
+  ]
 }
