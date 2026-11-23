@@ -108,28 +108,44 @@ function resetScene() {
   document.querySelector('link[data-laputa-style]')?.remove();
 }
 
-// Laputa's visual route: its own markup, stylesheet and stage; no generic theme or fallback.
+// Mount the Laputa-only visual system without changing the common player path.
 async function mountLaputaVisual(film) {
   const template = document.getElementById('laputa-route');
   if (!template) throw new Error('Laputa route template is missing');
-  await new Promise((resolve) => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'css/scene-laputa.css';
-    link.dataset.laputaStyle = '';
-    link.onload = () => resolve();
-    link.onerror = () => resolve();
-    document.head.append(link);
-  });
+  const existingStyle = document.querySelector('link[data-laputa-style]');
+  let styleLink = existingStyle;
+  let styleReady = Promise.resolve();
+  if (!styleLink) {
+    styleLink = document.createElement('link');
+    styleLink.rel = 'stylesheet';
+    styleLink.href = 'css/scene-laputa.css';
+    styleLink.dataset.laputaStyle = '';
+    styleReady = new Promise((resolve) => {
+      styleLink.addEventListener('load', resolve, { once: true });
+      styleLink.addEventListener('error', resolve, { once: true });
+    });
+    document.head.append(styleLink);
+  }
   const route = template.content.firstElementChild.cloneNode(true);
   route.dataset.lapRoute = '';
-  heroEl.after(route);
-  const module = await import('./scenes/laputa.js');
-  activeSceneModule = module.default || module;
-  const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : getSettings().effects;
-  const ctx = { root: heroEl, route, palette: film.palette, settings: { get: getSettings, subscribe: subscribeSettings }, audio: sceneAudio, kit: sceneKit };
-  activeScene = (await activeSceneModule.mount(ctx)) || activeSceneModule;
-  activeScene?.onEffects?.(effectLevel);
+  try {
+    await styleReady;
+    heroEl.after(route);
+    const module = await import('./scenes/laputa.js');
+    activeSceneModule = module.default || module;
+    const settings = { get: getSettings, subscribe: subscribeSettings };
+    const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.get().effects;
+    const ctx = { root: heroEl, route, film, palette: film.palette, settings, audio: sceneAudio, kit: sceneKit };
+    activeScene = (await activeSceneModule.mount(ctx)) || activeSceneModule;
+    activeScene?.onEffects?.(effectLevel);
+  } catch (error) {
+    activeScene?.unmount?.();
+    activeScene = null;
+    activeSceneModule = null;
+    route.remove();
+    styleLink.remove();
+    throw error;
+  }
 }
 
 async function mountFilmScene(film) {
@@ -500,6 +516,7 @@ function renderText() {
     } else nextLink.hidden = true;
   }
 
+  activeScene?.updateContent?.(film, lang);
   if (lightbox && !lightbox.hidden) renderLightbox();
 }
 

@@ -1,182 +1,221 @@
-import { getLang, t } from '../i18n.js';
+import { getLang } from '../i18n.js';
 
-const ART = 'img/scenes/laputa-bg.webp';
-const MAP = 'img/scenes/laputa-map.webp';
-
-const STAGES = [
-  { id: 'sky', ru: 'Небо', en: 'Sky', short: 'Небо', href: '#film-hero' },
-  { id: 'island', ru: 'Остров', en: 'Island', short: 'Остров', href: '#lap-island', slots: { island: ['world', 'plot'] } },
-  { id: 'garden', ru: 'Сад', en: 'Garden', short: 'Сад', href: '#lap-garden', slots: { garden: ['characters'] } },
-  { id: 'tower', ru: 'Башня', en: 'Tower', short: 'Башня', href: '#lap-tower', slots: { 'tower-a': ['creation', 'inspiration'], 'tower-b': ['facts', 'themes', 'crew', 'gallery', 'opinion', 'sources'] } },
-  { id: 'music', ru: 'Музыка', en: 'Music', short: 'Музыка', href: '#lap-music', slots: { music: ['music', 'trailer'] } },
+const LOCATIONS = [
+  { id: 'sky', target: 'film-hero', ru: 'Небо', en: 'Sky' },
+  { id: 'island', target: 'lap-island', ru: 'Остров', en: 'Island', titleRu: 'Остров над облаками', titleEn: 'The island above the clouds' },
+  { id: 'garden', target: 'lap-garden', ru: 'Сад', en: 'Garden', titleRu: 'Сад среди руин', titleEn: 'Garden among the ruins' },
+  { id: 'tower', target: 'lap-tower', ru: 'Башня', en: 'Tower', titleRu: 'Механизмы и память', titleEn: 'Mechanisms and memory' },
+  { id: 'music', target: 'lap-music', ru: 'Борт', en: 'Airship', titleRu: 'Музыка на борту', titleEn: 'Music aboard the airship' },
+  { id: 'archive', target: 'lap-archive', titleRu: 'Полевой архив', titleEn: 'Field archive' },
 ];
 
+const CAMERA_TRIGGER_ID = 'lap-camera-flight';
 const randomBetween = (min, max) => min + Math.random() * (max - min);
-const stageLabel = (stage, lang) => (lang === 'ru' ? stage.ru : stage.en);
 
 function makeAirship() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'lap-airship');
-  svg.setAttribute('viewBox', '0 0 140 54');
+  svg.classList.add('lap-ship', 'lap-airship-event');
+  svg.setAttribute('viewBox', '0 0 180 64');
   svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = '<path d="M8 28C25 8 91 7 124 25L114 34C83 41 39 41 15 34Z"/><path d="M55 22 62 14h20l8 9M63 15v8m18-8v8M40 38v7m57-7v7M34 45h70"/><path d="m9 28-7-5m7 10-7 4m116-12 12-5m-13 18 13 5"/>';
+  svg.innerHTML = '<path d="M8 34C27 10 126 9 160 29l-14 13c-35 9-95 9-127-1Z"/><path d="m72 26 9-12h26l10 13M82 15v12m22-12v12M55 44v9m73-10v10M48 53h91"/>';
   return svg;
 }
 
-function makeLantern() {
-  const lantern = document.createElement('span');
-  lantern.className = 'lap-lantern';
-  lantern.setAttribute('aria-hidden', 'true');
-  return lantern;
-}
-
-function setCrystalLabel(button, lang = getLang()) {
-  const label = lang === 'ru' ? 'Зажечь кристалл Лапуты' : 'Pulse Laputa’s crystal';
-  button.setAttribute('aria-label', label);
-  button.title = label;
-}
-
-function makeBackdrop(host, id) {
-  const layer = document.createElement('div');
-  layer.className = `lap-backdrop lap-backdrop--${id}`;
-  layer.dataset.lapBackdrop = id;
-  layer.setAttribute('aria-hidden', 'true');
-  const art = document.createElement('img');
-  art.className = 'lap-backdrop__art';
-  art.src = ART;
-  art.alt = '';
-  art.decoding = 'async';
-  art.fetchPriority = id === 'sky' ? 'high' : 'low';
-  art.addEventListener('error', () => console.warn(`Laputa art missing: ${ART}`), { once: true });
-  layer.append(art);
-  host.prepend(layer);
-  return { layer, art };
-}
-
-function makeCompass(route) {
-  const nav = document.createElement('nav');
-  nav.className = 'lap-compass';
-  const rail = document.createElement('div');
-  rail.className = 'lap-compass__rail';
-  nav.append(rail);
-  const items = STAGES.map((stage) => {
-    const anchor = document.createElement('a');
-    anchor.href = stage.href;
-    anchor.dataset.lapGo = stage.id;
-    anchor.textContent = stage.short;
-    anchor.setAttribute('aria-label', stageLabel(stage, getLang()));
-    anchor.addEventListener('click', (event) => {
-      const target = document.querySelector(stage.href);
-      if (!target) return;
-      event.preventDefault();
-      history.replaceState(null, '', stage.href);
-      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+function makeHeroLink(root) {
+  const host = root.querySelector('.film-hero-content');
+  const footer = document.createElement('div');
+  footer.className = 'lap-hero__footer';
+  const note = document.createElement('span');
+  note.className = 'lap-hero__kicker';
+  const link = document.createElement('button');
+  link.type = 'button';
+  link.className = 'lap-cta';
+  link.addEventListener('click', () => {
+    document.getElementById('lap-island')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
     });
-    return anchor;
   });
-  items.forEach((anchor, index) => {
-    if (index) {
-      const gear = document.createElement('span');
-      gear.className = 'lap-compass__gear';
-      gear.setAttribute('aria-hidden', 'true');
-      rail.append(gear);
-    }
-    rail.append(anchor);
-  });
-  route.prepend(nav);
-  const update = (lang) => {
-    nav.setAttribute('aria-label', lang === 'ru' ? 'Курс экспедиции' : 'Expedition course');
-    items.forEach((anchor, index) => anchor.setAttribute('aria-label', stageLabel(STAGES[index], lang)));
-  };
-  update(getLang());
-  return { nav, items, update };
+  const label = document.createElement('span');
+  label.className = 'lap-cta__label';
+  const arrow = document.createElement('span');
+  arrow.className = 'lap-cta__arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 3v13m-5-5 5 5 5-5"/></svg>';
+  link.append(label, arrow);
+  footer.append(note, link);
+  host.append(footer);
+  return footer;
 }
 
-function makeCta() {
-  const cta = document.createElement('a');
-  cta.className = 'lap-cta';
-  cta.href = '#lap-island';
-  cta.dataset.lapGo = 'island';
-  cta.textContent = t('film.world') || (getLang() === 'ru' ? 'Открыть журнал' : 'Open the journal');
-  cta.addEventListener('click', (event) => {
-    const target = document.getElementById('lap-island');
+function makeHud(route, getMotion) {
+  const hud = route.querySelector('.lap-map-hud');
+  const panel = hud.querySelector('.lap-map-hud__panel');
+  const toggle = hud.querySelector('.lap-map-hud__toggle');
+  const close = hud.querySelector('.lap-map-hud__close');
+  const shade = hud.querySelector('.lap-map-hud__shade');
+  const path = hud.querySelector('.lap-map-hud__route');
+  const ship = hud.querySelector('.lap-map-hud__ship');
+  const points = [...hud.querySelectorAll('.lap-map-hud__point')];
+  const pathLength = path.getTotalLength();
+  let currentId = null;
+
+  const applyScale = () => {
+    const scale = Math.min(1, (window.innerWidth - 24) / 320, (window.innerHeight - 92) / 420);
+    hud.style.setProperty('--map-open-scale', Math.max(0.52, Number(scale.toFixed(3))));
+  };
+  const setOpen = (open) => {
+    hud.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open) close.focus({ preventScroll: true });
+    else toggle.focus({ preventScroll: true });
+  };
+  const onToggle = () => setOpen(!hud.classList.contains('is-open'));
+  const onClose = () => setOpen(false);
+  const onKeyDown = (event) => { if (event.key === 'Escape' && hud.classList.contains('is-open')) setOpen(false); };
+  const update = (progress) => {
+    const point = path.getPointAtLength(Math.max(0, Math.min(1, progress)) * pathLength);
+    ship.style.transform = 'translate3d(' + point.x.toFixed(1) + 'px,' + point.y.toFixed(1) + 'px,0)';
+    const index = Math.min(points.length - 1, Math.round(progress * (points.length - 1)));
+    if (currentId === LOCATIONS[index].id) return;
+    currentId = LOCATIONS[index].id;
+    points.forEach((node, pointIndex) => {
+      const active = pointIndex === index;
+      node.classList.toggle('is-active', active);
+      if (active) node.setAttribute('aria-current', 'location');
+      else node.removeAttribute('aria-current');
+    });
+  };
+  const onPoint = (event) => {
+    const point = event.currentTarget;
+    const target = document.getElementById(point.dataset.lapGoto);
     if (!target) return;
     event.preventDefault();
-    history.replaceState(null, '', '#lap-island');
-    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  });
-  return cta;
-}
-
-function makeMapPlate(worldText) {
-  if (!worldText || document.querySelector('.lap-map')) return null;
-  const figure = document.createElement('figure');
-  figure.className = 'lap-map';
-  const image = document.createElement('img');
-  image.src = MAP;
-  image.alt = '';
-  image.decoding = 'async';
-  image.fetchPriority = 'low';
-  image.addEventListener('error', () => console.warn(`Laputa art missing: ${MAP}`), { once: true });
-  figure.append(image);
-  const note = document.createElement('p');
-  note.className = 'lap-map-note';
-  worldText.insertAdjacentElement('afterend', figure);
-  figure.insertAdjacentElement('afterend', note);
-  const update = (lang) => {
-    image.alt = lang === 'ru' ? 'Сад и руины Лапуты, вид сверху' : 'Laputa’s garden and ruins from above';
-    note.textContent = lang === 'ru'
-      ? 'Журнал экспедиции: колонны, водные каналы и природа, вернувшая себе город.'
-      : 'Expedition log: columns, water channels, and nature reclaiming the city.';
+    target.scrollIntoView({ behavior: getMotion() ? 'smooth' : 'instant', block: 'start' });
+    setOpen(false);
   };
-  update(getLang());
-  return { figure, image, note, update };
-}
+  points.forEach((point) => point.addEventListener('click', onPoint));
+  toggle.addEventListener('click', onToggle);
+  close.addEventListener('click', onClose);
+  shade.addEventListener('click', onClose);
+  document.addEventListener('keydown', onKeyDown);
+  window.addEventListener('resize', applyScale, { passive: true });
+  applyScale();
 
-function makeCrystal() {
-  const crystal = document.createElement('button');
-  crystal.className = 'lap-crystal';
-  crystal.type = 'button';
-  crystal.setAttribute('aria-pressed', 'false');
-  crystal.innerHTML = '<svg viewBox="0 0 72 92" aria-hidden="true"><path d="M36 3 66 26 36 88 6 26 36 3Z"/><path d="M6 26h60M36 3v85M6 26l30 17 30-17M36 43 6 26M36 43l30-17"/></svg><span class="lap-crystal__wave" aria-hidden="true"></span>';
-  setCrystalLabel(crystal);
-  return crystal;
+  return {
+    update,
+    setLanguage(lang) {
+      hud.setAttribute('aria-label', lang === 'ru' ? 'Карта полёта' : 'Flight map');
+      toggle.setAttribute('aria-label', lang === 'ru' ? 'Открыть карту' : 'Open map');
+      close.setAttribute('aria-label', lang === 'ru' ? 'Закрыть карту' : 'Close map');
+      hud.querySelector('[data-lap-map-heading]').textContent = lang === 'ru' ? 'Курс экспедиции' : 'Expedition course';
+      hud.querySelector('[data-lap-map-subtitle]').textContent = lang === 'ru' ? 'Лапута · небесный архив' : 'Laputa · sky archive';
+      points.forEach((point) => {
+        const location = LOCATIONS.find((item) => item.target === point.dataset.lapGoto);
+        if (!location) return;
+        point.setAttribute('aria-label', location[lang]);
+        point.querySelector('.lap-map-hud__label').textContent = location[lang];
+      });
+    },
+    destroy() {
+      toggle.removeEventListener('click', onToggle);
+      close.removeEventListener('click', onClose);
+      shade.removeEventListener('click', onClose);
+      points.forEach((point) => point.removeEventListener('click', onPoint));
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', applyScale);
+    },
+  };
 }
 
 function moveSections(route) {
-  const stored = [...document.getElementById('film-content').children];
-  STAGES.forEach((stage) => {
-    Object.entries(stage.slots || {}).forEach(([slotId, ids]) => {
-      const slot = route.querySelector(`[data-lap-slot="${slotId}"]`);
-      if (!slot) return;
-      ids.forEach((id) => {
-        const section = document.getElementById(id);
-        if (section) slot.append(section);
-      });
+  const content = document.getElementById('film-content');
+  const original = [...content.children];
+  const assignments = {
+    island: ['world', 'plot'],
+    creation: ['creation'],
+    facts: ['facts'],
+    music: ['music'],
+    trailer: ['trailer'],
+    archive: ['inspiration', 'crew', 'themes', 'gallery', 'opinion', 'sources'],
+  };
+  Object.entries(assignments).forEach(([slotName, ids]) => {
+    const slot = route.querySelector('[data-lap-slot="' + slotName + '"]');
+    if (!slot) return;
+    ids.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) slot.append(section);
     });
   });
-  return () => {
-    const content = document.getElementById('film-content');
-    if (content) content.replaceChildren(...stored);
-  };
+  return () => content.replaceChildren(...original);
 }
 
-function wrapCopy(host) {
-  let changed = 0;
-  host.querySelectorAll('h2, h3, p, li, blockquote, strong, .lap-map-note, .theme-pill').forEach((element) => {
-    if (element.querySelector('.lap-text')) return;
-    if (element.closest('.lap-music-drawer, film-audio-player, .lap-compass')) return;
-    if ([...element.childNodes].some((node) => node.nodeType !== Node.TEXT_NODE)) return;
-    const text = element.textContent.trim();
-    if (!text) return;
-    const wrapper = document.createElement('span');
-    wrapper.className = 'lap-text';
-    wrapper.textContent = text;
-    element.replaceChildren(wrapper);
-    changed += 1;
+function renderFigures(container, film, lang) {
+  if (!container) return;
+  const entries = Array.isArray(film.characters) ? film.characters : [];
+  const usableEntries = entries.filter((character) => character.image || /^[a-z0-9-]+$/.test(character.id || ''));
+  const current = [...container.children];
+  const sameSet = current.length === usableEntries.length
+    && current.every((node, index) => node.dataset.characterId === usableEntries[index]?.id);
+  if (!sameSet) container.replaceChildren();
+  usableEntries.forEach((character, index) => {
+    const name = character.name?.[lang] || character.name?.ru || '';
+    const role = character.role?.[lang] || character.role?.ru || '';
+    const imagePath = character.image || ('img/scenes/portraits/laputa/' + character.id + '.png');
+    let figure = container.children[index];
+    if (!sameSet) {
+      figure = document.createElement('figure');
+      figure.className = 'lap-figure';
+      figure.dataset.characterId = character.id;
+      figure.style.setProperty('--figure-z', [92, 132, 24, 72][index % 4] + 'px');
+      figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
+      const entrance = document.createElement('div');
+      entrance.className = 'lap-figure__entrance';
+      entrance.dataset.lapFigureEntry = '';
+      const float = document.createElement('div');
+      float.className = 'lap-figure__float';
+      const image = document.createElement('img');
+      image.className = 'lap-figure__image';
+      image.dataset.imagePath = imagePath;
+      image.width = 220;
+      image.height = 280;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      float.append(image);
+      entrance.append(float);
+      figure.append(entrance);
+      container.append(figure);
+    }
+    figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
+    const image = figure.querySelector('img');
+    if (image.dataset.imagePath !== imagePath) {
+      image.dataset.imagePath = imagePath;
+      image.src = imagePath;
+    } else if (!image.hasAttribute('src')) image.src = imagePath;
+    image.alt = name;
   });
-  return changed;
 }
+
+function wrapInscriptionText(route) {
+  route.querySelectorAll('.inscription h2, .inscription h3, .inscription p, .inscription li').forEach((element) => {
+    if (element.querySelector('.inscription__ink')) return;
+    if ([...element.childNodes].some((node) => node.nodeType !== Node.TEXT_NODE)) return;
+    const value = element.textContent.trim();
+    if (!value) return;
+    const ink = document.createElement('span');
+    ink.className = 'inscription__ink';
+    ink.textContent = value;
+    element.replaceChildren(ink);
+  });
+}
+
+function scheduleEventTimer(callback, motionEnabled, hidden) {
+  if (!motionEnabled || hidden) return 0;
+  return window.setTimeout(callback, randomBetween(45_000, 75_000));
+}
+
+
 function makeButtonIcon(button, icon) {
   button.innerHTML = icon;
 }
@@ -312,12 +351,16 @@ async function mountMusicDrawer(slot, getWidget) {
   const elapsed = document.createElement('span');
   const seek = document.createElement('input');
   seek.type = 'range';
+  seek.id = 'laputa-track-seek';
   seek.min = '0';
   seek.max = '1000';
   seek.value = '0';
   seek.setAttribute('aria-label', getLang() === 'ru' ? 'Позиция трека' : 'Track position');
+  const seekLabel = document.createElement('label');
+  seekLabel.className = 'laputa-music-drawer__seek-label';
+  seekLabel.htmlFor = 'laputa-track-seek';
   const duration = document.createElement('span');
-  progress.append(elapsed, seek, duration);
+  progress.append(seekLabel, elapsed, seek, duration);
   header.append(playButton, currentTitle, listButton);
   drawer.append(header, progress, list);
   slot.append(drawer);
@@ -402,6 +445,7 @@ async function mountMusicDrawer(slot, getWidget) {
     currentTitle.textContent = current.title || mainTrack.title;
     listButton.textContent = getLang() === 'ru' ? 'Треки' : 'Tracks';
     listButton.setAttribute('aria-label', getLang() === 'ru' ? 'Открыть список треков' : 'Open track list');
+    seekLabel.textContent = getLang() === 'ru' ? 'Позиция' : 'Position';
     list.querySelectorAll('.laputa-music-drawer__track').forEach((button) => {
       button.classList.toggle('active', button.dataset.trackId === current.id);
       button.setAttribute('aria-current', button.dataset.trackId === current.id ? 'true' : 'false');
@@ -456,240 +500,128 @@ export async function mount(ctx) {
   if (!route) throw new Error('Laputa route template is missing');
 
   const body = document.body;
-  const content = document.getElementById('film-content');
-  const musicSlot = document.getElementById('film-music-player');
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const oldHeroBackground = root.style.background;
-  const oldMusicChildren = musicSlot ? [...musicSlot.childNodes] : [];
+  const oldHeroZIndex = root.style.zIndex;
+  const cameraRig = route.querySelector('[data-lap-camera-rig]');
+  const camera = route.querySelector('[data-lap-camera]');
+  const worlds = [...route.querySelectorAll('[data-lap-world]')];
+  const loadedWorlds = new Set();
+  const airship = makeAirship();
+  const skyWorld = route.querySelector('[data-lap-world="sky"]');
+  skyWorld.append(airship);
+  const crystal = route.querySelector('.lap-crystal');
+  const wave = crystal.querySelector('.lap-crystal__wave');
+  const locations = [...route.querySelectorAll('[data-lap-location]')];
+  const garden = route.querySelector('#lap-garden');
+  const figures = route.querySelector('[data-lap-figures]');
+  const heroLink = makeHeroLink(root);
+  const archiveTop = route.querySelector('[data-lap-top]');
+  const onArchiveTop = () => {
+    root.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+  archiveTop?.addEventListener('click', onArchiveTop);
+  const musicSlot = document.getElementById('film-music-player');
+  const originalMusicChildren = musicSlot ? [...musicSlot.childNodes] : [];
+  const restoreSections = moveSections(route);
+  const hud = makeHud(route, () => motionEnabled);
 
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
-  let storyReady = false;
   let animationContext = null;
-  let textTimer = 0;
-  let textObserver = null;
-  let contentObserver = null;
-  let langObserver = null;
-  let stageObserver = null;
-  let heroObserver = null;
-  let eventTimer = 0;
+  let figureContext = null;
   let activeEvent = null;
-  let readingPointer = false;
-  let readingFocus = false;
-  let scrollQuietUntil = 0;
+  let eventTimer = 0;
+  let quietUntil = 0;
+  let pointerReading = false;
+  let focusReading = false;
   let crystalCharged = false;
   let heroVisible = true;
-  const visibleStages = new Set();
+  const visibleLocations = new Set();
 
-  root.classList.add('lap-hero');
+  root.classList.add('laputa-hero');
   root.style.background = 'transparent';
-  body.classList.add('lap-room');
+  root.style.zIndex = 'auto';
+  route.classList.add('laputa-route');
+  body.classList.add('laputa-room');
   body.dataset.lapMotion = motionEnabled ? 'on' : 'off';
+  root.prepend(cameraRig);
 
-  const sky = makeBackdrop(root, 'sky');
-  const airship = makeAirship();
-  const lantern = makeLantern();
-  sky.layer.append(lantern, airship);
-  const cta = makeCta();
-  root.append(cta);
-
-  const compass = makeCompass(route);
-  const restoreSections = moveSections(route);
-  const stages = STAGES.filter((stage) => stage.id !== 'sky').map((stage) => {
-    const element = document.getElementById(`lap-${stage.id}`);
-    return { ...stage, element, backdrop: makeBackdrop(element, stage.id) };
-  });
-
-  const map = makeMapPlate(document.getElementById('film-world'));
-  const crystal = makeCrystal();
-  route.querySelector('[data-lap-slot="tower-b"]')?.append(crystal);
-
-  const record = document.createElement('div');
-  record.className = 'lap-record';
-  record.setAttribute('aria-hidden', 'true');
-  document.getElementById('crew')?.append(record);
-
-  const actTwo = document.getElementById('act-2');
-  const oldActTwoHidden = actTwo?.hidden;
-  if (actTwo) actTwo.hidden = true;
+  const loadWorld = (index) => {
+    const world = worlds[index];
+    if (!world || loadedWorlds.has(index)) return;
+    world.querySelectorAll('img[data-src]').forEach((image) => {
+      image.src = image.dataset.src;
+      image.loading = 'eager';
+      delete image.dataset.src;
+    });
+    loadedWorlds.add(index);
+  };
+  const loadCameraImages = (progress = 0) => {
+    const current = Math.min(worlds.length - 1, Math.floor(Math.min(0.999, progress + 0.08) * (worlds.length - 1)));
+    loadWorld(current);
+    loadWorld(Math.min(worlds.length - 1, current + 1));
+  };
 
   const musicUI = await mountMusicDrawer(musicSlot, () => document.querySelector('film-audio-player:not([compact])'));
   const floatingAudioUI = setupFloatingAudioWidget();
-  await Promise.all([
-    sky.art.decode().catch(() => {}),
-    ...stages.map(({ backdrop }) => backdrop.art.decode().catch(() => {})),
-    map?.image.decode?.().catch(() => Promise.resolve()),
-  ]);
 
-  function clearEventTimer() {
-    if (eventTimer) window.clearTimeout(eventTimer);
-    eventTimer = 0;
-  }
-
-  function resetEventVisuals() {
-    airship.style.opacity = '0';
-    airship.style.transform = 'translate3d(-30vw, 0, 0)';
-    lantern.style.opacity = '0.2';
-    lantern.style.transform = 'rotate(45deg) scale(1)';
-    crystal.style.transform = 'scale(1)';
-    const wave = crystal.querySelector('.lap-crystal__wave');
-    wave.style.opacity = '0';
-    wave.style.transform = 'translate(-50%, -50%) scale(0.1)';
-    if (!crystalCharged) crystal.setAttribute('aria-pressed', 'false');
-  }
-
-  function destroyAnimations() {
-    animationContext?.revert();
-    animationContext = null;
-    storyReady = false;
-    [sky, ...stages.map(({ backdrop }) => backdrop)].forEach(({ layer }) => {
-      layer.classList.remove('is-pinned');
-      if (layer.parentElement?.classList.contains('pin-spacer')) layer.parentElement.style.removeProperty('z-index');
-    });
-    root.classList.remove('is-active');
-    stages.forEach(({ element }) => element.classList.remove('is-active'));
-  }
-
-  function buildAnimations() {
-    if (!motionEnabled || content.hidden || !window.gsap || !window.ScrollTrigger) return;
-    destroyAnimations();
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-
-    animationContext = gsap.context(() => {
-      const layers = [{ id: 'sky', trigger: root, ...sky, duration: Math.round(window.innerHeight * 0.5) },
-        ...stages.map(({ id, element, backdrop }) => ({
-          id,
-          trigger: element,
-          ...backdrop,
-          duration: Math.max(Math.round(window.innerHeight * 0.45), element.offsetHeight - window.innerHeight),
-        }))];
-
-      layers.forEach(({ id, trigger, layer, art, duration }) => {
-        gsap.fromTo(art, { scale: 1, yPercent: 0 }, {
-          scale: 1.08,
-          yPercent: -5,
-          ease: 'none',
-          immediateRender: false,
-          scrollTrigger: {
-            id: `lap-bg-${id}`,
-            trigger,
-            start: 'top top',
-            end: () => `+=${Math.max(1, duration)}`,
-            pin: layer,
-            pinSpacing: false,
-            scrub: 0.18,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onToggle: (self) => {
-              trigger.classList.toggle('is-active', self.isActive);
-              layer.classList.toggle('is-pinned', self.isActive);
-              if (layer.parentElement?.classList.contains('pin-spacer')) {
-                layer.parentElement.style.zIndex = self.isActive ? '1' : '';
-              }
-            },
-          },
-        });
-      });
-
-      const copy = [...root.querySelectorAll('.lap-text'), ...route.querySelectorAll('.lap-text')]
-        .filter((node) => !node.closest('[hidden]') && !node.closest('.lap-music-drawer, film-audio-player'));
-      copy.forEach((node, index) => {
-        gsap.fromTo(node, { y: 18, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.62,
-          delay: Math.min(index % 4, 3) * 0.06,
-          ease: 'power2.out',
-          immediateRender: false,
-          scrollTrigger: {
-            id: `lap-text-${index}`,
-            trigger: node,
-            start: 'top 90%',
-            once: true,
-            toggleActions: 'play none none reset',
-            pin: false,
-          },
-        });
-      });
-
-      route.querySelectorAll('#film-characters .film-character img').forEach((portrait, index) => {
-        gsap.fromTo(portrait, { x: 22, y: 10, opacity: 0 }, {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          delay: index * 0.08,
-          ease: 'power2.out',
-          immediateRender: false,
-          scrollTrigger: {
-            id: `lap-portrait-${index}`,
-            trigger: portrait,
-            start: 'top 90%',
-            once: true,
-            toggleActions: 'play none none reset',
-            pin: false,
-          },
-        });
-      });
-    });
-    storyReady = true;
-    ScrollTrigger.refresh();
-  }
-
-  function scheduleCopyUpdate() {
-    if (textTimer) window.clearTimeout(textTimer);
-    textTimer = window.setTimeout(() => {
-      textTimer = 0;
-      const changed = wrapCopy(root) + wrapCopy(route);
-      if (!content.hidden && motionEnabled && (changed || !storyReady)) buildAnimations();
-    }, 40);
-  }
-
-  function scheduleEvent(delay = randomBetween(30_000, 90_000)) {
-    clearEventTimer();
-    if (motionEnabled && !document.hidden) eventTimer = window.setTimeout(trySceneEvent, delay);
-  }
-
-  function finishEvent() {
+  const stopEvent = () => {
+    activeEvent?.timeline?.kill();
     activeEvent = null;
     crystalCharged = false;
-    resetEventVisuals();
-    scheduleEvent(randomBetween(30_000, 90_000));
+    crystal.dataset.charged = 'false';
+    crystal.setAttribute('aria-pressed', 'false');
+    if (window.gsap) window.gsap.set([airship, crystal, wave], { clearProps: 'transform,opacity,visibility' });
+    else {
+      airship.style.opacity = '0';
+      crystal.style.removeProperty('transform');
+      wave.style.opacity = '0';
+    }
+  };
+
+  const clearEventTimer = () => {
+    if (eventTimer) window.clearTimeout(eventTimer);
+    eventTimer = 0;
+  };
+
+  const scheduleEvent = () => {
+    clearEventTimer();
+    eventTimer = scheduleEventTimer(trySceneEvent, motionEnabled, document.hidden);
+  };
+
+  function finishEvent(timeline) {
+    if (activeEvent?.timeline !== timeline) return;
+    activeEvent = null;
+    crystalCharged = false;
+    crystal.dataset.charged = 'false';
+    crystal.setAttribute('aria-pressed', 'false');
+    scheduleEvent();
   }
 
   function trySceneEvent() {
     eventTimer = 0;
-    if (!motionEnabled || document.hidden) return;
-    if ((!heroVisible && visibleStages.size === 0) || readingPointer || readingFocus || performance.now() < scrollQuietUntil || activeEvent) {
-      scheduleEvent(5_000);
+    if (!motionEnabled || document.hidden || activeEvent || (!heroVisible && visibleLocations.size === 0)) return scheduleEvent();
+    if (pointerReading || focusReading || performance.now() < quietUntil) {
+      eventTimer = window.setTimeout(trySceneEvent, 5_000);
       return;
     }
     const gsap = window.gsap;
     if (!gsap) return;
-    if (Math.random() < 0.78) {
-      const width = Math.min(230, Math.max(120, window.innerWidth * 0.16));
-      const direction = Math.random() < 0.5 ? 1 : -1;
-      const timeline = gsap.timeline({ onComplete: finishEvent });
-      activeEvent = { type: 'airship', animation: timeline };
-      timeline.fromTo(airship, { x: direction > 0 ? -width : window.innerWidth + width, scaleX: direction, opacity: 0 }, {
-        x: direction > 0 ? window.innerWidth + width : -width, scaleX: direction, opacity: 0.5, duration: 14, ease: 'none',
-      }).to(airship, { opacity: 0, duration: 2, ease: 'none' });
-    } else {
-      const timeline = gsap.timeline({ onComplete: finishEvent });
-      activeEvent = { type: 'lantern', animation: timeline };
-      timeline.fromTo(lantern, { opacity: 0.18, scale: 0.9 }, {
-        opacity: 0.82, scale: 1.12, duration: 0.55, yoyo: true, repeat: 3, ease: 'power1.inOut',
-      });
-    }
-  }
-
-  function cancelActiveEvent() {
-    activeEvent?.animation?.kill?.();
-    activeEvent = null;
-    crystalCharged = false;
-    resetEventVisuals();
+    const direction = Math.random() < 0.5 ? 1 : -1;
+    const width = Math.max(190, window.innerWidth * 0.18);
+    const timeline = gsap.timeline({ onComplete: () => finishEvent(timeline) });
+    activeEvent = { type: 'airship', timeline };
+    timeline.fromTo(airship, { x: direction > 0 ? -width : window.innerWidth + width, scaleX: direction, opacity: 0 }, {
+      x: direction > 0 ? window.innerWidth + width : -width,
+      scaleX: direction,
+      opacity: 0.76,
+      duration: 15,
+      ease: 'none',
+    }).to(airship, { opacity: 0, duration: 1.2, ease: 'none' });
   }
 
   function pulseCrystal() {
@@ -700,101 +632,197 @@ export async function mount(ctx) {
       return;
     }
     clearEventTimer();
-    cancelActiveEvent();
+    stopEvent();
     crystalCharged = true;
+    crystal.dataset.charged = 'true';
     crystal.setAttribute('aria-pressed', 'true');
-    const wave = crystal.querySelector('.lap-crystal__wave');
-    const timeline = window.gsap.timeline({ onComplete: finishEvent });
-    activeEvent = { type: 'crystal', animation: timeline };
-    timeline.fromTo(crystal, { scale: 1 }, { scale: 1.12, duration: 0.38, yoyo: true, repeat: 1, ease: 'power2.out' }, 0);
-    timeline.fromTo(wave, { scale: 0.1, opacity: 0.78 }, {
-      scale: Math.hypot(window.innerWidth, window.innerHeight) / 8, opacity: 0, duration: 1.1, ease: 'power2.out',
+    const timeline = window.gsap.timeline({ onComplete: () => finishEvent(timeline) });
+    activeEvent = { type: 'crystal', timeline };
+    timeline.to(crystal, { scale: 1.12, duration: 0.32, yoyo: true, repeat: 1, ease: 'power2.out' }, 0);
+    timeline.fromTo(wave, { scale: 0.12, opacity: 0.82 }, {
+      scale: Math.hypot(window.innerWidth, window.innerHeight) / 9,
+      opacity: 0,
+      duration: 1.05,
+      ease: 'power2.out',
     }, 0);
   }
 
-  const onScroll = () => { scrollQuietUntil = performance.now() + 850; };
-  const onPointerOver = (event) => {
-    readingPointer = Boolean(event.target?.closest?.('.lap-text'));
-    if (readingPointer && activeEvent?.type !== 'crystal') cancelActiveEvent();
-  };
-  const onPointerOut = (event) => {
-    if (!event.relatedTarget?.closest?.('.lap-text')) readingPointer = false;
-  };
-  const onFocusIn = (event) => {
-    readingFocus = Boolean(event.target?.closest?.('.lap-text'));
-    if (readingFocus && activeEvent?.type !== 'crystal') cancelActiveEvent();
-  };
-  const onFocusOut = (event) => { readingFocus = Boolean(event.relatedTarget?.closest?.('.lap-text')); };
+  function destroyAnimations() {
+    animationContext?.revert();
+    animationContext = null;
+    figureContext?.revert();
+    figureContext = null;
+    window.ScrollTrigger?.getAll?.().forEach((trigger) => {
+      if (String(trigger.vars.id || '').startsWith('lap-')) trigger.kill();
+    });
+  }
+
+  function buildAnimations() {
+    destroyAnimations();
+    if (!motionEnabled || !window.gsap || !window.ScrollTrigger) {
+      body.dataset.lapMotion = 'off';
+      return;
+    }
+    body.dataset.lapMotion = 'on';
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+    const inscriptionNodes = [...route.querySelectorAll('.inscription')];
+    animationContext = gsap.context(() => {
+      gsap.set(worlds, { autoAlpha: 0 });
+      gsap.set(worlds[0], { autoAlpha: 1 });
+      gsap.set(crystal, { autoAlpha: 0, scale: 1 });
+      gsap.set(airship, { autoAlpha: 0 });
+
+      const heroCopy = root.querySelectorAll('.film-meta, .film-title, .film-tagline, .lap-hero__footer');
+      gsap.from(heroCopy, { y: 24, opacity: 0, duration: 1.05, stagger: 0.1, ease: 'power2.out', delay: 0.08 });
+
+      const cameraTimeline = gsap.timeline({
+        scrollTrigger: {
+          id: CAMERA_TRIGGER_ID,
+          trigger: root,
+          start: 'top top',
+          endTrigger: route.querySelector('#lap-music'),
+          end: 'bottom bottom',
+          pin: cameraRig,
+          pinSpacing: false,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => { hud.update(self.progress); loadCameraImages(self.progress); },
+          onRefresh: (self) => { hud.update(self.progress); loadCameraImages(self.progress); },
+        },
+      });
+      const turns = [
+        { z: 1200, rotationX: -1.2, rotationY: -3.2 },
+        { z: 2400, rotationX: 1.4, rotationY: 2.6 },
+        { z: 3600, rotationX: -2.2, rotationY: -2.1 },
+        { z: 4800, rotationX: 0, rotationY: 0 },
+      ];
+      turns.forEach((turn, index) => {
+        cameraTimeline.to(camera, { ...turn, duration: 1, ease: 'none' }, index);
+        cameraTimeline.to(worlds[index], { autoAlpha: 0, duration: 0.18, ease: 'none' }, index + 0.82);
+        cameraTimeline.to(worlds[index + 1], { autoAlpha: 1, duration: 0.18, ease: 'none' }, index + 0.82);
+      });
+      cameraTimeline.to(crystal, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 2.7);
+      cameraTimeline.to(crystal, { autoAlpha: 0, duration: 0.12, ease: 'none' }, 3.22);
+
+      inscriptionNodes.forEach((node, index) => {
+        gsap.from(node, {
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power2.out',
+          immediateRender: false,
+          scrollTrigger: {
+            id: 'lap-inscription-' + index,
+            trigger: node,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+
+    }, root);
+    ScrollTrigger.refresh();
+  }
+
+  function buildFigureEntrance() {
+    if (figureContext) return;
+    const entrances = route.querySelectorAll('[data-lap-figure-entry]');
+    if (!motionEnabled || !window.gsap || !window.ScrollTrigger || !entrances.length) return;
+    figureContext = window.gsap.context(() => {
+      window.gsap.fromTo(entrances, { x: (index) => index % 2 ? 54 : -54, y: 42, scale: 0.88, opacity: 0 }, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.92,
+        stagger: 0.13,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        immediateRender: false,
+        scrollTrigger: {
+          id: 'lap-figures-entry',
+          trigger: garden,
+          start: 'top 72%',
+          once: true,
+        },
+      });
+    }, route);
+  }
+
+  const onScroll = () => { quietUntil = performance.now() + 900; };
+  const onPointerOver = (event) => { pointerReading = Boolean(event.target?.closest?.('.inscription')); };
+  const onPointerOut = (event) => { if (!event.relatedTarget?.closest?.('.inscription')) pointerReading = false; };
+  const onFocusIn = (event) => { focusReading = Boolean(event.target?.closest?.('.inscription')); };
+  const onFocusOut = (event) => { focusReading = Boolean(event.relatedTarget?.closest?.('.inscription')); };
   const onVisibility = () => {
     if (document.hidden) {
       clearEventTimer();
-      activeEvent?.animation?.pause?.();
+      activeEvent?.timeline?.pause();
+      body.dataset.lapVisible = 'false';
     } else {
-      activeEvent?.animation?.resume?.();
-      scheduleEvent(randomBetween(30_000, 90_000));
+      activeEvent?.timeline?.resume();
+      body.dataset.lapVisible = 'true';
+      scheduleEvent();
     }
   };
+
+  const visibilityObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.target === root) heroVisible = entry.isIntersecting;
+      else if (entry.isIntersecting) {
+        visibleLocations.add(entry.target);
+        entry.target.classList.add('is-near');
+      } else {
+        visibleLocations.delete(entry.target);
+        entry.target.classList.remove('is-near');
+      }
+      body.dataset.lapVisible = String(heroVisible || visibleLocations.size > 0);
+    }), { threshold: 0 })
+    : null;
+  visibilityObserver?.observe(root);
+  locations.forEach((location) => visibilityObserver?.observe(location));
+
+  const updateContent = (film, lang = getLang()) => {
+    renderFigures(figures, film, lang);
+    route.querySelectorAll('[data-lap-title]').forEach((heading) => {
+      const location = LOCATIONS.find((item) => item.id === heading.dataset.lapTitle);
+      const translated = location && location[lang === 'ru' ? 'titleRu' : 'titleEn'];
+      if (translated) heading.textContent = translated;
+    });
+    const gardenCopy = route.querySelector('[data-lap-copy="garden"] span');
+    const musicCopy = route.querySelector('[data-lap-copy="music"] span');
+    if (gardenCopy) gardenCopy.textContent = lang === 'ru' ? 'Тишина древнего сада хранит следы тех, кто жил здесь до нас.' : 'The stillness of the ancient garden keeps traces of those who lived here before us.';
+    if (musicCopy) musicCopy.textContent = lang === 'ru' ? 'Голос неба — найденная запись путешествия.' : 'A voice from the sky, found in the flight log.';
+    wrapInscriptionText(route);
+    hud.setLanguage(lang);
+    musicUI?.updateLanguage(lang);
+    heroLink.querySelector('.lap-hero__kicker').textContent = lang === 'ru' ? 'Мир фильма' : 'The world of the film';
+    heroLink.querySelector('.lap-cta__label').textContent = lang === 'ru' ? 'Продолжить полёт' : 'Continue the flight';
+    buildFigureEntrance();
+  };
+
   const onMotionPreference = () => setEffects(effects);
+  const onResize = () => window.ScrollTrigger?.refresh();
 
   function setEffects(next) {
     effects = next;
     motionEnabled = !mediaQuery.matches && effects !== 'off';
     body.dataset.lapMotion = motionEnabled ? 'on' : 'off';
-    if (!motionEnabled) {
-      clearEventTimer();
-      cancelActiveEvent();
-      destroyAnimations();
-    } else {
-      if (!storyReady && !content.hidden) buildAnimations();
-      scheduleEvent(randomBetween(30_000, 90_000));
+    clearEventTimer();
+    stopEvent();
+    destroyAnimations();
+    if (motionEnabled) {
+      buildAnimations();
+      buildFigureEntrance();
+      scheduleEvent();
     }
   }
-
-  wrapCopy(root);
-  wrapCopy(route);
-  textObserver = new MutationObserver(scheduleCopyUpdate);
-  textObserver.observe(root, { childList: true, characterData: true, subtree: true });
-  textObserver.observe(route, { childList: true, characterData: true, subtree: true });
-  contentObserver = new MutationObserver(() => {
-    if (!content.hidden) {
-      wrapCopy(root);
-      wrapCopy(route);
-      if (motionEnabled) buildAnimations();
-    }
-  });
-  contentObserver.observe(content, { attributes: true, attributeFilter: ['hidden'] });
-
-  stageObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) visibleStages.add(entry.target);
-      else visibleStages.delete(entry.target);
-    }), { threshold: 0 })
-    : null;
-  stages.forEach(({ element }) => stageObserver?.observe(element));
-  heroObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0 })
-    : null;
-  heroObserver?.observe(root);
-
-  const updateLanguage = () => {
-    const lang = getLang();
-    compass.update(lang);
-    setCrystalLabel(crystal, lang);
-    map?.update(lang);
-    musicUI?.updateLanguage(lang);
-    cta.textContent = t('film.world') || (lang === 'ru' ? 'Открыть журнал' : 'Open the journal');
-    stages.forEach((stage) => elementLabel(stage, lang));
-    scheduleCopyUpdate();
-  };
-  function elementLabel(stage, lang) {
-    const element = document.getElementById(`lap-${stage.id}`);
-    if (element) element.setAttribute('aria-label', stageLabel(stage, lang));
-  }
-  langObserver = new MutationObserver(updateLanguage);
-  langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   crystal.addEventListener('click', pulseCrystal);
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('pointerover', onPointerOver, { passive: true });
   document.addEventListener('pointerout', onPointerOut, { passive: true });
   document.addEventListener('focusin', onFocusIn);
@@ -802,65 +830,55 @@ export async function mount(ctx) {
   document.addEventListener('visibilitychange', onVisibility);
   mediaQuery.addEventListener?.('change', onMotionPreference);
   const unsubscribeSettings = settings.subscribe((next) => setEffects(next.effects));
-  scheduleEvent(randomBetween(30_000, 90_000));
-
   window.__laputaStats = () => {
     const triggers = window.ScrollTrigger?.getAll?.().filter((trigger) => String(trigger.vars.id || '').startsWith('lap-')) || [];
-    const chapters = [...content.querySelectorAll('section:not([hidden])')];
     return {
-      rafLoops: motionEnabled && storyReady ? 1 : 0,
+      rafLoops: motionEnabled && triggers.some((trigger) => trigger.vars.id === CAMERA_TRIGGER_ID && trigger.isActive) ? 1 : 0,
       ambientRaf: 0,
       activeEvents: activeEvent ? 1 : 0,
-      backgroundPins: triggers.filter((trigger) => trigger.vars.id?.startsWith('lap-bg-') && trigger.vars.pin).length,
-      textPins: triggers.filter((trigger) => trigger.vars.id?.startsWith('lap-text-') && trigger.vars.pin).length,
-      portraitPins: triggers.filter((trigger) => trigger.vars.id?.startsWith('lap-portrait-') && trigger.vars.pin).length,
+      cameraPins: triggers.filter((trigger) => trigger.vars.id === 'lap-camera-flight' && trigger.vars.pin).length,
+      textPins: triggers.filter((trigger) => String(trigger.vars.id).startsWith('lap-inscription-') && trigger.vars.pin).length,
+      figurePins: triggers.filter((trigger) => trigger.vars.id === 'lap-figures-entry' && trigger.vars.pin).length,
+      cameraTransform: getComputedStyle(camera).transform,
       canvas: document.querySelectorAll('canvas').length,
-      effects: motionEnabled ? effects : 'off',
-      deadBlocks: chapters.filter((section) => !section.textContent.trim() && !section.querySelector('img, iframe, film-audio-player, .lap-music-drawer')).length,
-      blurTextLayers: [...route.querySelectorAll('.lap-text')].filter((node) => getComputedStyle(node).backdropFilter !== 'none').length,
       audioWidgets: document.querySelectorAll('film-audio-player').length,
       audioWidgetCollapsed: document.querySelector('film-audio-player:not([compact]) .fap-widget')?.classList.contains('laputa-collapsed') || false,
     };
   };
 
   return {
+    updateContent,
+    onEffects: setEffects,
+    resize() { window.ScrollTrigger?.refresh(); },
     unmount() {
       clearEventTimer();
-      if (textTimer) window.clearTimeout(textTimer);
-      cancelActiveEvent();
+      stopEvent();
       destroyAnimations();
-      stageObserver?.disconnect();
-      heroObserver?.disconnect();
-      textObserver?.disconnect();
-      contentObserver?.disconnect();
-      langObserver?.disconnect();
+      visibilityObserver?.disconnect();
       unsubscribeSettings?.();
       floatingAudioUI.destroy();
       musicUI?.destroy();
-      if (musicSlot) musicSlot.replaceChildren(...oldMusicChildren);
+      if (musicSlot) musicSlot.replaceChildren(...originalMusicChildren);
       crystal.removeEventListener('click', pulseCrystal);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('pointerover', onPointerOver);
       document.removeEventListener('pointerout', onPointerOut);
       document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', onFocusOut);
       document.removeEventListener('visibilitychange', onVisibility);
       mediaQuery.removeEventListener?.('change', onMotionPreference);
-      map?.figure.remove();
-      map?.note.remove();
-      record.remove();
-      cta.remove();
-      crystal.remove();
-      compass.nav.remove();
-      if (actTwo) actTwo.hidden = oldActTwoHidden;
+      hud.destroy();
+      heroLink.remove();
+      cameraRig.remove();
       restoreSections();
-      root.classList.remove('lap-hero', 'is-active');
+      root.classList.remove('laputa-hero');
       root.style.background = oldHeroBackground;
-      body.classList.remove('lap-room');
+      root.style.zIndex = oldHeroZIndex;
+      body.classList.remove('laputa-room');
       delete body.dataset.lapMotion;
+      delete body.dataset.lapVisible;
       delete window.__laputaStats;
     },
-    resize() { window.ScrollTrigger?.refresh(); },
-    onEffects: setEffects,
   };
 }
