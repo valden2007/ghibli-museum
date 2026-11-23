@@ -104,6 +104,32 @@ function resetScene() {
   activeScene = null;
   sceneFallback?.destroy?.();
   sceneFallback = null;
+  document.querySelector('[data-lap-route]')?.remove();
+  document.querySelector('link[data-laputa-style]')?.remove();
+}
+
+// Laputa's visual route: its own markup, stylesheet and stage; no generic theme or fallback.
+async function mountLaputaVisual(film) {
+  const template = document.getElementById('laputa-route');
+  if (!template) throw new Error('Laputa route template is missing');
+  await new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'css/scene-laputa.css';
+    link.dataset.laputaStyle = '';
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.append(link);
+  });
+  const route = template.content.firstElementChild.cloneNode(true);
+  route.dataset.lapRoute = '';
+  heroEl.after(route);
+  const module = await import('./scenes/laputa.js');
+  activeSceneModule = module.default || module;
+  const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : getSettings().effects;
+  const ctx = { root: heroEl, route, palette: film.palette, settings: { get: getSettings, subscribe: subscribeSettings }, audio: sceneAudio, kit: sceneKit };
+  activeScene = (await activeSceneModule.mount(ctx)) || activeSceneModule;
+  activeScene?.onEffects?.(effectLevel);
 }
 
 async function mountFilmScene(film) {
@@ -111,6 +137,16 @@ async function mountFilmScene(film) {
   resetScene();
   document.body.classList.add('film-page');
   document.body.dataset.filmWorld = film.id;
+  if (film.id === 'laputa') {
+    try {
+      await mountLaputaVisual(film);
+    } catch (error) {
+      console.error(`Film scene failed: ${film.id}`, error);
+      activeSceneModule = null;
+    }
+    if (new URLSearchParams(location.search).has('debug')) mountSceneDebug();
+    return;
+  }
   if (heroBg) {
     heroBg.classList.add('film-scene-root');
     if (heroBg.parentElement !== document.body) document.body.prepend(heroBg);

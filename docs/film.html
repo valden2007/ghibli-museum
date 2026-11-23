@@ -65,6 +65,32 @@
       </div>
     </section>
 
+    <template id="laputa-route">
+      <div class="lap-route">
+        <section class="lap-stage lap-stage--island" id="lap-island" data-lap-stage="island" aria-label="Остров">
+          <div class="lap-stage__scene">
+            <div class="lap-slot" data-lap-slot="island"></div>
+          </div>
+        </section>
+        <section class="lap-stage lap-stage--garden" id="lap-garden" data-lap-stage="garden" aria-label="Сад">
+          <div class="lap-stage__scene">
+            <div class="lap-slot" data-lap-slot="garden"></div>
+          </div>
+        </section>
+        <section class="lap-stage lap-stage--tower" id="lap-tower" data-lap-stage="tower" aria-label="Башня">
+          <div class="lap-stage__scene">
+            <div class="lap-slot lap-slot--a" data-lap-slot="tower-a"></div>
+            <div class="lap-slot lap-slot--b" data-lap-slot="tower-b"></div>
+          </div>
+        </section>
+        <section class="lap-stage lap-stage--music" id="lap-music" data-lap-stage="music" aria-label="Музыка">
+          <div class="lap-stage__scene">
+            <div class="lap-slot" data-lap-slot="music"></div>
+          </div>
+        </section>
+      </div>
+    </template>
+
     <nav class="film-subnav" id="film-subnav" aria-label="Sections">
       <a href="#world" data-i18n="film.world">Мир фильма</a>
       <a href="#plot" data-i18n="film.plot">Сюжет</a>
@@ -175,6 +201,8 @@
     </section>
   </main>
 
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script type="module" src="js/film.js"></script>
   <script type="module" src="js/settings-ui.js"></script>
