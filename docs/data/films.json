@@ -29,7 +29,7 @@
         "en": "Desert landscapes and giant insects create a sense of an alien yet living world."
       }
     ],
-    "trailerId": null,
+    "trailerId": "zaskbIZtfxQ",
     "watch": [],
     "palette": [
       "#3a6b4a",
@@ -85,7 +85,7 @@
           "ru": "Понимает язык природы и стремится к миру.",
           "en": "Understands the language of nature and seeks peace."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/nausicaa.png"
       },
       {
         "id": "asbel",
@@ -101,7 +101,7 @@
           "ru": "Союзник Навсикаи, ищет справедливость.",
           "en": "Nausicaa's ally, seeking justice."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/asbel.png"
       },
       {
         "id": "kushana",
@@ -117,7 +117,7 @@
           "ru": "Желает уничтожить лес, но не лишена чести.",
           "en": "Wants to destroy the forest, but is not without honor."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/kushana.png"
       },
       {
         "id": "yupa",
@@ -133,7 +133,7 @@
           "ru": "Опытный воин и учитель Навсикаи.",
           "en": "Experienced warrior and Nausicaa's teacher."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/yupa.png"
       },
       {
         "id": "ohmu",
@@ -149,7 +149,7 @@
           "ru": "Гигантские насекомые, хранящие баланс мира.",
           "en": "Giant insects that guard the world's balance."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/ohmu.png"
       }
     ],
     "tagline": {

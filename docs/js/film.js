@@ -98,7 +98,8 @@ function loadFilmTheme(id) {
   document.head.append(sceneThemeLink);
 }
 
-function resetScene() {
+function resetScene(nextFilmId) {
+  document.body.classList.remove('nau-ready');
   activeScene?.unmount?.();
   activeScene?.destroy?.();
   activeScene = null;
@@ -106,6 +107,8 @@ function resetScene() {
   sceneFallback = null;
   document.querySelector('[data-lap-route]')?.remove();
   document.querySelector('link[data-laputa-style]')?.remove();
+  document.querySelector('[data-nau-route]')?.remove();
+  if (nextFilmId !== 'nausicaa') document.querySelector('link[data-nausicaa-style]')?.remove();
 }
 
 // Mount the Laputa-only visual system without changing the common player path.
@@ -148,11 +151,60 @@ async function mountLaputaVisual(film) {
   }
 }
 
+async function mountNausicaaVisual(film) {
+  const template = document.getElementById('nausicaa-route');
+  if (!template) throw new Error('Nausicaa route template is missing');
+  heroEl?.querySelector('#film-title')?.removeAttribute('data-reveal');
+  let styleLink = document.querySelector('link[data-nausicaa-style]');
+  let styleReady = Promise.resolve();
+  if (!styleLink) {
+    styleLink = document.createElement('link');
+    styleLink.rel = 'stylesheet';
+    styleLink.href = 'css/scene-nausicaa.css';
+    styleLink.dataset.nausicaaStyle = '';
+    styleReady = new Promise((resolve) => {
+      styleLink.addEventListener('load', resolve, { once: true });
+      styleLink.addEventListener('error', resolve, { once: true });
+    });
+    document.head.append(styleLink);
+  }
+  const route = template.content.firstElementChild.cloneNode(true);
+  route.dataset.nauRoute = '';
+  try {
+    await styleReady;
+    heroEl.after(route);
+    const module = await import('./scenes/nausicaa.js');
+    activeSceneModule = module.default || module;
+    const settings = { get: getSettings, subscribe: subscribeSettings };
+    const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.get().effects;
+    const ctx = { root: heroEl, route, film, palette: film.palette, settings, audio: sceneAudio, kit: sceneKit };
+    activeScene = (await activeSceneModule.mount(ctx)) || activeSceneModule;
+    activeScene?.onEffects?.(effectLevel);
+  } catch (error) {
+    activeScene?.unmount?.();
+    activeScene = null;
+    activeSceneModule = null;
+    route.remove();
+    styleLink.remove();
+    throw error;
+  }
+}
+
 async function mountFilmScene(film) {
   if (!heroEl) return;
-  resetScene();
+  resetScene(film.id);
   document.body.classList.add('film-page');
   document.body.dataset.filmWorld = film.id;
+  if (film.id === 'nausicaa') {
+    try {
+      await mountNausicaaVisual(film);
+    } catch (error) {
+      console.error(`Film scene failed: ${film.id}`, error);
+      activeSceneModule = null;
+    }
+    if (new URLSearchParams(location.search).has('debug')) mountSceneDebug();
+    return;
+  }
   if (film.id === 'laputa') {
     try {
       await mountLaputaVisual(film);
@@ -237,7 +289,7 @@ function applyPalette(film) {
   (film.palette || []).forEach((c, i) => {
     document.documentElement.style.setProperty(`--c${i + 1}`, c);
   });
-  if (heroEl) heroEl.style.background = `linear-gradient(135deg, ${(film.palette || []).join(', ')})`;
+  if (heroEl && film.id !== 'nausicaa') heroEl.style.background = `linear-gradient(135deg, ${(film.palette || []).join(', ')})`;
 }
 
 function showSection(id) {
@@ -599,6 +651,7 @@ async function init() {
   if (emptyEl) emptyEl.hidden = true;
 
   renderText();
+  if (currentFilm?.id === 'nausicaa') document.body.classList.add('nau-ready');
   const syncAct2 = () => {
     if (!currentFilm) return;
     const lang = getLang();

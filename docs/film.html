@@ -13,6 +13,15 @@
         document.write('<link rel="stylesheet" href="css/scene-laputa.css" data-laputa-style>');
         return;
       }
+      if (new URLSearchParams(location.search).get('id') === 'nausicaa') {
+        document.documentElement.dataset.nausicaaPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="preload" as="image" href="img/scenes/nausicaa/nausicaa-valley-bg.webp">');
+        document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/scene-nausicaa.css" data-nausicaa-style>');
+        return;
+      }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
       document.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
       const fontSheet = document.createElement('link');
@@ -30,6 +39,62 @@
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
   <style>
     @view-transition { navigation: auto; }
+    html[data-nausicaa-preflight] #film-hero {
+      min-height: 100svh;
+      align-items: flex-start;
+      padding: clamp(96px, 11vh, 124px) 0 clamp(58px, 10vh, 110px);
+    }
+    html[data-nausicaa-preflight] #film-hero .film-hero-content {
+      width: min(calc(100% - 2 * clamp(22px, 7vw, 96px)), 1200px);
+      margin-inline: auto;
+      padding: 0;
+      min-height: auto;
+      text-align: center;
+    }
+    html[data-nausicaa-preflight] #film-title {
+      max-width: 16ch;
+      min-height: 2.05em;
+      margin: 0 auto;
+      color: #06170d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(3.2rem, 7.2vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+    html[data-nausicaa-preflight] #film-meta { min-height: 1.25em; color: #06170d; }
+    html[data-nausicaa-preflight] #film-tagline {
+      max-width: 42ch;
+      margin: 1.25rem auto 0;
+      color: #0a2014;
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      line-height: 1.65;
+      min-height: 1.65em;
+    }
+    html[data-nausicaa-preflight] .site-header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      padding-right: calc(clamp(22px, 7vw, 96px) + 46px);
+      padding-left: clamp(22px, 7vw, 96px);
+    }
+    html[data-nausicaa-preflight] .site-header .settings-btn {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+    }
+    html[data-nausicaa-preflight] film-audio-player:not([compact]) { visibility: hidden; }
+    @media (max-width: 620px) {
+      html[data-nausicaa-preflight] #film-hero { padding: 120px 0 54px; }
+      html[data-nausicaa-preflight] #film-hero .film-hero-content {
+        width: calc(100% - 44px);
+        min-height: auto;
+      }
+      html[data-nausicaa-preflight] #film-title { max-width: 10ch; min-height: 3.15em; font-size: clamp(2.8rem, 12vw, 4rem); }
+      html[data-nausicaa-preflight] #film-tagline { max-width: 32ch; }
+    }
   </style>
 </head>
 <body>
@@ -38,6 +103,11 @@
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'laputa';
       delete document.documentElement.dataset.laputaPreflight;
+    }
+    if (document.documentElement.dataset.nausicaaPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'nausicaa';
+      delete document.documentElement.dataset.nausicaaPreflight;
     }
   </script>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -58,17 +128,6 @@
 
   <main>
     <section class="film-hero" id="film-hero">
-      <div class="pv-container hero-layer hero-layer-sky" pv-height="100vh">
-        <div class="pv-block" pv-mediapath="img/scenes/nausicaa/nausicaa-sky.jpg" pv-speed="0.12"></div>
-      </div>
-      <div class="pv-container hero-layer hero-layer-mist" pv-height="100vh">
-        <div class="pv-block" pv-mediatype="none" pv-speed="0.45"></div>
-      </div>
-      <div class="pv-container hero-layer hero-layer-particles" pv-height="100vh">
-        <div class="pv-block" pv-mediatype="none" pv-speed="0.9">
-          <div id="nausicaa-tsparticles" class="hero-spores"></div>
-        </div>
-      </div>
       <div class="hero-vignette" aria-hidden="true"></div>
       <div class="container film-hero-content">
         <p class="film-meta" id="film-meta"></p>
@@ -188,6 +247,146 @@
           <img class="lap-archive__seal" src="img/scenes/laputa-compass.svg" alt="" width="110" height="110">
           <div class="lap-archive__content" data-lap-slot="archive"></div>
           <button class="lap-archive__return" type="button" data-lap-top>К началу полёта <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+        </section>
+      </div>
+    </template>
+
+    <template id="nausicaa-route">
+      <div class="nau-route" data-nau-route>
+        <section class="nau-chapter nau-forest" id="nau-forest" aria-labelledby="nau-forest-title">
+          <div class="nau-art nau-art--forest" aria-hidden="true">
+            <img class="nau-art__image" src="img/scenes/nausicaa/nausicaa-forest-bg.webp" alt="" width="1100" height="632" loading="lazy" decoding="async">
+            <span class="nau-glow"></span>
+            <div class="nau-spores" data-nau-spores></div>
+            <img class="nau-ohmu-fly" src="img/scenes/portraits/nausicaa/ohmu.png" alt="" width="220" height="121" loading="eager" decoding="async">
+          </div>
+          <div class="nau-copy nau-copy--forest">
+            <p class="nau-overline">Глава I · лес</p>
+            <h2 class="nau-title" id="nau-forest-title">Лес,<br>который дышит</h2>
+            <p class="nau-lead">Под кронами пахнет смолой и тёплой землёй. Здесь не идут против ветра — его слушают.</p>
+            <div class="nau-slot" data-nau-slot="forest"></div>
+            <p class="nau-note">Споры поднимаются медленно, как дыхание.</p>
+          </div>
+          <span class="nau-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="nau-threshold" id="nau-threshold" role="separator" aria-label="Переход от леса к крипте">
+          <img src="img/scenes/nausicaa/nausicaa-flight-bg.webp" alt="Меве ныряет вниз рядом с охму, охраняющим границу леса" width="1200" height="648" loading="lazy" decoding="async">
+          <p class="nau-threshold__copy">Меве ныряет вниз.<br>Охму стережёт границу.</p>
+        </div>
+
+        <section class="nau-chapter nau-under" id="nau-under" aria-labelledby="nau-under-title">
+          <div class="nau-art nau-art--under" aria-hidden="true">
+            <span class="nau-under-glow"></span>
+            <svg class="nau-crypt-ground" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <defs>
+                <radialGradient id="nau-mushroom-glow">
+                  <stop offset="0" stop-color="#8fc9d8" stop-opacity=".72"/>
+                  <stop offset=".42" stop-color="#4c8fae" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#183643" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nau-sand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#171b16"/>
+                  <stop offset="1" stop-color="#070b08"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 646c168-44 304-12 448 30 170 50 316 42 452-6 104-36 208-30 300 4v226H0Z" fill="url(#nau-sand)"/>
+              <path d="M0 706c188-38 342 4 514 44 190 44 366 12 686-34" fill="none" stroke="#3d4334" stroke-opacity=".32"/>
+              <path d="M0 764c236-52 392 18 590 28 236 12 412-44 610-70" fill="none" stroke="#596047" stroke-opacity=".18"/>
+              <g fill="none" stroke="#28352b" stroke-width="3" stroke-linecap="round">
+                <path d="M92 900c42-132 20-238-42-332"/>
+                <path d="M1090 900c-38-150-18-276 58-390"/>
+                <path d="M70 568c54 32 84 84 94 152M1134 510c-42 44-62 104-58 190"/>
+              </g>
+              <g>
+                <circle cx="944" cy="380" r="210" fill="url(#nau-mushroom-glow)"/>
+                <circle cx="286" cy="512" r="150" fill="url(#nau-mushroom-glow)" opacity=".62"/>
+                <path d="M928 462c4-70 24-112 60-112s56 42 60 112Z" fill="#132a31" stroke="#5e91a0" stroke-opacity=".46"/>
+                <path d="M904 350c28-42 84-42 112 0-34 16-78 16-112 0Z" fill="#315764" stroke="#8fc9d8" stroke-opacity=".5"/>
+                <path d="M270 572c3-52 18-84 45-84s42 32 45 84Z" fill="#11242a" stroke="#5e91a0" stroke-opacity=".36"/>
+                <path d="M252 488c21-32 63-32 84 0-26 12-58 12-84 0Z" fill="#294b57" stroke="#8fc9d8" stroke-opacity=".38"/>
+              </g>
+            </svg>
+          </div>
+          <div class="nau-copy nau-copy--under">
+            <p class="nau-overline">Глава II · крипта</p>
+            <h2 class="nau-title" id="nau-under-title">Комната<br>очищения</h2>
+            <p class="nau-lead">Влажный воздух, тёплый свет и тишина, в которой слышно дыхание леса. Здесь Навсикая учится слушать то, чего не видит.</p>
+            <div class="nau-slot" data-nau-slot="under"></div>
+          </div>
+          <div class="nau-artifacts" aria-label="Артефакты крипты">
+            <figure class="nau-artifact nau-artifact--crypt">
+              <img src="img/scenes/nausicaa/nausicaa-crypt-scene.webp" alt="Навсикая за столом в комнате очищения среди светящихся растений" width="1100" height="619" loading="lazy" decoding="async">
+              <figcaption>Комната очищения</figcaption>
+            </figure>
+            <figure class="nau-artifact nau-artifact--ohmu">
+              <img src="img/scenes/nausicaa/nausicaa-ohmu-icon.webp" alt="Стая охму; голубые глаза-линзы обращены к зрителю" width="1100" height="618" loading="lazy" decoding="async">
+              <figcaption>Охму · глаза границы</figcaption>
+            </figure>
+          </div>
+          <div class="nau-beacon-wrap">
+            <button class="nau-beacon" type="button" aria-pressed="false" aria-label="Разбудить семя">
+              <span class="nau-beacon__core" aria-hidden="true"></span>
+            </button>
+            <span class="nau-beacon__label">семя</span>
+          </div>
+          <span class="nau-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="nau-chapter nau-people" id="nau-people" aria-labelledby="nau-people-title">
+          <div class="nau-art nau-art--people" aria-hidden="true">
+            <svg class="nau-roots" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <path d="M596 930c-18-142 18-260 110-376 73-92 74-190 54-302"/>
+              <path d="M646 912c82-128 194-206 330-246 112-33 176-92 224-186"/>
+              <path d="M548 922c-96-116-218-176-358-194-116-15-178-64-190-156"/>
+              <path d="M706 554c-78-54-126-118-144-206M860 666c-8-92 22-158 92-214M326 728c44-70 104-112 190-132"/>
+            </svg>
+            <span class="nau-glow"></span>
+          </div>
+          <div class="nau-people__main">
+            <span class="nau-people__sigil" aria-hidden="true"></span>
+            <p class="nau-overline">Глава III · люди долины</p>
+            <h2 class="nau-title" id="nau-people-title">Навсикая</h2>
+            <p class="nau-lead">Они спорят, боятся и мирятся. Каждый по-своему отвечает за этот мир.</p>
+            <div class="nau-slot" data-nau-slot="people"></div>
+            <button class="nau-others" type="button" data-nau-others aria-expanded="false" aria-controls="nau-others">
+              <span data-nau-others-label>Остальные</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+          </div>
+          <div class="nau-portraits" id="nau-others" data-nau-portraits aria-label="Другие люди долины" hidden></div>
+          <span class="nau-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="nau-chapter nau-music" id="nau-music" aria-labelledby="nau-music-title">
+          <div class="nau-art nau-art--music" aria-hidden="true">
+            <span class="nau-glow"></span>
+          </div>
+          <div class="nau-copy nau-copy--music">
+            <p class="nau-overline">Глава IV · голос</p>
+            <h2 class="nau-title" id="nau-music-title">Голос<br>долины</h2>
+            <p class="nau-lead">Музыка здесь — не сопровождение, а ещё один слой воздуха.</p>
+          </div>
+          <div class="nau-console">
+            <div class="nau-audio" data-nau-audio aria-label="Музыка долины"></div>
+            <div class="nau-screen" data-nau-slot="trailer" aria-label="Официальный трейлер">
+              <span class="nau-screen__poster" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></svg>
+                <span>Официальный трейлер</span>
+              </span>
+            </div>
+          </div>
+          <span class="nau-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="nau-archive" id="nau-archive" aria-labelledby="nau-archive-title">
+          <header class="nau-archive__head">
+            <p class="nau-overline">Приложение · полевые записи</p>
+            <h2 class="nau-title" id="nau-archive-title">Долина<br>после ветра</h2>
+          </header>
+          <div class="nau-archive__grid" data-nau-slot="archive"></div>
+          <button class="nau-return" type="button" data-nau-top><span data-nau-top-label>К началу долины</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+          <span class="nau-archive__seal" aria-hidden="true"></span>
         </section>
       </div>
     </template>
@@ -323,8 +522,12 @@
   </main>
 
   <script src="js/vendor/gsap.min.js" defer></script>
-  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="js/vendor/lenis.min.js" defer></script>
+  <script>
+    if (new URLSearchParams(location.search).get('id') !== 'nausicaa') {
+      document.write('<script src="js/vendor/ScrollTrigger.min.js" defer><\/script>');
+      document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
+    }
+  </script>
   <script type="module" src="js/film.js"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>

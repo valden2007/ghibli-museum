@@ -10,69 +10,69 @@
       "tracks": [
         {
           "id": "track_01",
-          "title": "Kaze No Tani No Nausicaa",
-          "file": "audio/nausicaa/kaze_no_tani_nausicaa.mp3",
+          "title": "Nausicaa of the Valley of the Wind – Opening",
+          "file": "audio/nausicaa/track_01.mp3",
           "is_main": true
         },
         {
           "id": "track_02",
-          "title": "Ohmu no Bousou",
-          "file": "audio/nausicaa/ohmu_no_bousou.mp3"
+          "title": "Stampede of the Ohmu",
+          "file": "audio/nausicaa/track_02.mp3"
         },
         {
           "id": "track_03",
-          "title": "Kaze no Tani",
-          "file": "audio/nausicaa/kaze_no_tani.mp3"
+          "title": "The Valley of the Wind",
+          "file": "audio/nausicaa/track_03.mp3"
         },
         {
           "id": "track_04",
-          "title": "Mushi Mezuru Hime",
-          "file": "audio/nausicaa/mushi_mezuru_hime.mp3"
+          "title": "The Princess Who Loves Insects",
+          "file": "audio/nausicaa/track_04.mp3"
         },
         {
           "id": "track_05",
-          "title": "Kushana no Shinryaku",
-          "file": "audio/nausicaa/kushana_no_shinryaku.mp3"
+          "title": "The Invasion of Kushana",
+          "file": "audio/nausicaa/track_05.mp3"
         },
         {
           "id": "track_06",
-          "title": "Sentou",
-          "file": "audio/nausicaa/sentou.mp3"
+          "title": "Battle",
+          "file": "audio/nausicaa/track_06.mp3"
         },
         {
           "id": "track_07",
-          "title": "Ohmu to no Kouryuu",
-          "file": "audio/nausicaa/ohmu_to_no_kouryuu.mp3"
+          "title": "Contact with the Ohmu",
+          "file": "audio/nausicaa/track_07.mp3"
         },
         {
           "id": "track_08",
-          "title": "Fukai nite",
-          "file": "audio/nausicaa/fukai_nite.mp3"
+          "title": "In the Sea of Corruption",
+          "file": "audio/nausicaa/track_08.mp3"
         },
         {
           "id": "track_09",
-          "title": "Pejite no Zenmetsu",
-          "file": "audio/nausicaa/pejite_no_zenmetsu.mp3"
+          "title": "Annihilation of Pejite",
+          "file": "audio/nausicaa/track_09.mp3"
         },
         {
           "id": "track_10",
-          "title": "Mehve To Korubetto No Tatakai",
-          "file": "audio/nausicaa/mehve_to_korubetto_no_tatakai.mp3"
+          "title": "The Battle between Mehve and Corvette",
+          "file": "audio/nausicaa/track_10.mp3"
         },
         {
           "id": "track_11",
-          "title": "Yomigaeru Kyoshinhei",
-          "file": "audio/nausicaa/yomigaeru_kyoshinhei.mp3"
+          "title": "The Resurrection of the Giant Warrior",
+          "file": "audio/nausicaa/track_11.mp3"
         },
         {
           "id": "track_12",
-          "title": "Naushika ~ Rekuiemu",
-          "file": "audio/nausicaa/naushika_rekuiemu.mp3"
+          "title": "Nausicaa Requiem",
+          "file": "audio/nausicaa/track_12.mp3"
         },
         {
           "id": "track_13",
-          "title": "Tori no Hito ~Ending~",
-          "file": "audio/nausicaa/tori_no_hito_ending.mp3"
+          "title": "The Bird Man – Ending",
+          "file": "audio/nausicaa/track_13.mp3"
         }
       ]
     },
