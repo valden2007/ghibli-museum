@@ -1,9 +1,9 @@
 import { getLang } from '../i18n.js';
 
-const PEOPLE_IDS = ['yupa', 'asbel', 'kushana'];
+const PEOPLE_IDS = ['nausicaa', 'yupa', 'asbel', 'kushana', 'kurotowa', 'mito', 'jihl', 'lastelle', 'teto', 'ohmu', 'vai-emperor', 'oh-baba'];
 
 function makeSpores() {
-  return Array.from({ length: 14 }, (_, index) => {
+  return Array.from({ length: 26 }, (_, index) => {
     const spore = document.createElement('span');
     spore.className = 'nau-spore';
     spore.setAttribute('aria-hidden', 'true');
@@ -50,16 +50,31 @@ function moveSections(route) {
   const assignments = {
     forest: ['world'],
     under: ['facts'],
-    people: ['plot'],
+    plot: ['plot'],
     trailer: ['trailer'],
     archive: ['creation', 'inspiration', 'crew', 'themes', 'gallery', 'opinion', 'sources'],
+  };
+  const layouts = {
+    world: 'nau-editorial',
+    facts: 'nau-editorial',
+    plot: 'nau-editorial',
+    creation: 'nau-editorial',
+    inspiration: 'nau-triptych',
+    crew: 'nau-editorial',
+    themes: 'nau-statement',
+    gallery: 'nau-collage',
+    opinion: 'nau-statement',
+    sources: 'nau-editorial',
   };
   Object.entries(assignments).forEach(([slotName, ids]) => {
     const slot = route.querySelector(`[data-nau-slot="${slotName}"]`);
     if (!slot) return;
     ids.forEach((id) => {
       const section = document.getElementById(id);
-      if (section) slot.append(section);
+      if (section) {
+        if (layouts[id]) section.classList.add(layouts[id]);
+        slot.append(section);
+      }
     });
   });
   return () => content.replaceChildren(...original);
@@ -77,19 +92,25 @@ function renderPeople(container, film, lang) {
     let figure = container.children[index];
     if (!figure) {
       figure = document.createElement('figure');
-      figure.className = `nau-person nau-person--${character.id}`;
+      figure.className = `nau-person nau-person--${character.id}${character.id === 'nausicaa' ? '' : ' nau-person--secondary'}`;
+      figure.style.setProperty('--breath-delay', `${(index % 6) * -0.7}s`);
+      figure.style.setProperty('--person-index', index);
       if (character.image) {
         const image = document.createElement('img');
         image.src = character.image;
-        image.width = character.id === 'yupa' ? 220 : 200;
-        image.height = character.id === 'yupa' ? 124 : 280;
+        const size = character.id === 'yupa' ? [220, 124]
+          : character.id === 'ohmu' ? [220, 121]
+            : character.id === 'teto' ? [266, 220]
+              : [200, 280];
+        image.width = size[0];
+        image.height = size[1];
         image.loading = 'lazy';
         image.decoding = 'async';
         figure.append(image);
       } else {
         const placeholder = document.createElement('div');
         placeholder.className = 'nau-person__placeholder';
-        placeholder.textContent = name;
+        placeholder.textContent = lang === 'ru' ? `портрет: ${name} — manual drop` : `portrait: ${name} — manual drop`;
         placeholder.setAttribute('aria-hidden', 'true');
         figure.append(placeholder);
       }
@@ -102,6 +123,8 @@ function renderPeople(container, film, lang) {
     figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
     const image = figure.querySelector('img');
     if (image) image.alt = name;
+    const placeholder = figure.querySelector('.nau-person__placeholder');
+    if (placeholder) placeholder.textContent = lang === 'ru' ? `портрет: ${name} — manual drop` : `portrait: ${name} — manual drop`;
     figure.querySelector('.nau-person__name').textContent = name;
   });
 }
@@ -138,7 +161,7 @@ export async function mount(ctx) {
 
   const setOthersOpen = (open, lang = getLang()) => {
     if (!othersButton || !people) return;
-    people.hidden = !open;
+    people.classList.toggle('is-expanded', open);
     othersButton.setAttribute('aria-expanded', String(open));
     const label = othersButton.querySelector('[data-nau-others-label]');
     if (label) label.textContent = open ? (lang === 'ru' ? 'Свернуть' : 'Close') : (lang === 'ru' ? 'Остальные' : 'Others');
@@ -226,10 +249,9 @@ export async function mount(ctx) {
     stopEvent();
     destroyAnimations();
     if (motionEnabled) buildAnimations();
-    else heroArt.style.removeProperty('transform');
   }
 
-  const onOthersToggle = () => setOthersOpen(Boolean(people?.hidden), getLang());
+  const onOthersToggle = () => setOthersOpen(!people?.classList.contains('is-expanded'), getLang());
   const onReturn = () => root.scrollIntoView({
     behavior: mediaQuery.matches ? 'auto' : 'smooth',
     block: 'start',
@@ -254,7 +276,8 @@ export async function mount(ctx) {
       canvas: document.querySelectorAll('canvas').length,
       persons: document.querySelectorAll('.nau-person').length,
       pngPersons: document.querySelectorAll('.nau-person img[src$=".png"]').length,
-      othersOpen: Boolean(people && !people.hidden),
+      othersOpen: Boolean(people?.classList.contains('is-expanded')),
+      rosterSlots: document.querySelectorAll('.nau-person__placeholder').length,
       artifacts: document.querySelectorAll('.nau-artifact').length,
       floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
       trailerPoster: document.querySelectorAll('.nau-screen__poster').length,

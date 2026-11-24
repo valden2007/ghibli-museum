@@ -150,6 +150,118 @@
           "en": "Giant insects that guard the world's balance."
         },
         "image": "img/scenes/portraits/nausicaa/ohmu.png"
+      },
+      {
+        "id": "kurotowa",
+        "name": {
+          "ru": "Кротан",
+          "en": "Kurotowa"
+        },
+        "role": {
+          "ru": "советник",
+          "en": "aide"
+        },
+        "description": {
+          "ru": "Советник Кушаны, бывший пилот и циничный выживший.",
+          "en": "Kushana's aide, a former pilot and cynical survivor."
+        },
+        "image": null
+      },
+      {
+        "id": "mito",
+        "name": {
+          "ru": "Мито",
+          "en": "Mito"
+        },
+        "role": {
+          "ru": "пилот Долины",
+          "en": "Valley pilot"
+        },
+        "description": {
+          "ru": "Главный слуга Джила и пилот корабля Долины ветров.",
+          "en": "King Jihl's chief retainer and pilot of the Valley's gunship."
+        },
+        "image": null
+      },
+      {
+        "id": "jihl",
+        "name": {
+          "ru": "Джил",
+          "en": "Jihl"
+        },
+        "role": {
+          "ru": "правитель Долины",
+          "en": "Valley ruler"
+        },
+        "description": {
+          "ru": "Больной отец Навсикаи, правитель Долины ветров.",
+          "en": "Nausicaä's ailing father and ruler of the Valley of the Wind."
+        },
+        "image": null
+      },
+      {
+        "id": "lastelle",
+        "name": {
+          "ru": "Ластель",
+          "en": "Lastelle"
+        },
+        "role": {
+          "ru": "принцесса Педжите",
+          "en": "Princess of Pejite"
+        },
+        "description": {
+          "ru": "Сестра Асбела, чьё последнее поручение меняет ход событий.",
+          "en": "Asbel's twin sister, whose final request changes the course of events."
+        },
+        "image": null
+      },
+      {
+        "id": "teto",
+        "name": {
+          "ru": "Тэто",
+          "en": "Teto"
+        },
+        "role": {
+          "ru": "спутник Навсикаи",
+          "en": "Nausicaä's companion"
+        },
+        "description": {
+          "ru": "Лиса-белка, который учится доверять Навсикае и сопровождает её.",
+          "en": "A fox-squirrel who learns to trust Nausicaä and follows her."
+        },
+        "image": "img/scenes/portraits/nausicaa/teto.png"
+      },
+      {
+        "id": "vai-emperor",
+        "name": {
+          "ru": "Император Вай",
+          "en": "Vai Emperor"
+        },
+        "role": {
+          "ru": "правитель Тормекии",
+          "en": "Torumekian emperor"
+        },
+        "description": {
+          "ru": "Правитель Тормекии, чья власть держится на страхе и подозрении.",
+          "en": "The ruler of Torumekia, whose power rests on fear and suspicion."
+        },
+        "image": null
+      },
+      {
+        "id": "oh-baba",
+        "name": {
+          "ru": "О-баба",
+          "en": "Oh-baba"
+        },
+        "role": {
+          "ru": "мудрая женщина Долины",
+          "en": "Valley matriarch"
+        },
+        "description": {
+          "ru": "Старшая мудрая женщина Долины, замечающая судьбу Навсикаи.",
+          "en": "The Valley's eldest wise woman, who recognises Nausicaä's destiny."
+        },
+        "image": null
       }
     ],
     "tagline": {

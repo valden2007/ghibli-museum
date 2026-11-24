@@ -260,6 +260,7 @@
 
     <template id="nausicaa-route">
       <div class="nau-route" data-nau-route>
+        <div class="hall-wall hall-wall--valley" aria-hidden="true"></div>
         <section class="nau-chapter nau-forest" id="nau-forest" aria-labelledby="nau-forest-title">
           <div class="nau-art nau-art--forest" aria-hidden="true">
             <img class="nau-art__image" src="img/scenes/nausicaa/nausicaa-forest-bg.webp" alt="" width="1100" height="632" loading="lazy" decoding="async">
@@ -276,11 +277,13 @@
           <span class="nau-divider" aria-hidden="true"></span>
         </section>
 
+        <div class="hall-wall hall-wall--bark" aria-hidden="true"></div>
         <div class="nau-threshold" id="nau-threshold" role="separator" aria-label="Переход от леса к крипте">
           <img src="img/scenes/nausicaa/nausicaa-flight-bg.webp" alt="Меве ныряет вниз рядом с охму, охраняющим границу леса" width="1200" height="648" loading="lazy" decoding="async">
           <p class="nau-threshold__copy">Меве ныряет вниз.<br>Охму стережёт границу.</p>
         </div>
 
+        <div class="hall-wall hall-wall--stone" aria-hidden="true"></div>
         <section class="nau-chapter nau-under" id="nau-under" aria-labelledby="nau-under-title">
           <div class="nau-art nau-art--under" aria-hidden="true">
             <span class="nau-under-glow"></span>
@@ -339,6 +342,19 @@
           <span class="nau-divider" aria-hidden="true"></span>
         </section>
 
+        <div class="hall-wall hall-wall--earth" aria-hidden="true"></div>
+        <section class="nau-chapter nau-plot" id="nau-plot" aria-labelledby="nau-plot-title">
+          <div class="nau-art nau-art--plot" aria-hidden="true"><span class="nau-glow"></span></div>
+          <div class="nau-copy nau-copy--plot">
+            <p class="nau-overline">Глава III · путь</p>
+            <h2 class="nau-title" id="nau-plot-title">Между людьми<br>и лесом</h2>
+            <p class="nau-lead">Не быстрый маршрут к развязке, а медленное обучение видеть мир целиком.</p>
+            <div class="nau-slot" data-nau-slot="plot"></div>
+          </div>
+          <span class="nau-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--clay" aria-hidden="true"></div>
         <section class="nau-chapter nau-people" id="nau-people" aria-labelledby="nau-people-title">
           <div class="nau-art nau-art--people" aria-hidden="true">
             <svg class="nau-roots" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" focusable="false">
@@ -351,25 +367,25 @@
           </div>
           <div class="nau-people__main">
             <span class="nau-people__sigil" aria-hidden="true"></span>
-            <p class="nau-overline">Глава III · люди долины</p>
+            <p class="nau-overline">Глава IV · люди долины</p>
             <h2 class="nau-title" id="nau-people-title">Навсикая</h2>
             <p class="nau-lead">Они спорят, боятся и мирятся. Каждый по-своему отвечает за этот мир.</p>
-            <div class="nau-slot" data-nau-slot="people"></div>
             <button class="nau-others" type="button" data-nau-others aria-expanded="false" aria-controls="nau-others">
               <span data-nau-others-label>Остальные</span>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
             </button>
           </div>
-          <div class="nau-portraits" id="nau-others" data-nau-portraits aria-label="Другие люди долины" hidden></div>
+          <div class="nau-portraits" id="nau-others" data-nau-portraits aria-label="Люди и существа долины"></div>
           <span class="nau-divider" aria-hidden="true"></span>
         </section>
 
+        <div class="hall-wall hall-wall--wood" aria-hidden="true"></div>
         <section class="nau-chapter nau-music" id="nau-music" aria-labelledby="nau-music-title">
           <div class="nau-art nau-art--music" aria-hidden="true">
             <span class="nau-glow"></span>
           </div>
           <div class="nau-copy nau-copy--music">
-            <p class="nau-overline">Глава IV · голос</p>
+            <p class="nau-overline">Глава V · голос</p>
             <h2 class="nau-title" id="nau-music-title">Голос<br>долины</h2>
             <p class="nau-lead">Музыка здесь — не сопровождение, а ещё один слой воздуха.</p>
           </div>

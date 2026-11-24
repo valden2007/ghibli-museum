@@ -97,8 +97,7 @@ body.film-page[data-film-world="nausicaa"] #film-hero::before {
   z-index: 1;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent 78%, rgba(11, 23, 16, 0.58) 92%, #0b1710 100%),
-    linear-gradient(180deg, rgba(250, 245, 222, 0.08), transparent 52%, rgba(7, 16, 11, 0.68) 100%),
+    linear-gradient(180deg, rgba(250, 245, 222, 0.08), transparent 52%, rgba(7, 16, 11, 0.58) 100%),
     radial-gradient(ellipse at 50% 24%, rgba(250, 245, 222, 0.12), transparent 46%);
   content: "";
   pointer-events: none;
@@ -117,17 +116,24 @@ body.film-page[data-film-world="nausicaa"] #film-hero::after {
   position: absolute;
   z-index: 0;
   inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nau-hero-art::before {
+  position: absolute;
+  inset: -56px 0;
   background: url("../img/scenes/nausicaa/nausicaa-valley-bg.webp") center 52% / cover no-repeat;
-  transform: translate3d(0, 0, 0) scale(1.12);
+  transform: translate3d(0, -28px, 0) scale(1.04);
   transform-origin: 50% 50%;
   animation: nau-hero-drift linear both;
   animation-timeline: scroll(root);
   animation-range: 0 100svh;
   will-change: transform;
+  content: "";
 }
 @keyframes nau-hero-drift {
-  from { transform: translate3d(0, 0, 0) scale(1.12); }
-  to { transform: translate3d(0, 56px, 0) scale(1.12); }
+  from { transform: translate3d(0, -28px, 0) scale(1.04); }
+  to { transform: translate3d(0, 28px, 0) scale(1.04); }
 }
 body.film-page[data-film-world="nausicaa"] .film-hero-content {
   position: relative;
@@ -204,15 +210,33 @@ body.film-page[data-film-world="nausicaa"] .film-tagline {
 .nau-cta:hover { color: #071c10; text-shadow: 0 0 20px rgba(255, 255, 255, 0.72); }
 .nau-cta:hover svg { transform: translateX(4px); }
 
-/* ---------- Shared route ---------- */
+/* ---------- Shared route + museum wall ---------- */
 html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px; }
 .nau-route { position: relative; z-index: 1; }
 #film-hero, .nau-chapter, .nau-threshold { scroll-margin-top: 72px; }
+.hall-wall {
+  height: clamp(12px, 1.4vw, 20px);
+  background-color: var(--wall, #182019);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+}
+.hall-wall--valley { --wall: #3b4630; }
+.hall-wall--bark { --wall: #111d16; }
+.hall-wall--stone { --wall: #102026; }
+.hall-wall--earth { --wall: #1a2118; }
+.hall-wall--clay { --wall: #30291e; }
+.hall-wall--wood { --wall: #2b241a; }
+.nau-chapter, .nau-threshold { border-block: clamp(4px, 0.45vw, 7px) solid var(--nau-frame, #263322); }
+.nau-forest { --nau-frame: #30402e; }
+.nau-threshold { --nau-frame: #1b2c30; }
+.nau-under { --nau-frame: #15252a; }
+.nau-plot { --nau-frame: #243021; }
+.nau-people { --nau-frame: #273322; }
+.nau-music { --nau-frame: #3b3223; }
+body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px, 0.45vw, 7px) solid #38452f; }
 .nau-chapter {
   position: relative;
   display: flex;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: auto;
   align-items: center;
   overflow: clip;
   padding: clamp(72px, 10vh, 116px) var(--nau-gutter);
@@ -298,18 +322,6 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
     linear-gradient(90deg, rgba(5, 13, 8, 0.92) 0%, rgba(5, 13, 8, 0.64) 38%, rgba(5, 13, 8, 0.16) 72%, transparent 100%),
     linear-gradient(180deg, rgba(5, 13, 8, 0.25), rgba(5, 13, 8, 0.65) 100%);
 }
-.nau-forest::before,
-.nau-forest::after {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  left: 0;
-  height: clamp(72px, 12vh, 132px);
-  content: "";
-  pointer-events: none;
-}
-.nau-forest::before { top: 0; background: linear-gradient(180deg, #0b1710, rgba(11, 23, 16, 0.28) 62%, transparent 100%); }
-.nau-forest::after { bottom: 0; background: linear-gradient(180deg, transparent, rgba(7, 16, 11, 0.4) 58%, rgba(7, 16, 11, 0.68) 100%); }
 .nau-glow { position: absolute; z-index: 1; top: 10%; right: 8%; width: 42vw; height: 42vw; border-radius: 50%; background: radial-gradient(circle, rgba(207, 224, 142, 0.18), transparent 68%); filter: blur(18px); pointer-events: none; }
 .nau-spores { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
 .nau-spore {
@@ -335,10 +347,11 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
 /* ---------- Forest → crypt threshold (not a chapter) ---------- */
 .nau-threshold {
   position: relative;
-  height: 58vh;
-  height: 58svh;
-  min-height: 420px;
+  display: flex;
+  min-height: auto;
+  align-items: center;
   overflow: clip;
+  padding: clamp(72px, 10vh, 116px) var(--nau-gutter);
   background: #07100b;
 }
 .nau-threshold img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
@@ -351,21 +364,9 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
   content: "";
   pointer-events: none;
 }
-.nau-threshold::after {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(7, 16, 11, 0.5) 0%, rgba(7, 16, 11, 0.08) 20%, transparent 62%, rgba(9, 13, 8, 0.48) 86%, rgba(9, 13, 8, 0.62) 100%),
-    linear-gradient(90deg, rgba(224, 235, 213, 0.22), transparent 46%);
-  content: "";
-  pointer-events: none;
-}
 .nau-threshold__copy {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: 18%;
-  left: var(--nau-gutter);
   max-width: 30ch;
   margin: 0;
   color: #10251a;
@@ -383,17 +384,6 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
   align-items: center;
   gap: clamp(32px, 6vw, 88px);
   background: #090d08;
-}
-.nau-under::before {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: clamp(72px, 12vh, 132px);
-  background: linear-gradient(180deg, rgba(9, 13, 8, 0.5), rgba(9, 13, 8, 0.16) 62%, transparent 100%);
-  content: "";
-  pointer-events: none;
 }
 .nau-art--under::after {
   background:
@@ -444,8 +434,14 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
 .nau-beacon__label { color: var(--nau-gold); font-family: Georgia, "Times New Roman", serif; font-size: 0.72rem; font-style: italic; letter-spacing: 0.12em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95); }
 .nau-beacon[aria-pressed="true"] .nau-beacon__core { box-shadow: 0 0 32px 12px rgba(255, 238, 170, 0.75); }
 
+/* ---------- Plot: editorial field note ---------- */
+.nau-plot { background: #0b130d; }
+.nau-art--plot { background: radial-gradient(ellipse at 72% 42%, rgba(93, 126, 70, 0.2), transparent 52%), linear-gradient(145deg, #111b13, #080e09 72%); }
+.nau-art--plot::after { background: linear-gradient(90deg, rgba(5, 12, 8, 0.88), rgba(5, 12, 8, 0.42) 58%, rgba(5, 12, 8, 0.78)); }
+.nau-copy--plot { max-width: 62ch; }
+
 /* ---------- People: asymmetric portrait collage ---------- */
-.nau-people { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: clamp(80px, 11vh, 120px); }
+.nau-people { display: grid; min-height: auto; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding-block: clamp(88px, 12vh, 140px); }
 .nau-art--people {
   background:
     radial-gradient(ellipse at 24% 72%, rgba(75, 101, 58, 0.22), transparent 48%),
@@ -454,7 +450,6 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
 }
 .nau-art--people::after { background: linear-gradient(90deg, rgba(5, 12, 8, 0.42), rgba(5, 12, 8, 0.12) 48%, rgba(5, 12, 8, 0.76)); }
 .nau-roots { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(171, 194, 136, 0.34); stroke-width: 2.4; stroke-linecap: round; }
-.nau-people { min-height: 100vh; min-height: 100svh; align-items: center; }
 .nau-people__main { position: relative; z-index: 3; width: min(100%, 40ch); margin-left: 0; }
 .nau-people__sigil { position: absolute; z-index: -1; top: -12%; left: -18%; width: clamp(150px, 20vw, 280px); aspect-ratio: 1; background: var(--nau-gold); opacity: 0.34; -webkit-mask: url("../img/icons/leaf.svg") center / contain no-repeat; mask: url("../img/icons/leaf.svg") center / contain no-repeat; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); }
 .nau-people__main .nau-title { max-width: 8ch; font-size: clamp(3.4rem, 6.4vw, 6.4rem); }
@@ -478,9 +473,14 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
 .nau-others svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
 .nau-others:hover { background: linear-gradient(155deg, #6a5132, #352a1c 72%); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
 .nau-others[aria-expanded="true"] svg { transform: rotate(180deg); }
-.nau-portraits { position: absolute; z-index: 2; inset: 0; }
-.nau-portraits[hidden] { display: none; }
+.nau-portraits { position: relative; z-index: 2; height: clamp(540px, 48vw, 700px); }
 .nau-person { position: absolute; margin: 0; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5)); will-change: transform, opacity; }
+.nau-person--secondary { display: none; }
+.nau-portraits.is-expanded .nau-person--secondary { display: block; animation: nau-person-enter 520ms ease-out both; animation-delay: calc(var(--person-index, 0) * 38ms); }
+@keyframes nau-person-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
 .nau-person img {
   display: block;
   width: 100%;
@@ -489,12 +489,29 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
   mask-image: linear-gradient(180deg, #000 0 84%, transparent 100%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
+  animation: nau-person-breathe 4.8s ease-in-out 1 both;
+  animation-play-state: paused;
+  animation-delay: var(--breath-delay, 0s);
 }
-.nau-person__placeholder { display: grid; width: 100%; aspect-ratio: 5 / 7; place-items: center; border: 1px solid rgba(201, 178, 106, 0.32); color: var(--nau-gold); background: rgba(7, 13, 9, 0.72); font-family: Georgia, "Times New Roman", serif; }
-.nau-person--yupa { right: 9%; bottom: 3%; z-index: 3; width: clamp(170px, 19vw, 280px); }
-.nau-person--asbel { top: 16%; right: 0; z-index: 2; width: clamp(150px, 16vw, 235px); transform: translateX(13%); }
-.nau-person--kushana { top: 12%; left: 48%; z-index: 1; width: clamp(135px, 14vw, 205px); opacity: 0.88; }
+@keyframes nau-person-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -4px, 0) scale(1.008); }
+}
+.nau-person__placeholder { display: grid; width: 100%; aspect-ratio: 5 / 7; place-items: center; padding: 0.7rem; border: 1px dashed rgba(201, 178, 106, 0.42); color: #f1e4b8; background: rgba(7, 13, 9, 0.9); font-family: Georgia, "Times New Roman", serif; font-size: 0.76rem; line-height: 1.4; text-align: center; }
+.nau-person--nausicaa { left: 6%; bottom: 4%; z-index: 6; width: clamp(240px, 26vw, 380px); }
+.nau-person--yupa { right: 14%; bottom: 6%; z-index: 5; width: clamp(170px, 18vw, 250px); transform: rotate(-1.5deg); }
+.nau-person--asbel { top: 17%; right: 0; z-index: 4; width: clamp(150px, 16vw, 225px); transform: translateX(13%) rotate(2deg); }
+.nau-person--kushana { top: 8%; left: 39%; z-index: 3; width: clamp(135px, 14vw, 195px); transform: rotate(-3deg); }
+.nau-person--kurotowa { top: 40%; right: 25%; z-index: 4; width: clamp(125px, 13vw, 180px); transform: rotate(2.5deg); }
+.nau-person--mito { top: 23%; left: 2%; z-index: 3; width: clamp(120px, 12vw, 170px); transform: rotate(-2deg); }
+.nau-person--jihl { bottom: 2%; left: 28%; z-index: 4; width: clamp(135px, 14vw, 195px); transform: rotate(1.5deg); }
+.nau-person--lastelle { bottom: 27%; right: 7%; z-index: 5; width: clamp(125px, 13vw, 180px); transform: rotate(-2.5deg); }
+.nau-person--teto { top: 7%; left: 16%; z-index: 5; width: clamp(105px, 11vw, 155px); transform: rotate(-4deg); }
+.nau-person--ohmu { bottom: 18%; left: 43%; z-index: 1; width: clamp(190px, 21vw, 300px); opacity: 0.58; }
+.nau-person--vai-emperor { bottom: 38%; right: 1%; z-index: 2; width: clamp(110px, 11vw, 155px); transform: rotate(3deg); }
+.nau-person--oh-baba { top: 47%; left: 7%; z-index: 2; width: clamp(110px, 11vw, 155px); transform: rotate(-3deg); }
 .nau-person__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body[data-nau-visible="true"][data-nau-motion="on"] .nau-people.is-near .nau-person img { animation-play-state: running; }
 
 /* ---------- Music as artifact ---------- */
 .nau-music { min-height: 108vh; align-items: center; }
@@ -518,23 +535,23 @@ html:has(body.film-page[data-film-world="nausicaa"]) { scroll-padding-top: 72px;
   gap: clamp(18px, 2.8vw, 34px);
 }
 .nau-audio {
-  --nau-radio-pad: 18px;
+  --nau-radio-pad: 24px;
   position: relative;
   z-index: 2;
   transform: translateY(24px);
-  min-height: 140px;
-  padding: var(--nau-radio-pad, 18px);
-  border: 1px solid rgba(201, 178, 106, 0.52);
-  border-radius: 4px;
+  min-height: 190px;
+  padding: var(--nau-radio-pad, 24px);
+  border: 2px solid rgba(105, 76, 43, 0.82);
+  border-radius: 6px;
   background:
-    repeating-linear-gradient(90deg, rgba(201, 178, 106, 0.055) 0 1px, transparent 1px 9px),
-    linear-gradient(150deg, #1b2418, #0a110c);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    repeating-linear-gradient(90deg, rgba(201, 178, 106, 0.045) 0 1px, transparent 1px 11px),
+    linear-gradient(150deg, #2b2418, #11170f 72%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .nau-audio::before, .nau-audio::after { position: absolute; top: 9px; width: 6px; height: 6px; border: 1px solid rgba(201, 178, 106, 0.65); border-radius: 50%; content: ""; }
 .nau-audio::before { left: 9px; }
 .nau-audio::after { right: 9px; }
-body.film-page[data-film-world="nausicaa"]:has(film-audio-player.fap-open) .nau-audio { min-height: 360px; }
+body.film-page[data-film-world="nausicaa"]:has(film-audio-player.fap-open) .nau-audio { min-height: 430px; }
 body.film-page[data-film-world="nausicaa"] film-audio-player { display: block; width: 100%; }
 body.film-page[data-film-world="nausicaa"] film-audio-player:not([compact]) .fap-widget {
   min-width: 0;
@@ -546,8 +563,8 @@ body.film-page[data-film-world="nausicaa"] film-audio-player:not([compact]) .fap
   color: #eee5cb;
   cursor: default;
 }
-body.film-page[data-film-world="nausicaa"] film-audio-player .fap-play { width: 46px; height: 46px; border: 1px solid rgba(201, 178, 106, 0.7); background: radial-gradient(circle at 34% 28%, #3a4126, #0b120d 72%); color: #eee5cb; }
-body.film-page[data-film-world="nausicaa"] film-audio-player .fap-title { color: #f2ead6; font-family: Georgia, "Times New Roman", serif; font-size: 1rem; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-play { width: 54px; height: 54px; border: 2px solid rgba(154, 112, 67, 0.82); background: radial-gradient(circle at 34% 28%, #5a432b, #171b12 72%); color: #f4e8c9; font-size: 1.1rem; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-title { color: #f2ead6; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; }
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-arrow { color: var(--nau-gold); }
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-item { color: #e6dfc9; border-bottom: 1px solid rgba(201, 178, 106, 0.13); border-radius: 0; }
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-item.active { color: #f6e9ba; background: rgba(108, 93, 49, 0.28); }
@@ -556,7 +573,11 @@ body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek { accent-
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-row { min-width: 0; gap: 8px; }
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-title { min-width: 0; overflow: visible; line-height: 1.2; text-overflow: clip; white-space: normal; }
 body.film-page[data-film-world="nausicaa"] film-audio-player .fap-arrow { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
-body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek { min-height: 44px; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-progress { margin-top: 14px; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek { min-height: 44px; accent-color: #9a7043; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek::-webkit-slider-runnable-track { height: 14px; background: rgba(201, 178, 106, 0.24); }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -3px; background: #9a7043; }
+body.film-page[data-film-world="nausicaa"] film-audio-player .fap-time { color: #d8cdb1; font-size: 0.76rem; }
 .nau-screen {
   position: relative;
   z-index: 1;
@@ -577,19 +598,59 @@ body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek { min-hei
 .nau-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
 .nau-screen iframe:focus-visible { outline: 2px solid var(--nau-gold); outline-offset: -2px; box-shadow: inset 0 0 0 4px rgba(201, 178, 106, 0.72); }
 
+/* ---------- Absorb flat panels into taste layouts ---------- */
+body.film-page[data-film-world="nausicaa"] .nau-route .film-section,
+body.film-page[data-film-world="nausicaa"] .nau-slot .film-section,
+body.film-page[data-film-world="nausicaa"] .nau-archive__grid .film-section {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body.film-page[data-film-world="nausicaa"] .nau-archive__grid .film-inspiration-item { padding: 0; border: 0; background: none; }
+.nau-editorial {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 2.4vw, 34px) clamp(20px, 3vw, 44px);
+}
+.nau-editorial > h2 { grid-column: 1 / span 4; margin: 0; color: var(--nau-gold); font-size: 0.72rem; font-weight: 750; line-height: 1.5; letter-spacing: 0.18em; text-transform: uppercase; }
+.nau-editorial > :not(h2) { grid-column: 5 / -1; min-width: 0; max-width: 62ch; }
+.nau-editorial p, .nau-editorial li, .nau-editorial blockquote { color: #e7e6d6; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.78; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.72); }
+.nau-editorial ul { margin: 0; padding: 0; list-style: none; }
+.nau-editorial li { padding: 0.55rem 0; border-bottom: 1px solid rgba(201, 178, 106, 0.2); }
+.nau-editorial li:last-child { border-bottom: 0; }
+.nau-triptych { padding-block: clamp(8px, 2vh, 22px); }
+.nau-triptych > h2 { margin: 0 0 clamp(24px, 4vh, 42px); color: var(--nau-gold); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
+.nau-triptych .film-inspiration { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.nau-triptych .film-inspiration-item { position: relative; min-width: 0; padding-top: 1rem; border-top: 1px solid rgba(201, 178, 106, 0.36); }
+.nau-triptych .film-inspiration-item:nth-child(1) { grid-column: 1 / span 4; }
+.nau-triptych .film-inspiration-item:nth-child(2) { grid-column: 5 / span 4; margin-top: clamp(24px, 4vh, 48px); }
+.nau-triptych .film-inspiration-item:nth-child(3) { grid-column: 9 / span 4; margin-top: clamp(8px, 1.5vh, 18px); }
+.nau-triptych .film-inspiration-item h3 { margin: 0 0 0.55rem; color: #f1ead6; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 500; }
+.nau-triptych .film-inspiration-item p { margin: 0; color: #dfe2d2; font-size: 0.98rem; line-height: 1.72; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9); }
+.nau-statement { padding-block: clamp(8px, 2vh, 22px); }
+.nau-statement > h2 { margin: 0 0 0.8rem; color: var(--nau-gold); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
+.nau-statement p { max-width: 62ch; margin: 0; color: #e7e6d6; font-size: 1.02rem; line-height: 1.76; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.92); }
+.nau-statement .film-themes { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.nau-statement .theme-pill { padding: 0.25rem 0.7rem; border: 1px solid rgba(201, 178, 106, 0.42); border-radius: 999px; color: #e6dfca; background: none; font-size: 0.76rem; }
+.nau-collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.nau-collage img { width: 100%; height: auto; }
+.nau-collage > :nth-child(3n + 1) { grid-column: 1 / span 5; }
+.nau-collage > :nth-child(3n + 2) { grid-column: 7 / -1; margin-top: 28px; }
+.nau-collage > :nth-child(3n + 3) { grid-column: 3 / span 6; }
+
 /* ---------- Archive ---------- */
-.nau-archive { position: relative; z-index: 1; min-height: 100vh; padding: clamp(70px, 10vh, 112px) var(--nau-gutter); background: #070d09; overflow: hidden; }
+.nau-archive { position: relative; z-index: 1; min-height: auto; padding: clamp(70px, 10vh, 112px) var(--nau-gutter); background: #070d09; overflow: hidden; }
 .nau-archive__head { width: min(100%, 1200px); margin: 0 auto clamp(34px, 6vh, 64px); }
 .nau-archive__head .nau-title { max-width: 10ch; font-size: clamp(2.5rem, 4.2vw, 4rem); }
-.nau-archive__grid { display: grid; width: min(100%, 1200px); margin: 0 auto; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(26px, 5vw, 64px); }
+.nau-archive__grid { display: grid; width: min(100%, 1200px); margin: 0 auto; grid-template-columns: minmax(0, 1fr); gap: clamp(44px, 8vh, 92px); }
 .nau-archive__grid > * { min-width: 0; }
 .nau-archive__grid .film-section { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.nau-archive__grid .film-section:nth-child(3n + 2) { margin-top: clamp(24px, 5vh, 54px); }
 .nau-archive__grid .film-section h2 { margin: 0 0 0.6rem; color: var(--nau-gold); font-size: 0.7rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
-.nau-archive__grid .film-section p, .nau-archive__grid .film-section li, .nau-archive__grid .film-section blockquote { color: #dfe2d2; font-size: 0.96rem; line-height: 1.72; }
-.nau-archive__grid .film-inspiration { display: grid; gap: 0.7rem; grid-template-columns: minmax(0, 1fr); }
-.nau-archive__grid .film-inspiration-item { padding: 0; border: 0; background: none; }
-.nau-archive__grid .film-inspiration-item p { margin: 0.2rem 0 0; }
 .nau-archive__grid .film-section a { color: var(--nau-gold); }
 .nau-archive__seal { position: absolute; right: var(--nau-gutter); bottom: clamp(40px, 8vh, 80px); width: clamp(54px, 6vw, 84px); aspect-ratio: 1; background: var(--nau-gold); opacity: 0.42; -webkit-mask: url("../img/icons/wind.svg") center / contain no-repeat; mask: url("../img/icons/wind.svg") center / contain no-repeat; }
 .nau-return {
@@ -616,7 +677,7 @@ body.film-page[data-film-world="nausicaa"] film-audio-player .fap-seek { min-hei
 /* ---------- Wind aura on hero/forest ---------- */
 body[data-nau-visible="true"][data-nau-motion="on"] .nau-forest.is-near .nau-spore { animation-play-state: running; }
 body[data-nau-motion="off"] .nau-person { opacity: 1 !important; transform: none !important; }
-body[data-nau-motion="off"] .nau-hero-art { animation: none; transform: none; }
+body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: translate3d(0, -28px, 0) scale(1.04); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
@@ -640,17 +701,23 @@ body[data-nau-motion="off"] .nau-hero-art { animation: none; transform: none; }
   body.film-page[data-film-world="nausicaa"] .film-hero { min-height: 100svh; padding: 120px 0 54px; }
   body.film-page[data-film-world="nausicaa"] .film-title { max-width: 10ch; min-height: 3.15em; font-size: clamp(2.8rem, 12vw, 4rem); }
   body.film-page[data-film-world="nausicaa"] .film-tagline { max-width: 32ch; }
-  .nau-chapter { min-height: 100svh; padding: 72px var(--nau-gutter); }
+  .nau-chapter { min-height: auto; padding: 72px var(--nau-gutter); }
   .nau-copy { width: 100%; }
   .nau-copy--forest { max-width: 100%; }
   .nau-title { max-width: 10ch; font-size: clamp(2.3rem, 10vw, 3.4rem); }
   .nau-art--forest .nau-art__image { object-position: 68% 50%; filter: brightness(0.44) saturate(0.7); }
   .nau-art--forest::after { background: linear-gradient(90deg, rgba(5, 13, 8, 0.9), rgba(5, 13, 8, 0.6)); }
-  .nau-threshold { height: 54svh; min-height: 360px; }
+  .nau-threshold { min-height: auto; padding: 72px var(--nau-gutter); }
   .nau-threshold img { object-position: 54% center; }
-  .nau-threshold__copy { top: 14%; max-width: 24ch; font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .nau-threshold__copy { max-width: 24ch; font-size: clamp(1.2rem, 5vw, 1.6rem); }
 
   .nau-under { display: block; min-height: auto; padding: 72px var(--nau-gutter) 88px; }
+  .nau-art--under::after {
+    background:
+      radial-gradient(ellipse at 68% 44%, rgba(171, 194, 124, 0.1), transparent 46%),
+      linear-gradient(180deg, rgba(7, 12, 8, 0.72), transparent 38%, rgba(7, 12, 8, 0.12) 72%, #090d08 100%);
+  }
+  .nau-crypt-ground { top: 30%; bottom: auto; left: -30%; width: 160%; height: auto; aspect-ratio: 4 / 3; filter: brightness(1.5) saturate(1.18); }
   .nau-copy--under { max-width: 100%; margin-top: 0; }
   .nau-artifacts { display: grid; min-height: auto; margin-top: 34px; gap: 28px; }
   .nau-artifact { position: relative; inset: auto; width: 100%; transform: none; }
@@ -658,25 +725,45 @@ body[data-nau-motion="off"] .nau-hero-art { animation: none; transform: none; }
   .nau-beacon-wrap { position: relative; right: auto; bottom: auto; width: 58px; margin: 30px 0 0 auto; }
   .nau-beacon { width: 58px; height: 58px; }
 
-  .nau-people { min-height: 100svh; padding-top: 68px; }
+  .nau-people { display: block; min-height: auto; padding: 68px var(--nau-gutter) 80px; }
   .nau-people__main { width: 100%; margin-left: 0; }
   .nau-people__main .nau-title { font-size: clamp(2.6rem, 11vw, 3.6rem); }
   .nau-people__sigil { top: -8%; left: -6%; width: 130px; }
-  .nau-person--yupa { right: 2%; bottom: 1%; width: 34vw; }
-  .nau-person--asbel { top: 0; right: 0; width: 28vw; transform: none; }
-  .nau-person--kushana { top: 18%; left: 2%; width: 24vw; }
-  .nau-portraits { top: 42%; }
+  .nau-portraits { height: 620px; margin-top: 26px; }
+  .nau-person__placeholder { padding: 0.4rem; font-size: 0.62rem; }
+  .nau-person--nausicaa { left: 0; bottom: 0; width: 46vw; }
+  .nau-person--yupa { right: 0; bottom: 0; width: 30vw; }
+  .nau-person--asbel { top: 7%; right: 2%; width: 24vw; transform: rotate(2deg); }
+  .nau-person--kushana { top: 21%; left: 38%; width: 21vw; }
+  .nau-person--kurotowa { top: 34%; right: 2%; width: 20vw; }
+  .nau-person--mito { top: 34%; left: 0; width: 19vw; }
+  .nau-person--jihl { bottom: 4%; left: 31%; width: 20vw; }
+  .nau-person--lastelle { top: 52%; right: 3%; width: 20vw; }
+  .nau-person--teto { top: 3%; left: 4%; width: 22vw; }
+  .nau-person--ohmu { bottom: 12%; left: 29%; width: 38vw; opacity: 0.38; }
+  .nau-person--vai-emperor { top: 55%; left: 0; width: 18vw; }
+  .nau-person--oh-baba { top: 66%; left: 4%; width: 18vw; }
 
   .nau-music { display: block; min-height: auto; padding: 68px var(--nau-gutter) 72px; }
   .nau-copy--music { position: relative; top: auto; left: auto; width: 100%; max-width: 100%; }
   .nau-console { width: 100%; margin-top: 24px; gap: 16px; }
-  .nau-audio { --nau-radio-pad: 14px; min-height: 128px; padding: 14px; }
-  body.film-page[data-film-world="nausicaa"]:has(film-audio-player.fap-open) .nau-audio { min-height: 330px; }
+  .nau-audio { --nau-radio-pad: 16px; min-height: 180px; padding: 16px; }
+  body.film-page[data-film-world="nausicaa"]:has(film-audio-player.fap-open) .nau-audio { min-height: 390px; }
   .nau-screen { max-width: 100%; }
+
+  .hall-wall { height: 10px; }
+  .nau-chapter, .nau-threshold { border-block-width: 3px; }
+  .nau-editorial { display: block; }
+  .nau-editorial > h2 { margin-bottom: 0.8rem; }
+  .nau-editorial > :not(h2) { max-width: 62ch; }
+  .nau-triptych .film-inspiration { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .nau-triptych .film-inspiration-item:nth-child(n) { grid-column: auto; margin-top: 0; }
+  .nau-triptych .film-inspiration-item:nth-child(2) { margin-top: 12px; }
+  .nau-collage { grid-template-columns: minmax(0, 1fr); }
+  .nau-collage > :nth-child(n) { grid-column: auto; margin-top: 0; }
 
   .nau-archive { padding: 56px var(--nau-gutter) 72px; }
   .nau-archive__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .nau-archive__grid .film-section:nth-child(3n + 2) { margin-top: 0; }
   .nau-archive__seal { right: 22px; bottom: 24px; width: 48px; }
 }
 
@@ -688,6 +775,6 @@ body[data-nau-motion="off"] .nau-hero-art { animation: none; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .nau-spore, .nau-person { animation: none !important; transition: none !important; }
-  .nau-hero-art { animation: none !important; transform: none !important; }
+  .nau-hero-art::before { animation: none !important; transform: translate3d(0, -28px, 0) scale(1.04) !important; }
   .nau-cta, .nau-cta svg, .nau-beacon, .nau-others, .nau-others svg { transition: none !important; }
 }

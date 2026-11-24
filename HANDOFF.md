@@ -4,11 +4,14 @@
 
 - Branch: `design-v2`
 - Page: `film.html?id=nausicaa`
+- Base feature commit: `752e680`
+- Round A commit: `40a96a8`
+- Round B: this commit — final museum-wall and taste-layout pass.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
-- Integration: `docs/film.html`, `docs/js/film.js`
+- Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -22,60 +25,100 @@
 
 The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom light. No WebGL, three.js, camera rail, pin chain or mini-game.
 
-## Slots for the pipeline
+## Route slots
 
 - `forest` → existing `#world`
 - `under` → existing `#facts`
-- `people` → existing `#plot`
+- `plot` → existing `#plot`, now its own editorial chapter
 - `trailer` → existing `#trailer`
 - `archive` → `#creation`, `#inspiration`, `#crew`, `#themes`, `#gallery`, `#opinion`, `#sources`
+- People are rendered from `films.json` into the separate collage chapter; there is no `people` content slot.
 
 ## Moments
 
-- Ambient: CSS spores in the forest, no rAF.
-- Hero: small CSS scroll-driven parallax, no JS rAF.
-- Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still and crypt artifact.
+- Ambient: 26 CSS spores in the forest, no rAF.
+- Hero: small CSS scroll-driven parallax on a clipped pseudo-layer, no JS rAF and no hero scroll overflow.
+- Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still, crypt artifact and roster PNG.
 - Signature interaction: seed beacon button, Enter/Space, one GSAP timeline at a time, repeat clicks do not accumulate.
-- People: “Остальные” reveals Yupa, Asbel and Kushana as an absolute asymmetric PNG collage without layout shift. Nausicaa is not duplicated as a PNG portrait because her confirmed frame is already in the crypt.
+- People: Nausicaä is the primary portrait; “Остальные” reveals an asymmetric 12-entry roster. Six entries use real PNGs and six remain explicit `manual drop` slots. Portrait motion is finite CSS-only breathing, not an endless loop.
+
+## Round B — final museum-wall and taste-layout pass
+
+- Six narrow `.hall-wall` separators plus passe-partout borders replace the Round A gradient seam folds.
+- Section heights are content-driven; no dead fullscreen partitions were added.
+- Plot is a separate editorial chapter. People are a separate collage chapter with a full 12-entry roster.
+- Archive flat panels are absorbed into editorial, triptych, statement and collage layouts. No brick panels remain under story/inspiration/music/theme groups.
+- `.nau-audio` is larger and reads as a wooden/clay radio artifact. Resizing is CSS-only; `.nau-screen` was not changed.
+- Forest spore count increased from 14 to 26.
+- `teto.png` was cleaned into a transparent cutout and added to the roster and portrait manifest.
+- Four Nausicaä WebPs were recompressed for budget. Teto was reduced from 25,719 to 16,579 bytes.
+- Hero parallax moved to a clipped pseudo-layer: `scrollHeight == clientHeight` at 1440, 1024, 768, 390 and 320.
+- Mobile crypt ground was reframed and its scrim lightened. Hiding the SVG now changes 4.87% of the rendered crypt pixels instead of 0%.
+- Final screenshots: `docs/tests/shots/nausicaa-final-after-*.png`.
+
+## Manual portrait drops
+
+These six roster entries deliberately render honest `manual drop` slots until transparent PNGs are supplied:
+
+- `kurotowa`
+- `mito`
+- `jihl`
+- `lastelle`
+- `vai-emperor`
+- `oh-baba`
+
+Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`.
 
 ## Verification
 
 - CLS: `0` at 1440×900 and 390×844.
-- Width: `390 == 390`, no horizontal overflow.
+- Width: `390 == 390`; no horizontal overflow at 1440, 390 or 320.
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast sampled against rendered backgrounds: minimum `5.05:1`.
-- Local transferred weight after walking the page: `951460` bytes; audio transfer: `0`.
+- Text contrast sampled against rendered backgrounds: minimum `5.89:1` at 1440 and `9.41:1` at 390; manual-drop slots `15.60:1` / `15.46:1`.
+- Full page walk at 390 after lazy assets: `981356` bytes; audio transfer: `0`. This is below 1 MB.
 - Audio: one `Audio`, one player, 13 tracks, main `track_01`, `preload="none"`.
-- Other hall guard: Laputa loads no Nausicaa CSS/route/stats.
-- Screenshots: `docs/tests/shots/nausicaa-full-*.png` and `docs/tests/shots/nausicaa-fixA-*.png`.
+- Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
+- Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
+- Layout stress: `layout/check.mjs` passes at 1440×900 and 390×844 with no findings.
+- RU/EN toggle updates roster labels and manual-drop copy without overflow.
 
 ## Taste checker status
 
-- `consistency.mjs --page place --widths 1440,1024,768,390`: available, `FAIL 142 / WARN 42`.
-- `gate.mjs`: available, `GATE: FAIL 45 (round 1 of 3)`.
-- This is **not** a taste PASS. The remaining failures are mainly the checker’s generic place-template rules conflicting with the pinned brief (tilted artifact captions, ambient particles, CSS scroll parallax, continuous full-bleed chapters) plus pre-existing global film-page structure and the untouched audio-core range label. Do not “fix” those by breaking the confirmed Nausicaa direction or editing the sound core without a new product decision.
+- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 140 / WARN 39` after the final real-defect fixes.
+- `gate.mjs`: `GATE: FAIL 44 (round 2 of 3)`.
+- This is **not** a taste PASS. The remaining failures are mainly universal place-template rules conflicting with the approved diorama brief (fullscreen chapters, CSS parallax, ambient particles, scroll-triggered finite portrait motion, tilted artifact captions, continuous full-bleed grounds), plus pre-existing global film-page structure and the untouched audio-core range label.
+- The real Round B defects `hero-screen`, `empty-visual` and `loop-pause` are cleared.
+- Taste contrast heuristics still report busy-ground text below 4.5:1 in some crops; rendered-pixel sampling measures the same text above 4.5:1. Do not add solid panels just to satisfy that heuristic.
 
-## Round A — fixed nav and regression fixes
+## Main-page soundtrack seeking
 
-- Header is `fixed`, z-index `80`, glass-plate with scrim/text-shadow; visible at top and after scroll on 1440/390.
-- Floating forest Ohmu PNG and its automatic event loop are removed. Forest ambient is CSS spores only.
-- Trailer poster fallback and load-gating are removed. The common YouTube IFrame API embed path is restored; headless creates the iframe, live playback still needs Yaric’s browser confirmation.
-- Hero title uses `line-height: 1.02`, visible overflow and no paint containment. Full title, lead and CTA fit above the fold; `layout/check.mjs` long-headline stress passes at 1440/390.
-- Diorama seams now use layered gradient vignettes at valley→forest, forest→threshold and threshold→crypt.
-- Round A metrics: CLS `0`, rAF `1`, ambient `0`, events `0` at rest, width `390`, console `0`, local ≥400 `0`, canvas `0`, one `Audio`, 13 tracks, `track_01`, `preload="none"`.
-- Existing flat-panel text contrast: minimum `11.49:1`; no temporary contrast patch was needed.
+- The catalog seek control is correct. Local `python -m http.server` answers `Range` requests with `200 OK` instead of `206 Partial Content`, so Chrome restarts the MP3 instead of seeking.
+- On the temporary Range-capable server, the same main-page control moved `1.117s → 195.65s`.
+- GitHub Pages was confirmed to return `206 Partial Content` with `Content-Range` for a static asset. The Nausicaä MP3 is not deployed yet, so the live MP3 response cannot be tested until it is committed and published.
+- No audio-core, catalog-player or iframe logic was changed for this diagnosis.
 
-### Flat panels for Round B
+## Round V entry points
 
-These are inherited from the global `.film-page .film-section` rule and were deliberately not repainted or rebuilt in Round A:
-
-- `#world`, `#facts`, `#plot`, `#trailer`
-- `#creation`, `#inspiration`, `#crew`, `#themes`, `#gallery`, `#opinion`, `#sources`
-- `#themes .theme-pill` chips
-- `.nau-audio` radio artifact and `.nau-screen` trailer frame are explicit artifacts, but remain candidates if Round B wants them absorbed into the layout rather than treated as flat panels.
+1. Supply the six missing transparent portrait PNGs; keep the manual-drop fallback until then.
+2. Confirm live YouTube playback in Yariks’s browser. Headless iframe creation is intermittent.
+3. Decide separately whether any remaining generic taste FAIL should change the approved diorama direction. Do not “fix” them by adding brick panels, dead partitions, solid canvases, seam haze or procedural faces.
+4. Keep the protected audio/iframe/consent/drawer layer untouched unless the user explicitly opens that scope.
 
 ## Commit scope
 
-Base feature commit: `752e680`. Round A commit contains only `AGENTS.md`, `docs/film.html`, `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`, Round A screenshots and this handoff. The pre-existing working-tree changes in `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, audio/data/core files and other halls remain unstaged.
+Stage only:
+
+- `AGENTS.md` if changed by the approved design rules (none in Round B)
+- `docs/film.html`
+- `docs/css/scene-nausicaa.css`
+- `docs/js/scenes/nausicaa.js`
+- the Nausicaä roster hunk in `docs/data/films.json`
+- `docs/data/character-images.json`
+- `docs/img/scenes/portraits/nausicaa/teto.png`
+- the four optimized Nausicaä WebPs
+- `docs/tests/shots/nausicaa-final-after-*.png`
+- this handoff
+
+Leave all unrelated working-tree changes unstaged, especially `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, `docs/js/film.js`, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets.
