@@ -17,10 +17,10 @@ body.film-page[data-film-world="nausicaa"] {
   color: var(--nau-cream);
   background: var(--nau-deep);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  cursor: url("../img/icons/leaf.svg") 8 8, auto;
+  cursor: url("../img/icons/leaf-cursor-left.svg") 4 4, auto;
 }
 body.film-page[data-film-world="nausicaa"] a,
-body.film-page[data-film-world="nausicaa"] button { cursor: url("../img/icons/leaf.svg") 8 8, pointer; }
+body.film-page[data-film-world="nausicaa"] button { cursor: url("../img/icons/leaf-cursor-left.svg") 4 4, pointer; }
 body.film-page[data-film-world="nausicaa"] ::selection { color: #10180f; background: var(--nau-sage); }
 body.film-page[data-film-world="nausicaa"] :focus-visible { outline: 2px solid var(--nau-gold); outline-offset: 4px; }
 body.film-page[data-film-world="nausicaa"]:not(.nau-ready) .film-hero-content { visibility: hidden; }
@@ -247,6 +247,29 @@ body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px
 .nau-art::after { position: absolute; z-index: 2; inset: 0; content: ""; pointer-events: none; }
 .nau-copy { position: relative; z-index: 2; width: min(100%, 58ch); }
 .nau-copy--forest { max-width: 48ch; }
+body.film-page[data-film-world="nausicaa"] .nau-glass-plate {
+  position: relative;
+  z-index: 3;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: clamp(16px, 2.2vw, 26px);
+  border: 1px solid rgba(238, 229, 203, 0.26);
+  border-radius: 14px;
+  background: rgba(7, 16, 11, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+body.film-page[data-film-world="nausicaa"] .nau-glass-plate--light {
+  border-color: rgba(16, 37, 26, 0.26);
+  background: rgba(250, 246, 224, 0.5);
+}
+body.film-page[data-film-world="nausicaa"] .nau-hero .nau-glass-plate {
+  width: fit-content;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+body.film-page[data-film-world="nausicaa"] .nau-threshold .nau-glass-plate,
+body.film-page[data-film-world="nausicaa"] .nau-copy--music.nau-glass-plate { position: absolute; }
 .nau-overline {
   margin: 0 0 1rem;
   color: var(--nau-gold);
@@ -347,14 +370,13 @@ body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px
 /* ---------- Forest → crypt threshold (not a chapter) ---------- */
 .nau-threshold {
   position: relative;
-  display: flex;
+  display: block;
   min-height: auto;
-  align-items: center;
   overflow: clip;
-  padding: clamp(72px, 10vh, 116px) var(--nau-gutter);
-  background: #07100b;
+  padding: 0;
+  background: #111d16;
 }
-.nau-threshold img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.nau-threshold img { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 1200 / 648; object-fit: contain; object-position: center; }
 .nau-threshold::before {
   position: absolute;
   z-index: 1;
@@ -365,10 +387,13 @@ body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px
   pointer-events: none;
 }
 .nau-threshold__copy {
-  position: relative;
+  position: absolute;
   z-index: 3;
-  max-width: 30ch;
+  top: 50%;
+  left: var(--nau-gutter);
+  max-width: min(30ch, calc(100% - 2 * var(--nau-gutter)));
   margin: 0;
+  transform: translateY(-50%);
   color: #10251a;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.35rem, 2.3vw, 2.2rem);
@@ -405,7 +430,7 @@ body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px
   margin-top: 0.9rem;
   padding: 0.28rem 0.7rem 0.28rem 0;
   color: #e6efe7;
-  background: linear-gradient(90deg, rgba(4, 9, 6, 0.9), rgba(4, 9, 6, 0.58) 78%, transparent 100%);
+  background: linear-gradient(90deg, rgba(4, 9, 6, 0.58), rgba(4, 9, 6, 0.4) 78%, transparent 100%);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.78rem;
   font-style: italic;
@@ -497,7 +522,7 @@ body.film-page[data-film-world="nausicaa"] #film-hero { border-bottom: clamp(4px
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(0, -4px, 0) scale(1.008); }
 }
-.nau-person__placeholder { display: grid; width: 100%; aspect-ratio: 5 / 7; place-items: center; padding: 0.7rem; border: 1px dashed rgba(201, 178, 106, 0.42); color: #f1e4b8; background: rgba(7, 13, 9, 0.9); font-family: Georgia, "Times New Roman", serif; font-size: 0.76rem; line-height: 1.4; text-align: center; }
+.nau-person__placeholder { display: grid; width: 100%; aspect-ratio: 5 / 7; place-items: center; padding: 0.7rem; border: 1px dashed rgba(201, 178, 106, 0.42); border-radius: 10px; color: #f1e4b8; background: rgba(7, 13, 9, 0.52); font-family: Georgia, "Times New Roman", serif; font-size: 0.76rem; line-height: 1.4; text-align: center; }
 .nau-person--nausicaa { left: 6%; bottom: 4%; z-index: 6; width: clamp(240px, 26vw, 380px); }
 .nau-person--yupa { right: 14%; bottom: 6%; z-index: 5; width: clamp(170px, 18vw, 250px); transform: rotate(-1.5deg); }
 .nau-person--asbel { top: 17%; right: 0; z-index: 4; width: clamp(150px, 16vw, 225px); transform: translateX(13%) rotate(2deg); }
@@ -707,9 +732,9 @@ body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: 
   .nau-title { max-width: 10ch; font-size: clamp(2.3rem, 10vw, 3.4rem); }
   .nau-art--forest .nau-art__image { object-position: 68% 50%; filter: brightness(0.44) saturate(0.7); }
   .nau-art--forest::after { background: linear-gradient(90deg, rgba(5, 13, 8, 0.9), rgba(5, 13, 8, 0.6)); }
-  .nau-threshold { min-height: auto; padding: 72px var(--nau-gutter); }
-  .nau-threshold img { object-position: 54% center; }
-  .nau-threshold__copy { max-width: 24ch; font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .nau-threshold { min-height: auto; padding: 0; }
+  .nau-threshold img { object-position: center; }
+  .nau-threshold__copy { max-width: calc(100% - 2 * var(--nau-gutter)); font-size: clamp(1.2rem, 5vw, 1.6rem); }
 
   .nau-under { display: block; min-height: auto; padding: 72px var(--nau-gutter) 88px; }
   .nau-art--under::after {

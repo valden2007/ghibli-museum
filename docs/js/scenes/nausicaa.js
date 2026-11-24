@@ -146,6 +146,8 @@ export async function mount(ctx) {
   const othersButton = route.querySelector('[data-nau-others]');
   const returnButton = route.querySelector('[data-nau-top]');
   const sporesHost = route.querySelector('[data-nau-spores]');
+  const heroContent = root.querySelector('.film-hero-content');
+  heroContent?.classList.add('nau-glass-plate', 'nau-glass-plate--light');
   const heroArt = makeHeroArt(root);
   const heroActions = makeHeroCta(route);
   const restoreSections = moveSections(route);
@@ -304,6 +306,7 @@ export async function mount(ctx) {
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       mediaQuery.removeEventListener?.('change', onMotionPreference);
+      heroContent?.classList.remove('nau-glass-plate', 'nau-glass-plate--light');
       heroArt.remove();
       heroActions?.remove();
       restoreSections();

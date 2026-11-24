@@ -6,12 +6,13 @@
 - Page: `film.html?id=nausicaa`
 - Base feature commit: `752e680`
 - Round A commit: `40a96a8`
-- Round B: this commit — final museum-wall and taste-layout pass.
+- Round B commit: `e92fcd7` — final museum-wall and taste-layout pass.
+- Round B2: this commit — glass-plate restoration, unclipped threshold and mirrored cursor.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B or B2. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -56,6 +57,16 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Mobile crypt ground was reframed and its scrim lightened. Hiding the SVG now changes 4.87% of the rendered crypt pixels instead of 0%.
 - Final screenshots: `docs/tests/shots/nausicaa-final-after-*.png`.
 
+## Round B2 — readable glass, whole Ohmu, left-pointing cursor
+
+- `AGENTS.md` now defines the brick lock by outcome: opaque text panels (alpha ≥ 0.85) and fixed/min-height void panels fail; translucent content-height glass-plates are allowed and required where bare contrast is below 4.5:1.
+- Restored `.nau-glass-plate` on valley, forest, threshold, crypt, people and voice. Dark plates use `rgba(7,16,11,.46)`; light valley/threshold plates use `rgba(250,246,224,.5)`. All have `height:auto`, `min-height:0`, 14px radius, 1px border and 4px blur.
+- Artifact captions and manual-drop slots were also lightened below the opaque threshold; their text contrast remains above 15:1.
+- Threshold is now a passe-partout showcase: the full `nausicaa-flight-bg.webp` is shown with `object-fit:contain` on the hall-wall ground. The image bounds stay inside the section at 1440 and 390; no CSS crop cuts the Ohmu mass.
+- The cursor uses a separate `leaf-cursor-left.svg`; the original `leaf.svg` remains unchanged for the People sigil. Hotspot is `4 4`, aligned with the mirrored leaf tip.
+- Screenshots: `docs/tests/shots/nausicaa-fixB2-*.png`.
+- Live confirmation by Yariks is still required for the perceived cursor direction and reading comfort.
+
 ## Manual portrait drops
 
 These six roster entries deliberately render honest `manual drop` slots until transparent PNGs are supplied:
@@ -76,8 +87,8 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast sampled against rendered backgrounds: minimum `5.89:1` at 1440 and `9.41:1` at 390; manual-drop slots `15.60:1` / `15.46:1`.
-- Full page walk at 390 after lazy assets: `981356` bytes; audio transfer: `0`. This is below 1 MB.
+- Text contrast sampled against rendered backgrounds in B2: minimum `10.64:1` at 1440 and `9.39:1` at 390; manual-drop slots `15.52:1` / `15.54:1`.
+- Full page walk in B2 at 390 after lazy assets: `983216` bytes; audio transfer: `0`. This is below 1 MB.
 - Audio: one `Audio`, one player, 13 tracks, main `track_01`, `preload="none"`.
 - Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
 - Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
@@ -90,6 +101,7 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - `gate.mjs`: `GATE: FAIL 44 (round 2 of 3)`.
 - This is **not** a taste PASS. The remaining failures are mainly universal place-template rules conflicting with the approved diorama brief (fullscreen chapters, CSS parallax, ambient particles, scroll-triggered finite portrait motion, tilted artifact captions, continuous full-bleed grounds), plus pre-existing global film-page structure and the untouched audio-core range label.
 - The real Round B defects `hero-screen`, `empty-visual` and `loop-pause` are cleared.
+- B2 did not rerun the full taste gate; targeted layout, contrast, glass/void, threshold, cursor and regression locks pass.
 - Taste contrast heuristics still report busy-ground text below 4.5:1 in some crops; rendered-pixel sampling measures the same text above 4.5:1. Do not add solid panels just to satisfy that heuristic.
 
 ## Main-page soundtrack seeking
@@ -101,24 +113,22 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 
 ## Round V entry points
 
-1. Supply the six missing transparent portrait PNGs; keep the manual-drop fallback until then.
-2. Confirm live YouTube playback in Yariks’s browser. Headless iframe creation is intermittent.
-3. Decide separately whether any remaining generic taste FAIL should change the approved diorama direction. Do not “fix” them by adding brick panels, dead partitions, solid canvases, seam haze or procedural faces.
-4. Keep the protected audio/iframe/consent/drawer layer untouched unless the user explicitly opens that scope.
+1. Motifs 1/3 only: wind navigation and journal contents. This is the next approved round.
+2. Supply the six missing transparent portrait PNGs; keep the manual-drop fallback until then.
+3. Confirm live YouTube playback and the B2 cursor/readability in Yariks’s browser. Headless iframe creation is intermittent.
+4. Do **not** return the rejected poster fallback or floating Ohmu child. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
+5. Keep the protected audio/iframe/consent/drawer layer untouched unless the user explicitly opens that scope.
 
 ## Commit scope
 
 Stage only:
 
-- `AGENTS.md` if changed by the approved design rules (none in Round B)
+- `AGENTS.md`
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
 - `docs/js/scenes/nausicaa.js`
-- the Nausicaä roster hunk in `docs/data/films.json`
-- `docs/data/character-images.json`
-- `docs/img/scenes/portraits/nausicaa/teto.png`
-- the four optimized Nausicaä WebPs
-- `docs/tests/shots/nausicaa-final-after-*.png`
+- `docs/img/icons/leaf-cursor-left.svg`
+- `docs/tests/shots/nausicaa-fixB2-*.png`
 - this handoff
 
-Leave all unrelated working-tree changes unstaged, especially `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, `docs/js/film.js`, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets.
+The original `docs/img/icons/leaf.svg` is unchanged. Leave all unrelated working-tree changes unstaged, especially `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, `docs/js/film.js`, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets.
