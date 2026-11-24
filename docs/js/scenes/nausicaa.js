@@ -1,7 +1,6 @@
 import { getLang } from '../i18n.js';
 
 const PEOPLE_IDS = ['yupa', 'asbel', 'kushana'];
-const randomBetween = (min, max) => min + Math.random() * (max - min);
 
 function makeSpores() {
   return Array.from({ length: 14 }, (_, index) => {
@@ -116,13 +115,8 @@ export async function mount(ctx) {
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
   let animationContext = null;
-  let eventTimer = 0;
   let activeEvent = null;
-  let pointerReading = false;
-  let focusReading = false;
-  let scrollQuietUntil = 0;
   let heroVisible = true;
-  let forestVisible = false;
 
   const forest = route.querySelector('#nau-forest');
   const people = route.querySelector('[data-nau-portraits]');
@@ -135,7 +129,6 @@ export async function mount(ctx) {
   const spores = makeSpores();
   sporesHost?.append(...spores);
   renderPeople(people, film, getLang());
-  const ohmuFly = route.querySelector('.nau-ohmu-fly');
   const beacon = route.querySelector('.nau-beacon');
   const beaconCore = beacon?.querySelector('.nau-beacon__core');
 
@@ -159,62 +152,18 @@ export async function mount(ctx) {
   const audioObserver = new MutationObserver(() => bindAudio());
   audioObserver.observe(document.body, { childList: true, subtree: true });
 
-  const trailerScreen = route.querySelector('.nau-screen');
-  const bindTrailer = () => {
-    const iframe = trailerScreen?.querySelector('iframe');
-    if (!iframe || iframe.dataset.nauBound === 'true') return;
-    iframe.dataset.nauBound = 'true';
-    iframe.addEventListener('load', () => { trailerScreen.dataset.trailerReady = 'true'; }, { once: true });
-  };
-  bindTrailer();
-  const trailerObserver = new MutationObserver(bindTrailer);
-  if (trailerScreen) trailerObserver.observe(trailerScreen, { childList: true });
-
-  const clearEventTimer = () => {
-    if (eventTimer) window.clearTimeout(eventTimer);
-    eventTimer = 0;
-  };
-
-  const scheduleEvent = (delay = randomBetween(30_000, 90_000)) => {
-    clearEventTimer();
-    if (motionEnabled && !document.hidden) eventTimer = window.setTimeout(tryEvent, delay);
-  };
-
   const finishEvent = () => {
     activeEvent = null;
     if (beacon) {
       beacon.setAttribute('aria-pressed', 'false');
       if (window.gsap) window.gsap.set(beacon, { scale: 1 });
     }
-    if (ohmuFly && window.gsap) window.gsap.set(ohmuFly, { opacity: 0, x: 0, y: 0 });
-    scheduleEvent();
-  };
-
-  const tryEvent = () => {
-    eventTimer = 0;
-    if (!motionEnabled || document.hidden || activeEvent) return;
-    if (!forestVisible || pointerReading || focusReading || performance.now() < scrollQuietUntil) {
-      eventTimer = window.setTimeout(tryEvent, 5_000);
-      return;
-    }
-    const gsap = window.gsap;
-    if (!gsap || !ohmuFly) return;
-    const timeline = gsap.timeline({ onComplete: finishEvent });
-    activeEvent = { type: 'ohmu', timeline };
-    timeline.fromTo(ohmuFly, { x: -window.innerWidth * 0.35, y: '2vh', opacity: 0 }, {
-      x: window.innerWidth * 1.15,
-      y: '-3vh',
-      opacity: 0.52,
-      duration: 17,
-      ease: 'none',
-    }).to(ohmuFly, { opacity: 0, duration: 1.2, ease: 'none' });
   };
 
   const stopEvent = () => {
     activeEvent?.timeline?.kill();
     activeEvent = null;
     if (beacon && window.gsap) window.gsap.set(beacon, { scale: 1 });
-    if (ohmuFly && window.gsap) window.gsap.set(ohmuFly, { opacity: 0, x: 0, y: 0 });
   };
 
   const pulseBeacon = () => {
@@ -222,7 +171,6 @@ export async function mount(ctx) {
       if (beacon) beacon.setAttribute('aria-pressed', beacon.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       return;
     }
-    clearEventTimer();
     stopEvent();
     if (!beacon || !beaconCore) return;
     beacon.setAttribute('aria-pressed', 'true');
@@ -245,43 +193,19 @@ export async function mount(ctx) {
     destroyAnimations();
   };
 
-  const onScroll = () => {
-    scrollQuietUntil = performance.now() + 900;
-  };
-
-  const readingSelector = '.nau-copy, .nau-archive, .nau-slot, .nau-screen, .nau-people__main, .nau-artifact, .nau-threshold';
-  const onPointerOver = (event) => {
-    pointerReading = Boolean(event.target?.closest?.(readingSelector));
-  };
-  const onPointerOut = (event) => {
-    if (!event.relatedTarget?.closest?.(readingSelector)) pointerReading = false;
-  };
-  const onFocusIn = (event) => { focusReading = Boolean(event.target?.closest?.(readingSelector)); };
-  const onFocusOut = (event) => { focusReading = Boolean(event.relatedTarget?.closest?.(readingSelector)); };
-
   const visibilityObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => entries.forEach((entry) => {
       entry.target.classList.toggle('is-near', entry.isIntersecting);
       if (entry.target === root) heroVisible = entry.isIntersecting;
-      if (entry.target === forest) {
-        forestVisible = entry.isIntersecting;
-        if (!forestVisible && activeEvent?.type === 'ohmu') activeEvent.timeline.pause();
-        if (forestVisible && activeEvent?.type === 'ohmu') activeEvent.timeline.resume();
-      }
-      body.dataset.nauVisible = String(Boolean(heroVisible || forestVisible || route.querySelector('.nau-chapter.is-near')));
+      body.dataset.nauVisible = String(Boolean(heroVisible || route.querySelector('.nau-chapter.is-near')));
     }), { threshold: 0 })
     : null;
   visibilityObserver?.observe(root);
   route.querySelectorAll('.nau-chapter').forEach((chapter) => visibilityObserver?.observe(chapter));
 
   const onVisibility = () => {
-    if (document.hidden) {
-      clearEventTimer();
-      activeEvent?.timeline?.pause();
-    } else {
-      activeEvent?.timeline?.resume();
-      scheduleEvent();
-    }
+    if (document.hidden) activeEvent?.timeline?.pause();
+    else activeEvent?.timeline?.resume();
   };
 
   const updateContent = (nextFilm, lang = getLang()) => {
@@ -299,15 +223,10 @@ export async function mount(ctx) {
     effects = next;
     motionEnabled = !mediaQuery.matches && effects !== 'off';
     body.dataset.nauMotion = motionEnabled ? 'on' : 'off';
-    clearEventTimer();
     stopEvent();
     destroyAnimations();
-    if (motionEnabled) {
-      buildAnimations();
-      scheduleEvent();
-    } else {
-      heroArt.style.removeProperty('transform');
-    }
+    if (motionEnabled) buildAnimations();
+    else heroArt.style.removeProperty('transform');
   }
 
   const onOthersToggle = () => setOthersOpen(Boolean(people?.hidden), getLang());
@@ -318,12 +237,7 @@ export async function mount(ctx) {
   beacon?.addEventListener('click', pulseBeacon);
   othersButton?.addEventListener('click', onOthersToggle);
   returnButton?.addEventListener('click', onReturn);
-  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
-  document.addEventListener('pointerover', onPointerOver, { passive: true });
-  document.addEventListener('pointerout', onPointerOut, { passive: true });
-  document.addEventListener('focusin', onFocusIn);
-  document.addEventListener('focusout', onFocusOut);
   document.addEventListener('visibilitychange', onVisibility);
   mediaQuery.addEventListener?.('change', onMotionPreference);
   const unsubscribeSettings = settings.subscribe((next) => setEffects(next.effects));
@@ -342,6 +256,9 @@ export async function mount(ctx) {
       pngPersons: document.querySelectorAll('.nau-person img[src$=".png"]').length,
       othersOpen: Boolean(people && !people.hidden),
       artifacts: document.querySelectorAll('.nau-artifact').length,
+      floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
+      trailerPoster: document.querySelectorAll('.nau-screen__poster').length,
+      navPosition: getComputedStyle(document.querySelector('.site-header')).position,
       audioPlayers: document.querySelectorAll('film-audio-player').length,
       audioWidget: Boolean(document.querySelector('film-audio-player:not([compact])')) && CSS.supports('position-anchor', '--nau-radio'),
       width: document.documentElement.scrollWidth,
@@ -353,22 +270,15 @@ export async function mount(ctx) {
     onEffects: setEffects,
     resize() { window.ScrollTrigger?.refresh(); },
     unmount() {
-      clearEventTimer();
       stopEvent();
       destroyAnimations();
       visibilityObserver?.disconnect();
       audioObserver.disconnect();
-      trailerObserver.disconnect();
       unsubscribeSettings?.();
       beacon?.removeEventListener('click', pulseBeacon);
       othersButton?.removeEventListener('click', onOthersToggle);
       returnButton?.removeEventListener('click', onReturn);
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      document.removeEventListener('pointerover', onPointerOver);
-      document.removeEventListener('pointerout', onPointerOut);
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
       document.removeEventListener('visibilitychange', onVisibility);
       mediaQuery.removeEventListener?.('change', onMotionPreference);
       heroArt.remove();

@@ -34,7 +34,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 
 - Ambient: CSS spores in the forest, no rAF.
 - Hero: small CSS scroll-driven parallax, no JS rAF.
-- Rare event: real `ohmu.png` silhouette every 30–90 seconds, deferred while reading or scrolling, paused offscreen/hidden.
+- Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still and crypt artifact.
 - Signature interaction: seed beacon button, Enter/Space, one GSAP timeline at a time, repeat clicks do not accumulate.
 - People: “Остальные” reveals Yupa, Asbel and Kushana as an absolute asymmetric PNG collage without layout shift. Nausicaa is not duplicated as a PNG portrait because her confirmed frame is already in the crypt.
 
@@ -49,7 +49,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Local transferred weight after walking the page: `951460` bytes; audio transfer: `0`.
 - Audio: one `Audio`, one player, 13 tracks, main `track_01`, `preload="none"`.
 - Other hall guard: Laputa loads no Nausicaa CSS/route/stats.
-- Screenshots: `docs/tests/shots/nausicaa-full-*.png`.
+- Screenshots: `docs/tests/shots/nausicaa-full-*.png` and `docs/tests/shots/nausicaa-fixA-*.png`.
 
 ## Taste checker status
 
@@ -57,6 +57,25 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - `gate.mjs`: available, `GATE: FAIL 45 (round 1 of 3)`.
 - This is **not** a taste PASS. The remaining failures are mainly the checker’s generic place-template rules conflicting with the pinned brief (tilted artifact captions, ambient particles, CSS scroll parallax, continuous full-bleed chapters) plus pre-existing global film-page structure and the untouched audio-core range label. Do not “fix” those by breaking the confirmed Nausicaa direction or editing the sound core without a new product decision.
 
+## Round A — fixed nav and regression fixes
+
+- Header is `fixed`, z-index `80`, glass-plate with scrim/text-shadow; visible at top and after scroll on 1440/390.
+- Floating forest Ohmu PNG and its automatic event loop are removed. Forest ambient is CSS spores only.
+- Trailer poster fallback and load-gating are removed. The common YouTube IFrame API embed path is restored; headless creates the iframe, live playback still needs Yaric’s browser confirmation.
+- Hero title uses `line-height: 1.02`, visible overflow and no paint containment. Full title, lead and CTA fit above the fold; `layout/check.mjs` long-headline stress passes at 1440/390.
+- Diorama seams now use layered gradient vignettes at valley→forest, forest→threshold and threshold→crypt.
+- Round A metrics: CLS `0`, rAF `1`, ambient `0`, events `0` at rest, width `390`, console `0`, local ≥400 `0`, canvas `0`, one `Audio`, 13 tracks, `track_01`, `preload="none"`.
+- Existing flat-panel text contrast: minimum `11.49:1`; no temporary contrast patch was needed.
+
+### Flat panels for Round B
+
+These are inherited from the global `.film-page .film-section` rule and were deliberately not repainted or rebuilt in Round A:
+
+- `#world`, `#facts`, `#plot`, `#trailer`
+- `#creation`, `#inspiration`, `#crew`, `#themes`, `#gallery`, `#opinion`, `#sources`
+- `#themes .theme-pill` chips
+- `.nau-audio` radio artifact and `.nau-screen` trailer frame are explicit artifacts, but remain candidates if Round B wants them absorbed into the layout rather than treated as flat panels.
+
 ## Commit scope
 
-The Nausicaa feature commit contains the scene, integration, five stills, Nausicaa PNG portraits, 13 local mp3 assets, Nausicaa-only data hunks, screenshots and this handoff. Other films’ data/audio changes and unrelated working-tree files remain unstaged.
+Base feature commit: `752e680`. Round A commit contains only `AGENTS.md`, `docs/film.html`, `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`, Round A screenshots and this handoff. The pre-existing working-tree changes in `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, audio/data/core files and other halls remain unstaged.
