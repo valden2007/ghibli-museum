@@ -95,8 +95,9 @@ function renderPeople(container, film, lang) {
     if (!figure) {
       figure = document.createElement('figure');
       figure.className = `nau-person nau-person--${character.id}${primary ? '' : ' nau-person--secondary'}`;
-      figure.style.setProperty('--breath-delay', `${(index % 6) * -0.7}s`);
       figure.style.setProperty('--person-index', index);
+      const avatar = document.createElement('div');
+      avatar.className = 'nau-person__avatar';
       if (character.image) {
         const image = document.createElement('img');
         image.src = character.image;
@@ -108,27 +109,32 @@ function renderPeople(container, film, lang) {
         image.height = size[1];
         image.loading = 'lazy';
         image.decoding = 'async';
-        figure.append(image);
+        avatar.append(image);
       } else {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'nau-person__placeholder';
-        placeholder.setAttribute('aria-hidden', 'true');
-        figure.append(placeholder);
+        const monogram = document.createElement('span');
+        monogram.className = 'nau-person__monogram';
+        monogram.setAttribute('aria-hidden', 'true');
+        avatar.append(monogram);
       }
+      figure.append(avatar);
       const caption = document.createElement('figcaption');
       caption.className = 'nau-person__caption';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'nau-person__name';
+      const roleEl = document.createElement('span');
+      roleEl.className = 'nau-person__role';
+      caption.append(nameEl, roleEl);
       figure.append(caption);
       container.append(figure);
     }
+    figure.dataset.portrait = character.image ? 'png' : 'monogram';
     figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
     const image = figure.querySelector('img');
     if (image) image.alt = name;
-    const caption = figure.querySelector('.nau-person__caption');
-    if (caption) {
-      const prefix = character.image ? '' : (lang === 'ru' ? 'портрет: ' : 'portrait: ');
-      const suffix = character.image ? '' : ' — manual drop';
-      caption.textContent = `${prefix}${name}${suffix}${role ? ` · ${role}` : ''}`;
-    }
+    const monogram = figure.querySelector('.nau-person__monogram');
+    if (monogram) monogram.textContent = name.trim().charAt(0).toUpperCase();
+    figure.querySelector('.nau-person__name').textContent = name;
+    figure.querySelector('.nau-person__role').textContent = role;
   });
 }
 
@@ -289,7 +295,7 @@ export async function mount(ctx) {
       persons: document.querySelectorAll('.nau-person').length,
       pngPersons: document.querySelectorAll('.nau-person img[src$=".png"]').length,
       othersOpen: Boolean(people?.classList.contains('is-expanded')),
-      rosterSlots: document.querySelectorAll('.nau-person__placeholder').length,
+      rosterSlots: document.querySelectorAll('.nau-person__monogram').length,
       artifacts: document.querySelectorAll('.nau-artifact').length,
       floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
       trailerPoster: document.querySelectorAll('.nau-screen__poster').length,

@@ -10,12 +10,13 @@
 - Round B2 commit: `398e78a` — glass-plate restoration, unclipped threshold and mirrored cursor.
 - Round V polish commit: `5d204a3` — measured nav offset, readable collage, YouTube mount repair, gallery/credits.
 - Round G commit: `c7dabc1` — unclip text, nav gap, large Voice artifact, archive alignment, gallery 2×2, visible YouTube error state.
-- Round D1: this commit — audio regression proof + CSS isolation, remove stray People arcs, full roster/URL handoff.
+- Round D1 commit: `373733e` — audio regression proof + CSS isolation, remove stray People arcs, full roster/URL handoff.
+- Final: this commit — Voice CSS/structure, Yupa catalog with monogram fallback, clean voids, responsive 768/390.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B, B2, V-polish, G or D1. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B, B2, V-polish, G, D1 or Final. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -44,7 +45,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Hero: small CSS scroll-driven parallax on a clipped pseudo-layer, no JS rAF and no hero scroll overflow.
 - Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still, crypt artifact and roster PNG.
 - Signature interaction: seed beacon button, Enter/Space, one GSAP timeline at a time, repeat clicks do not accumulate.
-- People: Nausicaä, Yupa, Asbel and Kushana are visible by default in a non-overlapping grid. “Остальные” reveals the other eight, including six manual-drop slots. Captions sit below each visual slot; portrait motion is finite CSS-only breathing, not an endless loop.
+- People: Nausicaä, Yupa, Asbel and Kushana are visible by default as large journal rows. “Остальные” reveals eight compact rows. Real PNGs use round avatars; missing portraits use material-textured monograms, never procedural faces.
 
 ## Round B — final museum-wall and taste-layout pass
 
@@ -100,6 +101,16 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Full project roster and manual-drop search URLs are documented below. No faces were generated or substituted.
 - Screenshots: `docs/tests/shots/nausicaa-fixD1-*.png`.
 
+## Final — Voice, Yupa catalog, clean voids, responsive
+
+- Voice is now a two-column artifact: title + radio in the left column, large 16:9 iframe trailer on the right. At 1440 the trailer is `703×396`; radio is `489×190` collapsed. At 768/390 the section stacks title → radio → trailer.
+- Embed logic was not touched. Headless created one iframe with no poster; live playback is confirmed by Yariks with VPN. The existing error fallback remains a quiet secondary branch only.
+- People is now Yupa’s editorial catalog: one row per character, round PNG avatar or material monogram, name + role on one line. Four principal rows are visible by default; eight compact rows open with “Остальные”.
+- Manual-drop holes are gone: six monogram avatars replace the full-size empty vitrines. No faces were generated.
+- Decorative roots remain absent (`nau-roots=0`, People background SVG `0`).
+- Responsive: gallery is 2 columns at 1440/768 and a single stack at 390; triptych stacks at 390; Voice stacks at 768/390; no horizontal overflow or CLS.
+- Screenshots: `docs/tests/shots/nausicaa-final-*.png`.
+
 ## Full Nausicaä roster
 
 Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
@@ -121,7 +132,7 @@ Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/
 
 General cutout search: https://ghibli.fandom.com/wiki/Nausica%C3%A4_of_the_Valley_of_the_Wind/Gallery and https://wiki.ghibli.jp/works/%E9%A2%A8%E3%81%AE%E8%B0%B7%E3%81%AE%E3%83%8A%E3%82%A6%E3%82%B7%E3%82%AB
 
-Do not replace manual-drop slots with procedural faces. In D2, drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`.
+Do not replace monogram avatars with procedural faces. Next micro-step: drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`; the catalog will replace each monogram 1:1 on the next render.
 
 ## Verification
 
@@ -130,29 +141,29 @@ Do not replace manual-drop slots with procedural faces. In D2, drop transparent 
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast after D1: minimum `5.63:1` at 1440 and `5.30:1` at 390.
-- Full page walk after D1: `987992` bytes; audio transfer `0`. Below 1 MB.
-- D1 audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
-- D1 void lock: `.nau-roots` count `0`; People background SVG count `0`.
+- Text contrast after Final: minimum `5.63:1` at 1440 and `5.30:1` at 390; catalog names `14.68–15.20:1`, roles `10.55–10.92:1`, monograms `11.21–11.27:1`.
+- Full page walk after Final: `987882` bytes; audio transfer `0`. Below 1 MB.
+- Final audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
+- Final void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
 - Nav lock: measured `69/64px`; applied scroll margin `79/74px`; anchor headings not clipped.
-- Voice lock: trailer `507×285` and radio `285×190` at 1440; loading/error overlay visible when YouTube is blocked.
-- Archive lock: triptych top edges equal at 1440; History/Crew label and content share one column with <24px gap.
-- Gallery lock: 2 columns at 1440/390, five loaded images, no empty slots.
+- Voice lock: radio below title at 1440/768/390; trailer right at 1440 (`703×396`), stacked at 768/390; one iframe, no poster.
+- People lock: 4 visible collapsed, 12 expanded, 6 PNG avatars, 6 monograms, 0 placeholder vitrines.
+- Archive lock: triptych top edges equal at 1440 and stacked at 390; History/Crew label and content share one column.
+- Gallery lock: 2 columns at 1440/768, 1 column at 390, five loaded images, no empty slots.
 - Trailer DOM proof: one YT constructor, `videoId=zaskbIZtfxQ`, `playVideo`, iframe inside screen, no poster; blocked API shows direct YouTube link.
 - Audio: one `Audio`, one player, 13 tracks, main `track_01`, `preload="none"`.
 - Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
 - Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
-- Layout stress: `layout/check.mjs` passes at 1440×900 and 390×844 with no findings.
+- Layout stress: `layout/check.mjs` passes at 1440×900, 768×1024 and 390×844 with no findings.
 - RU/EN toggle updates roster labels and manual-drop copy without overflow.
 
 ## Taste checker status
 
-- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 145 / WARN 49` after G.
-- Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0`: `empty-visual`, `cut-text`, `overlap-text`, `scroll-clip`, `hero-screen` and `top-stagger` are clear.
-- Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite portrait motion, tilted artifacts, required below-slot captions, collage asymmetry, photo upscale and inherited global film-page structure.
-- `gate.mjs` was not rerun for G; the consistency filter, layout check and regression locks are the acceptance evidence.
-- D1 did not rerun the full taste gate; layout, contrast, audio, void and hall-guard checks pass.
+- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 131 / WARN 49` after Final.
+- Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0` at 768/390: no `empty-visual`, `cut-text`, `overlap-text`, `scroll-clip`, `hero-screen` or `top-stagger`.
+- Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite avatar motion, tilted artifacts, required captions, photo upscale and inherited global film-page structure.
+- `gate.mjs` was not rerun for Final; the consistency filter, layout check and regression locks are the acceptance evidence.
 
 ## Main-page soundtrack seeking
 
@@ -163,15 +174,15 @@ Do not replace manual-drop slots with procedural faces. In D2, drop transparent 
 
 ## Next rounds
 
-### D2 — adaptive pass + supplied portraits
-1. Verify 390/768 layouts and connect only the transparent PNGs Yariks supplies.
-2. Keep the D1 audio isolation and clean section voids intact.
+### Portrait drop micro-step
+1. Yariks supplies the six transparent PNGs from the roster URLs.
+2. Replace monograms 1:1 with avatars; keep the catalog hierarchy and clean voids.
 
-### D3 — motifs 1/3
+### Motifs 1/3
 1. Wind navigation and journal contents / TOC only.
-2. Do **not** return the rejected poster mode or floating Ohmu child.
+2. Do **not** return the rejected poster mode or floating Ohmu child. Embed works with VPN.
 3. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
-4. Keep the protected audio/consent/drawer layer untouched unless the user explicitly opens that scope.
+4. Keep the protected audio/consent/drawer/player-logic layer untouched.
 
 ## Commit scope
 
@@ -180,6 +191,7 @@ Stage only:
 - `HANDOFF.md`
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
-- `docs/tests/shots/nausicaa-fixD1-*.png`
+- `docs/js/scenes/nausicaa.js`
+- `docs/tests/shots/nausicaa-final-*.png`
 
-Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, consent/drawer/settings files, player quality/fullscreen experiments, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
+Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
