@@ -11,6 +11,7 @@ function formatTime(s) {
 
 export async function mountPlayer(container, options = {}) {
   container.classList.add('player');
+  if (options && options.adapter === 'youtube') container.classList.add('player-youtube');
   container.tabIndex = 0;
 
   const mediaHost = document.createElement('div');
@@ -91,6 +92,24 @@ export async function mountPlayer(container, options = {}) {
     return !container.classList.contains('is-playing');
   }
 
+  function showPlayerError(message) {
+    const box = loading.isConnected ? loading : document.createElement('div');
+    box.className = 'player-error';
+    box.replaceChildren();
+    const text = document.createElement('span');
+    text.textContent = message;
+    box.append(text);
+    if (options.videoId) {
+      const link = document.createElement('a');
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(options.videoId)}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Открыть на YouTube';
+      box.append(link);
+    }
+    if (!box.isConnected) container.append(box);
+  }
+
   container.addEventListener('mousemove', showControls);
   container.addEventListener('mouseenter', showControls);
   container.addEventListener('mouseleave', () => {
@@ -108,7 +127,7 @@ export async function mountPlayer(container, options = {}) {
       adapter = createCanvasAdapter(mediaHost, options.palette);
     }
   } catch (e) {
-    loading.textContent = 'Ошибка загрузки плеера';
+    showPlayerError('Не удалось загрузить трейлер YouTube');
     console.error(e);
     return null;
   }
@@ -139,11 +158,7 @@ export async function mountPlayer(container, options = {}) {
     timeLabel.textContent = `${formatTime(t)} / ${formatTime(adapter.getDuration())}`;
   });
   adapter.on('error', () => {
-    loading.remove();
-    const err = document.createElement('div');
-    err.className = 'player-error';
-    err.textContent = 'Ошибка воспроизведения';
-    container.append(err);
+    showPlayerError('YouTube недоступен или заблокирован');
   });
 
   // controls actions

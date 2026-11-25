@@ -13,8 +13,10 @@ export function createYouTubeAdapter(container, videoId, options = {}) {
       if (apiPromise) return apiPromise;
       apiPromise = new Promise((res, rej) => {
         const src = 'https://www.youtube.com/iframe_api';
+        const timeout = setTimeout(() => rej(new Error('YouTube IFrame API timed out')), 12000);
         const prev = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
+          clearTimeout(timeout);
           if (prev) prev();
           res();
         };
@@ -22,7 +24,10 @@ export function createYouTubeAdapter(container, videoId, options = {}) {
         if (!tag) {
           tag = document.createElement('script');
           tag.src = src;
-          tag.addEventListener('error', () => rej(new Error('YouTube IFrame API failed to load')), { once: true });
+          tag.addEventListener('error', () => {
+            clearTimeout(timeout);
+            rej(new Error('YouTube IFrame API failed to load'));
+          }, { once: true });
           document.head.append(tag);
         }
       });
@@ -34,18 +39,33 @@ export function createYouTubeAdapter(container, videoId, options = {}) {
         host,
         videoId,
         playerVars: {
-          controls: 0,
+          controls: 1,
           playsinline: 1,
           rel: 0,
           modestbranding: 1,
+          fs: 1,
           iv_load_policy: 3,
         },
         events: {
-          onReady: () => resolve(makeAdapter(player)),
+          onReady: () => {
+            const iframe = container.querySelector('iframe');
+            const applyAttrs = () => {
+              if (!iframe) return;
+              iframe.setAttribute('allowfullscreen', '');
+              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
+            };
+            applyAttrs();
+            setTimeout(applyAttrs, 0);
+            setTimeout(applyAttrs, 500);
+            resolve(makeAdapter(player));
+          },
           onError: (e) => reject(new Error('YouTube error ' + e.data)),
         },
       });
-    }).catch(reject);
+    }).catch((error) => {
+      apiPromise = null;
+      reject(error);
+    });
   });
 }
 
@@ -61,6 +81,7 @@ function makeAdapter(player) {
     if (e.data === window.YT.PlayerState.PAUSED) emit('pause');
     if (e.data === window.YT.PlayerState.ENDED) emit('ended');
   });
+  player.addEventListener('onError', (e) => emit('error', e.data));
 
   return {
     type: 'youtube',
