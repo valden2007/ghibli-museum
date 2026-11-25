@@ -138,6 +138,118 @@ function renderPeople(container, film, lang) {
   });
 }
 
+function mountTrailerResizer(route) {
+  const bay = route.querySelector('[data-nau-trailer-bay]');
+  const resizer = route.querySelector('[data-nau-trailer-resizer]');
+  const handle = route.querySelector('[data-nau-trailer-handle]');
+  if (!bay || !resizer || !handle) return { dragging: false, width: 0, destroy() {} };
+
+  const storageKey = 'nausicaa-trailer-width';
+  const desktop = window.matchMedia('(min-width: 1000px)');
+  let dragging = false;
+  let startX = 0;
+  let startWidth = 0;
+
+  const isDesktop = () => desktop.matches && getComputedStyle(handle).display !== 'none';
+  const limits = () => {
+    const max = Math.max(1, Math.floor(bay.getBoundingClientRect().width));
+    return { min: Math.min(480, max), max };
+  };
+  const applyWidth = (value, persist = false) => {
+    const { min, max } = limits();
+    const width = Math.round(Math.max(min, Math.min(max, value)));
+    resizer.style.width = `${width}px`;
+    resizer.dataset.width = String(width);
+    if (persist) {
+      try { localStorage.setItem(storageKey, String(width)); } catch (e) { /* private mode */ }
+    }
+    return width;
+  };
+  const restore = () => {
+    if (!isDesktop()) {
+      resizer.style.removeProperty('width');
+      delete resizer.dataset.width;
+      return;
+    }
+    let stored = 0;
+    try { stored = Number(localStorage.getItem(storageKey)); } catch (e) { /* private mode */ }
+    const { max } = limits();
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : max);
+  };
+  const detach = () => {
+    handle.removeEventListener('pointermove', onMove);
+    handle.removeEventListener('pointerup', onEnd);
+    handle.removeEventListener('pointercancel', onEnd);
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onEnd, true);
+    window.removeEventListener('pointercancel', onEnd, true);
+  };
+  const onMove = (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    applyWidth(startWidth + event.clientX - startX);
+  };
+  const onEnd = (event) => {
+    if (!dragging) return;
+    dragging = false;
+    resizer.classList.remove('is-dragging');
+    detach();
+    try { handle.releasePointerCapture(event.pointerId); } catch (e) { /* noop */ }
+    applyWidth(resizer.getBoundingClientRect().width, true);
+  };
+  const onDown = (event) => {
+    if (!isDesktop() || event.button !== 0) return;
+    event.preventDefault();
+    dragging = true;
+    resizer.classList.add('is-dragging');
+    startX = event.clientX;
+    startWidth = resizer.getBoundingClientRect().width;
+    handle.setPointerCapture(event.pointerId);
+    handle.addEventListener('pointermove', onMove, { passive: false });
+    handle.addEventListener('pointerup', onEnd);
+    handle.addEventListener('pointercancel', onEnd);
+    window.addEventListener('pointermove', onMove, { capture: true, passive: false });
+    window.addEventListener('pointerup', onEnd, true);
+    window.addEventListener('pointercancel', onEnd, true);
+  };
+  const onKey = (event) => {
+    if (!isDesktop()) return;
+    const { min, max } = limits();
+    const current = resizer.getBoundingClientRect().width;
+    const next = event.key === 'ArrowLeft' ? current - 24
+      : event.key === 'ArrowRight' ? current + 24
+        : event.key === 'Home' ? min
+          : event.key === 'End' ? max : null;
+    if (next === null) return;
+    event.preventDefault();
+    applyWidth(next, true);
+  };
+
+  handle.addEventListener('pointerdown', onDown);
+  handle.addEventListener('keydown', onKey);
+  handle.addEventListener('lostpointercapture', onEnd);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(restore) : null;
+  observer?.observe(bay);
+  desktop.addEventListener?.('change', restore);
+  restore();
+
+  return {
+    get dragging() { return dragging; },
+    get width() { return Math.round(resizer.getBoundingClientRect().width); },
+    destroy() {
+      observer?.disconnect();
+      desktop.removeEventListener?.('change', restore);
+      handle.removeEventListener('pointerdown', onDown);
+      handle.removeEventListener('keydown', onKey);
+      handle.removeEventListener('lostpointercapture', onEnd);
+      detach();
+      resizer.classList.remove('is-dragging');
+      resizer.style.removeProperty('width');
+      delete resizer.dataset.width;
+    },
+  };
+}
+
 export async function mount(ctx) {
   const { root, route, film, settings } = ctx;
   if (!route) throw new Error('Nausicaa route template is missing');
@@ -170,6 +282,7 @@ export async function mount(ctx) {
   const spores = makeSpores();
   sporesHost?.append(...spores);
   renderPeople(people, film, getLang());
+  const trailerResizer = mountTrailerResizer(route);
   const beacon = route.querySelector('.nau-beacon');
   const beaconCore = beacon?.querySelector('.nau-beacon__core');
 
@@ -299,6 +412,8 @@ export async function mount(ctx) {
       artifacts: document.querySelectorAll('.nau-artifact').length,
       floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
       trailerPoster: document.querySelectorAll('.nau-screen__poster').length,
+      trailerWidth: trailerResizer.width,
+      trailerDragging: trailerResizer.dragging,
       navPosition: getComputedStyle(document.querySelector('.site-header')).position,
       navHeight: Math.ceil(document.querySelector('.site-header').getBoundingClientRect().height),
       audioPlayers: document.querySelectorAll('film-audio-player').length,
@@ -313,6 +428,7 @@ export async function mount(ctx) {
     resize() { window.ScrollTrigger?.refresh(); },
     unmount() {
       stopEvent();
+      trailerResizer.destroy();
       destroyAnimations();
       visibilityObserver?.disconnect();
       navObserver?.disconnect();
