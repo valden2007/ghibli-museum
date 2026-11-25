@@ -341,7 +341,43 @@
       }
     ],
     "opinion": null,
-    "images": [],
+    "images": [
+      {
+        "file": "img/scenes/nausicaa/nausicaa-valley-bg.webp",
+        "w": 1200,
+        "h": 642,
+        "alt": { "ru": "Долина ветров, небо и мельницы", "en": "The Valley of the Wind, sky and windmills" },
+        "caption": { "ru": "Долина · небо и мельницы", "en": "Valley · sky and windmills" }
+      },
+      {
+        "file": "img/scenes/nausicaa/nausicaa-forest-bg.webp",
+        "w": 1100,
+        "h": 632,
+        "alt": { "ru": "Токсичный лес со светящимися растениями", "en": "The toxic forest with luminous plants" },
+        "caption": { "ru": "Лес · дыхание спор", "en": "Forest · breathing spores" }
+      },
+      {
+        "file": "img/scenes/nausicaa/nausicaa-flight-bg.webp",
+        "w": 1200,
+        "h": 648,
+        "alt": { "ru": "Меве летит рядом с охму", "en": "Mehve flies beside an Ohmu" },
+        "caption": { "ru": "Переход · Меве и охму", "en": "Threshold · Mehve and the Ohmu" }
+      },
+      {
+        "file": "img/scenes/nausicaa/nausicaa-crypt-scene.webp",
+        "w": 1100,
+        "h": 619,
+        "alt": { "ru": "Навсикая в комнате очищения среди растений", "en": "Nausicaä in the purification chamber among plants" },
+        "caption": { "ru": "Крипта · комната очищения", "en": "Crypt · purification chamber" }
+      },
+      {
+        "file": "img/scenes/nausicaa/nausicaa-ohmu-icon.webp",
+        "w": 1100,
+        "h": 618,
+        "alt": { "ru": "Голубые глаза-линзы охму", "en": "The blue lens-eyes of the Ohmu" },
+        "caption": { "ru": "Охму · глаза границы", "en": "Ohmu · eyes of the boundary" }
+      }
+    ],
     "verify": [
       "транскрипция имён персонажей"
     ],

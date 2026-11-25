@@ -1,19 +1,32 @@
+let apiPromise = null;
+
 export function createYouTubeAdapter(container, videoId, options = {}) {
   return new Promise((resolve, reject) => {
+    if (!videoId) {
+      reject(new Error('YouTube videoId is missing'));
+      return;
+    }
     const host = 'https://www.youtube-nocookie.com';
 
     function loadAPI() {
       if (window.YT && window.YT.Player) return Promise.resolve();
-      return new Promise((res) => {
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        document.head.append(tag);
+      if (apiPromise) return apiPromise;
+      apiPromise = new Promise((res, rej) => {
+        const src = 'https://www.youtube.com/iframe_api';
         const prev = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
           if (prev) prev();
           res();
         };
+        let tag = document.querySelector(`script[src="${src}"]`);
+        if (!tag) {
+          tag = document.createElement('script');
+          tag.src = src;
+          tag.addEventListener('error', () => rej(new Error('YouTube IFrame API failed to load')), { once: true });
+          document.head.append(tag);
+        }
       });
+      return apiPromise;
     }
 
     loadAPI().then(() => {

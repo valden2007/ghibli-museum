@@ -1,6 +1,7 @@
 import { getLang } from '../i18n.js';
 
 const PEOPLE_IDS = ['nausicaa', 'yupa', 'asbel', 'kushana', 'kurotowa', 'mito', 'jihl', 'lastelle', 'teto', 'ohmu', 'vai-emperor', 'oh-baba'];
+const PRIMARY_PEOPLE_IDS = new Set(['nausicaa', 'yupa', 'asbel', 'kushana']);
 
 function makeSpores() {
   return Array.from({ length: 26 }, (_, index) => {
@@ -52,7 +53,7 @@ function moveSections(route) {
     under: ['facts'],
     plot: ['plot'],
     trailer: ['trailer'],
-    archive: ['creation', 'inspiration', 'crew', 'themes', 'gallery', 'opinion', 'sources'],
+    archive: ['creation', 'inspiration', 'crew', 'themes', 'gallery', 'opinion'],
   };
   const layouts = {
     world: 'nau-editorial',
@@ -89,10 +90,11 @@ function renderPeople(container, film, lang) {
   entries.forEach((character, index) => {
     const name = character.name?.[lang] || character.name?.ru || character.id;
     const role = character.role?.[lang] || character.role?.ru || '';
+    const primary = PRIMARY_PEOPLE_IDS.has(character.id);
     let figure = container.children[index];
     if (!figure) {
       figure = document.createElement('figure');
-      figure.className = `nau-person nau-person--${character.id}${character.id === 'nausicaa' ? '' : ' nau-person--secondary'}`;
+      figure.className = `nau-person nau-person--${character.id}${primary ? '' : ' nau-person--secondary'}`;
       figure.style.setProperty('--breath-delay', `${(index % 6) * -0.7}s`);
       figure.style.setProperty('--person-index', index);
       if (character.image) {
@@ -110,22 +112,23 @@ function renderPeople(container, film, lang) {
       } else {
         const placeholder = document.createElement('div');
         placeholder.className = 'nau-person__placeholder';
-        placeholder.textContent = lang === 'ru' ? `портрет: ${name} — manual drop` : `portrait: ${name} — manual drop`;
         placeholder.setAttribute('aria-hidden', 'true');
         figure.append(placeholder);
       }
-      const hidden = document.createElement('span');
-      hidden.className = 'nau-person__name';
-      hidden.textContent = name;
-      figure.append(hidden);
+      const caption = document.createElement('figcaption');
+      caption.className = 'nau-person__caption';
+      figure.append(caption);
       container.append(figure);
     }
     figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
     const image = figure.querySelector('img');
     if (image) image.alt = name;
-    const placeholder = figure.querySelector('.nau-person__placeholder');
-    if (placeholder) placeholder.textContent = lang === 'ru' ? `портрет: ${name} — manual drop` : `portrait: ${name} — manual drop`;
-    figure.querySelector('.nau-person__name').textContent = name;
+    const caption = figure.querySelector('.nau-person__caption');
+    if (caption) {
+      const prefix = character.image ? '' : (lang === 'ru' ? 'портрет: ' : 'portrait: ');
+      const suffix = character.image ? '' : ' — manual drop';
+      caption.textContent = `${prefix}${name}${suffix}${role ? ` · ${role}` : ''}`;
+    }
   });
 }
 
@@ -148,6 +151,13 @@ export async function mount(ctx) {
   const sporesHost = route.querySelector('[data-nau-spores]');
   const heroContent = root.querySelector('.film-hero-content');
   heroContent?.classList.add('nau-glass-plate', 'nau-glass-plate--light');
+  const nav = document.querySelector('.site-header');
+  const updateNavHeight = () => {
+    if (nav) document.documentElement.style.setProperty('--nau-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+  };
+  updateNavHeight();
+  const navObserver = typeof ResizeObserver === 'function' && nav ? new ResizeObserver(updateNavHeight) : null;
+  navObserver?.observe(nav);
   const heroArt = makeHeroArt(root);
   const heroActions = makeHeroCta(route);
   const restoreSections = moveSections(route);
@@ -284,6 +294,7 @@ export async function mount(ctx) {
       floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
       trailerPoster: document.querySelectorAll('.nau-screen__poster').length,
       navPosition: getComputedStyle(document.querySelector('.site-header')).position,
+      navHeight: Math.ceil(document.querySelector('.site-header').getBoundingClientRect().height),
       audioPlayers: document.querySelectorAll('film-audio-player').length,
       audioWidget: Boolean(document.querySelector('film-audio-player:not([compact])')) && CSS.supports('position-anchor', '--nau-radio'),
       width: document.documentElement.scrollWidth,
@@ -298,6 +309,8 @@ export async function mount(ctx) {
       stopEvent();
       destroyAnimations();
       visibilityObserver?.disconnect();
+      navObserver?.disconnect();
+      document.documentElement.style.removeProperty('--nau-nav-height');
       audioObserver.disconnect();
       unsubscribeSettings?.();
       beacon?.removeEventListener('click', pulseBeacon);

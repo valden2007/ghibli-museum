@@ -528,26 +528,6 @@ function renderText() {
     showSection('sources');
   } else hideSection('sources');
 
-  // trailer
-  const slot = document.querySelector('#film-player-slot');
-  if (slot) {
-    slot.innerHTML = '';
-    if (film.trailerId) {
-      mountPlayer(slot, { adapter: 'youtube', videoId: film.trailerId, palette: film.palette });
-    } else {
-      const p = document.createElement('p');
-      p.className = 'muted';
-      p.textContent = 'Трейлер скоро.';
-      const a = document.createElement('a');
-      a.className = 'btn';
-      a.href = `https://www.youtube.com/results?search_query=${encodeURIComponent((film.title.en || film.title.ru) + ' trailer')}`;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'Поискать трейлер на YouTube';
-      slot.append(p, a);
-    }
-  }
-
   // neighbors
   const sorted = [...films].sort((a, b) => a.year - b.year);
   const idx = sorted.findIndex((f) => f.id === film.id);

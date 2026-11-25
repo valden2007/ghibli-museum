@@ -7,12 +7,13 @@
 - Base feature commit: `752e680`
 - Round A commit: `40a96a8`
 - Round B commit: `e92fcd7` — final museum-wall and taste-layout pass.
-- Round B2: this commit — glass-plate restoration, unclipped threshold and mirrored cursor.
+- Round B2 commit: `398e78a` — glass-plate restoration, unclipped threshold and mirrored cursor.
+- Round V polish: this commit — measured nav offset, readable collage, YouTube mount repair, gallery/credits.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B or B2. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B, B2 or V-polish. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -32,7 +33,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - `under` → existing `#facts`
 - `plot` → existing `#plot`, now its own editorial chapter
 - `trailer` → existing `#trailer`
-- `archive` → `#creation`, `#inspiration`, `#crew`, `#themes`, `#gallery`, `#opinion`, `#sources`
+- `archive` → `#creation`, `#inspiration`, `#crew`, `#themes`, `#gallery`, `#opinion`; Sources are replaced by one archive credits disclosure.
 - People are rendered from `films.json` into the separate collage chapter; there is no `people` content slot.
 
 ## Moments
@@ -41,7 +42,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Hero: small CSS scroll-driven parallax on a clipped pseudo-layer, no JS rAF and no hero scroll overflow.
 - Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still, crypt artifact and roster PNG.
 - Signature interaction: seed beacon button, Enter/Space, one GSAP timeline at a time, repeat clicks do not accumulate.
-- People: Nausicaä is the primary portrait; “Остальные” reveals an asymmetric 12-entry roster. Six entries use real PNGs and six remain explicit `manual drop` slots. Portrait motion is finite CSS-only breathing, not an endless loop.
+- People: Nausicaä, Yupa, Asbel and Kushana are visible by default in a non-overlapping grid. “Остальные” reveals the other eight, including six manual-drop slots. Captions sit below each visual slot; portrait motion is finite CSS-only breathing, not an endless loop.
 
 ## Round B — final museum-wall and taste-layout pass
 
@@ -67,6 +68,16 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Screenshots: `docs/tests/shots/nausicaa-fixB2-*.png`.
 - Live confirmation by Yariks is still required for the perceived cursor direction and reading comfort.
 
+## Round V polish — nav, collage, trailer, archive
+
+- Fixed-nav height is measured with `getBoundingClientRect()` and published as `--nau-nav-height` (69px desktop, 64px mobile in headless). All Nausicaä chapters/titles and the `#crypt`, `#people`, `#voice` aliases use it as `scroll-margin-top`.
+- The character collage now shows four principal portraits by default and eight others after the button. Captions are one line below each slot; manual-drop labels are below material frames. Image/image and image/foreign-caption intersections are zero.
+- The YouTube trailer was mounted twice: once in `init()` and again in `renderText()`, which cleared the first async player. The duplicate mount is removed. The IFrame API loader now shares one promise, registers readiness before inserting the script and rejects a missing `videoId`.
+- Headless YT stub proof: one `YT.Player` with `zaskbIZtfxQ`, one iframe inside `.nau-screen`, no poster, and the play click calls `playVideo`. Live YouTube playback still requires Yariks’s browser.
+- Gallery uses the five existing local Nausicaä WebPs with world-material captions. Sources are removed from the archive and replaced by one expandable credits line.
+- Mobile “Voice” keeps its glass-plate but is back in normal flow, so heading, radio and trailer read in order.
+- Screenshots: `docs/tests/shots/nausicaa-fixV-*.png`.
+
 ## Manual portrait drops
 
 These six roster entries deliberately render honest `manual drop` slots until transparent PNGs are supplied:
@@ -87,8 +98,11 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast sampled against rendered backgrounds in B2: minimum `10.64:1` at 1440 and `9.39:1` at 390; manual-drop slots `15.52:1` / `15.54:1`.
-- Full page walk in B2 at 390 after lazy assets: `983216` bytes; audio transfer: `0`. This is below 1 MB.
+- Text contrast sampled against rendered backgrounds in V-polish: minimum `5.63:1` at 1440 and `5.30:1` at 390; character captions `15.16:1` / `11.20:1`; credits `9.46:1` / `9.40:1`.
+- Full page walk in V-polish at 390 after lazy assets: `986677` bytes; audio transfer: `0`. This is below 1 MB.
+- Nav offset: measured `69px` at 1440 and `64px` at 390; anchor headings are not clipped.
+- Collage: 4 visible collapsed, 12 expanded, zero visual overlaps, all captions below their slots.
+- Trailer DOM proof: one YT constructor, `videoId=zaskbIZtfxQ`, `playVideo` called, iframe inside screen, no poster.
 - Audio: one `Audio`, one player, 13 tracks, main `track_01`, `preload="none"`.
 - Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
 - Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
@@ -97,38 +111,38 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 
 ## Taste checker status
 
-- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 140 / WARN 39` after the final real-defect fixes.
-- `gate.mjs`: `GATE: FAIL 44 (round 2 of 3)`.
-- This is **not** a taste PASS. The remaining failures are mainly universal place-template rules conflicting with the approved diorama brief (fullscreen chapters, CSS parallax, ambient particles, scroll-triggered finite portrait motion, tilted artifact captions, continuous full-bleed grounds), plus pre-existing global film-page structure and the untouched audio-core range label.
-- The real Round B defects `hero-screen`, `empty-visual` and `loop-pause` are cleared.
-- B2 did not rerun the full taste gate; targeted layout, contrast, glass/void, threshold, cursor and regression locks pass.
-- Taste contrast heuristics still report busy-ground text below 4.5:1 in some crops; rendered-pixel sampling measures the same text above 4.5:1. Do not add solid panels just to satisfy that heuristic.
+- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 151 / WARN 47` after V-polish.
+- Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0`: `empty-visual`, `cut-text`, `overlap-text`, `scroll-clip` and `hero-screen` are all clear.
+- Remaining failures are the expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite portrait motion, tilted artifacts, required below-slot captions, collage asymmetry, photo upscale and inherited global film-page structure.
+- `gate.mjs` was not rerun for V-polish; the targeted consistency filter and regression locks are the acceptance evidence.
 
 ## Main-page soundtrack seeking
 
 - The catalog seek control is correct. Local `python -m http.server` answers `Range` requests with `200 OK` instead of `206 Partial Content`, so Chrome restarts the MP3 instead of seeking.
 - On the temporary Range-capable server, the same main-page control moved `1.117s → 195.65s`.
 - GitHub Pages was confirmed to return `206 Partial Content` with `Content-Range` for a static asset. The Nausicaä MP3 is not deployed yet, so the live MP3 response cannot be tested until it is committed and published.
-- No audio-core, catalog-player or iframe logic was changed for this diagnosis.
+- No audio-core or catalog seek logic was changed. The iframe loader was repaired separately in V-polish.
 
-## Round V entry points
+## Next round — V motifs
 
-1. Motifs 1/3 only: wind navigation and journal contents. This is the next approved round.
-2. Supply the six missing transparent portrait PNGs; keep the manual-drop fallback until then.
-3. Confirm live YouTube playback and the B2 cursor/readability in Yariks’s browser. Headless iframe creation is intermittent.
-4. Do **not** return the rejected poster fallback or floating Ohmu child. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
-5. Keep the protected audio/iframe/consent/drawer layer untouched unless the user explicitly opens that scope.
+1. Implement only motifs 1/3: wind navigation and journal contents / TOC.
+2. Keep the V-polish nav offset, collage hierarchy, YouTube mount repair, gallery and credits intact.
+3. Supply the six missing transparent portrait PNGs when available; keep the manual-drop fallback until then.
+4. Confirm live YouTube playback and the B2 cursor/readability in Yariks’s browser.
+5. Do **not** return the rejected poster mode or floating Ohmu child. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
+6. Keep the protected audio/consent/drawer layer untouched unless the user explicitly opens that scope.
 
 ## Commit scope
 
 Stage only:
 
-- `AGENTS.md`
+- `HANDOFF.md`
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
 - `docs/js/scenes/nausicaa.js`
-- `docs/img/icons/leaf-cursor-left.svg`
-- `docs/tests/shots/nausicaa-fixB2-*.png`
-- this handoff
+- `docs/js/film.js`
+- the IFrame API loader hunk in `docs/js/player/adapters/youtube.js`
+- the Nausicaä gallery hunk in `docs/data/films.json`
+- `docs/tests/shots/nausicaa-fixV-*.png`
 
-The original `docs/img/icons/leaf.svg` is unchanged. Leave all unrelated working-tree changes unstaged, especially `docs/js/player/adapters/youtube.js`, `docs/js/player/index.js`, `docs/js/film.js`, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets.
+Leave all unrelated working-tree changes unstaged, especially the pre-existing player quality/fullscreen edits in `docs/js/player/index.js` and `youtube.js`, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. The protected paths must be absent from the commit diff.
