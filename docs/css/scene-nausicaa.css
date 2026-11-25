@@ -475,7 +475,6 @@ body.film-page[data-film-world="nausicaa"] .nau-threshold .nau-glass-plate { pos
     linear-gradient(145deg, #101a12, #070d09 68%);
 }
 .nau-art--people::after { background: linear-gradient(90deg, rgba(5, 12, 8, 0.42), rgba(5, 12, 8, 0.12) 48%, rgba(5, 12, 8, 0.76)); }
-.nau-roots { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(171, 194, 136, 0.78); stroke-width: 3.6; stroke-linecap: round; transform: scale(1.06); transform-origin: 60% 70%; }
 .nau-people__main { position: relative; z-index: 3; width: min(100%, 40ch); margin-left: 0; }
 .nau-people__sigil { position: absolute; z-index: -1; top: -12%; left: -18%; width: clamp(150px, 20vw, 280px); aspect-ratio: 1; background: var(--nau-gold); opacity: 0.34; -webkit-mask: url("../img/icons/leaf.svg") center / contain no-repeat; mask: url("../img/icons/leaf.svg") center / contain no-repeat; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); }
 .nau-people__main .nau-title { max-width: 12ch; font-size: clamp(3rem, 4.8vw, 4.2rem); }
@@ -576,6 +575,7 @@ body[data-nau-visible="true"][data-nau-motion="on"] .nau-people.is-near .nau-per
   width: 100%;
   min-width: 0;
   margin: 0;
+  isolation: isolate;
   grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
   align-items: end;
   gap: clamp(18px, 2.4vw, 30px);
@@ -583,7 +583,8 @@ body[data-nau-visible="true"][data-nau-motion="on"] .nau-people.is-near .nau-per
 .nau-audio {
   --nau-radio-pad: 24px;
   position: relative;
-  z-index: 2;
+  z-index: 4;
+  pointer-events: auto;
   transform: translateY(24px);
   min-height: 190px;
   padding: var(--nau-radio-pad, 24px);
@@ -598,7 +599,7 @@ body[data-nau-visible="true"][data-nau-motion="on"] .nau-people.is-near .nau-per
 .nau-audio::before { left: 9px; }
 .nau-audio::after { right: 9px; }
 body.film-page[data-film-world="nausicaa"]:has(film-audio-player.fap-open) .nau-audio { min-height: 430px; }
-body.film-page[data-film-world="nausicaa"] film-audio-player { display: block; width: 100%; }
+body.film-page[data-film-world="nausicaa"] film-audio-player { position: relative; z-index: 70; display: block; width: 100%; pointer-events: auto; }
 body.film-page[data-film-world="nausicaa"] film-audio-player:not([compact]) .fap-widget {
   min-width: 0;
   padding: 0;

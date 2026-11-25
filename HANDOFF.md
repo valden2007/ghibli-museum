@@ -9,12 +9,13 @@
 - Round B commit: `e92fcd7` — final museum-wall and taste-layout pass.
 - Round B2 commit: `398e78a` — glass-plate restoration, unclipped threshold and mirrored cursor.
 - Round V polish commit: `5d204a3` — measured nav offset, readable collage, YouTube mount repair, gallery/credits.
-- Round G: this commit — unclip text, nav gap, large Voice artifact, archive alignment, gallery 2×2, visible YouTube error state.
+- Round G commit: `c7dabc1` — unclip text, nav gap, large Voice artifact, archive alignment, gallery 2×2, visible YouTube error state.
+- Round D1: this commit — audio regression proof + CSS isolation, remove stray People arcs, full roster/URL handoff.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B, B2, V-polish or G. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B, B2, V-polish, G or D1. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -91,18 +92,36 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - People root contour was made slightly more visible at 768px to clear the remaining false `empty-visual`; roster/collage structure is unchanged.
 - Screenshots: `docs/tests/shots/nausicaa-fixG-*.png`.
 
-## Manual portrait drops
+## Round D1 — isolate G regressions only
 
-These six roster entries deliberately render honest `manual drop` slots until transparent PNGs are supplied:
+- Audio regression was not reproducible in headless: radio play advances `track_01`, drawer opens 13 tracks, and exactly one `Audio` exists at 1440/390. Committed diff `HEAD~1..HEAD` for audio-core/audio-manager/film.js/audio.json is empty.
+- Added CSS-only isolation anyway: `.nau-audio` z-index `4`, `film-audio-player` z-index `70`, `pointer-events:auto`, and `.nau-console` isolation. No audio JS, drawer JS, track data or `Audio` construction changed.
+- Removed the `.nau-roots` decorative SVG and its CSS from People. Section voids no longer carry green vine arcs; hall-wall dividers, cursor and icons remain untouched.
+- Full project roster and manual-drop search URLs are documented below. No faces were generated or substituted.
+- Screenshots: `docs/tests/shots/nausicaa-fixD1-*.png`.
 
-- `kurotowa`
-- `mito`
-- `jihl`
-- `lastelle`
-- `vai-emperor`
-- `oh-baba`
+## Full Nausicaä roster
 
-Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`.
+Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
+
+| Name | Role | Portrait status | File / cutout search |
+|---|---|---|---|
+| Навсикая | принцесса Долины ветров | есть портрет | `img/scenes/portraits/nausicaa/nausicaa.png` |
+| Асбел | принц Педжите | есть портрет | `img/scenes/portraits/nausicaa/asbel.png` |
+| Кушана | командующая | есть портрет | `img/scenes/portraits/nausicaa/kushana.png` |
+| Юпа | наставник | есть портрет | `img/scenes/portraits/nausicaa/yupa.png` |
+| Ом | стражи леса | есть портрет | `img/scenes/portraits/nausicaa/ohmu.png` |
+| Кротан | советник | manual drop | https://ghibli.fandom.com/wiki/Kurotowa/Gallery |
+| Мито | пилот Долины | manual drop | https://ghibli.fandom.com/wiki/Mito |
+| Джил | правитель Долины | manual drop | https://ghibli.fandom.com/wiki/Jihl |
+| Ластель | принцесса Педжите | manual drop | https://ghibli.fandom.com/wiki/Lastelle |
+| Тэто | спутник Навсикаи | есть портрет | `img/scenes/portraits/nausicaa/teto.png` |
+| Император Вай | правитель Тормекии | manual drop | https://ghibli.fandom.com/wiki/The_Vai_Emperor |
+| О-баба | мудрая женщина Долины | manual drop | https://ghibli.fandom.com/wiki/Obaba |
+
+General cutout search: https://ghibli.fandom.com/wiki/Nausica%C3%A4_of_the_Valley_of_the_Wind/Gallery and https://wiki.ghibli.jp/works/%E9%A2%A8%E3%81%AE%E8%B0%B7%E3%81%AE%E3%83%8A%E3%82%A6%E3%82%B7%E3%82%AB
+
+Do not replace manual-drop slots with procedural faces. In D2, drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`.
 
 ## Verification
 
@@ -111,8 +130,10 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast in G: minimum `5.63:1` at 1440 and `5.30:1` at 390.
-- Full page walk in G: `988064` bytes; audio transfer `0`. Below 1 MB.
+- Text contrast after D1: minimum `5.63:1` at 1440 and `5.30:1` at 390.
+- Full page walk after D1: `987992` bytes; audio transfer `0`. Below 1 MB.
+- D1 audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
+- D1 void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
 - Nav lock: measured `69/64px`; applied scroll margin `79/74px`; anchor headings not clipped.
 - Voice lock: trailer `507×285` and radio `285×190` at 1440; loading/error overlay visible when YouTube is blocked.
@@ -131,6 +152,7 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0`: `empty-visual`, `cut-text`, `overlap-text`, `scroll-clip`, `hero-screen` and `top-stagger` are clear.
 - Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite portrait motion, tilted artifacts, required below-slot captions, collage asymmetry, photo upscale and inherited global film-page structure.
 - `gate.mjs` was not rerun for G; the consistency filter, layout check and regression locks are the acceptance evidence.
+- D1 did not rerun the full taste gate; layout, contrast, audio, void and hall-guard checks pass.
 
 ## Main-page soundtrack seeking
 
@@ -139,14 +161,17 @@ Do not replace them with procedural faces. Drop transparent PNGs into `docs/img/
 - GitHub Pages was confirmed to return `206 Partial Content` with `Content-Range` for a static asset. The Nausicaä MP3 is not deployed yet, so the live MP3 response cannot be tested until it is committed and published.
 - No audio-core or catalog seek logic was changed. The iframe loader/error state was repaired separately in V-polish and G.
 
-## Next round — V motifs
+## Next rounds
 
-1. Implement only motifs 1/3: wind navigation and journal contents / TOC.
-2. Keep the G text/nav/Voice/archive/gallery fixes and the V-polish collage/YouTube repair intact.
-3. Supply the six missing transparent portrait PNGs when available; keep the manual-drop fallback until then.
-4. Confirm live YouTube playback, AdBlock behavior and the B2 cursor/readability in Yariks’s browser.
-5. Do **not** return the rejected poster mode or floating Ohmu child. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
-6. Keep the protected audio/consent/drawer layer untouched unless the user explicitly opens that scope.
+### D2 — adaptive pass + supplied portraits
+1. Verify 390/768 layouts and connect only the transparent PNGs Yariks supplies.
+2. Keep the D1 audio isolation and clean section voids intact.
+
+### D3 — motifs 1/3
+1. Wind navigation and journal contents / TOC only.
+2. Do **not** return the rejected poster mode or floating Ohmu child.
+3. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
+4. Keep the protected audio/consent/drawer layer untouched unless the user explicitly opens that scope.
 
 ## Commit scope
 
@@ -155,8 +180,6 @@ Stage only:
 - `HANDOFF.md`
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
-- the YouTube timeout/error hunks in `docs/js/player/adapters/youtube.js`
-- the player error-state hunks in `docs/js/player/index.js`
-- `docs/tests/shots/nausicaa-fixG-*.png`
+- `docs/tests/shots/nausicaa-fixD1-*.png`
 
-Leave all unrelated working-tree changes unstaged, especially the pre-existing player quality/fullscreen controls, `docs/js/audio*.js`, `docs/js/audio-manager.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
+Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, consent/drawer/settings files, player quality/fullscreen experiments, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
