@@ -13,7 +13,8 @@
 - Round D1 commit: `373733e` — audio regression proof + CSS isolation, remove stray People arcs, full roster/URL handoff.
 - Final commit: `e7f98dc` — Voice CSS/structure, Yupa catalog with monogram fallback, clean voids, responsive 768/390.
 - Round E commit: `629facf` — drag-resizable trailer, People horizontal snap-strip, local MP3 seek limitation note.
-- Round F: this commit — corner-resizable trailer up to 1200px, wider/larger People strip, all 12 roster portraits filled with real PNGs.
+- Round F commit: `88c82a9` — corner-resizable trailer up to 1200px, wider/larger People strip, all 12 roster portraits filled with real PNGs.
+- Round G: this commit — four-corner trailer resize on a fixed centered 16:9 stage.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
@@ -129,6 +130,13 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - All Nausicaä portraits were normalized to optimized `160×224` PNGs. Fully expanded page weight including HTML is `982440` bytes, below 1 MB.
 - Screenshots: `docs/tests/shots/nausicaa-roundF-*.png`.
 
+## Round G — four-corner trailer resize
+
+- The trailer now centers inside a fixed `1200×675` maximum 16:9 stage. All four corner handles resize width from either X or Y movement; the stage, section height and iframe stay fixed, so CLS remains `0`.
+- Each corner was tested independently at `960→1020px`; ratio stays `16:9`, `localStorage` restores the width, and temporary pointer listeners return to zero after drag.
+- At 768/390 all four handles remain hidden and the trailer stays fluid.
+- Screenshot: `docs/tests/shots/nausicaa-roundG-trailer-four-corners-1440.png`.
+
 ## Full Nausicaä roster
 
 Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
@@ -165,7 +173,7 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - Void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
 - Nav lock: measured `69/64px`; applied scroll margin `79/74px`; anchor headings not clipped.
-- Voice lock: default `960×540` at 1440, maximum `1200×675`; fluid `660.5×371.531` at 768 and `346×194.625` at 390. Bottom-corner drag `960→1080→1200` keeps `16:9`, iframe identity/src and CLS `0`; reload restores the chosen width. Home/End clamp to `480×270` / `1200×675`.
+- Voice lock: default `960×540` at 1440, maximum `1200×675`; fluid `660.5×371.531` at 768 and `346×194.625` at 390. All four corners independently resize `960→1020` while the fixed stage/section bounds, `16:9`, iframe identity/src and CLS `0` remain unchanged; reload restores the chosen width. Home/End clamp to `480×270` / `1200×675`.
 - Listener lock: added window/handle `pointermove/pointerup/cancel` counts are `0` at rest, present only during drag, and return to baseline after pointerup or lost pointer capture.
 - People lock: full-width native horizontal snap strip (`1200px` at 1440), 4 visible collapsed, 12 expanded, `12 PNG / 0 monograms`, captions below. Avatars are `176/144px` desktop and `132/112px` mobile. At 390 a synthesized touch swipe moves `scrollLeft 0→296` while page `scrollY` stays unchanged.
 - Archive lock: triptych top edges equal at 1440 and stacked at 390; History/Crew label and content share one column.
@@ -219,5 +227,6 @@ Stage only:
 - `docs/data/films.json` — only the six Nausicaä `image` fields
 - `docs/img/scenes/portraits/nausicaa/*.png`
 - `docs/tests/shots/nausicaa-roundF-*.png`
+- `docs/tests/shots/nausicaa-roundG-*.png`
 
 Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.

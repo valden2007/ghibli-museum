@@ -144,8 +144,9 @@ function mountTrailerResizer(route) {
   const desktop = window.matchMedia('(min-width: 1000px)');
   let dragging = false;
   let activeHandle = null;
-  let direction = 1;
+  let corner = 'bottom-right';
   let startX = 0;
+  let startY = 0;
   let startWidth = 0;
 
   const isDesktop = () => desktop.matches && handles.some((handle) => getComputedStyle(handle).display !== 'none');
@@ -188,8 +189,10 @@ function mountTrailerResizer(route) {
   const onMove = (event) => {
     if (!dragging) return;
     event.preventDefault();
-    const delta = direction === 1 ? event.clientX - startX : startX - event.clientX;
-    applyWidth(startWidth + delta);
+    const horizontal = corner.endsWith('left') ? startX - event.clientX : event.clientX - startX;
+    const vertical = corner.startsWith('top') ? startY - event.clientY : event.clientY - startY;
+    const widthDelta = Math.abs(horizontal) >= Math.abs(vertical * 16 / 9) ? horizontal : vertical * 16 / 9;
+    applyWidth(startWidth + widthDelta);
   };
   const onEnd = (event) => {
     if (!dragging) return;
@@ -204,9 +207,10 @@ function mountTrailerResizer(route) {
     if (!isDesktop() || event.button !== 0) return;
     event.preventDefault();
     activeHandle = event.currentTarget;
-    direction = activeHandle.dataset.nauTrailerHandle === 'left' ? -1 : 1;
+    corner = activeHandle.dataset.nauTrailerHandle;
     dragging = true;
     startX = event.clientX;
+    startY = event.clientY;
     startWidth = resizer.getBoundingClientRect().width;
     resizer.classList.add('is-dragging');
     try { activeHandle.setPointerCapture(event.pointerId); } catch (e) {
