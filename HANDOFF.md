@@ -12,12 +12,13 @@
 - Round G commit: `c7dabc1` — unclip text, nav gap, large Voice artifact, archive alignment, gallery 2×2, visible YouTube error state.
 - Round D1 commit: `373733e` — audio regression proof + CSS isolation, remove stray People arcs, full roster/URL handoff.
 - Final commit: `e7f98dc` — Voice CSS/structure, Yupa catalog with monogram fallback, clean voids, responsive 768/390.
-- Round E: this commit — drag-resizable trailer, People horizontal snap-strip, local MP3 seek limitation note.
+- Round E commit: `629facf` — drag-resizable trailer, People horizontal snap-strip, local MP3 seek limitation note.
+- Round F: this commit — corner-resizable trailer up to 1200px, wider/larger People strip, all 12 roster portraits filled with real PNGs.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B, B2, V-polish, G, D1, Final or Round E. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B, B2, V-polish, G, D1, Final, Round E or Round F. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -46,7 +47,7 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Hero: small CSS scroll-driven parallax on a clipped pseudo-layer, no JS rAF and no hero scroll overflow.
 - Rare automatic Ohmu event: removed in Round A. Ohmu now appears only in the confirmed flight still, crypt artifact and roster PNG.
 - Signature interaction: seed beacon button, Enter/Space, one GSAP timeline at a time, repeat clicks do not accumulate.
-- People: Nausicaä, Yupa, Asbel and Kushana lead a native horizontal snap-strip. “Остальные” reveals the other eight entries to the right. Real PNGs use larger round avatars; missing portraits use material-textured monograms, never procedural faces. Captions stay below the avatars.
+- People: Nausicaä, Yupa, Asbel and Kushana lead a native horizontal snap-strip. “Остальные” reveals the other eight entries to the right. All 12 slots now use real PNG portraits; captions stay below the avatars. No monograms or procedural faces remain.
 
 ## Round B — final museum-wall and taste-layout pass
 
@@ -120,6 +121,14 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - The local MP3 seek diagnosis is documentation-only; see “Известное ограничение локальной разработки” below.
 - Screenshots: `docs/tests/shots/nausicaa-fixE-*.png`.
 
+## Round F — corner resize, larger People, complete portrait roster
+
+- Voice now uses a full-width scene up to `1200px`. The trailer defaults to `960×540` at 1440 and can grow to `1200×675` from either bottom corner; height follows `16:9`, width persists in `nausicaa-trailer-width`, and the iframe keeps its identity/src. At 768/390 the trailer stays fluid and both handles are hidden.
+- People is a full-width strip up to `1200px` with larger `176/144px` desktop avatars and `132/112px` mobile avatars. It remains native horizontal snap-scroll with no vertical pin, sticky stage, scrub or 3D rail.
+- All six former manual-drop slots now use real wiki-sourced PNGs: Kurotowa, Mito, Jihl, Lastelle, Vai Emperor and Oh-baba. The roster is now `12 PNG / 0 monograms`; provenance is in `docs/data/character-images.json`.
+- All Nausicaä portraits were normalized to optimized `160×224` PNGs. Fully expanded page weight including HTML is `982440` bytes, below 1 MB.
+- Screenshots: `docs/tests/shots/nausicaa-roundF-*.png`.
+
 ## Full Nausicaä roster
 
 Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
@@ -131,17 +140,17 @@ Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/
 | Кушана | командующая | есть портрет | `img/scenes/portraits/nausicaa/kushana.png` |
 | Юпа | наставник | есть портрет | `img/scenes/portraits/nausicaa/yupa.png` |
 | Ом | стражи леса | есть портрет | `img/scenes/portraits/nausicaa/ohmu.png` |
-| Кротан | советник | manual drop | https://ghibli.fandom.com/wiki/Kurotowa/Gallery |
-| Мито | пилот Долины | manual drop | https://ghibli.fandom.com/wiki/Mito |
-| Джил | правитель Долины | manual drop | https://ghibli.fandom.com/wiki/Jihl |
-| Ластель | принцесса Педжите | manual drop | https://ghibli.fandom.com/wiki/Lastelle |
+| Кротан | советник | есть портрет | `img/scenes/portraits/nausicaa/kurotowa.png` |
+| Мито | пилот Долины | есть портрет | `img/scenes/portraits/nausicaa/mito.png` |
+| Джил | правитель Долины | есть портрет | `img/scenes/portraits/nausicaa/jihl.png` |
+| Ластель | принцесса Педжите | есть портрет | `img/scenes/portraits/nausicaa/lastelle.png` |
 | Тэто | спутник Навсикаи | есть портрет | `img/scenes/portraits/nausicaa/teto.png` |
-| Император Вай | правитель Тормекии | manual drop | https://ghibli.fandom.com/wiki/The_Vai_Emperor |
-| О-баба | мудрая женщина Долины | manual drop | https://ghibli.fandom.com/wiki/Obaba |
+| Император Вай | правитель Тормекии | есть портрет | `img/scenes/portraits/nausicaa/vai-emperor.png` |
+| О-баба | мудрая женщина Долины | есть портрет | `img/scenes/portraits/nausicaa/oh-baba.png` |
 
 General cutout search: https://ghibli.fandom.com/wiki/Nausica%C3%A4_of_the_Valley_of_the_Wind/Gallery and https://wiki.ghibli.jp/works/%E9%A2%A8%E3%81%AE%E8%B0%B7%E3%81%AE%E3%83%8A%E3%82%A6%E3%82%B7%E3%82%AB
 
-Do not replace monogram avatars with procedural faces. Next micro-step: drop transparent PNGs into `docs/img/scenes/portraits/nausicaa/`, set `image` in the Nausicaä `films.json` roster, and add provenance to `docs/data/character-images.json`; the horizontal strip will replace each monogram 1:1 on the next render.
+All 12 roster slots now use real PNG portraits. Do not replace them with procedural faces. Future portrait updates can replace the files 1:1 and update provenance in `docs/data/character-images.json`; the strip layout does not need to change.
 
 ## Verification
 
@@ -150,15 +159,15 @@ Do not replace monogram avatars with procedural faces. Next micro-step: drop tra
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast after Round E: minimum `5.30:1` at 1440/768/390; People titles `≥7.55:1`, leads `≥7.48:1`, names `≥14.00:1`, roles `≥10.07:1`, monograms `≥11.09:1`.
-- Loaded resource payload after Round E: `994439` bytes (HTML document excluded, matching the prior rounds’ metric); audio transfer `0`. Below 1 MB.
+- Text contrast after Round F: minimum `5.30:1` at 1440/768/390; People titles `≥7.55:1`, leads `≥7.48:1`, names `≥14.00:1`, roles `≥10.07:1`.
+- Fully expanded page weight after Round F: `982440` bytes including HTML; audio transfer `0`. Below 1 MB.
 - Audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
 - Void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
 - Nav lock: measured `69/64px`; applied scroll margin `79/74px`; anchor headings not clipped.
-- Voice lock: default `762×428.625` at 1440, fluid `660.5×371.531` at 768 and `346×194.625` at 390; one iframe, no poster. Drag `762→562` keeps `16:9`, iframe identity/src and section bounds; reload restores `562`. Home/End clamp to `480×270` / `762×428.625`.
+- Voice lock: default `960×540` at 1440, maximum `1200×675`; fluid `660.5×371.531` at 768 and `346×194.625` at 390. Bottom-corner drag `960→1080→1200` keeps `16:9`, iframe identity/src and CLS `0`; reload restores the chosen width. Home/End clamp to `480×270` / `1200×675`.
 - Listener lock: added window/handle `pointermove/pointerup/cancel` counts are `0` at rest, present only during drag, and return to baseline after pointerup or lost pointer capture.
-- People lock: native horizontal snap strip, 4 visible collapsed, 12 expanded, 6 PNG avatars, 6 monograms, captions below. At 390 a synthesized touch swipe moves `scrollLeft 2→266` while page `scrollY` stays unchanged.
+- People lock: full-width native horizontal snap strip (`1200px` at 1440), 4 visible collapsed, 12 expanded, `12 PNG / 0 monograms`, captions below. Avatars are `176/144px` desktop and `132/112px` mobile. At 390 a synthesized touch swipe moves `scrollLeft 0→296` while page `scrollY` stays unchanged.
 - Archive lock: triptych top edges equal at 1440 and stacked at 390; History/Crew label and content share one column.
 - Gallery lock: 2 columns at 1440/768, 1 column at 390, five loaded images, no empty slots.
 - Trailer DOM proof: one YT constructor, `videoId=zaskbIZtfxQ`, `playVideo`, iframe inside screen, no poster; blocked API shows direct YouTube link.
@@ -166,17 +175,17 @@ Do not replace monogram avatars with procedural faces. Next micro-step: drop tra
 - Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
 - Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
 - Layout stress: `layout/check.mjs` passes at 1440×900, 1024×768, 768×1024 and 390×844 with no findings.
-- RU/EN toggle updates roster labels and manual-drop copy without overflow.
+- RU/EN toggle updates all 12 roster labels without overflow.
 
 ## Taste checker status
 
-- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 151 / WARN 49` after Round E.
+- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 143 / WARN 51` after Round F.
 - Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0` at 768/390: no page overflow, CLS, overlap-text, scroll-clip, hero-screen or top-stagger.
-- New raw People reports are expected native-strip artifacts: mandatory horizontal snap, sideways scroller, a card clipped at the viewport edge, and lazy PNGs beyond the horizontal viewport. A targeted swipe probe loads every PNG and confirms principal captions fit (`clientWidth == scrollWidth`) once their card is in view.
-- Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite avatar motion, tilted artifacts, required captions, photo upscale and inherited global film-page structure.
-- `layout/check.mjs` passes all four Round E widths with no findings.
-- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round E diff.
-- `gate.mjs` was not rerun for Round E; the consistency filter, layout check, pixel-contrast probe and regression locks are the acceptance evidence.
+- Raw People reports are expected native-strip artifacts: mandatory horizontal snap, sideways scroller, a card clipped at the viewport edge, and lazy PNGs beyond the horizontal viewport. A targeted swipe probe loads all 12 PNGs and confirms captions fit once their card is in view.
+- Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite avatar motion, tilted artifacts, required captions, forest photo upscale and inherited global film-page structure.
+- `layout/check.mjs` passes all four Round F widths with no findings.
+- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round F diff.
+- `gate.mjs` was not rerun for Round F; the consistency filter, layout check, pixel-contrast probe and regression locks are the acceptance evidence.
 
 ## Известное ограничение локальной разработки
 
@@ -187,9 +196,9 @@ Do not replace monogram avatars with procedural faces. Next micro-step: drop tra
 
 ## Next rounds
 
-### Portrait drop micro-step
-1. Yariks supplies the six transparent PNGs from the roster URLs.
-2. Replace monograms 1:1 with avatars; keep the horizontal-strip hierarchy and clean voids.
+### Portrait roster
+1. Completed in Round F: all 12 slots use real PNGs with provenance.
+2. Keep future replacements 1:1 and preserve the horizontal-strip hierarchy.
 
 ### Motifs 1/3
 1. Wind navigation and journal contents / TOC only.
@@ -206,6 +215,9 @@ Stage only:
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
 - `docs/js/scenes/nausicaa.js`
-- `docs/tests/shots/nausicaa-fixE-*.png`
+- `docs/data/character-images.json`
+- `docs/data/films.json` — only the six Nausicaä `image` fields
+- `docs/img/scenes/portraits/nausicaa/*.png`
+- `docs/tests/shots/nausicaa-roundF-*.png`
 
 Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.

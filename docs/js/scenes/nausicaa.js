@@ -101,12 +101,8 @@ function renderPeople(container, film, lang) {
       if (character.image) {
         const image = document.createElement('img');
         image.src = character.image;
-        const size = character.id === 'yupa' ? [220, 124]
-          : character.id === 'ohmu' ? [220, 121]
-            : character.id === 'teto' ? [266, 220]
-              : [200, 280];
-        image.width = size[0];
-        image.height = size[1];
+        image.width = 160;
+        image.height = 224;
         image.loading = 'lazy';
         image.decoding = 'async';
         avatar.append(image);
@@ -141,16 +137,18 @@ function renderPeople(container, film, lang) {
 function mountTrailerResizer(route) {
   const bay = route.querySelector('[data-nau-trailer-bay]');
   const resizer = route.querySelector('[data-nau-trailer-resizer]');
-  const handle = route.querySelector('[data-nau-trailer-handle]');
-  if (!bay || !resizer || !handle) return { dragging: false, width: 0, destroy() {} };
+  const handles = [...route.querySelectorAll('[data-nau-trailer-handle]')];
+  if (!bay || !resizer || !handles.length) return { dragging: false, width: 0, destroy() {} };
 
   const storageKey = 'nausicaa-trailer-width';
   const desktop = window.matchMedia('(min-width: 1000px)');
   let dragging = false;
+  let activeHandle = null;
+  let direction = 1;
   let startX = 0;
   let startWidth = 0;
 
-  const isDesktop = () => desktop.matches && getComputedStyle(handle).display !== 'none';
+  const isDesktop = () => desktop.matches && handles.some((handle) => getComputedStyle(handle).display !== 'none');
   const limits = () => {
     const max = Math.max(1, Math.floor(bay.getBoundingClientRect().width));
     return { min: Math.min(480, max), max };
@@ -174,40 +172,52 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch (e) { /* private mode */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : max);
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 960));
   };
   const detach = () => {
-    handle.removeEventListener('pointermove', onMove);
-    handle.removeEventListener('pointerup', onEnd);
-    handle.removeEventListener('pointercancel', onEnd);
+    if (activeHandle) {
+      activeHandle.removeEventListener('pointermove', onMove);
+      activeHandle.removeEventListener('pointerup', onEnd);
+      activeHandle.removeEventListener('pointercancel', onEnd);
+    }
     window.removeEventListener('pointermove', onMove, true);
     window.removeEventListener('pointerup', onEnd, true);
     window.removeEventListener('pointercancel', onEnd, true);
+    activeHandle = null;
   };
   const onMove = (event) => {
     if (!dragging) return;
     event.preventDefault();
-    applyWidth(startWidth + event.clientX - startX);
+    const delta = direction === 1 ? event.clientX - startX : startX - event.clientX;
+    applyWidth(startWidth + delta);
   };
   const onEnd = (event) => {
     if (!dragging) return;
+    const handle = activeHandle;
     dragging = false;
     resizer.classList.remove('is-dragging');
     detach();
-    try { handle.releasePointerCapture(event.pointerId); } catch (e) { /* noop */ }
+    try { handle?.releasePointerCapture(event.pointerId); } catch (e) { /* noop */ }
     applyWidth(resizer.getBoundingClientRect().width, true);
   };
   const onDown = (event) => {
     if (!isDesktop() || event.button !== 0) return;
     event.preventDefault();
+    activeHandle = event.currentTarget;
+    direction = activeHandle.dataset.nauTrailerHandle === 'left' ? -1 : 1;
     dragging = true;
-    resizer.classList.add('is-dragging');
     startX = event.clientX;
     startWidth = resizer.getBoundingClientRect().width;
-    handle.setPointerCapture(event.pointerId);
-    handle.addEventListener('pointermove', onMove, { passive: false });
-    handle.addEventListener('pointerup', onEnd);
-    handle.addEventListener('pointercancel', onEnd);
+    resizer.classList.add('is-dragging');
+    try { activeHandle.setPointerCapture(event.pointerId); } catch (e) {
+      dragging = false;
+      resizer.classList.remove('is-dragging');
+      activeHandle = null;
+      return;
+    }
+    activeHandle.addEventListener('pointermove', onMove, { passive: false });
+    activeHandle.addEventListener('pointerup', onEnd);
+    activeHandle.addEventListener('pointercancel', onEnd);
     window.addEventListener('pointermove', onMove, { capture: true, passive: false });
     window.addEventListener('pointerup', onEnd, true);
     window.addEventListener('pointercancel', onEnd, true);
@@ -225,10 +235,12 @@ function mountTrailerResizer(route) {
     applyWidth(next, true);
   };
 
-  handle.addEventListener('pointerdown', onDown);
-  handle.addEventListener('keydown', onKey);
-  handle.addEventListener('lostpointercapture', onEnd);
-  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(restore) : null;
+  handles.forEach((handle) => {
+    handle.addEventListener('pointerdown', onDown);
+    handle.addEventListener('keydown', onKey);
+    handle.addEventListener('lostpointercapture', onEnd);
+  });
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (!dragging) restore(); }) : null;
   observer?.observe(bay);
   desktop.addEventListener?.('change', restore);
   restore();
@@ -239,9 +251,11 @@ function mountTrailerResizer(route) {
     destroy() {
       observer?.disconnect();
       desktop.removeEventListener?.('change', restore);
-      handle.removeEventListener('pointerdown', onDown);
-      handle.removeEventListener('keydown', onKey);
-      handle.removeEventListener('lostpointercapture', onEnd);
+      handles.forEach((handle) => {
+        handle.removeEventListener('pointerdown', onDown);
+        handle.removeEventListener('keydown', onKey);
+        handle.removeEventListener('lostpointercapture', onEnd);
+      });
       detach();
       resizer.classList.remove('is-dragging');
       resizer.style.removeProperty('width');

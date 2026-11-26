@@ -165,7 +165,7 @@
           "ru": "Советник Кушаны, бывший пилот и циничный выживший.",
           "en": "Kushana's aide, a former pilot and cynical survivor."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/kurotowa.png"
       },
       {
         "id": "mito",
@@ -181,7 +181,7 @@
           "ru": "Главный слуга Джила и пилот корабля Долины ветров.",
           "en": "King Jihl's chief retainer and pilot of the Valley's gunship."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/mito.png"
       },
       {
         "id": "jihl",
@@ -197,7 +197,7 @@
           "ru": "Больной отец Навсикаи, правитель Долины ветров.",
           "en": "Nausicaä's ailing father and ruler of the Valley of the Wind."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/jihl.png"
       },
       {
         "id": "lastelle",
@@ -213,7 +213,7 @@
           "ru": "Сестра Асбела, чьё последнее поручение меняет ход событий.",
           "en": "Asbel's twin sister, whose final request changes the course of events."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/lastelle.png"
       },
       {
         "id": "teto",
@@ -245,7 +245,7 @@
           "ru": "Правитель Тормекии, чья власть держится на страхе и подозрении.",
           "en": "The ruler of Torumekia, whose power rests on fear and suspicion."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/vai-emperor.png"
       },
       {
         "id": "oh-baba",
@@ -261,7 +261,7 @@
           "ru": "Старшая мудрая женщина Долины, замечающая судьбу Навсикаи.",
           "en": "The Valley's eldest wise woman, who recognises Nausicaä's destiny."
         },
-        "image": null
+        "image": "img/scenes/portraits/nausicaa/oh-baba.png"
       }
     ],
     "tagline": {
