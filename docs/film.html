@@ -260,6 +260,25 @@
 
     <template id="nausicaa-route">
       <div class="nau-route" data-nau-route>
+        <button class="nau-toc-toggle" type="button" data-nau-toc-toggle aria-expanded="false" aria-controls="nau-toc" aria-label="Открыть карту ветра">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13 13l-4.6 2.6L11 11Z"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+          <span>Карта ветра</span>
+        </button>
+        <div class="nau-toc-backdrop" data-nau-toc-backdrop aria-hidden="true" hidden></div>
+        <nav class="nau-toc" id="nau-toc" data-nau-toc aria-label="Оглавление страницы">
+          <div class="nau-toc__head"><span>Компас долины</span><strong>Карта ветра</strong></div>
+          <svg class="nau-toc__path" viewBox="0 0 40 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 8C38 38 2 58 20 70S38 128 20 142 2 208 20 222 38 286 20 314"/>
+          </svg>
+          <ol>
+            <li><a href="#nau-forest" data-nau-toc-link data-nau-toc-key="forest"><span class="nau-toc__node">I</span><span class="nau-toc__label">Лес</span></a></li>
+            <li><a href="#nau-threshold" data-nau-toc-link data-nau-toc-key="ohmu"><span class="nau-toc__node">II</span><span class="nau-toc__label">Ом</span></a></li>
+            <li><a href="#nau-plot" data-nau-toc-link data-nau-toc-key="path"><span class="nau-toc__node">III</span><span class="nau-toc__label">Путь</span></a></li>
+            <li><a href="#nau-people" data-nau-toc-link data-nau-toc-key="people"><span class="nau-toc__node">IV</span><span class="nau-toc__label">Люди</span></a></li>
+            <li><a href="#nau-music" data-nau-toc-link data-nau-toc-key="voice"><span class="nau-toc__node">V</span><span class="nau-toc__label">Голос</span></a></li>
+            <li><a href="#nau-archive" data-nau-toc-link data-nau-toc-key="archive"><span class="nau-toc__node">VI</span><span class="nau-toc__label">Записки</span></a></li>
+          </ol>
+        </nav>
         <div class="hall-wall hall-wall--valley" aria-hidden="true"></div>
         <section class="nau-chapter nau-forest" id="nau-forest" aria-labelledby="nau-forest-title">
           <div class="nau-art nau-art--forest" aria-hidden="true">
@@ -371,7 +390,7 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
             </button>
           </div>
-          <div class="nau-portraits" id="nau-others" data-nau-portraits aria-label="Люди и существа долины"></div>
+          <div class="nau-portraits" id="nau-others" data-nau-portraits tabindex="0" aria-label="Люди и существа долины"></div>
           <span class="nau-divider" aria-hidden="true"></span>
         </section>
 
@@ -392,10 +411,10 @@
           <div class="nau-trailer-bay" data-nau-trailer-bay>
             <div class="nau-trailer-resizer" data-nau-trailer-resizer>
               <div class="nau-screen" data-nau-slot="trailer" aria-label="Официальный трейлер"></div>
-              <button class="nau-trailer-handle nau-trailer-handle--top-left" type="button" data-nau-trailer-handle="top-left" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
-              <button class="nau-trailer-handle nau-trailer-handle--top-right" type="button" data-nau-trailer-handle="top-right" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
-              <button class="nau-trailer-handle nau-trailer-handle--bottom-left" type="button" data-nau-trailer-handle="bottom-left" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
-              <button class="nau-trailer-handle nau-trailer-handle--bottom-right" type="button" data-nau-trailer-handle="bottom-right" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
+              <button class="nau-trailer-handle nau-trailer-handle--top-left" type="button" data-nau-trailer-handle="top-left" aria-label="Изменить размер трейлера за левый верхний угол"><span aria-hidden="true"></span></button>
+              <button class="nau-trailer-handle nau-trailer-handle--top-right" type="button" data-nau-trailer-handle="top-right" aria-label="Изменить размер трейлера за правый верхний угол"><span aria-hidden="true"></span></button>
+              <button class="nau-trailer-handle nau-trailer-handle--bottom-left" type="button" data-nau-trailer-handle="bottom-left" aria-label="Изменить размер трейлера за левый нижний угол"><span aria-hidden="true"></span></button>
+              <button class="nau-trailer-handle nau-trailer-handle--bottom-right" type="button" data-nau-trailer-handle="bottom-right" aria-label="Изменить размер трейлера за правый нижний угол"><span aria-hidden="true"></span></button>
             </div>
           </div>
           <span class="nau-divider" aria-hidden="true"></span>

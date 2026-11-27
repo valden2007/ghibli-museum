@@ -1,4 +1,4 @@
-import { getLang } from '../i18n.js';
+import { getLang, t } from '../i18n.js';
 
 const PEOPLE_IDS = ['nausicaa', 'yupa', 'asbel', 'kushana', 'kurotowa', 'mito', 'jihl', 'lastelle', 'teto', 'ohmu', 'vai-emperor', 'oh-baba'];
 const PRIMARY_PEOPLE_IDS = new Set(['nausicaa', 'yupa', 'asbel', 'kushana']);
@@ -132,6 +132,243 @@ function renderPeople(container, film, lang) {
     figure.querySelector('.nau-person__name').textContent = name;
     figure.querySelector('.nau-person__role').textContent = role;
   });
+}
+
+function applyNausicaaCopy(route, lang) {
+  const text = (selector, key) => {
+    const value = t(key);
+    route.querySelectorAll(selector).forEach((el) => { if (value !== null) el.textContent = value; });
+  };
+  const html = (selector, key) => {
+    const value = t(key);
+    route.querySelectorAll(selector).forEach((el) => { if (value !== null) el.innerHTML = value; });
+  };
+  const aria = (selector, key) => {
+    const value = t(key);
+    route.querySelectorAll(selector).forEach((el) => { if (value !== null) el.setAttribute('aria-label', value); });
+  };
+
+  text('#nau-forest .nau-overline', 'nau.forest.overline');
+  html('#nau-forest .nau-title', 'nau.forest.title');
+  text('#nau-forest .nau-lead', 'nau.forest.lead');
+  text('#nau-forest .nau-note', 'nau.forest.note');
+  html('.nau-threshold__copy', 'nau.threshold.copy');
+  aria('.nau-threshold', 'nau.threshold.aria');
+  text('#nau-under .nau-overline', 'nau.crypt.overline');
+  html('#nau-under .nau-title', 'nau.crypt.title');
+  text('#nau-under .nau-lead', 'nau.crypt.lead');
+  aria('.nau-artifacts', 'nau.crypt.artifacts');
+  text('.nau-artifact--crypt figcaption', 'nau.crypt.caption');
+  text('.nau-artifact--ohmu figcaption', 'nau.crypt.ohmuCaption');
+  aria('.nau-beacon', 'nau.crypt.beacon');
+  text('.nau-beacon__label', 'nau.crypt.seed');
+  text('#nau-plot .nau-overline', 'nau.plot.overline');
+  html('#nau-plot .nau-title', 'nau.plot.title');
+  text('#nau-plot .nau-lead', 'nau.plot.lead');
+  text('#nau-people .nau-overline', 'nau.people.overline');
+  html('#nau-people .nau-title', 'nau.people.title');
+  text('#nau-people .nau-lead', 'nau.people.lead');
+  text('#nau-music .nau-overline', 'nau.music.overline');
+  html('#nau-music .nau-title', 'nau.music.title');
+  text('#nau-music .nau-lead', 'nau.music.lead');
+  text('#nau-archive .nau-overline', 'nau.archive.overline');
+  html('#nau-archive .nau-title', 'nau.archive.title');
+  text('.nau-credits summary span', 'nau.archive.credits');
+  text('[data-nau-cta-label]', 'nau.cta.enter');
+  text('[data-nau-top-label]', 'nau.cta.back');
+
+  const tocToggle = route.querySelector('[data-nau-toc-toggle]');
+  const toc = route.querySelector('[data-nau-toc]');
+  const tocOpen = tocToggle?.getAttribute('aria-expanded') === 'true';
+  if (tocToggle) {
+    tocToggle.setAttribute('aria-label', t(tocOpen ? 'nau.toc.close' : 'nau.toc.open'));
+    const label = tocToggle.querySelector('span');
+    if (label) label.textContent = t('nau.toc.title');
+  }
+  if (toc) toc.setAttribute('aria-label', t('nau.toc.nav'));
+  const kicker = route.querySelector('.nau-toc__head span');
+  const title = route.querySelector('.nau-toc__head strong');
+  if (kicker) kicker.textContent = t('nau.toc.kicker');
+  if (title) title.textContent = t('nau.toc.title');
+  route.querySelectorAll('[data-nau-toc-key] .nau-toc__label').forEach((el) => {
+    const key = el.closest('[data-nau-toc-key]').dataset.nauTocKey;
+    el.textContent = t(`nau.toc.${key}`);
+  });
+
+  const corners = {
+    'top-left': 'nau.trailer.resize.topLeft',
+    'top-right': 'nau.trailer.resize.topRight',
+    'bottom-left': 'nau.trailer.resize.bottomLeft',
+    'bottom-right': 'nau.trailer.resize.bottomRight',
+  };
+  route.querySelectorAll('[data-nau-trailer-handle]').forEach((handle) => {
+    handle.setAttribute('aria-label', t(corners[handle.dataset.nauTrailerHandle]));
+  });
+  const people = route.querySelector('[data-nau-portraits]');
+  if (people) people.setAttribute('aria-label', lang === 'ru' ? 'Люди и существа долины' : 'People and creatures of the valley');
+  const lightbox = document.querySelector('#film-lightbox');
+  if (lightbox) {
+    lightbox.setAttribute('aria-label', t('nau.lightbox.label'));
+    lightbox.querySelector('.lightbox-close')?.setAttribute('aria-label', t('nau.lightbox.close'));
+    lightbox.querySelector('.lightbox-prev')?.setAttribute('aria-label', t('nau.lightbox.prev'));
+    lightbox.querySelector('.lightbox-next')?.setAttribute('aria-label', t('nau.lightbox.next'));
+  }
+}
+
+function mountToc(route) {
+  const body = document.body;
+  const nav = route.querySelector('[data-nau-toc]');
+  const toggle = route.querySelector('[data-nau-toc-toggle]');
+  const backdrop = route.querySelector('[data-nau-toc-backdrop]');
+  if (!nav || !toggle || !backdrop) return { destroy() {} };
+
+  const links = [...nav.querySelectorAll('[data-nau-toc-link]')];
+  const mobile = window.matchMedia('(max-width: 1199px)');
+  let open = false;
+  let focusTimer = 0;
+
+  const setOpen = (next, restoreFocus = true) => {
+    open = next;
+    nav.classList.toggle('is-open', open);
+    body.classList.toggle('nau-toc-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', t(open ? 'nau.toc.close' : 'nau.toc.open'));
+    backdrop.hidden = !open;
+    clearTimeout(focusTimer);
+    if (open) focusTimer = setTimeout(() => {
+      if (open) (nav.querySelector('[aria-current="location"]') || links[0])?.focus({ preventScroll: true });
+    }, 180);
+    else if (restoreFocus) toggle.focus();
+  };
+  const onToggle = () => setOpen(!open);
+  const onBackdrop = () => setOpen(false);
+  const onEscape = (event) => {
+    if (event.key === 'Escape' && open) {
+      event.preventDefault();
+      setOpen(false);
+    }
+  };
+  const onLink = () => { if (mobile.matches) setOpen(false, false); };
+  const onKey = (event) => {
+    if (!open || event.key !== 'Tab') return;
+    const first = links[0];
+    const last = links[links.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  toggle.addEventListener('click', onToggle);
+  backdrop.addEventListener('click', onBackdrop);
+  document.addEventListener('keydown', onEscape);
+  nav.addEventListener('keydown', onKey);
+  links.forEach((link) => link.addEventListener('click', onLink));
+
+  const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  const activeObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible[0]) setActive(visible[0].target.id);
+  }, { rootMargin: '-22% 0px -58% 0px', threshold: 0 }) : null;
+  sections.forEach((section) => activeObserver?.observe(section));
+
+  return {
+    destroy() {
+      clearTimeout(focusTimer);
+      activeObserver?.disconnect();
+      toggle.removeEventListener('click', onToggle);
+      backdrop.removeEventListener('click', onBackdrop);
+      document.removeEventListener('keydown', onEscape);
+      nav.removeEventListener('keydown', onKey);
+      links.forEach((link) => link.removeEventListener('click', onLink));
+      delete body.dataset.nauTocVisible;
+      body.classList.remove('nau-toc-open');
+    },
+  };
+}
+
+function bindPeopleKeyboard(people, mediaQuery) {
+  if (!people) return { destroy() {} };
+  const onKey = (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const behavior = mediaQuery.matches ? 'auto' : 'smooth';
+    if (event.key === 'Home' || event.key === 'End') {
+      people.scrollTo({ left: event.key === 'Home' ? 0 : people.scrollWidth, behavior });
+      return;
+    }
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    people.scrollBy({ left: direction * Math.max(220, Math.round(people.clientWidth * 0.72)), behavior });
+  };
+  people.addEventListener('keydown', onKey);
+  return { destroy() { people.removeEventListener('keydown', onKey); } };
+}
+
+function bindGalleryAccessibility(route) {
+  const gallery = route.querySelector('#film-gallery');
+  if (!gallery) return { refresh() {}, destroy() {} };
+  const refresh = () => {
+    gallery.querySelectorAll('.film-gallery-item').forEach((figure) => {
+      const img = figure.querySelector('img');
+      const caption = figure.querySelector('figcaption');
+      figure.tabIndex = 0;
+      figure.setAttribute('role', 'button');
+      figure.setAttribute('aria-haspopup', 'dialog');
+      figure.setAttribute('aria-label', caption?.textContent || img?.alt || t('nau.gallery.open'));
+    });
+  };
+  const onKey = (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const figure = event.target.closest('.film-gallery-item');
+    if (!figure) return;
+    event.preventDefault();
+    figure.querySelector('img')?.click();
+  };
+  refresh();
+  const observer = new MutationObserver(refresh);
+  observer.observe(gallery, { childList: true, subtree: true });
+  gallery.addEventListener('keydown', onKey);
+  return {
+    refresh,
+    destroy() {
+      observer.disconnect();
+      gallery.removeEventListener('keydown', onKey);
+    },
+  };
+}
+
+function bindLightboxFocus() {
+  const lightbox = document.querySelector('#film-lightbox');
+  if (!lightbox) return { destroy() {} };
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  const onKey = (event) => {
+    if (lightbox.hidden || event.key !== 'Tab') return;
+    const focusable = [...lightbox.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => !el.disabled && el.getClientRects().length);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
+  document.addEventListener('keydown', onKey);
+  return { destroy() { document.removeEventListener('keydown', onKey); } };
 }
 
 function mountTrailerResizer(route) {
@@ -273,6 +510,10 @@ export async function mount(ctx) {
   if (!route) throw new Error('Nausicaa route template is missing');
   const body = document.body;
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lightbox = document.querySelector('#film-lightbox');
+  const lightboxParent = lightbox?.parentElement;
+  const lightboxNext = lightbox?.nextSibling;
+  if (lightbox) document.body.append(lightbox);
 
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
@@ -300,9 +541,15 @@ export async function mount(ctx) {
   const spores = makeSpores();
   sporesHost?.append(...spores);
   renderPeople(people, film, getLang());
+  applyNausicaaCopy(route, getLang());
+  const toc = mountToc(route);
+  const peopleKeyboard = bindPeopleKeyboard(people, mediaQuery);
+  const galleryA11y = bindGalleryAccessibility(route);
+  const lightboxFocus = bindLightboxFocus();
   const trailerResizer = mountTrailerResizer(route);
   const beacon = route.querySelector('.nau-beacon');
   const beaconCore = beacon?.querySelector('.nau-beacon__core');
+  const radio = route.querySelector('.nau-audio');
 
   body.classList.add('nau-room');
   body.dataset.nauMotion = motionEnabled ? 'on' : 'off';
@@ -316,13 +563,32 @@ export async function mount(ctx) {
     if (label) label.textContent = open ? (lang === 'ru' ? 'Свернуть' : 'Close') : (lang === 'ru' ? 'Остальные' : 'Others');
   };
 
+  let audioStateObserver = null;
   const bindAudio = () => {
     const player = document.querySelector('film-audio-player:not([compact])');
-    if (player?.audio && player.audio.preload !== 'none') player.audio.preload = 'none';
+    audioStateObserver?.disconnect();
+    audioStateObserver = null;
+    if (!player) return;
+    if (player.audio && player.audio.preload !== 'none') player.audio.preload = 'none';
+    const arrow = player.querySelector('.fap-arrow');
+    if (arrow) {
+      const open = player.classList.contains('fap-open');
+      arrow.setAttribute('aria-label', t(open ? 'nau.audio.hideTracks' : 'nau.audio.showTracks'));
+      arrow.setAttribute('aria-expanded', String(open));
+      audioStateObserver = new MutationObserver(bindAudio);
+      audioStateObserver.observe(player, { attributes: true, attributeFilter: ['class'] });
+    }
   };
   bindAudio();
   const audioObserver = new MutationObserver(() => bindAudio());
   audioObserver.observe(document.body, { childList: true, subtree: true });
+  const radioObserver = typeof IntersectionObserver === 'function' && radio ? new IntersectionObserver(([entry]) => {
+    const headerHeight = nav ? Math.ceil(nav.getBoundingClientRect().height) : 69;
+    const rect = entry.boundingClientRect;
+    body.classList.toggle('nau-radio-away', rect.bottom < 0 || rect.top > window.innerHeight);
+    body.classList.toggle('nau-radio-above', rect.bottom >= 0 && rect.top < headerHeight + 12);
+  }, { threshold: 0 }) : null;
+  radioObserver?.observe(radio);
 
   const finishEvent = () => {
     activeEvent = null;
@@ -369,7 +635,9 @@ export async function mount(ctx) {
     ? new IntersectionObserver((entries) => entries.forEach((entry) => {
       entry.target.classList.toggle('is-near', entry.isIntersecting);
       if (entry.target === root) heroVisible = entry.isIntersecting;
-      body.dataset.nauVisible = String(Boolean(heroVisible || route.querySelector('.nau-chapter.is-near')));
+      const chapterNear = Boolean(route.querySelector('.nau-chapter.is-near'));
+      body.dataset.nauVisible = String(Boolean(heroVisible || chapterNear));
+      body.dataset.nauTocVisible = String(chapterNear && !heroVisible);
     }), { threshold: 0 })
     : null;
   visibilityObserver?.observe(root);
@@ -382,6 +650,9 @@ export async function mount(ctx) {
 
   const updateContent = (nextFilm, lang = getLang()) => {
     renderPeople(people, nextFilm || film, lang);
+    applyNausicaaCopy(route, lang);
+    galleryA11y.refresh();
+    bindAudio();
     setOthersOpen(othersButton?.getAttribute('aria-expanded') === 'true', lang);
     if (heroActions) heroActions.querySelector('[data-nau-cta-label]').textContent = lang === 'ru' ? 'Войти в долину' : 'Enter the valley';
     if (returnButton) returnButton.querySelector('[data-nau-top-label]').textContent = lang === 'ru' ? 'К началу долины' : 'Back to the valley';
@@ -432,6 +703,8 @@ export async function mount(ctx) {
       trailerPoster: document.querySelectorAll('.nau-screen__poster').length,
       trailerWidth: trailerResizer.width,
       trailerDragging: trailerResizer.dragging,
+      tocLinks: document.querySelectorAll('[data-nau-toc-link]').length,
+      tocOpen: Boolean(document.querySelector('[data-nau-toc]')?.classList.contains('is-open')),
       navPosition: getComputedStyle(document.querySelector('.site-header')).position,
       navHeight: Math.ceil(document.querySelector('.site-header').getBoundingClientRect().height),
       audioPlayers: document.querySelectorAll('film-audio-player').length,
@@ -447,11 +720,19 @@ export async function mount(ctx) {
     unmount() {
       stopEvent();
       trailerResizer.destroy();
+      toc.destroy();
+      peopleKeyboard.destroy();
+      galleryA11y.destroy();
+      lightboxFocus.destroy();
       destroyAnimations();
       visibilityObserver?.disconnect();
       navObserver?.disconnect();
+      radioObserver?.disconnect();
+      body.classList.remove('nau-radio-above');
+      body.classList.remove('nau-radio-away');
       document.documentElement.style.removeProperty('--nau-nav-height');
       audioObserver.disconnect();
+      audioStateObserver?.disconnect();
       unsubscribeSettings?.();
       beacon?.removeEventListener('click', pulseBeacon);
       othersButton?.removeEventListener('click', onOthersToggle);
@@ -463,6 +744,10 @@ export async function mount(ctx) {
       heroArt.remove();
       heroActions?.remove();
       restoreSections();
+      if (lightbox && lightboxParent) {
+        if (lightboxNext?.parentNode === lightboxParent) lightboxParent.insertBefore(lightbox, lightboxNext);
+        else lightboxParent.append(lightbox);
+      }
       root.classList.remove('nau-hero', 'is-active');
       body.classList.remove('nau-room');
       delete body.dataset.nauMotion;

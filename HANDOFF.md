@@ -14,12 +14,13 @@
 - Final commit: `e7f98dc` — Voice CSS/structure, Yupa catalog with monogram fallback, clean voids, responsive 768/390.
 - Round E commit: `629facf` — drag-resizable trailer, People horizontal snap-strip, local MP3 seek limitation note.
 - Round F commit: `88c82a9` — corner-resizable trailer up to 1200px, wider/larger People strip, all 12 roster portraits filled with real PNGs.
-- Round G: this commit — four-corner trailer resize on a fixed centered 16:9 stage.
+- Round G commit: `02c4a1c` — four-corner trailer resize on a fixed centered 16:9 stage.
+- Round H: this commit — thematic wind-map TOC, mobile settings/a11y fixes, complete EN scene copy.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
 - The five confirmed stills are local WebP assets in `docs/img/scenes/nausicaa/`.
-- Sound core files were not edited in Round B, B2, V-polish, G, D1, Final, Round E or Round F. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
+- Sound core files were not edited in Round B, B2, V-polish, G, D1, Final, Round E, F, G or H. The scene keeps one `Audio`, 13 tracks, `track_01`, `preload="none"`, and the existing drawer/collapsed-widget behavior. The widget is visually anchored into the radio artifact with CSS anchor positioning instead of moving the custom element and recreating its `Audio`.
 
 ## Confirmed frame roles
 
@@ -137,6 +138,16 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - At 768/390 all four handles remain hidden and the trailer stays fluid.
 - Screenshot: `docs/tests/shots/nausicaa-roundG-trailer-four-corners-1440.png`.
 
+## Round H — wind-map TOC and UX/accessibility fixes
+
+- Added a thematic “Wind map” contents compass. Desktop uses a compact fixed rail in the right gutter with hover/focus labels and active chapter state; mobile/tablet uses an in-flow 3×2 map after the hero, so it never covers text.
+- Chapter links deep-link to Forest, Ohmu, Path, People, Voice and Field notes. Active state uses IntersectionObserver only; no rAF, pin or scrub.
+- Mobile settings now stay inside the viewport with wrapped rows. The audio widget hides outside the radio zone and never crosses the fixed header.
+- Gallery figures are keyboard-focusable buttons, the lightbox moves to `body` while Nausicaa is mounted and traps focus, the People strip supports Arrow/Home/End, and the audio playlist toggle exposes `aria-label`/`aria-expanded`.
+- Static Nausicaa chapter copy, TOC, trailer handle labels, gallery/lightbox labels and audio states now switch to English with the film data.
+- Portraits were re-quantized to a 16-colour palette to keep the fully expanded page at `979773` bytes including HTML.
+- Screenshots: `docs/tests/shots/nausicaa-roundH-map-*.png`.
+
 ## Full Nausicaä roster
 
 Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
@@ -167,8 +178,8 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - Console errors: `0`; local HTTP ≥400: `0`.
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
-- Text contrast after Round F: minimum `5.30:1` at 1440/768/390; People titles `≥7.55:1`, leads `≥7.48:1`, names `≥14.00:1`, roles `≥10.07:1`.
-- Fully expanded page weight after Round F: `982440` bytes including HTML; audio transfer `0`. Below 1 MB.
+- Text contrast after Round H: minimum `5.30:1` at 1440/768/390; People titles `≥7.55:1`, leads `≥7.48:1`, names `≥14.00:1`, roles `≥10.07:1`; TOC labels were lightened after the quick checker caught a `3.9:1` case.
+- Fully expanded page weight after Round H: `979773` bytes including HTML; audio transfer `0`. Below 1 MB.
 - Audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
 - Void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
@@ -176,6 +187,9 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - Voice lock: default `960×540` at 1440, maximum `1200×675`; fluid `660.5×371.531` at 768 and `346×194.625` at 390. All four corners independently resize `960→1020` while the fixed stage/section bounds, `16:9`, iframe identity/src and CLS `0` remain unchanged; reload restores the chosen width. Home/End clamp to `480×270` / `1200×675`.
 - Listener lock: added window/handle `pointermove/pointerup/cancel` counts are `0` at rest, present only during drag, and return to baseline after pointerup or lost pointer capture.
 - People lock: full-width native horizontal snap strip (`1200px` at 1440), 4 visible collapsed, 12 expanded, `12 PNG / 0 monograms`, captions below. Avatars are `176/144px` desktop and `132/112px` mobile. At 390 a synthesized touch swipe moves `scrollLeft 0→296` while page `scrollY` stays unchanged.
+- TOC lock: six deep links, active chapter via IntersectionObserver, desktop compact rail in the right gutter, mobile/tablet in-flow 3×2 map. No fixed mobile overlay, rAF, pin or scrub.
+- Settings lock: panel stays inside 390/320 viewports; audio widget is hidden outside the radio zone and has zero header overlap when active.
+- Accessibility lock: gallery figures are focusable buttons, lightbox is parented to `body` and traps focus, People supports keyboard scroll, audio playlist exposes `aria-label`/`aria-expanded`.
 - Archive lock: triptych top edges equal at 1440 and stacked at 390; History/Crew label and content share one column.
 - Gallery lock: 2 columns at 1440/768, 1 column at 390, five loaded images, no empty slots.
 - Trailer DOM proof: one YT constructor, `videoId=zaskbIZtfxQ`, `playVideo`, iframe inside screen, no poster; blocked API shows direct YouTube link.
@@ -183,17 +197,17 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - Other hall guard: Laputa loads no Nausicaä CSS/route/stats.
 - Reduced motion: rAF `0`, no portrait/spore/hero animation, width `390`, console `0`.
 - Layout stress: `layout/check.mjs` passes at 1440×900, 1024×768, 768×1024 and 390×844 with no findings.
-- RU/EN toggle updates all 12 roster labels without overflow.
+- RU/EN toggle updates all 12 roster labels, static chapter copy, TOC, trailer handles, gallery/lightbox and audio states without overflow; the checked scene copy contains zero Cyrillic characters in EN.
 
 ## Taste checker status
 
-- `consistency.mjs --page place --widths 1440,1024,768,390`: `FAIL 143 / WARN 51` after Round F.
-- Filtered against the approved diorama/global-structure whitelist, real FAIL count is `0` at 768/390: no page overflow, CLS, overlap-text, scroll-clip, hero-screen or top-stagger.
+- `consistency.mjs --quick --widths 1440,1024,768,390`: `FAIL 102 / WARN 48` during Round H. Full sweep was attempted twice but timed out on the external YouTube/sweep path; the quick pass plus targeted probes was used.
+- Filtered against the approved diorama/global-structure whitelist, real Round H FAIL count is `0`: TOC/settings/a11y/overflow/contrast/nav-cover issues found by quick checks were fixed. Final 390px relevant FAIL list is empty; 320px has no remaining findings after enlarging the trailer fallback link.
 - Raw People reports are expected native-strip artifacts: mandatory horizontal snap, sideways scroller, a card clipped at the viewport edge, and lazy PNGs beyond the horizontal viewport. A targeted swipe probe loads all 12 PNGs and confirms captions fit once their card is in view.
 - Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite avatar motion, tilted artifacts, required captions, forest photo upscale and inherited global film-page structure.
-- `layout/check.mjs` passes all four Round F widths with no findings.
-- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round F diff.
-- `gate.mjs` was not rerun for Round F; the consistency filter, layout check, pixel-contrast probe and regression locks are the acceptance evidence.
+- `layout/check.mjs` passes 1440×900, 1024×768, 768×1024 and 390×844 with no findings.
+- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round H diff.
+- `gate.mjs` was not rerun for Round H; the quick consistency pass, layout check, pixel-contrast probe and regression locks are the acceptance evidence.
 
 ## Известное ограничение локальной разработки
 
@@ -209,7 +223,7 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 2. Keep future replacements 1:1 and preserve the horizontal-strip hierarchy.
 
 ### Motifs 1/3
-1. Wind navigation and journal contents / TOC only.
+1. Journal contents / TOC is complete in Round H; wind navigation remains.
 2. Do **not** return the rejected poster mode or floating Ohmu child. Embed works with VPN.
 3. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
 4. Keep the protected audio/consent/drawer/player-logic layer untouched.
@@ -223,10 +237,9 @@ Stage only:
 - `docs/film.html`
 - `docs/css/scene-nausicaa.css`
 - `docs/js/scenes/nausicaa.js`
+- `docs/data/i18n.json`
 - `docs/data/character-images.json`
-- `docs/data/films.json` — only the six Nausicaä `image` fields
 - `docs/img/scenes/portraits/nausicaa/*.png`
-- `docs/tests/shots/nausicaa-roundF-*.png`
-- `docs/tests/shots/nausicaa-roundG-*.png`
+- `docs/tests/shots/nausicaa-roundH-map-*.png`
 
 Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
