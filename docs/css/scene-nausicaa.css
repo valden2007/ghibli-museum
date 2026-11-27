@@ -89,98 +89,128 @@ body.film-page[data-film-world="nausicaa"] .lang-switch button {
 }
 body.film-page[data-film-world="nausicaa"] .lang-switch button.active { color: #fff4d4; border-color: var(--nau-gold); }
 
-/* ---------- Wind map: thematic chapter compass ---------- */
-.nau-toc-toggle {
+/* ---------- Always-on wind radar ---------- */
+.nau-radar-toggle {
   position: fixed;
-  z-index: 65;
-  top: calc(var(--nau-nav-height, 69px) + 14px);
-  right: 16px;
-  display: none;
-  min-height: 44px;
-  padding: 0 14px;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(201, 178, 106, 0.46);
-  border-radius: 999px;
+  z-index: 90;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(201, 178, 106, 0.58);
+  border-radius: 50%;
   color: #f1e7cd;
-  background: rgba(7, 16, 11, 0.72);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  background: rgba(7, 16, 11, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 0 0 4px rgba(201, 178, 106, 0.06);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease, transform 180ms ease;
 }
-.nau-toc-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.nau-toc-toggle span { font-family: Georgia, "Times New Roman", serif; font-size: 0.86rem; letter-spacing: 0.03em; }
-body[data-nau-toc-visible="true"] .nau-toc-toggle { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.nau-toc-backdrop { position: fixed; z-index: 55; inset: 0; border: 0; background: rgba(2, 8, 5, 0.58); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
-.nau-toc {
-  position: fixed;
-  z-index: 60;
-  top: 50%;
-  right: 24px;
-  width: 66px;
-  padding: 18px 10px;
-  border: 1px solid rgba(201, 178, 106, 0.34);
-  border-radius: 16px;
-  background: rgba(7, 16, 11, 0.5);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.nau-radar-toggle > svg { width: 44px; height: 44px; overflow: visible; fill: none; stroke: rgba(201, 178, 106, 0.52); stroke-width: 1; }
+.nau-radar__ring--inner { stroke-opacity: 0.42; }
+.nau-radar__cross { stroke-opacity: 0.24; }
+.nau-radar__sweep { fill: rgba(201, 178, 106, 0.2); stroke: none; transform-origin: 26px 26px; animation: nau-radar-spin 7s linear infinite; }
+.nau-radar-toggle [data-nau-radar-dot] { fill: #8f8b72; stroke: rgba(7, 16, 11, 0.9); stroke-width: 1; transform-box: fill-box; transform-origin: center; transition: fill 160ms ease, transform 160ms ease; }
+.nau-radar-toggle [data-nau-radar-dot].is-active { fill: #f1d784; transform: scale(1.45); }
+.nau-radar-toggle__label {
+  position: absolute;
+  right: 64px;
+  padding: 7px 10px;
+  border: 1px solid rgba(201, 178, 106, 0.3);
+  border-radius: 6px;
+  color: #f4edda;
+  background: rgba(7, 16, 11, 0.92);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.82rem;
+  white-space: nowrap;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-50%);
-  transition: none;
+  transition: opacity 140ms ease, visibility 140ms ease;
 }
-body[data-nau-toc-visible="true"] .nau-toc { opacity: 1; visibility: visible; pointer-events: auto; }
-.nau-toc__head { position: relative; z-index: 1; display: none; gap: 4px; margin: 0 0 16px; padding-left: 2px; }
-.nau-toc__head span { color: var(--nau-gold); font-size: 0.62rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
-.nau-toc__head strong { color: #f4edda; font-family: Georgia, "Times New Roman", serif; font-size: 1.18rem; font-weight: 500; }
-.nau-toc__path { position: absolute; z-index: 0; top: 20px; bottom: 20px; left: 20px; width: 24px; overflow: visible; fill: none; stroke: rgba(201, 178, 106, 0.42); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 3 5; pointer-events: none; }
-.nau-toc ol { position: relative; z-index: 1; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.nau-toc a { display: grid; min-height: 44px; padding: 4px 0; grid-template-columns: 32px; justify-items: center; align-items: center; gap: 12px; color: #e6dfca; text-decoration: none; transition: color 160ms ease; }
-.nau-toc__node {
+.nau-radar-toggle:hover .nau-radar-toggle__label,
+.nau-radar-toggle:focus-visible .nau-radar-toggle__label { opacity: 1; visibility: visible; }
+@keyframes nau-radar-spin { to { transform: rotate(360deg); } }
+.nau-radar-backdrop { position: fixed; z-index: 85; inset: 0; border: 0; background: rgba(2, 8, 5, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.nau-radar-panel {
+  position: fixed;
+  z-index: 90;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 66px);
+  width: min(380px, calc(100vw - 36px));
+  padding: 20px;
+  border: 1px solid rgba(201, 178, 106, 0.42);
+  border-radius: 24px;
+  background: rgba(7, 16, 11, 0.95);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.97);
+  transform-origin: right bottom;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+.nau-radar-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.nau-radar-panel__head { display: grid; gap: 3px; text-align: center; }
+.nau-radar-panel__head span { color: var(--nau-gold); font-size: 0.62rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
+.nau-radar-panel__head strong { color: #f4edda; font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; font-weight: 500; }
+.nau-radar-panel__head small { color: #bcb59e; font-size: 0.72rem; }
+.nau-radar-dial { position: relative; width: min(100%, 320px); aspect-ratio: 1; margin: 8px auto 0; }
+.nau-radar-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(201, 178, 106, 0.26); stroke-width: 1; pointer-events: none; }
+.nau-radar-dial__cross { stroke-opacity: 0.35; stroke-dasharray: 3 6; }
+.nau-radar-dial__sweep { fill: rgba(201, 178, 106, 0.07); stroke: none; transform-origin: 160px 160px; animation: nau-radar-spin 12s linear infinite; }
+.nau-radar__link { position: absolute; display: grid; width: 44px; height: 44px; place-items: center; color: #e6dfca; text-decoration: none; transform: translate(-50%, -50%); }
+.nau-radar__link--forest { top: 12%; left: 50%; }
+.nau-radar__link--ohmu { top: 28%; left: 82%; }
+.nau-radar__link--path { top: 72%; left: 82%; }
+.nau-radar__link--people { top: 88%; left: 50%; }
+.nau-radar__link--voice { top: 72%; left: 18%; }
+.nau-radar__link--archive { top: 28%; left: 18%; }
+.nau-radar__node {
   display: grid;
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid rgba(201, 178, 106, 0.42);
+  border: 1px solid rgba(201, 178, 106, 0.52);
   border-radius: 50%;
-  color: #d8cdb1;
-  background: rgba(7, 16, 11, 0.82);
+  color: #e6dfca;
+  background: rgba(7, 16, 11, 0.94);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.68rem;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
-.nau-toc__label {
+.nau-radar__label {
   position: absolute;
-  right: 52px;
-  padding: 6px 9px;
-  border: 1px solid rgba(201, 178, 106, 0.3);
-  border-radius: 6px;
+  padding: 3px 7px;
+  border: 1px solid rgba(201, 178, 106, 0.26);
+  border-radius: 999px;
   color: #f4edda;
-  background: rgba(7, 16, 11, 0.9);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
-  font-size: 0.84rem;
-  letter-spacing: 0.02em;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  background: rgba(7, 16, 11, 0.94);
+  font-size: 0.72rem;
   white-space: nowrap;
-  transition: opacity 140ms ease, visibility 140ms ease;
+  pointer-events: none;
 }
-.nau-toc a:hover .nau-toc__label,
-.nau-toc a:focus-visible .nau-toc__label { opacity: 1; visibility: visible; }
-.nau-toc a:hover,
-.nau-toc a:focus-visible,
-.nau-toc a.is-active { color: #f4edda; }
-.nau-toc a:hover .nau-toc__node,
-.nau-toc a:focus-visible .nau-toc__node { border-color: var(--nau-gold); transform: scale(1.06); }
-.nau-toc a.is-active .nau-toc__node { border-color: var(--nau-gold); color: #162014; background: var(--nau-gold); transform: scale(1.08); }
-.nau-toc a:focus-visible { outline-offset: 2px; }
+.nau-radar__link--forest .nau-radar__label { top: 34px; left: 50%; transform: translateX(-50%); }
+.nau-radar__link--ohmu .nau-radar__label,
+.nau-radar__link--path .nau-radar__label { right: 34px; top: 50%; transform: translateY(-50%); }
+.nau-radar__link--people .nau-radar__label { bottom: 34px; left: 50%; transform: translateX(-50%); }
+.nau-radar__link--voice .nau-radar__label,
+.nau-radar__link--archive .nau-radar__label { left: 34px; top: 50%; transform: translateY(-50%); }
+.nau-radar__link:hover .nau-radar__node,
+.nau-radar__link:focus-visible .nau-radar__node { border-color: var(--nau-gold); transform: scale(1.08); }
+.nau-radar__link.is-active .nau-radar__node { border-color: var(--nau-gold); color: #162014; background: var(--nau-gold); transform: scale(1.1); }
+.nau-radar__link:focus-visible { outline-offset: 2px; }
 body.film-page[data-film-world="nausicaa"].nau-toc-open { overflow: hidden; }
+@media (max-width: 380px) {
+  .nau-radar-panel { right: 12px; width: calc(100vw - 24px); padding: 16px; }
+  .nau-radar-toggle { right: 12px; bottom: 12px; }
+  .nau-radar__label { font-size: 0.66rem; }
+}
 
 /* ---------- Settings stay inside the mobile viewport ---------- */
 body.film-page[data-film-world="nausicaa"] .settings-panel {
@@ -922,34 +952,6 @@ body[data-nau-motion="off"] .nau-person { opacity: 1 !important; transform: none
 body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: translate3d(0, -28px, 0) scale(1.04); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1199px) {
-  .nau-toc-toggle,
-  .nau-toc-backdrop { display: none !important; }
-  body.film-page[data-film-world="nausicaa"] .nau-toc {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
-    display: block;
-    width: min(calc(100% - 2 * var(--nau-gutter)), 1200px);
-    height: auto;
-    margin: 18px auto 0;
-    padding: 16px 18px;
-    overflow: visible;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-    transition: none;
-  }
-  .nau-toc__head { display: grid; margin-bottom: 12px; }
-  .nau-toc__path { display: none; }
-  .nau-toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .nau-toc a { grid-template-columns: 28px minmax(0, 1fr); justify-items: stretch; gap: 8px; }
-  .nau-toc__label { position: static; display: block; padding: 0; border: 0; color: inherit; background: none; box-shadow: none; opacity: 1; visibility: visible; pointer-events: auto; white-space: normal; }
-}
-
 @media (max-width: 900px) {
   .nau-copy--forest { max-width: 56ch; }
   .nau-under { gap: 32px; }
@@ -1043,5 +1045,6 @@ body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: 
   .nau-spore, .nau-person { animation: none !important; transition: none !important; }
   .nau-hero-art::before { animation: none !important; transform: translate3d(0, -28px, 0) scale(1.04) !important; }
   .nau-cta, .nau-cta svg, .nau-beacon, .nau-others, .nau-others svg { transition: none !important; }
-  .nau-toc, .nau-toc-toggle, .nau-toc__node { transition: none !important; }
+  .nau-radar-toggle, .nau-radar-panel, .nau-radar-toggle__label, .nau-radar__node { transition: none !important; }
+  .nau-radar__sweep, .nau-radar-dial__sweep { animation: none !important; }
 }

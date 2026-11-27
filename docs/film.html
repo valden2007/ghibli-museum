@@ -260,24 +260,39 @@
 
     <template id="nausicaa-route">
       <div class="nau-route" data-nau-route>
-        <button class="nau-toc-toggle" type="button" data-nau-toc-toggle aria-expanded="false" aria-controls="nau-toc" aria-label="Открыть карту ветра">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13 13l-4.6 2.6L11 11Z"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
-          <span>Карта ветра</span>
-        </button>
-        <div class="nau-toc-backdrop" data-nau-toc-backdrop aria-hidden="true" hidden></div>
-        <nav class="nau-toc" id="nau-toc" data-nau-toc aria-label="Оглавление страницы">
-          <div class="nau-toc__head"><span>Компас долины</span><strong>Карта ветра</strong></div>
-          <svg class="nau-toc__path" viewBox="0 0 40 320" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 8C38 38 2 58 20 70S38 128 20 142 2 208 20 222 38 286 20 314"/>
+        <button class="nau-radar-toggle" type="button" data-nau-toc-toggle aria-expanded="false" aria-controls="nau-toc" aria-label="Открыть навигацию по странице">
+          <svg viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="nau-radar__ring" cx="26" cy="26" r="20"/>
+            <circle class="nau-radar__ring nau-radar__ring--inner" cx="26" cy="26" r="11"/>
+            <path class="nau-radar__cross" d="M26 3v46M3 26h46"/>
+            <path class="nau-radar__sweep" d="M26 26 26 6a20 20 0 0 1 17.3 10Z"/>
+            <circle data-nau-radar-dot="forest" cx="26" cy="8" r="2.4"/>
+            <circle data-nau-radar-dot="ohmu" cx="41.6" cy="17" r="2.4"/>
+            <circle data-nau-radar-dot="path" cx="41.6" cy="35" r="2.4"/>
+            <circle data-nau-radar-dot="people" cx="26" cy="44" r="2.4"/>
+            <circle data-nau-radar-dot="voice" cx="10.4" cy="35" r="2.4"/>
+            <circle data-nau-radar-dot="archive" cx="10.4" cy="17" r="2.4"/>
           </svg>
-          <ol>
-            <li><a href="#nau-forest" data-nau-toc-link data-nau-toc-key="forest"><span class="nau-toc__node">I</span><span class="nau-toc__label">Лес</span></a></li>
-            <li><a href="#nau-threshold" data-nau-toc-link data-nau-toc-key="ohmu"><span class="nau-toc__node">II</span><span class="nau-toc__label">Ом</span></a></li>
-            <li><a href="#nau-plot" data-nau-toc-link data-nau-toc-key="path"><span class="nau-toc__node">III</span><span class="nau-toc__label">Путь</span></a></li>
-            <li><a href="#nau-people" data-nau-toc-link data-nau-toc-key="people"><span class="nau-toc__node">IV</span><span class="nau-toc__label">Люди</span></a></li>
-            <li><a href="#nau-music" data-nau-toc-link data-nau-toc-key="voice"><span class="nau-toc__node">V</span><span class="nau-toc__label">Голос</span></a></li>
-            <li><a href="#nau-archive" data-nau-toc-link data-nau-toc-key="archive"><span class="nau-toc__node">VI</span><span class="nau-toc__label">Записки</span></a></li>
-          </ol>
+          <span class="nau-radar-toggle__label">Карта ветра</span>
+        </button>
+        <div class="nau-radar-backdrop" data-nau-toc-backdrop aria-hidden="true" hidden></div>
+        <nav class="nau-radar-panel" id="nau-toc" data-nau-toc aria-label="Оглавление страницы">
+          <div class="nau-radar-panel__head"><span>Компас долины</span><strong>Карта ветра</strong><small>Выбери точку</small></div>
+          <div class="nau-radar-dial">
+            <svg viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="nau-radar-dial__ring" cx="160" cy="160" r="132"/>
+              <circle class="nau-radar-dial__ring" cx="160" cy="160" r="92"/>
+              <circle class="nau-radar-dial__ring" cx="160" cy="160" r="52"/>
+              <path class="nau-radar-dial__cross" d="M160 12v296M12 160h296"/>
+              <path class="nau-radar-dial__sweep" d="M160 160 160 20a140 140 0 0 1 121 70Z"/>
+            </svg>
+            <a class="nau-radar__link nau-radar__link--forest" href="#nau-forest" data-nau-toc-link data-nau-toc-key="forest"><span class="nau-radar__node">I</span><span class="nau-radar__label">Лес</span></a>
+            <a class="nau-radar__link nau-radar__link--ohmu" href="#nau-threshold" data-nau-toc-link data-nau-toc-key="ohmu"><span class="nau-radar__node">II</span><span class="nau-radar__label">Ом</span></a>
+            <a class="nau-radar__link nau-radar__link--path" href="#nau-plot" data-nau-toc-link data-nau-toc-key="path"><span class="nau-radar__node">III</span><span class="nau-radar__label">Путь</span></a>
+            <a class="nau-radar__link nau-radar__link--people" href="#nau-people" data-nau-toc-link data-nau-toc-key="people"><span class="nau-radar__node">IV</span><span class="nau-radar__label">Люди</span></a>
+            <a class="nau-radar__link nau-radar__link--voice" href="#nau-music" data-nau-toc-link data-nau-toc-key="voice"><span class="nau-radar__node">V</span><span class="nau-radar__label">Голос</span></a>
+            <a class="nau-radar__link nau-radar__link--archive" href="#nau-archive" data-nau-toc-link data-nau-toc-key="archive"><span class="nau-radar__node">VI</span><span class="nau-radar__label">Записки</span></a>
+          </div>
         </nav>
         <div class="hall-wall hall-wall--valley" aria-hidden="true"></div>
         <section class="nau-chapter nau-forest" id="nau-forest" aria-labelledby="nau-forest-title">

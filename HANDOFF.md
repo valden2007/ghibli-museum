@@ -15,7 +15,8 @@
 - Round E commit: `629facf` — drag-resizable trailer, People horizontal snap-strip, local MP3 seek limitation note.
 - Round F commit: `88c82a9` — corner-resizable trailer up to 1200px, wider/larger People strip, all 12 roster portraits filled with real PNGs.
 - Round G commit: `02c4a1c` — four-corner trailer resize on a fixed centered 16:9 stage.
-- Round H: this commit — thematic wind-map TOC, mobile settings/a11y fixes, complete EN scene copy.
+- Round H commit: `5198208` — thematic wind-map TOC, mobile settings/a11y fixes, complete EN scene copy.
+- Round I: this commit — always-on radar navigator with current-chapter dot and radial point menu.
 - Local server: `http://127.0.0.1:8000/film.html?id=nausicaa`
 - Scene files: `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
 - Integration: `docs/film.html`
@@ -148,6 +149,13 @@ The crypt ground itself is procedural SVG/CSS: sand, roots and blue mushroom lig
 - Portraits were re-quantized to a 16-colour palette to keep the fully expanded page at `979773` bytes including HTML.
 - Screenshots: `docs/tests/shots/nausicaa-roundH-map-*.png`.
 
+## Round I — always-on radar navigator
+
+- Replaced the desktop rail and mobile in-flow map with one always-visible fixed radar button. Its six dots show the current chapter through IntersectionObserver; the active dot is gold.
+- Clicking the radar opens a radial point menu. Each point deep-links to Forest, Ohmu, Path, People, Voice or Field notes, then closes the menu. Esc/backdrop close restores focus to the radar.
+- The radar uses CSS/SVG only, with a transform sweep and reduced-motion fallback; no rAF, pin or scrub.
+- Screenshots: `docs/tests/shots/nausicaa-roundI-radar-*.png`.
+
 ## Full Nausicaä roster
 
 Source of truth: `docs/data/films.json` (`nausicaa.characters`) plus `docs/data/character-images.json`. No names were added outside project data/canon.
@@ -179,7 +187,7 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - rAF: `1` maximum; ambient rAF: `0`; active events: `0` at rest and ≤1.
 - Canvas/WebGL: `0`.
 - Text contrast after Round H: minimum `5.30:1` at 1440/768/390; People titles `≥7.55:1`, leads `≥7.48:1`, names `≥14.00:1`, roles `≥10.07:1`; TOC labels were lightened after the quick checker caught a `3.9:1` case.
-- Fully expanded page weight after Round H: `979773` bytes including HTML; audio transfer `0`. Below 1 MB.
+- Fully expanded page weight after Round I: `982554` bytes including HTML; audio transfer `0`. Below 1 MB.
 - Audio lock: radio `currentTime > 1s`, `paused=false`, `track_01`, 13 tracks, drawer open, one `Audio`, `preload="none"`.
 - Void lock: `.nau-roots` count `0`; People background SVG count `0`.
 - Text overflow lock: `scrollWidth == clientWidth` for forest/crypt/voice containers and their text at 1440/390.
@@ -187,7 +195,7 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 - Voice lock: default `960×540` at 1440, maximum `1200×675`; fluid `660.5×371.531` at 768 and `346×194.625` at 390. All four corners independently resize `960→1020` while the fixed stage/section bounds, `16:9`, iframe identity/src and CLS `0` remain unchanged; reload restores the chosen width. Home/End clamp to `480×270` / `1200×675`.
 - Listener lock: added window/handle `pointermove/pointerup/cancel` counts are `0` at rest, present only during drag, and return to baseline after pointerup or lost pointer capture.
 - People lock: full-width native horizontal snap strip (`1200px` at 1440), 4 visible collapsed, 12 expanded, `12 PNG / 0 monograms`, captions below. Avatars are `176/144px` desktop and `132/112px` mobile. At 390 a synthesized touch swipe moves `scrollLeft 0→296` while page `scrollY` stays unchanged.
-- TOC lock: six deep links, active chapter via IntersectionObserver, desktop compact rail in the right gutter, mobile/tablet in-flow 3×2 map. No fixed mobile overlay, rAF, pin or scrub.
+- TOC lock: always-visible radar button with six chapter dots and a radial point menu. Active chapter updates by the 35% viewport line; point clicks deep-link and close the menu; Esc/backdrop restore focus. No rAF, pin or scrub.
 - Settings lock: panel stays inside 390/320 viewports; audio widget is hidden outside the radio zone and has zero header overlap when active.
 - Accessibility lock: gallery figures are focusable buttons, lightbox is parented to `body` and traps focus, People supports keyboard scroll, audio playlist exposes `aria-label`/`aria-expanded`.
 - Archive lock: triptych top edges equal at 1440 and stacked at 390; History/Crew label and content share one column.
@@ -201,13 +209,13 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 
 ## Taste checker status
 
-- `consistency.mjs --quick --widths 1440,1024,768,390`: `FAIL 102 / WARN 48` during Round H. Full sweep was attempted twice but timed out on the external YouTube/sweep path; the quick pass plus targeted probes was used.
-- Filtered against the approved diorama/global-structure whitelist, real Round H FAIL count is `0`: TOC/settings/a11y/overflow/contrast/nav-cover issues found by quick checks were fixed. Final 390px relevant FAIL list is empty; 320px has no remaining findings after enlarging the trailer fallback link.
+- `consistency.mjs --quick --widths 1440,390`: `FAIL 62 / WARN 30` after Round I; 320px narrow findings are empty.
+- The only relevant remaining warning is intentional `nav-covers` from the always-on mobile radar over a passing line of plot copy. This is the requested floating navigator tradeoff; it does not cause page overflow or block the reading flow.
 - Raw People reports are expected native-strip artifacts: mandatory horizontal snap, sideways scroller, a card clipped at the viewport edge, and lazy PNGs beyond the horizontal viewport. A targeted swipe probe loads all 12 PNGs and confirms captions fit once their card is in view.
 - Remaining failures are expected universal place-template conflicts: fullscreen chapters, CSS parallax, ambient particles, finite avatar motion, tilted artifacts, required captions, forest photo upscale and inherited global film-page structure.
 - `layout/check.mjs` passes 1440×900, 1024×768, 768×1024 and 390×844 with no findings.
-- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round H diff.
-- `gate.mjs` was not rerun for Round H; the quick consistency pass, layout check, pixel-contrast probe and regression locks are the acceptance evidence.
+- `impeccable detect` reports only pre-existing global warnings in `film.html` (broken-image template, gradient text, dark glow, radial halo); none is introduced by the Round I diff.
+- `gate.mjs` was not rerun for Round I; the quick consistency pass, layout check and radar/regression probes are the acceptance evidence.
 
 ## Известное ограничение локальной разработки
 
@@ -223,7 +231,7 @@ All 12 roster slots now use real PNG portraits. Do not replace them with procedu
 2. Keep future replacements 1:1 and preserve the horizontal-strip hierarchy.
 
 ### Motifs 1/3
-1. Journal contents / TOC is complete in Round H; wind navigation remains.
+1. Journal contents / TOC is complete in Round I; wind navigation remains.
 2. Do **not** return the rejected poster mode or floating Ohmu child. Embed works with VPN.
 3. Do not add brick panels, dead partitions, solid canvases, seam haze or procedural faces.
 4. Keep the protected audio/consent/drawer/player-logic layer untouched.
@@ -238,8 +246,6 @@ Stage only:
 - `docs/css/scene-nausicaa.css`
 - `docs/js/scenes/nausicaa.js`
 - `docs/data/i18n.json`
-- `docs/data/character-images.json`
-- `docs/img/scenes/portraits/nausicaa/*.png`
-- `docs/tests/shots/nausicaa-roundH-map-*.png`
+- `docs/tests/shots/nausicaa-roundI-radar-*.png`
 
 Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.

@@ -186,11 +186,13 @@ function applyNausicaaCopy(route, lang) {
     if (label) label.textContent = t('nau.toc.title');
   }
   if (toc) toc.setAttribute('aria-label', t('nau.toc.nav'));
-  const kicker = route.querySelector('.nau-toc__head span');
-  const title = route.querySelector('.nau-toc__head strong');
+  const kicker = route.querySelector('.nau-radar-panel__head span');
+  const title = route.querySelector('.nau-radar-panel__head strong');
+  const hint = route.querySelector('.nau-radar-panel__head small');
   if (kicker) kicker.textContent = t('nau.toc.kicker');
   if (title) title.textContent = t('nau.toc.title');
-  route.querySelectorAll('[data-nau-toc-key] .nau-toc__label').forEach((el) => {
+  if (hint) hint.textContent = t('nau.toc.hint');
+  route.querySelectorAll('[data-nau-toc-key] .nau-radar__label').forEach((el) => {
     const key = el.closest('[data-nau-toc-key]').dataset.nauTocKey;
     el.textContent = t(`nau.toc.${key}`);
   });
@@ -223,7 +225,6 @@ function mountToc(route) {
   if (!nav || !toggle || !backdrop) return { destroy() {} };
 
   const links = [...nav.querySelectorAll('[data-nau-toc-link]')];
-  const mobile = window.matchMedia('(max-width: 1199px)');
   let open = false;
   let focusTimer = 0;
 
@@ -248,7 +249,7 @@ function mountToc(route) {
       setOpen(false);
     }
   };
-  const onLink = () => { if (mobile.matches) setOpen(false, false); };
+  const onLink = () => setOpen(false, false);
   const onKey = (event) => {
     if (!open || event.key !== 'Tab') return;
     const first = links[0];
@@ -262,11 +263,15 @@ function mountToc(route) {
     }
   };
   const setActive = (id) => {
+    const activeKey = links.find((link) => link.getAttribute('href') === `#${id}`)?.dataset.nauTocKey;
     links.forEach((link) => {
       const active = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    });
+    route.querySelectorAll('[data-nau-radar-dot]').forEach((dot) => {
+      dot.classList.toggle('is-active', dot.dataset.nauRadarDot === activeKey);
     });
   };
 
@@ -277,11 +282,20 @@ function mountToc(route) {
   links.forEach((link) => link.addEventListener('click', onLink));
 
   const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-  const activeObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-    if (visible[0]) setActive(visible[0].target.id);
-  }, { rootMargin: '-22% 0px -58% 0px', threshold: 0 }) : null;
+  const updateActive = () => {
+    const trigger = window.innerHeight * 0.35;
+    const current = sections.find((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= trigger && rect.bottom > trigger;
+    }) || sections.find((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    });
+    if (current) setActive(current.id);
+  };
+  const activeObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(updateActive, { rootMargin: '-22% 0px -58% 0px', threshold: 0 }) : null;
   sections.forEach((section) => activeObserver?.observe(section));
+  updateActive();
 
   return {
     destroy() {
@@ -637,7 +651,6 @@ export async function mount(ctx) {
       if (entry.target === root) heroVisible = entry.isIntersecting;
       const chapterNear = Boolean(route.querySelector('.nau-chapter.is-near'));
       body.dataset.nauVisible = String(Boolean(heroVisible || chapterNear));
-      body.dataset.nauTocVisible = String(chapterNear && !heroVisible);
     }), { threshold: 0 })
     : null;
   visibilityObserver?.observe(root);
