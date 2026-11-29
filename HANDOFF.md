@@ -1,5 +1,104 @@
 # Handoff — Nausicaa place hall
 
+## Laputa Round 1 — flight-logbook expedition
+
+- Branch: `design-v2`.
+- Page: `film.html?id=laputa`.
+- Base commit: `b1bf259`; Round 1 is the current commit.
+- Reference: the Nausicaä `place`-etalon fixed in `AGENTS.md`. Laputa keeps its own brass/paper/blueprint material, compass/crystal/gear motifs, industrial tracking and diorama composition; no Nausicaä radar, spores, clay or poster rhetoric was copied.
+- Scene files: `docs/css/scene-laputa.css`, `docs/js/scenes/laputa.js`; integration: `docs/film.html`.
+
+### BEFORE audit
+
+| Element | BEFORE mechanism | Role | Round 1 verdict |
+|---|---|---|---|
+| `lap-camera-flight` | CSS 3D perspective + ScrollTrigger `pin/scrub` | camera rail | removed; static diorama vitrines on `.hall-wall` |
+| HUD ship | position calculated from `scrollY` | scroll-linked marker | discrete IntersectionObserver chapter coordinates |
+| Figure entry | ScrollTrigger reveal | scroll-driven entrance | removed; native crew snap-strip |
+| Island / map | layered camera world | background | island vitrine + field-log entry |
+| Garden | forest/ruins layers + robot PNG | background + artifact | quiet garden vitrine; robot is the only animated character |
+| Tower | map/ruins/gears world | background + artifacts | mechanism vitrine + one crystal interaction |
+| Cockpit | radio + trailer in camera world | artifacts | brass radio + fixed 16:9 trailer bay with four-corner resize |
+| Archive | film sections after camera journey | editorial content | field ledger, map sheet and editorial archive without pin/scrub |
+
+### Round 1 state
+
+- Six route chapters: Sky → Island → Garden → Crew → Tower → Airship → Archive. The HUD ship jumps between fixed coordinates; no scroll listener, `scrollY`, pin or scrub remains in the scene.
+- Each location is a passe-partout vitrine on a material `.hall-wall`. Journal copy uses content-height glass-plates; mobile removes the extra ruins layer and reserves a separate robot area below the text.
+- One signature artifact: the tower crystal. One GSAP timeline runs crystal glow → one wave → one robot gesture → flower reveal. Repeat clicks kill/replay the same timeline. Reduced motion shows the final state immediately with no wave/rAF.
+- The awakened sky is a static class toggle. Gears are static SVG. There is no ambient rAF or second garden cascade.
+- Crew is a native `overflow-x:auto` / `scroll-snap-type:x mandatory` catalog. Four PNG principals are fully visible at 1440; 390 shows two complete slots without clipped captions. “Остальные” reveals six canonical monograms. Captions stay below slots.
+- Cockpit keeps the existing player/audio nodes. The trailer uses a CSS wrapper, fixed `aspect-ratio:16/9` bay, `localStorage`, desktop-only four-corner handles and temporary pointer listeners only during drag.
+- Archive now has an explicit five-entry ledger: field notes, island scheme, mechanism report, music record and photo album, plus the existing map sheet and editorial film sections. Entries reveal once via IntersectionObserver.
+- Hero title/meta/tagline/CTA are initialized synchronously. A translucent content-height glass-plate guarantees contrast without hiding the sky art.
+- Laputa no longer loads ScrollTrigger or Lenis. GSAP remains for the single awakening. Other halls keep their previous loader behavior.
+- Existing Laputa JPEG/WebP frames were optimized without changing composition: map/bg `1360×736`, forest `1200×649` WebP, sky `1120×617` WebP, ruins `680×680` WebP. Original JPEGs remain untouched but unused. Portraits and the robot PNG were not changed.
+
+### Verification
+
+- `layout/check.mjs`: no findings at 1440×900, 1024×768, 768×1024 and 390×844.
+- Responsive smoke at 1440/768/390: CLS `0`, page width equals viewport, console errors `0`, local HTTP ≥400 `0`.
+- Runtime locks: `rAF=1`, ambient rAF `0`, active events `0` at rest and `1` during awakening; camera/text/figure rails `0`, scroll-linked transforms `0`, canvas/WebGL `0`.
+- Reduced motion: rAF `0`, active events `0`, flower/sky final state visible, wave opacity `0`.
+- Pixel contrast after the final glass-plate pass: minimum `6.02:1` across hero, vitrines and archive at 1440/768/390. Robot/journal intersection area is `0` at all three widths.
+- Cockpit: default `590×331.875` at 1440; fluid `627px` at 768 and `308px` at 390. Every corner independently resized `468→539px`, kept `16:9`, kept the same iframe identity/src, preserved bay height and CLS `0`; reload restored `539`. Added pointer listeners returned to baseline after pointerup.
+- Audio lock: `track_02`, 23 tracks, drawer list 23, one `Audio`, `preload="none"`, playback advanced beyond `1s`, collapsed-widget state preserved.
+- Audio block in `laputa.js` is byte-identical to `HEAD`: SHA-256 `4aafa9e34d53a81d1b6b053cf30af9d86905f2f4cd6ba2877fe13c6dd48e0a24`, `11421` bytes.
+- Fully expanded page weight including HTML: `950612` bytes raw / `574707` bytes gzip, below 1 MB. Audio transfer is `0` until play.
+- Crew lock: `4 PNG + 6 monograms`, `4` visible collapsed / `10` expanded; four principals fully inside the strip at 1440.
+- RU/EN: chapter days, ledger, map caption, crew, HUD and awakening labels switch. The only remaining Cyrillic inside the route is protected player/audio UI (`Авто`, `Загрузка…`).
+- Cross-hall smoke: Nausicaä keeps its own route and no Laputa route/CSS; Mononoke and Howl still load with their previous ScrollTrigger path. No protected player/audio/Nausicaa file is part of the Round 1 diff.
+- Screenshot evidence: `docs/tests/shots/laputa-r1-before-*.png` and `docs/tests/shots/laputa-r1-after-*.png`.
+
+### Taste checker status
+
+- `consistency.mjs --page place --quick --widths 390`: `30 FAIL / 13 WARN`. All real Round 1 layout locks pass: `empty-visual`, `spill`, `overlap-text`, `cut-text`, `contrast`, `text-contrast`, `button-contrast`, `card-layout`, `empty-area`, `tap-size`, `pinned` and `webgl`.
+- Remaining reports are expected or outside this round: allowed once-only IntersectionObserver reveals; intentional map-modal coverage; required bottom crew captions; tilted archive/artifact motifs; fullscreen chapter gaps; inherited film-section heading styles; static source scans that still see library names in the shared loader; protected player focus/loading UI; and the pre-existing 320px global header/theme overflow. The required 390px viewport has no horizontal overflow.
+
+### Crew manual-drop list
+
+The four principals already use `docs/data/character-images.json` PNGs: Pazu, Sheeta, Muska and Dola. The six monograms are canonical placeholders for Yariks’s manual drop:
+
+| Slot | Canonical source for a future PNG |
+|---|---|
+| Duffi / Даффи | https://ghibli.fandom.com/wiki/Duffi |
+| Okami / Оками | https://ghibli.fandom.com/wiki/Okami |
+| Louis / Луи | https://ghibli.fandom.com/wiki/Louis |
+| Charles / Чарльз | https://ghibli.fandom.com/wiki/Charles |
+| Henri / Анри | https://ghibli.fandom.com/wiki/Henri |
+| Madge / Мэдж | https://ghibli.fandom.com/wiki/Madge_(Castle_in_the_Sky) |
+
+Replace monograms 1:1 in Round 2; keep the strip hierarchy and update portrait provenance. Do not generate procedural faces.
+
+### Known local limitation / live checklist
+
+- `python -m http.server` answers MP3 `Range` requests with `200 OK` instead of `206 Partial Content`, so Chrome restarts instead of seeking. This is a dev-server limitation, not an audio-core bug. GitHub Pages supports `206`; no seek code was changed.
+- With VPN: open Laputa → cockpit → drag each trailer corner → reload → confirm 16:9 and no handles at 390.
+- Radio play must start `track_02`; local seek is not a PASS criterion.
+- Tower crystal must produce one awakening; a repeated click must replay, not accumulate.
+- Garden must remain quiet except for that same crystal moment.
+- Crew must scroll sideways with complete captions and monograms without black holes.
+- Check 768/390 and confirm Nausicaä/Mononoke remain unchanged.
+
+### Next round
+
+1. Drop the six crew PNGs from the list above and replace monograms 1:1.
+2. Treat Laputa motifs or a mini-game as a separate round; do not mix them into layout fixes.
+3. Do not restore the camera rail, poster mode, Nausicaä radar/spores/“охму” rhetoric, brick panels, seam haze or procedural faces.
+4. Keep `player/*.js`, `film.js`, `audio*.js`, `audio-manager.js`, `audio.json`, drawer/consent and protected film data out of the diff.
+
+### Round 1 commit scope
+
+Stage only:
+
+- `AGENTS.md`, `HANDOFF.md`
+- `docs/film.html`, `docs/css/scene-laputa.css`, `docs/js/scenes/laputa.js`
+- `docs/img/scenes/laputa-map.webp`, `docs/img/scenes/laputa-bg.webp`
+- `docs/img/scenes/laputa/forest.webp`, `docs/img/scenes/laputa/sky.webp`, `docs/img/scenes/laputa/ruins.webp`
+- `docs/tests/shots/laputa-r1-*.png`
+
+Leave every unrelated working-tree change unstaged, especially player/audio/Nausicaa/other-hall files and unrelated assets. Do not push.
+
 ## State
 
 - Branch: `design-v2`

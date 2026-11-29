@@ -93,6 +93,61 @@
       transform: translateY(-50%);
     }
     html[data-nausicaa-preflight] film-audio-player:not([compact]) { visibility: hidden; }
+    body[data-film-world="laputa"] #film-hero {
+      min-height: 100svh;
+      align-items: center;
+      padding: clamp(72px, 12vh, 132px) 0 clamp(48px, 8vh, 88px);
+    }
+    body[data-film-world="laputa"] #film-hero .film-hero-content {
+      display: flex;
+      width: min(calc(100% - 2 * max(22px, calc((100vw - 1200px) / 2))), 1200px);
+      margin-inline: auto;
+      padding: 0;
+      min-height: clamp(330px, 70vh, 700px);
+      align-items: center;
+    }
+    body[data-film-world="laputa"] .lap-hero__plate {
+      box-sizing: border-box;
+      width: fit-content;
+      max-width: 100%;
+      height: auto;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid rgba(213, 188, 126, 0.42);
+      border-radius: 14px;
+      background: rgba(3, 10, 14, 0.6);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    body[data-film-world="laputa"] #film-title {
+      max-width: 11ch;
+      min-height: 2em;
+      margin: 0;
+      overflow: visible;
+      color: #f4f1e8;
+      font-family: system-ui, sans-serif;
+      font-size: clamp(3.2rem, 7.4vw, 7rem);
+      font-weight: 650;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+    }
+    body[data-film-world="laputa"] #film-title > span { display: inline !important; transform: none !important; }
+    body[data-film-world="laputa"] #film-meta { min-height: 1.25em; color: #f0dfb3; }
+    body[data-film-world="laputa"] #film-tagline {
+      max-width: 40ch;
+      min-height: 1.6em;
+      margin: 1.35rem 0 0;
+      color: #f1eee4;
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      line-height: 1.6;
+    }
+    body[data-film-world="laputa"] .site-header { position: fixed; z-index: 80; top: 0; right: 0; left: 0; }
+    @media (max-width: 620px) {
+      body[data-film-world="laputa"] #film-hero { padding: 80px 0 60px; }
+      body[data-film-world="laputa"] #film-hero .film-hero-content { min-height: clamp(300px, 52vh, 460px); }
+      body[data-film-world="laputa"] #film-title { max-width: 100%; min-height: 2.9em; font-size: clamp(2.2rem, 10.6vw, 3.55rem); }
+      body[data-film-world="laputa"] #film-tagline { max-width: 32ch; }
+    }
     @media (max-width: 620px) {
       html[data-nausicaa-preflight] #film-hero { padding: 120px 0 54px; }
       html[data-nausicaa-preflight] #film-hero .film-hero-content {
@@ -142,44 +197,43 @@
         <p class="film-tagline" id="film-tagline"></p>
       </div>
     </section>
+    <script>
+      if (document.body.dataset.filmWorld === 'laputa') {
+        let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+        try { const stored = localStorage.getItem('ghibli-lang'); if (stored === 'ru' || stored === 'en') lang = stored; } catch { /* storage optional */ }
+        const host = document.querySelector('#film-hero .film-hero-content');
+        const plate = document.createElement('div');
+        plate.className = 'lap-hero__plate';
+        const title = document.getElementById('film-title');
+        [document.getElementById('film-meta'), title, document.getElementById('film-tagline')].forEach((node) => plate.append(node));
+        host.append(plate);
+        title.removeAttribute('data-reveal');
+        title.querySelector('span').textContent = lang === 'ru' ? 'Небесный замок Лапута' : 'Castle in the Sky';
+        document.getElementById('film-meta').textContent = lang === 'ru' ? '1986 · ХАЯО МИЯДЗАКИ' : '1986 · HAYAO MIYAZAKI';
+        document.getElementById('film-tagline').textContent = lang === 'ru' ? 'Летающий остров хранит тайну.' : 'The flying island keeps a secret.';
+        const footer = document.createElement('div');
+        footer.className = 'lap-hero__footer';
+        const note = document.createElement('span');
+        note.className = 'lap-hero__kicker';
+        note.textContent = lang === 'ru' ? 'Мир фильма' : 'The world of the film';
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'lap-cta';
+        const label = document.createElement('span');
+        label.className = 'lap-cta__label';
+        label.textContent = lang === 'ru' ? 'Продолжить полёт' : 'Continue the flight';
+        const arrow = document.createElement('span');
+        arrow.className = 'lap-cta__arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 3v13m-5-5 5 5 5-5"/></svg>';
+        link.append(label, arrow);
+        footer.append(note, link);
+        plate.append(footer);
+      }
+    </script>
 
     <template id="laputa-route">
       <div class="laputa-hall" data-lap-route>
-        <div class="lap-camera-rig" data-lap-camera-rig>
-          <div class="lap-camera-perspective">
-            <div class="lap-camera" data-lap-camera>
-              <div class="lap-camera__world lap-camera__world--sky" data-lap-world="sky">
-                <img class="lap-depth lap-depth--far" src="img/scenes/laputa/sky.jpg" alt="" width="1200" height="661">
-                <img class="lap-depth lap-depth--middle" src="img/scenes/laputa-bg.webp" alt="" width="1920" height="1038">
-                <span class="lap-cloud lap-cloud--one"></span><span class="lap-cloud lap-cloud--two"></span>
-                <svg class="lap-ship" viewBox="0 0 180 64"><path d="M8 34C27 10 126 9 160 29l-14 13c-35 9-95 9-127-1Z"/><path d="m72 26 9-12h26l10 13M82 15v12m22-12v12M55 44v9m73-10v10M48 53h91"/></svg>
-              </div>
-              <div class="lap-camera__world lap-camera__world--island" data-lap-world="island">
-                <img class="lap-depth lap-depth--far" src="img/scenes/laputa-bg.webp" alt="" width="1920" height="1038">
-                <img class="lap-depth lap-depth--middle" data-src="img/scenes/laputa-map.webp" alt="" width="1920" height="1038">
-                <span class="lap-island-rim" aria-hidden="true"></span>
-              </div>
-              <div class="lap-camera__world lap-camera__world--garden" data-lap-world="garden">
-                <img class="lap-depth lap-depth--far" data-src="img/scenes/laputa/forest.jpg" alt="" width="1456" height="786">
-                <img class="lap-depth lap-depth--middle" data-src="img/scenes/laputa/ruins.jpg" alt="" width="736" height="736">
-                <img class="lap-depth lap-depth--guardian" data-src="img/scenes/laputa/robot-cutout.png" alt="" width="438" height="450">
-                <span class="lap-garden-light" aria-hidden="true"></span>
-              </div>
-              <div class="lap-camera__world lap-camera__world--tower" data-lap-world="tower">
-                <img class="lap-depth lap-depth--far" data-src="img/scenes/laputa-map.webp" alt="" width="1920" height="1038">
-                <img class="lap-depth lap-depth--middle" data-src="img/scenes/laputa/ruins.jpg" alt="" width="736" height="736">
-                <img class="lap-gear lap-gear--large" src="img/scenes/laputa-gear.svg" alt="" width="280" height="280">
-                <img class="lap-gear lap-gear--small" src="img/scenes/laputa-gear.svg" alt="" width="144" height="144">
-              </div>
-              <div class="lap-camera__world lap-camera__world--music" data-lap-world="music">
-                <img class="lap-depth lap-depth--far" src="img/scenes/laputa/sky.jpg" alt="" width="1200" height="661">
-                <img class="lap-depth lap-depth--middle" src="img/scenes/laputa-bg.webp" alt="" width="1920" height="1038">
-                <span class="lap-deck-rail" aria-hidden="true"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <aside class="lap-map-hud" aria-label="Карта полёта">
           <span class="lap-map-hud__shade" aria-hidden="true"></span>
           <button class="lap-map-hud__toggle" type="button" aria-expanded="false" aria-controls="lap-map-panel" aria-label="Открыть карту">
@@ -196,68 +250,135 @@
             <button class="lap-map-hud__point" type="button" data-lap-goto="lap-island" style="--px:128px;--py:112px" aria-label="Остров"><span></span><span class="lap-map-hud__label">Остров</span></button>
             <button class="lap-map-hud__point" type="button" data-lap-goto="lap-garden" style="--px:196px;--py:190px" aria-label="Сад"><span></span><span class="lap-map-hud__label">Сад</span></button>
             <button class="lap-map-hud__point" type="button" data-lap-goto="lap-tower" style="--px:133px;--py:274px" aria-label="Башня"><span></span><span class="lap-map-hud__label">Башня</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-music" style="--px:175px;--py:370px" aria-label="Борт"><span></span><span class="lap-map-hud__label">Борт</span></button>
+            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-music" style="--px:175px;--py:350px" aria-label="Борт"><span></span><span class="lap-map-hud__label">Борт</span></button>
+            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-archive" style="--px:166px;--py:394px" aria-label="Архив"><span></span><span class="lap-map-hud__label">Архив</span></button>
             <span class="lap-map-hud__ship" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 11c5-7 20-7 27-1l-3 4c-8 2-17 2-22 0Z"/><path d="m13 8 2-4h5l3 5M15 5v4m5-4v4M10 14v3m13-3v3M8 17h17"/></svg></span>
           </div>
         </aside>
 
-        <div class="lap-journey">
-          <section class="lap-location lap-location--island" id="lap-island" data-lap-location="island" aria-labelledby="lap-island-title">
-            <div class="lap-location__copy">
-              <div class="inscription" data-lap-reading>
-                <h2 class="inscription__title" id="lap-island-title" data-lap-title="island">Остров над облаками</h2>
+        <div class="hall-wall hall-wall--sky" aria-hidden="true"></div>
+        <section class="lap-location lap-location--island" id="lap-island" data-lap-location="island" aria-labelledby="lap-island-title">
+          <div class="lap-vitrine lap-vitrine--island">
+            <img class="lap-vitrine__image" src="img/scenes/laputa-bg.webp" alt="" width="1360" height="736" loading="lazy" decoding="async">
+            <div class="lap-vitrine__content">
+              <div class="lap-log lap-glass" data-lap-reveal>
+                <span class="lap-log__day" data-lap-day="island">День 2 · остров</span>
+                <h2 class="lap-log__title" id="lap-island-title" data-lap-title="island">Остров над облаками</h2>
+                <p class="lap-log__copy" data-lap-copy="island">Мы достигли острова. Ветер стих, но сад ещё молчит.</p>
                 <div class="lap-slot" data-lap-slot="island"></div>
               </div>
             </div>
-            <img class="lap-divider" src="img/scenes/laputa-gear.svg" alt="" width="24" height="24">
-          </section>
-          <section class="lap-location lap-location--garden" id="lap-garden" data-lap-location="garden" aria-labelledby="lap-garden-title">
-            <div class="lap-location__copy lap-location__copy--garden">
-              <div class="inscription" data-lap-reading>
-                <h2 class="inscription__title" id="lap-garden-title" data-lap-title="garden">Сад среди руин</h2>
-                <p class="inscription__copy" data-lap-copy="garden"><span>Тишина древнего сада хранит следы тех, кто жил здесь до нас.</span></p>
+          </div>
+        </section>
+
+        <div class="hall-wall hall-wall--garden" aria-hidden="true"></div>
+        <section class="lap-location lap-location--garden" id="lap-garden" data-lap-location="garden" aria-labelledby="lap-garden-title">
+          <div class="lap-vitrine lap-vitrine--garden">
+            <img class="lap-vitrine__image" src="img/scenes/laputa/forest.webp" alt="" width="1200" height="649" loading="lazy" decoding="async">
+            <img class="lap-vitrine__artifact lap-vitrine__artifact--ruins" src="img/scenes/laputa/ruins.webp" alt="" width="680" height="680" loading="lazy" decoding="async">
+            <img class="lap-robot" src="img/scenes/laputa/robot-cutout.png" alt="Робот-садовник протягивает цветок" width="438" height="450" loading="lazy" decoding="async" data-lap-robot>
+            <svg class="lap-robot__flower" viewBox="0 0 80 80" aria-hidden="true" data-lap-flower><path d="M40 42v30M40 52c-16 0-24-8-24-18 16 0 24 8 24 18Zm0 6c16 0 24-8 24-18-16 0-24 8-24 18Z"/><circle cx="40" cy="28" r="10"/><circle cx="27" cy="34" r="9"/><circle cx="53" cy="34" r="9"/><circle cx="32" cy="19" r="8"/><circle cx="48" cy="19" r="8"/></svg>
+            <div class="lap-vitrine__content">
+              <div class="lap-log lap-glass" data-lap-reveal>
+                <span class="lap-log__day" data-lap-day="garden">День 3 · сад</span>
+                <h2 class="lap-log__title" id="lap-garden-title" data-lap-title="garden">Сад среди руин</h2>
+                <p class="lap-log__copy" data-lap-copy="garden">Тишина древнего сада хранит следы тех, кто жил здесь до нас.</p>
               </div>
             </div>
-            <div class="lap-figure-rack" data-lap-figures aria-label="Персонажи фильма"></div>
-            <img class="lap-divider" src="img/scenes/laputa-gear.svg" alt="" width="24" height="24">
-          </section>
-          <section class="lap-location lap-location--tower" id="lap-tower" data-lap-location="tower" aria-labelledby="lap-tower-title">
-            <div class="lap-location__copy">
-              <div class="inscription" data-lap-reading>
-                <h2 class="inscription__title" id="lap-tower-title" data-lap-title="tower">Механизмы и память</h2>
-                <div class="lap-slot lap-slot--creation" data-lap-slot="creation"></div>
-                <div class="lap-slot lap-slot--facts" data-lap-slot="facts"></div>
+          </div>
+        </section>
+
+        <div class="hall-wall hall-wall--crew" aria-hidden="true"></div>
+        <section class="lap-location lap-location--crew" id="lap-crew" aria-labelledby="lap-crew-title">
+          <div class="lap-vitrine lap-vitrine--crew">
+            <img class="lap-vitrine__image" src="img/scenes/laputa-map.webp" alt="" width="1360" height="736" loading="lazy" decoding="async">
+            <div class="lap-vitrine__content">
+              <div class="lap-log lap-glass" data-lap-reveal>
+                <span class="lap-log__day" data-lap-day="crew">Экспедиция · люди</span>
+                <h2 class="lap-log__title" id="lap-crew-title">Экипаж и противники</h2>
+                <p class="lap-log__copy">Те, кто поднялся в небо рядом с нами.</p>
+                <button class="lap-crew__others" type="button" data-lap-others aria-expanded="false" aria-controls="lap-crew-strip"><span data-lap-others-label>Остальные</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
               </div>
+              <div class="lap-crew-strip" id="lap-crew-strip" data-lap-crew tabindex="0" aria-label="Экипаж и противники"></div>
             </div>
+          </div>
+        </section>
+
+        <div class="hall-wall hall-wall--tower" aria-hidden="true"></div>
+        <section class="lap-location lap-location--tower" id="lap-tower" data-lap-location="tower" aria-labelledby="lap-tower-title">
+          <div class="lap-vitrine lap-vitrine--tower">
+            <img class="lap-vitrine__image" src="img/scenes/laputa-map.webp" alt="" width="1360" height="736" loading="lazy" decoding="async">
+            <img class="lap-vitrine__artifact lap-vitrine__artifact--ruins" src="img/scenes/laputa/ruins.webp" alt="" width="680" height="680" loading="lazy" decoding="async">
+            <img class="lap-gear lap-gear--large" src="img/scenes/laputa-gear.svg" alt="" width="280" height="280">
+            <img class="lap-gear lap-gear--small" src="img/scenes/laputa-gear.svg" alt="" width="144" height="144">
+            <span class="lap-awakening-wave" aria-hidden="true"></span>
             <button class="lap-crystal" type="button" aria-label="Зарядить кристалл Лапуты" aria-pressed="false">
               <img src="img/scenes/laputa-crystal.svg" alt="" width="80" height="112">
               <span class="lap-crystal__wave" aria-hidden="true"></span>
             </button>
-            <img class="lap-divider" src="img/scenes/laputa-gear.svg" alt="" width="24" height="24">
-          </section>
-          <section class="lap-location lap-location--music" id="lap-music" data-lap-location="music" aria-labelledby="lap-music-title">
-            <div class="lap-location__copy lap-location__copy--music">
-              <div class="inscription" data-lap-reading>
-                <h2 class="inscription__title" id="lap-music-title" data-lap-title="music">Музыка на борту</h2>
-                <p class="inscription__copy" data-lap-copy="music"><span>Голос неба — найденная запись путешествия.</span></p>
+            <div class="lap-vitrine__content">
+              <div class="lap-log lap-glass" data-lap-reveal>
+                <span class="lap-log__day" data-lap-day="tower">День 4 · башня</span>
+                <h2 class="lap-log__title" id="lap-tower-title" data-lap-title="tower">Механизмы и память</h2>
+                <p class="lap-log__copy" data-lap-copy="tower">Кристалл отвечает на прикосновение. Остров просыпается.</p>
+                <div class="lap-slot lap-slot--creation" data-lap-slot="creation"></div>
+                <div class="lap-slot lap-slot--facts" data-lap-slot="facts"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="hall-wall hall-wall--music" aria-hidden="true"></div>
+        <section class="lap-location lap-location--music" id="lap-music" data-lap-location="music" aria-labelledby="lap-music-title">
+          <div class="lap-vitrine lap-vitrine--music">
+            <img class="lap-vitrine__image" src="img/scenes/laputa/sky.webp" alt="" width="1120" height="617" loading="lazy" decoding="async">
+            <div class="lap-vitrine__content">
+              <div class="lap-log lap-glass" data-lap-reveal>
+                <span class="lap-log__day" data-lap-day="music">День 5 · борт</span>
+                <h2 class="lap-log__title" id="lap-music-title" data-lap-title="music">Музыка на борту</h2>
+                <p class="lap-log__copy" data-lap-copy="music">Голос неба — найденная запись путешествия.</p>
               </div>
               <div class="lap-artifact-bay">
                 <div class="lap-radio lap-slot" data-lap-slot="music" aria-label="Бортовое радио"></div>
-                <div class="lap-screen lap-slot" data-lap-slot="trailer" aria-label="Официальный трейлер"></div>
+                <div class="lap-trailer-bay" data-lap-trailer-bay>
+                  <div class="lap-trailer-resizer" data-lap-trailer-resizer>
+                    <div class="lap-screen lap-slot" data-lap-slot="trailer" aria-label="Официальный трейлер"></div>
+                    <button class="lap-trailer-handle lap-trailer-handle--top-left" type="button" data-lap-trailer-handle="top-left" aria-label="Изменить размер трейлера за левый верхний угол"><span></span></button>
+                    <button class="lap-trailer-handle lap-trailer-handle--top-right" type="button" data-lap-trailer-handle="top-right" aria-label="Изменить размер трейлера за правый верхний угол"><span></span></button>
+                    <button class="lap-trailer-handle lap-trailer-handle--bottom-left" type="button" data-lap-trailer-handle="bottom-left" aria-label="Изменить размер трейлера за левый нижний угол"><span></span></button>
+                    <button class="lap-trailer-handle lap-trailer-handle--bottom-right" type="button" data-lap-trailer-handle="bottom-right" aria-label="Изменить размер трейлера за правый нижний угол"><span></span></button>
+                  </div>
+                </div>
               </div>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
+        <div class="hall-wall hall-wall--archive" aria-hidden="true"></div>
         <section class="lap-archive" id="lap-archive" aria-labelledby="lap-archive-title">
-          <h2 id="lap-archive-title" data-lap-title="archive">Полевой архив</h2>
-          <img class="lap-archive__seal" src="img/scenes/laputa-compass.svg" alt="" width="110" height="110">
+          <div class="lap-archive__head">
+            <span class="lap-archive__stamp" aria-hidden="true">VII</span>
+            <h2 id="lap-archive-title" data-lap-title="archive">Полевой архив</h2>
+            <p>Находки экспедиции: схемы, механизмы, музыка и свидетели полёта.</p>
+          </div>
+          <div class="lap-archive__intro">
+            <div class="lap-archive__ledger" aria-label="Журнал находок">
+              <a href="#lap-island" data-lap-ledger="notes" data-lap-reveal><span class="lap-archive__number">I</span><span class="lap-archive__label" data-lap-ledger-label>Полевые заметки</span><span class="lap-archive__note" data-lap-ledger-copy>Маршрут собран по дням: небо, остров, сад, башня и борт.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+              <a href="#lap-island" data-lap-ledger="scheme" data-lap-reveal><span class="lap-archive__number">II</span><span class="lap-archive__label" data-lap-ledger-label>Схема острова</span><span class="lap-archive__note" data-lap-ledger-copy>Контур Лапуты и точки посадки отмечены на бортовой карте.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+              <a href="#lap-tower" data-lap-ledger="mechanisms" data-lap-reveal><span class="lap-archive__number">III</span><span class="lap-archive__label" data-lap-ledger-label>Отчёт о механизмах</span><span class="lap-archive__note" data-lap-ledger-copy>Кристалл, башня и сад отвечают на один сигнал.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+              <a href="#lap-music" data-lap-ledger="music" data-lap-reveal><span class="lap-archive__number">IV</span><span class="lap-archive__label" data-lap-ledger-label>Запись музыки</span><span class="lap-archive__note" data-lap-ledger-copy>Главная тема экспедиции хранится в бортовом радио.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+              <a href="#gallery" data-lap-ledger="photos" data-lap-reveal><span class="lap-archive__number">V</span><span class="lap-archive__label" data-lap-ledger-label>Фотоальбом</span><span class="lap-archive__note" data-lap-ledger-copy>Кадры сада, руин и неба собраны в поле альбома.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+            </div>
+            <figure class="lap-archive__map" data-lap-reveal>
+              <img src="img/scenes/laputa-map.webp" alt="Бортовая схема острова Лапута" width="1360" height="736" loading="lazy" decoding="async">
+              <figcaption data-lap-map-caption>Схема острова · лист II</figcaption>
+            </figure>
+          </div>
           <div class="lap-archive__content" data-lap-slot="archive"></div>
           <button class="lap-archive__return" type="button" data-lap-top>К началу полёта <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
         </section>
       </div>
     </template>
-
     <template id="nausicaa-route">
       <div class="nau-route" data-nau-route>
         <button class="nau-radar-toggle" type="button" data-nau-toc-toggle aria-expanded="false" aria-controls="nau-toc" aria-label="Открыть навигацию по странице">
@@ -584,7 +705,7 @@
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script>
-    if (new URLSearchParams(location.search).get('id') !== 'nausicaa') {
+    if (new URLSearchParams(location.search).get('id') !== 'nausicaa' && new URLSearchParams(location.search).get('id') !== 'laputa') {
       document.write('<script src="js/vendor/ScrollTrigger.min.js" defer><\/script>');
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
