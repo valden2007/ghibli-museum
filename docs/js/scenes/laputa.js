@@ -26,14 +26,19 @@ const DAY_LABELS = {
 };
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
-const EXTRA_CREW = [
-  { id: 'duffi', name: { ru: 'Даффи', en: 'Duffi' }, role: { ru: 'наставник Пазу', en: 'Pazu’s mentor' }, source: 'https://ghibli.fandom.com/wiki/Duffi' },
-  { id: 'okami', name: { ru: 'Оками', en: 'Okami' }, role: { ru: 'хозяйка дома', en: 'innkeeper' }, source: 'https://ghibli.fandom.com/wiki/Okami' },
-  { id: 'louis', name: { ru: 'Луи', en: 'Louis' }, role: { ru: 'воздушный пират', en: 'air pirate' }, source: 'https://ghibli.fandom.com/wiki/Louis' },
-  { id: 'charles', name: { ru: 'Чарльз', en: 'Charles' }, role: { ru: 'воздушный пират', en: 'air pirate' }, source: 'https://ghibli.fandom.com/wiki/Charles' },
-  { id: 'henri', name: { ru: 'Анри', en: 'Henri' }, role: { ru: 'воздушный пират', en: 'air pirate' }, source: 'https://ghibli.fandom.com/wiki/Henri' },
-  { id: 'madge', name: { ru: 'Мэдж', en: 'Madge' }, role: { ru: 'дочь Оками', en: 'Okami’s daughter' }, source: 'https://ghibli.fandom.com/wiki/Madge_(Castle_in_the_Sky)' },
-];
+const STRIP_CREW_IDS = ['muoro', 'kurotowa', 'mito', 'uncle-pom', 'duffi', 'okami', 'louis', 'charles'];
+
+async function loadLaputaCharacters() {
+  try {
+    const response = await fetch('data/laputa-characters.json');
+    if (!response.ok) throw new Error(`laputa-characters.json ${response.status}`);
+    const data = await response.json();
+    return Array.isArray(data.characters) ? data.characters : [];
+  } catch (error) {
+    console.warn('Laputa character chronicle unavailable: data/laputa-characters.json');
+    return [];
+  }
+}
 
 function makeHeroLink(root) {
   const host = root.querySelector('.lap-hero__plate') || root.querySelector('.film-hero-content');
@@ -155,32 +160,35 @@ function moveSections(route) {
   return () => content.replaceChildren(...original);
 }
 
-function renderCrew(container, film, lang) {
+function renderCrew(container, characters, lang) {
   if (!container) return;
-  const fromData = Array.isArray(film.characters) ? film.characters : [];
-  const primary = PRIMARY_CREW_IDS.map((id) => fromData.find((character) => character.id === id)).filter(Boolean);
-  const entries = [...primary, ...EXTRA_CREW];
+  const primary = PRIMARY_CREW_IDS.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
+  const extras = STRIP_CREW_IDS.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
+  const entries = [...primary, ...extras];
   const current = [...container.children];
   const sameSet = current.length === entries.length && current.every((node, index) => node.dataset.characterId === entries[index]?.id);
   if (!sameSet) container.replaceChildren();
   entries.forEach((character, index) => {
     const name = character.name?.[lang] || character.name?.ru || character.id;
     const role = character.role?.[lang] || character.role?.ru || '';
-    const primary = index < PRIMARY_CREW_IDS.length;
+    const isPrimary = index < PRIMARY_CREW_IDS.length;
     let figure = container.children[index];
     if (!figure) {
       figure = document.createElement('figure');
-      figure.className = `lap-person${primary ? '' : ' lap-person--secondary'}`;
+      figure.className = `lap-person${isPrimary ? '' : ' lap-person--secondary'}`;
       figure.dataset.characterId = character.id;
-      figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
+      figure.style.setProperty('--person-index', String(index));
+      const link = document.createElement('a');
+      link.className = 'lap-person__link';
+      link.href = `character.html?id=laputa&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`;
       const avatar = document.createElement('div');
       avatar.className = 'lap-person__avatar';
       if (character.image) {
         const image = document.createElement('img');
         image.src = character.image;
         image.alt = name;
-        image.width = 180;
-        image.height = 252;
+        image.width = 128;
+        image.height = 176;
         image.loading = 'lazy';
         image.decoding = 'async';
         avatar.append(image);
@@ -196,14 +204,22 @@ function renderCrew(container, film, lang) {
       nameEl.className = 'lap-person__name';
       const roleEl = document.createElement('span');
       roleEl.className = 'lap-person__role';
-      caption.append(nameEl, roleEl);
-      figure.append(avatar, caption);
+      const more = document.createElement('span');
+      more.className = 'lap-person__more';
+      more.dataset.lapMore = '';
+      caption.append(nameEl, roleEl, more);
+      link.append(avatar, caption);
+      figure.append(link);
       container.append(figure);
     }
+    const link = figure.querySelector('.lap-person__link');
     figure.dataset.portrait = character.image ? 'png' : 'monogram';
     figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
+    link.href = `character.html?id=laputa&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`;
+    link.setAttribute('aria-label', `${[name, role].filter(Boolean).join(', ')}. ${lang === 'ru' ? 'Открыть описание' : 'Open profile'}`);
     figure.querySelector('.lap-person__name').textContent = name;
     figure.querySelector('.lap-person__role').textContent = role;
+    figure.querySelector('[data-lap-more]').textContent = lang === 'ru' ? 'Подробнее' : 'Read more';
     const monogram = figure.querySelector('.lap-person__monogram');
     if (monogram) monogram.textContent = name.trim().charAt(0).toUpperCase();
   });
@@ -213,7 +229,8 @@ function mountTrailerResizer(route) {
   const bay = route.querySelector('[data-lap-trailer-bay]');
   const resizer = route.querySelector('[data-lap-trailer-resizer]');
   const handles = [...route.querySelectorAll('[data-lap-trailer-handle]')];
-  if (!bay || !resizer || !handles.length) return { dragging: false, width: 0, destroy() {} };
+  const fullscreenButton = route.querySelector('[data-lap-trailer-fullscreen]');
+  if (!bay || !resizer || !handles.length) return { dragging: false, width: 0, fullscreen: false, setLanguage() {}, destroy() {} };
   const storageKey = 'laputa-trailer-width';
   const desktop = window.matchMedia('(min-width: 1000px)');
   let dragging = false;
@@ -246,7 +263,7 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch { /* private mode */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : max);
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 960));
   };
   const detach = () => {
     if (activeHandle) {
@@ -308,6 +325,28 @@ function mountTrailerResizer(route) {
     event.preventDefault();
     applyWidth(next, true);
   };
+  const isFullscreen = () => document.fullscreenElement === resizer || resizer.classList.contains('is-fullscreen-fallback');
+  const syncFullscreen = () => {
+    const active = isFullscreen();
+    fullscreenButton?.setAttribute('aria-pressed', String(active));
+    const label = fullscreenButton?.querySelector('[data-lap-fullscreen-label]');
+    if (label) label.textContent = getLang() === 'ru' ? (active ? 'Выйти из полного экрана' : 'На весь экран') : (active ? 'Exit fullscreen' : 'Fullscreen');
+  };
+  const onFullscreen = () => {
+    if (isFullscreen()) {
+      if (document.fullscreenElement) document.exitFullscreen?.().then(syncFullscreen).catch(() => {});
+      resizer.classList.remove('is-fullscreen-fallback');
+    } else if (resizer.requestFullscreen) {
+      resizer.requestFullscreen().then(syncFullscreen).catch(() => resizer.classList.add('is-fullscreen-fallback'));
+    } else {
+      resizer.classList.add('is-fullscreen-fallback');
+    }
+    syncFullscreen();
+  };
+  fullscreenButton?.addEventListener('click', onFullscreen);
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  syncFullscreen();
+
   handles.forEach((handle) => {
     handle.addEventListener('pointerdown', onDown);
     handle.addEventListener('keydown', onKey);
@@ -320,16 +359,20 @@ function mountTrailerResizer(route) {
   return {
     get dragging() { return dragging; },
     get width() { return Math.round(resizer.getBoundingClientRect().width); },
+    get fullscreen() { return isFullscreen(); },
+    setLanguage() { syncFullscreen(); },
     destroy() {
       observer?.disconnect();
       desktop.removeEventListener?.('change', restore);
+      fullscreenButton?.removeEventListener('click', onFullscreen);
+      document.removeEventListener('fullscreenchange', syncFullscreen);
       handles.forEach((handle) => {
         handle.removeEventListener('pointerdown', onDown);
         handle.removeEventListener('keydown', onKey);
         handle.removeEventListener('lostpointercapture', onEnd);
       });
       detach();
-      resizer.classList.remove('is-dragging');
+      resizer.classList.remove('is-dragging', 'is-fullscreen-fallback');
       resizer.style.removeProperty('width');
       delete resizer.dataset.width;
     },
@@ -672,6 +715,7 @@ export async function mount(ctx) {
   const archive = route.querySelector('#lap-archive');
   const trailerResizer = mountTrailerResizer(route);
   const crewKeyboard = bindCrewKeyboard(crew, mediaQuery);
+  const characterData = await loadLaputaCharacters();
 
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
@@ -785,7 +829,7 @@ export async function mount(ctx) {
   updateActive();
 
   const updateContent = (film, lang = getLang()) => {
-    renderCrew(crew, film, lang);
+    renderCrew(crew, characterData, lang);
     setOthersOpen(othersButton?.getAttribute('aria-expanded') === 'true', lang);
     route.querySelectorAll('[data-lap-title]').forEach((heading) => {
       const location = LOCATIONS.find((item) => item.id === heading.dataset.lapTitle);
@@ -802,9 +846,12 @@ export async function mount(ctx) {
       if (translated) copy.textContent = translated;
     });
     const crewTitle = route.querySelector('#lap-crew-title');
-    if (crewTitle) crewTitle.textContent = lang === 'ru' ? 'Экипаж и противники' : 'Crew and rivals';
+    if (crewTitle) crewTitle.textContent = lang === 'ru' ? 'Экипаж и свидетели' : 'Crew and witnesses';
+    if (crew) crew.setAttribute('aria-label', crewTitle?.textContent || '');
     const crewCopy = route.querySelector('#lap-crew .lap-log__copy');
     if (crewCopy) crewCopy.textContent = lang === 'ru' ? 'Те, кто поднялся в небо рядом с нами.' : 'Those who took to the sky beside us.';
+    const codexLink = route.querySelector('[data-lap-codex]');
+    if (codexLink) codexLink.textContent = lang === 'ru' ? 'Вся хроника' : 'Full chronicle';
     const archiveCopy = route.querySelector('.lap-archive__head p');
     if (archiveCopy) archiveCopy.textContent = lang === 'ru' ? 'Находки экспедиции: схемы, механизмы, музыка и свидетели полёта.' : 'Expedition finds: diagrams, mechanisms, music and witnesses of flight.';
     route.querySelectorAll('[data-lap-ledger]').forEach((entry) => {
@@ -816,6 +863,17 @@ export async function mount(ctx) {
     const mapCaption = route.querySelector('[data-lap-map-caption]');
     if (mapCaption) mapCaption.textContent = lang === 'ru' ? 'Схема острова · лист II' : 'Island scheme · sheet II';
     if (crystal) crystal.setAttribute('aria-label', lang === 'ru' ? 'Зарядить кристалл Лапуты' : 'Charge the Laputa crystal');
+    const cornerLabels = {
+      'top-left': ['Изменить размер трейлера за левый верхний угол', 'Resize trailer from the top-left corner'],
+      'top-right': ['Изменить размер трейлера за правый верхний угол', 'Resize trailer from the top-right corner'],
+      'bottom-left': ['Изменить размер трейлера за левый нижний угол', 'Resize trailer from the bottom-left corner'],
+      'bottom-right': ['Изменить размер трейлера за правый нижний угол', 'Resize trailer from the bottom-right corner'],
+    };
+    route.querySelectorAll('[data-lap-trailer-handle]').forEach((handle) => {
+      const labels = cornerLabels[handle.dataset.lapTrailerHandle];
+      if (labels) handle.setAttribute('aria-label', lang === 'ru' ? labels[0] : labels[1]);
+    });
+    trailerResizer.setLanguage(lang);
     hud.setLanguage(lang);
     musicUI?.updateLanguage(lang);
     if (heroLink) {
@@ -857,6 +915,7 @@ export async function mount(ctx) {
     scrollLinked: 0,
     trailerWidth: trailerResizer.width,
     trailerDragging: trailerResizer.dragging,
+    trailerFullscreen: trailerResizer.fullscreen,
     crew: crew?.children.length || 0,
     crewPng: crew?.querySelectorAll('.lap-person img').length || 0,
     crewMonograms: crew?.querySelectorAll('.lap-person__monogram').length || 0,

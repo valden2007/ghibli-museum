@@ -1,5 +1,64 @@
 # Handoff — Nausicaa place hall
 
+## Laputa Round 2 — ancient flight chronicle
+
+- Branch: `design-v2`; Round 2 is the current commit.
+- Page: `film.html?id=laputa`.
+- Hidden character page: `character.html?id=laputa&character=<id>#<id>`.
+- Direction: an ancient expedition chronicle, not a generic dark dashboard. Castle/roots/garden/airship stills, serif editorial headings, day-log entries, crystal wayfinding and a parchment archive carry the mood. The floating compass was replaced by the Laputa crystal sigil.
+- The scene keeps the Round 1 diorama/hall-wall grammar, one awakening moment, discrete route marker and protected player/audio integration.
+
+### Round 2 changes
+
+- Added five local reference frames: `laputa-castle.webp`, `laputa-island.webp`, `laputa-roots.webp`, `laputa-garden.webp`, `laputa-airship.webp`. Exact provenance is in `docs/data/scenes.json` and `docs/img/scenes/laputa/CREDITS.md`.
+- Removed the white matte from `robot-cutout.png` and re-quantized the transparent PNG; no procedural face or replacement anatomy was introduced.
+- Expanded the film strip to 12 real PNG characters: Pazu, Sheeta, Muska, Dola, General Muoro, Kurotowa, Mito, Uncle Pom, Duffi, Okami, Louis and Charles. Every slot links to its chronicle entry.
+- Added `docs/data/laputa-characters.json` with 20 authored RU/EN profiles: the 12 above plus Henri, Madge, Pazu’s father, Sheeta’s grandmother, Motro, the ancient train operator, the fox squirrel and the garden robot.
+- Added `docs/character.html`, `docs/css/scene-laputa-characters.css` and `docs/js/laputa-characters.js`. The page is a vertical field chronicle with a sticky index, previous/next links, RU/EN switching and instant anchoring on the selected character. Other entries remain above and below.
+- Cockpit now uses a small journal note at top-left, compact radio at top-right and a large trailer below. Default desktop width is `960px`, handles can grow to the bay width, and a visible Fullscreen button preserves 16:9. Mobile keeps the fluid stack and hides resize handles.
+- The glass-plate opacity was raised to `0.72` after pixel measurement; art remains visible through it. Archive and character pages use a quiet parchment ground with dark ink.
+
+### Verification
+
+- Film smoke at 1440/768/390: CLS `0`, console errors `0`, local HTTP ≥400 `0`, page width equals viewport.
+- Runtime locks: `rAF=1`, ambient rAF `0`, active events `0` at rest / `1` during awakening; camera/text/figure rails `0`, scroll-linked transforms `0`, canvas/WebGL `0`.
+- Pixel contrast after the final pass: minimum `4.97:1` across hero, vitrines and archive at 1440/768/390; robot/journal intersection `0`.
+- Cockpit: default `960×540` at 1440, fluid `627px` at 768 and `308px` at 390. Four corners independently resize `468→539px`, keep 16:9, keep iframe identity/src and CLS `0`; reload restores the chosen width. Fullscreen enters/exits with `aria-pressed` and keeps 16:9.
+- Audio lock: `track_02`, 23 tracks, one `Audio`, `preload="none"`, playback advances, drawer and collapsed widget remain intact.
+- Audio block hash remains `4aafa9e34d53a81d1b6b053cf30af9d86905f2f4cd6ba2877fe13c6dd48e0a24` (`11421` bytes), identical to Round 1 `HEAD`.
+- Crew lock: `12 PNG / 0 monograms` in the film strip; `4` visible collapsed / `12` expanded. Character chronicle renders `20` profiles and opens Muska/Pazu anchors below the measured fixed nav at 1440 and 390.
+- Character RU/EN check: zero Cyrillic in the EN ledger; width remains 390. Character body ink `#233536` on parchment measures `9.60:1`.
+- `layout/check.mjs` passes the film page at 1440/1024/768/390. The character document intentionally uses book margins rather than the generic landing-page grid; its browser checks show no overflow.
+- Taste film pass: `empty-visual`, `spill`, `overlap-text`, `cut-text`, `contrast`, `text-contrast`, `button-contrast`, `card-layout`, `empty-area`, `tap-size` and `photo-upscale` PASS. Remaining reports are expected place/document artifacts: once-only IO reveals, intentional crystal-map coverage, required portrait captions, tilted archive motifs and inherited film-section typography.
+- Evidence: `docs/tests/shots/laputa-r2-*.png`.
+
+### Weight
+
+- Film page, fully expanded crew and drawer: `977416` bytes raw / `581563` bytes gzip, below 1 MB.
+- Character chronicle with all 20 portraits eager: `408565` bytes, below 1 MB.
+
+### Next round
+
+1. Keep the 20-profile chronicle as the single source for future portrait replacement; do not return to monograms unless an image is genuinely missing.
+2. Any Laputa mini-game or new motif remains a separate round.
+3. Do not restore the compass HUD, camera rail, poster mode, Nausicaä radar/spores or procedural faces.
+4. Keep `player/*.js`, `film.js`, `audio*.js`, `audio-manager.js`, `audio.json`, consent/drawer and protected film data out of the diff.
+
+### Round 2 commit scope
+
+Stage only:
+
+- `HANDOFF.md`
+- `docs/film.html`, `docs/character.html`
+- `docs/css/scene-laputa.css`, `docs/css/scene-laputa-characters.css`
+- `docs/js/scenes/laputa.js`, `docs/js/laputa-characters.js`
+- `docs/data/laputa-characters.json`, `docs/data/character-images.json`, `docs/data/scenes.json`
+- `docs/img/scenes/laputa-castle.webp`, `laputa-island.webp`, `laputa-roots.webp`, `laputa-garden.webp`, `laputa-airship.webp`, `laputa/robot-cutout.png`, `laputa/CREDITS.md`
+- `docs/img/scenes/portraits/laputa/*.png`
+- `docs/tests/shots/laputa-r2-*.png`
+
+Do not push. Leave unrelated working-tree changes unstaged.
+
 ## Laputa Round 1 — flight-logbook expedition
 
 - Branch: `design-v2`.

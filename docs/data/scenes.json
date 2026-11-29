@@ -4,8 +4,8 @@
     {
       "id": "laputa",
       "title": {
-        "ru": "Лапута — небесный архив",
-        "en": "Laputa — the sky archive"
+        "ru": "Лапута — хроника полёта",
+        "en": "Laputa — flight chronicle"
       },
       "layers": [
         {
@@ -13,13 +13,13 @@
           "kind": "background",
           "source": "png-slot",
           "params": {
-            "file": "img/scenes/laputa-bg.webp",
+            "file": "img/scenes/laputa-castle.webp",
             "objectFit": "cover",
-            "parallaxScrub": 0.22,
+            "parallaxScrub": 0,
             "containsFaces": false
           },
           "colorHint": "#263e4c",
-          "raf": true
+          "raf": false
         },
         {
           "name": "cloud-depth",
@@ -71,12 +71,12 @@
           "kind": "reading-plate",
           "source": "css",
           "params": {
-            "material": "brass glass",
-            "background": "rgba(131, 103, 47, 0.55)",
-            "backdropFilter": "blur(6px) saturate(0.9)",
+            "material": "smoked expedition glass",
+            "background": "rgba(19, 36, 38, 0.72)",
+            "backdropFilter": "blur(5px)",
             "contrastTarget": 4.5,
             "softEdges": true,
-            "cornerRivets": true
+            "cornerRivets": false
           },
           "colorHint": "#f2efe6",
           "raf": false
@@ -93,8 +93,8 @@
       "cursor": "img/scenes/laputa-crystal.svg",
       "divider": "img/scenes/laputa-gear.svg",
       "plate": {
-        "material": "brass-glass",
-        "rivets": "corners",
+        "material": "smoked-glass",
+        "rivets": false,
         "mask": "soft-edge"
       },
       "assets": [
@@ -107,6 +107,36 @@
         {
           "file": "img/scenes/laputa-map.webp",
           "source": "https://www.ghibli.jp/gallery/laputa039.jpg",
+          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-castle.webp",
+          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e7/Laputa.png/revision/latest?cb=20181216165211",
+          "sourcePage": "https://ghibli.fandom.com/wiki/File:Laputa.png",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-island.webp",
+          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/a/ae/Laputa2.png/revision/latest?cb=20181216165511",
+          "sourcePage": "https://ghibli.fandom.com/wiki/File:Laputa2.png",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-roots.webp",
+          "source": "https://www.ghibli.jp/gallery/laputa036.jpg",
+          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-garden.webp",
+          "source": "https://www.ghibli.jp/gallery/laputa039.jpg",
+          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-airship.webp",
+          "source": "https://www.ghibli.jp/gallery/laputa029.jpg",
           "sourcePage": "https://www.ghibli.jp/works/laputa/",
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         }

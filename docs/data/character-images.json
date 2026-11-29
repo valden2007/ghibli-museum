@@ -69,9 +69,9 @@
       "sourcePage": "https://ghibli.fandom.com/wiki/Sheeta",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/bb/Sheeta_3.png/revision/latest/scale-to-width-down/264?cb=20221030023634",
       "originalPageTitle": "Sheeta",
-      "width": 220,
-      "height": 267,
-      "bytes": 28406
+      "width": 128,
+      "height": 176,
+      "bytes": 12470
     },
     {
       "film": "laputa",
@@ -81,9 +81,9 @@
       "sourcePage": "https://ghibli.fandom.com/wiki/Pazu",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/8/8b/Pazu.jpg/revision/latest/scale-to-width-down/228?cb=20210214205023",
       "originalPageTitle": "Pazu",
-      "width": 200,
-      "height": 280,
-      "bytes": 30697
+      "width": 128,
+      "height": 176,
+      "bytes": 13628
     },
     {
       "film": "laputa",
@@ -93,9 +93,9 @@
       "sourcePage": "https://ghibli.fandom.com/wiki/Dola",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/b3/Dola.png/revision/latest/scale-to-width-down/320?cb=20180910230438",
       "originalPageTitle": "Dola",
-      "width": 220,
-      "height": 121,
-      "bytes": 19008
+      "width": 128,
+      "height": 176,
+      "bytes": 16638
     },
     {
       "film": "laputa",
@@ -105,9 +105,201 @@
       "sourcePage": "https://ghibli.fandom.com/wiki/Muska",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d5/Muska.jpg/revision/latest/scale-to-width-down/228?cb=20210516132909",
       "originalPageTitle": "Muska",
-      "width": 200,
-      "height": 280,
-      "bytes": 20956
+      "width": 128,
+      "height": 176,
+      "bytes": 9350
+    },
+    {
+      "film": "laputa",
+      "character": "muoro",
+      "file": "img/scenes/portraits/laputa/muoro.png",
+      "alt": "General Muoro",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Muoro",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/12/Muoro.jpg/revision/latest?cb=20210516135925",
+      "originalPageTitle": "Muoro",
+      "width": 128,
+      "height": 176,
+      "bytes": 11989
+    },
+    {
+      "film": "laputa",
+      "character": "kurotowa",
+      "file": "img/scenes/portraits/laputa/kurotowa.png",
+      "alt": "Kurotowa",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kurotowa",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/cd/Kurotowa.jpg/revision/latest?cb=20220121192250",
+      "originalPageTitle": "Kurotowa",
+      "width": 128,
+      "height": 176,
+      "bytes": 15907
+    },
+    {
+      "film": "laputa",
+      "character": "mito",
+      "file": "img/scenes/portraits/laputa/mito.png",
+      "alt": "Mito",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mito",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/72/Mito.jpg/revision/latest?cb=20180412133218",
+      "originalPageTitle": "Mito",
+      "width": 128,
+      "height": 176,
+      "bytes": 14587
+    },
+    {
+      "film": "laputa",
+      "character": "uncle-pom",
+      "file": "img/scenes/portraits/laputa/uncle-pom.png",
+      "alt": "Uncle Pom",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Uncle_Pom",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/de/Uncle_Pom.png/revision/latest?cb=20180809131657",
+      "originalPageTitle": "Uncle Pom",
+      "width": 128,
+      "height": 176,
+      "bytes": 14546
+    },
+    {
+      "film": "laputa",
+      "character": "duffi",
+      "file": "img/scenes/portraits/laputa/duffi.png",
+      "alt": "Duffi",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Duffi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/0/0a/Duffi.png/revision/latest?cb=20170504183048",
+      "originalPageTitle": "Duffi",
+      "width": 128,
+      "height": 176,
+      "bytes": 16811
+    },
+    {
+      "film": "laputa",
+      "character": "okami",
+      "file": "img/scenes/portraits/laputa/okami.png",
+      "alt": "Okami",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Okami",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/65/Okami.jpg/revision/latest?cb=20181031011501",
+      "originalPageTitle": "Okami",
+      "width": 128,
+      "height": 176,
+      "bytes": 11468
+    },
+    {
+      "film": "laputa",
+      "character": "louis",
+      "file": "img/scenes/portraits/laputa/louis.png",
+      "alt": "Louis",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Louis",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/2/28/Charlies.jpg/revision/latest?cb=20181031025246",
+      "originalPageTitle": "Louis",
+      "width": 128,
+      "height": 176,
+      "bytes": 14637
+    },
+    {
+      "film": "laputa",
+      "character": "charles",
+      "file": "img/scenes/portraits/laputa/charles.png",
+      "alt": "Charles",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Charles",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f0/Charlie.jpg/revision/latest?cb=20181030030917",
+      "originalPageTitle": "Charles",
+      "width": 128,
+      "height": 176,
+      "bytes": 16660
+    },
+    {
+      "film": "laputa",
+      "character": "henri",
+      "file": "img/scenes/portraits/laputa/henri.png",
+      "alt": "Henri",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Henri",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/15/Henri.jpg/revision/latest?cb=20181024031333",
+      "originalPageTitle": "Henri",
+      "width": 128,
+      "height": 176,
+      "bytes": 10656
+    },
+    {
+      "film": "laputa",
+      "character": "madge",
+      "file": "img/scenes/portraits/laputa/madge.png",
+      "alt": "Madge",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Madge_(Castle_in_the_Sky)",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/0/0e/Madge.jpg/revision/latest?cb=20250625150051",
+      "originalPageTitle": "Madge (Castle in the Sky)",
+      "width": 128,
+      "height": 176,
+      "bytes": 9538
+    },
+    {
+      "film": "laputa",
+      "character": "pazu-father",
+      "file": "img/scenes/portraits/laputa/pazu-father.png",
+      "alt": "Pazu’s father",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pazu%27s_Father",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/c5/Pazu%27s_Father.jpg/revision/latest?cb=20181024235922",
+      "originalPageTitle": "Pazu's Father",
+      "width": 128,
+      "height": 176,
+      "bytes": 13570
+    },
+    {
+      "film": "laputa",
+      "character": "sheeta-grandmother",
+      "file": "img/scenes/portraits/laputa/sheeta-grandmother.png",
+      "alt": "Sheeta’s grandmother",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sheeta%27s_Grandmother",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f2/Sheeta%27s_Grandmother.jpg/revision/latest?cb=20181209080708",
+      "originalPageTitle": "Sheeta's Grandmother",
+      "width": 128,
+      "height": 176,
+      "bytes": 15537
+    },
+    {
+      "film": "laputa",
+      "character": "motro",
+      "file": "img/scenes/portraits/laputa/motro.png",
+      "alt": "Motro",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Motro",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/55/Castle_in_the_Sky_Motro.webp/revision/latest?cb=20250712130835",
+      "originalPageTitle": "Motro",
+      "width": 128,
+      "height": 176,
+      "bytes": 9980
+    },
+    {
+      "film": "laputa",
+      "character": "train-operator",
+      "file": "img/scenes/portraits/laputa/train-operator.png",
+      "alt": "Ancient train operator",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Train_Operator",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/1d/Castle_in_the_Sky_010.jpg/revision/latest?cb=20200516011450",
+      "originalPageTitle": "Train Operator",
+      "width": 128,
+      "height": 176,
+      "bytes": 17028
+    },
+    {
+      "film": "laputa",
+      "character": "fox-squirrel",
+      "file": "img/scenes/portraits/laputa/fox-squirrel.png",
+      "alt": "Fox squirrel",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Fox_Squirrel",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/5a/Teto.png/revision/latest?cb=20180812143704",
+      "originalPageTitle": "Fox Squirrel",
+      "width": 128,
+      "height": 176,
+      "bytes": 12757
+    },
+    {
+      "film": "laputa",
+      "character": "robot",
+      "file": "img/scenes/laputa/robot-cutout.png",
+      "alt": "Laputa garden robot",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Robot",
+      "sourceImage": "img/scenes/laputa/robot-cutout.png",
+      "originalPageTitle": "Robot",
+      "width": 438,
+      "height": 450,
+      "bytes": 47497
     },
     {
       "film": "totoro",

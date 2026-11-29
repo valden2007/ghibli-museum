@@ -1,0 +1,270 @@
+{
+  "film": "laputa",
+  "title": { "ru": "Экипаж и свидетели Лапуты", "en": "Laputa crew and witnesses" },
+  "characters": [
+    {
+      "id": "sheeta",
+      "name": { "ru": "Шита", "en": "Sheeta" },
+      "role": { "ru": "хранительница кристалла", "en": "keeper of the crystal" },
+      "description": { "ru": "Тихая девушка с древним талисманом.", "en": "A quiet girl carrying an ancient talisman." },
+      "detail": {
+        "ru": "Шита падает с неба в шахтёрский посёлок и встречает Пазу. Её кристалл оказывается ключом к Лапуте, а её собственное прошлое — к тайне летающего острова. Она не ищет власти: ей нужно понять, что означает доверенная ей сила.",
+        "en": "Sheeta falls into a mining town and meets Pazu. Her crystal becomes the key to Laputa, while her own past holds the island’s secret. She does not seek power; she wants to understand the force entrusted to her."
+      },
+      "image": "img/scenes/portraits/laputa/sheeta.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sheeta",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/bb/Sheeta_3.png/revision/latest/scale-to-width-down/264?cb=20221030023634",
+      "featured": true
+    },
+    {
+      "id": "pazu",
+      "name": { "ru": "Пазу", "en": "Pazu" },
+      "role": { "ru": "мальчик-шахтёр", "en": "miner boy" },
+      "description": { "ru": "Мечтатель, который верит в отцовский снимок.", "en": "A dreamer who trusts his father’s photograph." },
+      "detail": {
+        "ru": "Пазу работает в шахте, но смотрит в небо. Фотография Лапуты, оставленная отцом, стала для него картой и обещанием. Он смел не потому, что не боится, а потому, что готов проверить легенду собственными глазами.",
+        "en": "Pazu works in the mine but watches the sky. A photograph of Laputa left by his father became both a map and a promise. He is brave not because he lacks fear, but because he is willing to test a legend with his own eyes."
+      },
+      "image": "img/scenes/portraits/laputa/pazu.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pazu",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/8/8b/Pazu.jpg/revision/latest/scale-to-width-down/228?cb=20210214205023",
+      "featured": true
+    },
+    {
+      "id": "uncle-pom",
+      "name": { "ru": "Дядя Пом", "en": "Uncle Pom" },
+      "role": { "ru": "старейшина шахты", "en": "mine elder" },
+      "description": { "ru": "Хранитель шахтёрских легенд.", "en": "Keeper of the miners’ legends." },
+      "detail": {
+        "ru": "Дядя Пом знает местные шахты и истории лучше всех. Он не смеётся над мечтой Пазу, а помогает юноше увидеть знаки вокруг. В его рассказах Лапута — не просто остров, а предупреждение о гордыне.",
+        "en": "Uncle Pom knows the mines and their stories better than anyone. He does not laugh at Pazu’s dream; he teaches the boy to read the signs around him. In his tales Laputa is not only an island, but a warning about pride."
+      },
+      "image": "img/scenes/portraits/laputa/uncle-pom.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Uncle_Pom",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/de/Uncle_Pom.png/revision/latest?cb=20180809131657"
+    },
+    {
+      "id": "duffi",
+      "name": { "ru": "Даффи", "en": "Duffi" },
+      "role": { "ru": "начальник шахты", "en": "mine boss" },
+      "description": { "ru": "Строгий наставник Пазу.", "en": "Pazu’s stern mentor." },
+      "detail": {
+        "ru": "Даффи управляет шахтой и заботится о Пазу почти как о родном. Его сила и авторитет держат посёлок вместе, а в решающую ночь он встаёт на защиту детей.",
+        "en": "Duffi runs the mine and looks after Pazu almost like family. His strength and authority hold the town together, and on the decisive night he stands between the children and danger."
+      },
+      "image": "img/scenes/portraits/laputa/duffi.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Duffi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/0/0a/Duffi.png/revision/latest?cb=20170504183048"
+    },
+    {
+      "id": "okami",
+      "name": { "ru": "Оками", "en": "Okami" },
+      "role": { "ru": "хозяйка дома", "en": "innkeeper" },
+      "description": { "ru": "Тёплая и решительная хозяйка.", "en": "A warm, decisive innkeeper." },
+      "detail": {
+        "ru": "Оками — жена Даффи и мать Мэдж. Она замечает опасность раньше многих и прячет Шиту с Пазу у себя. Её дом становится маленьким убежищем посреди погони.",
+        "en": "Okami is Duffi’s wife and Madge’s mother. She senses danger before many others and shelters Sheeta and Pazu. Her home becomes a small refuge in the middle of the chase."
+      },
+      "image": "img/scenes/portraits/laputa/okami.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Okami",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/65/Okami.jpg/revision/latest?cb=20181031011501"
+    },
+    {
+      "id": "madge",
+      "name": { "ru": "Мэдж", "en": "Madge" },
+      "role": { "ru": "дочь Оками", "en": "Okami’s daughter" },
+      "description": { "ru": "Любопытная свидетельница приключения.", "en": "A curious witness to the adventure." },
+      "detail": {
+        "ru": "Мэдж ещё мала, но всё замечает. Она встречает Пазу после его возвращения и напоминает, что большие полёты начинаются с обычного дома, семьи и маленького города.",
+        "en": "Madge is small but misses nothing. She meets Pazu after his return and reminds us that great flights begin in an ordinary home, family and little town."
+      },
+      "image": "img/scenes/portraits/laputa/madge.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Madge_(Castle_in_the_Sky)",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/0/0e/Madge.jpg/revision/latest?cb=20250625150051"
+    },
+    {
+      "id": "dola",
+      "name": { "ru": "Дола", "en": "Dola" },
+      "role": { "ru": "капитан пиратов", "en": "pirate captain" },
+      "description": { "ru": "Хитрая капитаниша с верной командой.", "en": "A cunning captain with a loyal crew." },
+      "detail": {
+        "ru": "Дола охотится за кристаллом, но её пиратский кодекс оказывается человечнее правительственных планов. Она берёт Пазу и Шиту в команду, учит их дисциплине и в финале помогает спасти остров.",
+        "en": "Dola hunts for the crystal, but her pirate code proves more human than the government’s plans. She takes Pazu and Sheeta into her crew, teaches them discipline and finally helps save the island."
+      },
+      "image": "img/scenes/portraits/laputa/dola.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Dola",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/b3/Dola.png/revision/latest/scale-to-width-down/320?cb=20180910230438",
+      "featured": true
+    },
+    {
+      "id": "louis",
+      "name": { "ru": "Луи", "en": "Louis" },
+      "role": { "ru": "воздушный пират", "en": "air pirate" },
+      "description": { "ru": "Опытный сын Долы.", "en": "Dola’s experienced son." },
+      "detail": {
+        "ru": "Луи давно летает с Долой и хорошо знает её характер. В погонях и стычках он действует быстро, а в финале оказывается одним из самых надёжных членов команды.",
+        "en": "Louis has flown with Dola for years and knows her temperament. He moves quickly in chases and fights, becoming one of the crew’s most dependable members in the finale."
+      },
+      "image": "img/scenes/portraits/laputa/louis.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Louis",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/2/28/Charlies.jpg/revision/latest?cb=20181031025246"
+    },
+    {
+      "id": "charles",
+      "name": { "ru": "Чарльз", "en": "Charles" },
+      "role": { "ru": "воздушный пират", "en": "air pirate" },
+      "description": { "ru": "Сильный и прямой член команды.", "en": "A strong, direct member of the crew." },
+      "detail": {
+        "ru": "Чарльз — старший из сыновей Долы. Его физическая сила контрастирует с мягкими семейными сценами, а верность команде остаётся неизменной.",
+        "en": "Charles is Dola’s eldest son. His physical strength contrasts with the crew’s softer family moments, while his loyalty to the team never changes."
+      },
+      "image": "img/scenes/portraits/laputa/charles.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Charles",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f0/Charlie.jpg/revision/latest?cb=20181030030917"
+    },
+    {
+      "id": "henri",
+      "name": { "ru": "Анри", "en": "Henri" },
+      "role": { "ru": "воздушный пират", "en": "air pirate" },
+      "description": { "ru": "Младший и самый озорной сын Долы.", "en": "Dola’s playful youngest son." },
+      "detail": {
+        "ru": "Анри добавляет команде лёгкости. Его шутки и импровизации смягчают напряжённые полёты, но за озорством скрывается настоящая преданность.",
+        "en": "Henri brings lightness to the crew. His jokes and improvisations soften tense flights, but real loyalty sits beneath the mischief."
+      },
+      "image": "img/scenes/portraits/laputa/henri.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Henri",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/15/Henri.jpg/revision/latest?cb=20181024031333"
+    },
+    {
+      "id": "mito",
+      "name": { "ru": "Мито", "en": "Mito" },
+      "role": { "ru": "член команды Долы", "en": "member of Dola’s crew" },
+      "description": { "ru": "Опытный воздушный навигатор.", "en": "A seasoned air navigator." },
+      "detail": {
+        "ru": "Мито принадлежит к команде Долы и уверенно чувствует себя в воздухе. Её присутствие делает пиратский корабль живым общим домом, а не просто машиной для погони.",
+        "en": "Mito belongs to Dola’s crew and is completely at home in the air. Her presence makes the pirate ship feel like a shared home rather than just a machine for the chase."
+      },
+      "image": "img/scenes/portraits/laputa/mito.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mito",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/72/Mito.jpg/revision/latest?cb=20180412133218"
+    },
+    {
+      "id": "motro",
+      "name": { "ru": "Мотро", "en": "Motro" },
+      "role": { "ru": "механик «Тигра-Моль»", "en": "Tiger Moth mechanic" },
+      "description": { "ru": "Наставник Пазу в машинном отделении.", "en": "Pazu’s mentor in the engine room." },
+      "detail": {
+        "ru": "Мотро объясняет Пазу, как устроен корабль. В его машинном отделении романтика полёта соединяется с трудом: шестерни, ремонт и точность не менее важны, чем ветер.",
+        "en": "Motro teaches Pazu how the ship works. In his engine room, the romance of flight meets labour: gears, repairs and precision matter as much as the wind."
+      },
+      "image": "img/scenes/portraits/laputa/motro.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Motro",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/55/Castle_in_the_Sky_Motro.webp/revision/latest?cb=20250712130835"
+    },
+    {
+      "id": "muska",
+      "name": { "ru": "Муска", "en": "Muska" },
+      "role": { "ru": "агент правительства", "en": "government agent" },
+      "description": { "ru": "Человек, который хочет повелить древней силой.", "en": "A man who wants to command an ancient power." },
+      "detail": {
+        "ru": "Муска скрывает намерения за вежливостью и дисциплиной. Он видит в Лапуте не наследие, а оружие. Его трагедия — в уверенности, что знание даёт право господства.",
+        "en": "Muska hides his intentions behind courtesy and discipline. He sees Laputa not as an inheritance but as a weapon. His tragedy lies in believing that knowledge grants the right to dominate."
+      },
+      "image": "img/scenes/portraits/laputa/muska.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Muska",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d5/Muska.jpg/revision/latest/scale-to-width-down/228?cb=20210516132909",
+      "featured": true
+    },
+    {
+      "id": "kurotowa",
+      "name": { "ru": "Кротова", "en": "Kurotowa" },
+      "role": { "ru": "советник экспедиции", "en": "expedition advisor" },
+      "description": { "ru": "Расчётливый архитектор государственного плана.", "en": "The calculating architect of the state plan." },
+      "detail": {
+        "ru": "Кротова переводит древнюю тайну в схемы власти. Он спокоен, краток и опасен: для него полёт к Лапуте — ещё одна операция, которую нужно выгодно завершить.",
+        "en": "Kurotowa translates an ancient secret into diagrams of power. He is calm, concise and dangerous: for him the flight to Laputa is another operation to be brought to a profitable close."
+      },
+      "image": "img/scenes/portraits/laputa/kurotowa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kurotowa",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/cd/Kurotowa.jpg/revision/latest?cb=20220121192250"
+    },
+    {
+      "id": "muoro",
+      "name": { "ru": "Генерал Муоро", "en": "General Muoro" },
+      "role": { "ru": "командир воздушной экспедиции", "en": "commander of the air expedition" },
+      "description": { "ru": "Громогласный покоритель небес.", "en": "A boisterous conqueror of the skies." },
+      "detail": {
+        "ru": "Муоро ведёт солдат к Лапуте и жаждет славы. Его громкие команды и театральная походка скрывают страх перед неизвестным, который древний остров только усиливает.",
+        "en": "Muoro leads his soldiers toward Laputa, hungry for glory. His loud commands and theatrical stride hide a fear of the unknown that the ancient island only intensifies."
+      },
+      "image": "img/scenes/portraits/laputa/muoro.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Muoro",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/12/Muoro.jpg/revision/latest?cb=20210516135925"
+    },
+    {
+      "id": "pazu-father",
+      "name": { "ru": "Отец Пазу", "en": "Pazu’s father" },
+      "role": { "ru": "авиатор и свидетель Лапуты", "en": "aviator and witness of Laputa" },
+      "description": { "ru": "Человек, оставивший сыну карту мечты.", "en": "The man who left his son a map of a dream." },
+      "detail": {
+        "ru": "Отец Пазу видел Лапуту во время воздушного путешествия и сохранил снимок. Его история передаётся сыну не как готовая истина, а как приглашение проверить небо самостоятельно.",
+        "en": "Pazu’s father saw Laputa during an air journey and kept a photograph. His story reaches his son not as a finished truth but as an invitation to test the sky for himself."
+      },
+      "image": "img/scenes/portraits/laputa/pazu-father.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pazu%27s_Father",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/c5/Pazu%27s_Father.jpg/revision/latest?cb=20181024235922"
+    },
+    {
+      "id": "sheeta-grandmother",
+      "name": { "ru": "Бабушка Шиты", "en": "Sheeta’s grandmother" },
+      "role": { "ru": "хранительница семейной тайны", "en": "keeper of the family secret" },
+      "description": { "ru": "Связующее звено между Шитой и Лапутой.", "en": "The link between Sheeta and Laputa." },
+      "detail": {
+        "ru": "Бабушка рассказывает Шите о её происхождении и бережно хранит память о древнем камне. Её слова возвращают кристалл из волшебного предмета в семейную историю.",
+        "en": "Sheeta’s grandmother tells her about their origins and keeps the memory of the ancient stone. Her words return the crystal from a magical object to a family history."
+      },
+      "image": "img/scenes/portraits/laputa/sheeta-grandmother.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sheeta%27s_Grandmother",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f2/Sheeta%27s_Grandmother.jpg/revision/latest?cb=20181209080708"
+    },
+    {
+      "id": "robot",
+      "name": { "ru": "Робот-садовник", "en": "Garden robot" },
+      "role": { "ru": "древний хранитель сада", "en": "ancient garden keeper" },
+      "description": { "ru": "Тихий гигант, который умеет заботиться.", "en": "A quiet giant who knows how to care." },
+      "detail": {
+        "ru": "Робот встречает Шиту и Пазу в руинах и приводит их к саду. Несмотря на размер, он выбирает защиту и рост, а не разрушение. Его жест с цветком — сердце пробуждения Лапуты.",
+        "en": "The robot meets Sheeta and Pazu in the ruins and leads them to the garden. Despite its size, it chooses protection and growth over destruction. Its flower gesture is the heart of Laputa’s awakening."
+      },
+      "image": "img/scenes/laputa/robot-cutout.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Robot",
+      "sourceImage": "img/scenes/laputa/robot-cutout.png"
+    },
+    {
+      "id": "fox-squirrel",
+      "name": { "ru": "Белочка-лиса", "en": "Fox squirrel" },
+      "role": { "ru": "маленький житель сада", "en": "small garden resident" },
+      "description": { "ru": "Знак того, что остров ещё жив.", "en": "A sign that the island is still alive." },
+      "detail": {
+        "ru": "Белочка-лиса появляется в саду и на плече робота. Её доверие к героям подчёркивает: Лапута может быть домом, если к ней относиться с заботой.",
+        "en": "The fox squirrel appears in the garden and on the robot’s shoulder. Its trust in the heroes suggests that Laputa can still be a home when treated with care."
+      },
+      "image": "img/scenes/portraits/laputa/fox-squirrel.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Fox_Squirrel",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/5a/Teto.png/revision/latest?cb=20180812143704"
+    },
+    {
+      "id": "train-operator",
+      "name": { "ru": "Машинист древнего поезда", "en": "Ancient train operator" },
+      "role": { "ru": "проводник по руинам", "en": "guide through the ruins" },
+      "description": { "ru": "Молчаливый свидетель ушедшей цивилизации.", "en": "A silent witness to a vanished civilization." },
+      "detail": {
+        "ru": "Машинист появляется в кабине древнего поезда, который carries Пазу и Шиту через Лапуту. Он почти не говорит; само движение становится напоминанием о гордости и утрате.",
+        "en": "The operator appears in the cab of an ancient train carrying Pazu and Sheeta across Laputa. He says almost nothing; the journey itself becomes a reminder of pride and loss."
+      },
+      "image": "img/scenes/portraits/laputa/train-operator.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Train_Operator",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/1d/Castle_in_the_Sky_010.jpg/revision/latest?cb=20200516011450"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подробные описания экипажа и свидетелей Небесного замка Лапута.">
+  <meta name="page-kind" content="place">
+  <title>Лапута — хроника персонажей</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/scene-laputa-characters.css">
+</head>
+<body class="character-page" data-film-world="laputa">
+  <a class="skip-link" href="#character-main">К содержанию</a>
+  <header class="site-header character-header">
+    <a class="logo" href="index.html">Ghibli Museum</a>
+    <nav id="main-nav" aria-label="Main">
+      <a href="index.html#hero" data-i18n="nav.home">Главная</a>
+      <a href="index.html#timeline" data-i18n="nav.timeline">Таймлайн</a>
+      <a href="index.html#films" data-i18n="nav.films">Фильмы</a>
+      <a href="index.html#about" data-i18n="nav.about">О проекте</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main id="character-main" class="wrap">
+    <section class="character-intro" aria-labelledby="character-title">
+      <div class="character-intro__inner">
+        <div>
+          <h1 id="character-title">Экипаж и свидетели</h1>
+          <p>Люди, пираты, мечтатели и древние стражи, которые встречаются на пути к Лапуте.</p>
+        </div>
+        <a class="character-back" href="film.html?id=laputa">Вернуться в зал Лапуты</a>
+      </div>
+    </section>
+
+    <div class="character-shell">
+      <aside class="character-index" aria-label="Персонажи">
+        <nav id="character-index-list"></nav>
+      </aside>
+      <div class="character-ledger" id="character-ledger"></div>
+    </div>
+  </main>
+
+  <footer class="character-footer">
+    <p>Небесный замок Лапута · 1986 · Хаяо Миядзаки</p>
+    <a href="film.html?id=laputa">К экспозиции</a>
+  </footer>
+
+  <script type="module" src="js/laputa-characters.js"></script>
+</body>
+</html>
