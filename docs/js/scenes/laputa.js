@@ -26,7 +26,7 @@ const DAY_LABELS = {
 };
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
-const STRIP_CREW_IDS = ['muoro', 'kurotowa', 'mito', 'uncle-pom', 'duffi', 'okami', 'louis', 'charles'];
+const STRIP_CREW_IDS = ['muoro', 'uncle-pom', 'duffi', 'okami', 'louis', 'charles'];
 
 async function loadLaputaCharacters() {
   try {
@@ -55,85 +55,42 @@ function makeHeroLink(root) {
   return footer;
 }
 
-function makeHud(route, getMotion) {
-  const hud = route.querySelector('.lap-map-hud');
-  if (!hud) return { setActive() {}, setLanguage() {}, destroy() {} };
-  const panel = hud.querySelector('.lap-map-hud__panel');
-  const toggle = hud.querySelector('.lap-map-hud__toggle');
-  const close = hud.querySelector('.lap-map-hud__close');
-  const shade = hud.querySelector('.lap-map-hud__shade');
-  const ship = hud.querySelector('.lap-map-hud__ship');
-  const points = [...hud.querySelectorAll('.lap-map-hud__point')];
+function makeCourse(route, getMotion) {
+  const course = route.querySelector('.lap-course');
+  if (!course) return { setActive() {}, setLanguage() {}, destroy() {} };
+  const links = [...course.querySelectorAll('[data-lap-goto]')];
   let currentId = null;
-
-  const applyScale = () => {
-    const scale = Math.min(1, (window.innerWidth - 24) / 320, (window.innerHeight - 92) / 420);
-    hud.style.setProperty('--map-open-scale', Math.max(0.52, Number(scale.toFixed(3))));
-  };
-  const setOpen = (open) => {
-    hud.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    if (open) close.focus({ preventScroll: true });
-    else toggle.focus({ preventScroll: true });
-  };
-  const onToggle = () => setOpen(!hud.classList.contains('is-open'));
-  const onClose = () => setOpen(false);
-  const onKeyDown = (event) => { if (event.key === 'Escape' && hud.classList.contains('is-open')) setOpen(false); };
   const setActive = (id) => {
     if (currentId === id) return;
     currentId = id;
-    const point = points.find((node) => node.dataset.lapGoto === id);
-    points.forEach((node) => {
-      const active = node === point;
-      node.classList.toggle('is-active', active);
-      if (active) node.setAttribute('aria-current', 'location');
-      else node.removeAttribute('aria-current');
+    links.forEach((link) => {
+      const active = link.dataset.lapGoto === id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
-    if (point && ship) {
-      ship.style.left = point.style.getPropertyValue('--px');
-      ship.style.top = point.style.getPropertyValue('--py');
-    }
   };
   const onPoint = (event) => {
-    const point = event.currentTarget;
-    const target = document.getElementById(point.dataset.lapGoto);
+    const link = event.currentTarget;
+    const target = document.getElementById(link.dataset.lapGoto);
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: getMotion() ? 'smooth' : 'instant', block: 'start' });
-    setOpen(false);
+    setActive(link.dataset.lapGoto);
   };
-  points.forEach((point) => point.addEventListener('click', onPoint));
-  toggle.addEventListener('click', onToggle);
-  close.addEventListener('click', onClose);
-  shade.addEventListener('click', onClose);
-  document.addEventListener('keydown', onKeyDown);
-  window.addEventListener('resize', applyScale, { passive: true });
-  applyScale();
+  links.forEach((link) => link.addEventListener('click', onPoint));
   setActive('film-hero');
-
   return {
     setActive,
     setLanguage(lang) {
-      hud.setAttribute('aria-label', lang === 'ru' ? 'Карта полёта' : 'Flight map');
-      toggle.setAttribute('aria-label', lang === 'ru' ? 'Открыть карту' : 'Open map');
-      close.setAttribute('aria-label', lang === 'ru' ? 'Закрыть карту' : 'Close map');
-      hud.querySelector('[data-lap-map-heading]').textContent = lang === 'ru' ? 'Курс экспедиции' : 'Expedition course';
-      hud.querySelector('[data-lap-map-subtitle]').textContent = lang === 'ru' ? 'Лапута · небесный архив' : 'Laputa · sky archive';
-      points.forEach((point) => {
-        const location = LOCATIONS.find((item) => item.target === point.dataset.lapGoto);
-        if (!location) return;
-        point.setAttribute('aria-label', location[lang]);
-        point.querySelector('.lap-map-hud__label').textContent = location[lang];
+      course.setAttribute('aria-label', lang === 'ru' ? 'Маршрут экспедиции' : 'Expedition route');
+      links.forEach((link) => {
+        const location = LOCATIONS.find((item) => item.target === link.dataset.lapGoto);
+        if (location) link.textContent = location[lang];
       });
     },
     destroy() {
-      toggle.removeEventListener('click', onToggle);
-      close.removeEventListener('click', onClose);
-      shade.removeEventListener('click', onClose);
-      points.forEach((point) => point.removeEventListener('click', onPoint));
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', applyScale);
+      links.forEach((link) => link.removeEventListener('click', onPoint));
     },
   };
 }
@@ -704,7 +661,7 @@ export async function mount(ctx) {
   const musicSlot = document.getElementById('film-music-player');
   const originalMusicChildren = musicSlot ? [...musicSlot.childNodes] : [];
   const restoreSections = moveSections(route);
-  const hud = makeHud(route, () => motionEnabled);
+  const course = makeCourse(route, () => motionEnabled);
   const crew = route.querySelector('[data-lap-crew]');
   const othersButton = route.querySelector('[data-lap-others]');
   const crystal = route.querySelector('.lap-crystal');
@@ -818,7 +775,7 @@ export async function mount(ctx) {
       const rect = element.getBoundingClientRect();
       return rect.bottom > 0 && rect.top < window.innerHeight;
     });
-    if (current) hud.setActive(current.id === 'lap-crew' ? 'lap-garden' : current.id);
+    if (current) course.setActive(current.id === 'lap-crew' ? 'lap-garden' : current.id);
     body.dataset.lapVisible = String(Boolean(current));
   };
   const activeObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(updateActive, {
@@ -874,7 +831,7 @@ export async function mount(ctx) {
       if (labels) handle.setAttribute('aria-label', lang === 'ru' ? labels[0] : labels[1]);
     });
     trailerResizer.setLanguage(lang);
-    hud.setLanguage(lang);
+    course.setLanguage(lang);
     musicUI?.updateLanguage(lang);
     if (heroLink) {
       heroLink.querySelector('.lap-hero__kicker').textContent = lang === 'ru' ? 'Мир фильма' : 'The world of the film';
@@ -934,7 +891,7 @@ export async function mount(ctx) {
       stopEvent();
       trailerResizer.destroy();
       crewKeyboard.destroy();
-      hud.destroy();
+      course.destroy();
       revealObserver?.disconnect();
       archiveObserver?.disconnect();
       activeObserver?.disconnect();

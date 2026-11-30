@@ -123,30 +123,6 @@
     },
     {
       "film": "laputa",
-      "character": "kurotowa",
-      "file": "img/scenes/portraits/laputa/kurotowa.png",
-      "alt": "Kurotowa",
-      "sourcePage": "https://ghibli.fandom.com/wiki/Kurotowa",
-      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/cd/Kurotowa.jpg/revision/latest?cb=20220121192250",
-      "originalPageTitle": "Kurotowa",
-      "width": 128,
-      "height": 176,
-      "bytes": 15907
-    },
-    {
-      "film": "laputa",
-      "character": "mito",
-      "file": "img/scenes/portraits/laputa/mito.png",
-      "alt": "Mito",
-      "sourcePage": "https://ghibli.fandom.com/wiki/Mito",
-      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/72/Mito.jpg/revision/latest?cb=20180412133218",
-      "originalPageTitle": "Mito",
-      "width": 128,
-      "height": 176,
-      "bytes": 14587
-    },
-    {
-      "film": "laputa",
       "character": "uncle-pom",
       "file": "img/scenes/portraits/laputa/uncle-pom.png",
       "alt": "Uncle Pom",

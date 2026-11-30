@@ -136,19 +136,6 @@
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/15/Henri.jpg/revision/latest?cb=20181024031333"
     },
     {
-      "id": "mito",
-      "name": { "ru": "Мито", "en": "Mito" },
-      "role": { "ru": "член команды Долы", "en": "member of Dola’s crew" },
-      "description": { "ru": "Опытный воздушный навигатор.", "en": "A seasoned air navigator." },
-      "detail": {
-        "ru": "Мито принадлежит к команде Долы и уверенно чувствует себя в воздухе. Её присутствие делает пиратский корабль живым общим домом, а не просто машиной для погони.",
-        "en": "Mito belongs to Dola’s crew and is completely at home in the air. Her presence makes the pirate ship feel like a shared home rather than just a machine for the chase."
-      },
-      "image": "img/scenes/portraits/laputa/mito.png",
-      "sourcePage": "https://ghibli.fandom.com/wiki/Mito",
-      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/72/Mito.jpg/revision/latest?cb=20180412133218"
-    },
-    {
       "id": "motro",
       "name": { "ru": "Мотро", "en": "Motro" },
       "role": { "ru": "механик «Тигра-Моль»", "en": "Tiger Moth mechanic" },
@@ -174,19 +161,6 @@
       "sourcePage": "https://ghibli.fandom.com/wiki/Muska",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d5/Muska.jpg/revision/latest/scale-to-width-down/228?cb=20210516132909",
       "featured": true
-    },
-    {
-      "id": "kurotowa",
-      "name": { "ru": "Кротова", "en": "Kurotowa" },
-      "role": { "ru": "советник экспедиции", "en": "expedition advisor" },
-      "description": { "ru": "Расчётливый архитектор государственного плана.", "en": "The calculating architect of the state plan." },
-      "detail": {
-        "ru": "Кротова переводит древнюю тайну в схемы власти. Он спокоен, краток и опасен: для него полёт к Лапуте — ещё одна операция, которую нужно выгодно завершить.",
-        "en": "Kurotowa translates an ancient secret into diagrams of power. He is calm, concise and dangerous: for him the flight to Laputa is another operation to be brought to a profitable close."
-      },
-      "image": "img/scenes/portraits/laputa/kurotowa.png",
-      "sourcePage": "https://ghibli.fandom.com/wiki/Kurotowa",
-      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/cd/Kurotowa.jpg/revision/latest?cb=20220121192250"
     },
     {
       "id": "muoro",

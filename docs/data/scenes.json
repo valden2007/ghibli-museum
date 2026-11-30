@@ -13,7 +13,7 @@
           "kind": "background",
           "source": "png-slot",
           "params": {
-            "file": "img/scenes/laputa-castle.webp",
+            "file": "img/scenes/laputa/sky.webp",
             "objectFit": "cover",
             "parallaxScrub": 0,
             "containsFaces": false
@@ -105,6 +105,12 @@
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         },
         {
+          "file": "img/scenes/laputa/sky.webp",
+          "source": "img/scenes/laputa/sky.jpg",
+          "sourcePage": "docs/img/scenes/laputa/CREDITS.md",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
           "file": "img/scenes/laputa-map.webp",
           "source": "https://www.ghibli.jp/gallery/laputa039.jpg",
           "sourcePage": "https://www.ghibli.jp/works/laputa/",
@@ -136,8 +142,8 @@
         },
         {
           "file": "img/scenes/laputa-airship.webp",
-          "source": "https://www.ghibli.jp/gallery/laputa029.jpg",
-          "sourcePage": "https://www.ghibli.jp/works/laputa/",
+          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e5/Goliath.png/revision/latest?cb=20181031011122",
+          "sourcePage": "https://ghibli.fandom.com/wiki/File:Goliath.png",
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         }
       ],

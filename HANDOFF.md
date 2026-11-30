@@ -1,5 +1,44 @@
 # Handoff — Nausicaa place hall
 
+## Laputa Round 3 — regression repair
+
+- Branch: `design-v2`; Round 3 is the current commit.
+- Scope: only the regressions reported from the Round 2 screenshots. No new motif or mini-game work.
+- Hero is back to the Round 1 cloud frame and sans-serif title; the castle close-up was removed.
+- The garden is quiet again. The robot cutout now lives in the tower as a separate artifact slot, below the journal on mobile and at the lower-right on desktop. The crystal still drives the same single awakening timeline.
+- Tower and crew no longer share a background: tower uses the castle wide frame, crew uses the roots frame.
+- Cockpit background is now the Goliath airship frame; the giant Pazu close-up was removed. Radio/trailer/fullscreen/resize behavior is unchanged.
+- The floating map overlay was removed completely. A quiet chapter bar now links Sky → Island → Garden → Tower → Airship → Archive, with a crystal sigil, muted brass labels and an IntersectionObserver active state. No modal map, bright white route labels, rAF, pin or scrub.
+- Canon audit found that `Kurotowa` and `Mito` on the Ghibli Wiki pages used in Round 2 are Nausicaä characters, not Laputa characters. Both entries and PNGs were removed from the Laputa roster/manifest. Current state: **10 PNG characters in the film strip / 18 profiles in the chronicle**.
+- Character chronicle still anchors on the selected profile and keeps previous/next navigation.
+
+### Verification
+
+- Film smoke at 1440/768/390: CLS `0`, console errors `0`, local HTTP ≥400 `0`, page width equals viewport.
+- Runtime locks: `rAF=1`, ambient rAF `0`, active events `0` at rest / `1` during awakening; camera/text/figure rails `0`, scroll-linked transforms `0`, canvas/WebGL `0`.
+- Crew lock: `10 PNG / 0 monograms`; `4` visible collapsed / `10` expanded.
+- Character lock: `18` Laputa-only profiles; selected Muska/Pazu anchors land below the measured nav at 1440 and 390; EN ledger has zero Cyrillic.
+- Audio lock remains `track_02`, 23 tracks, one `Audio`, `preload="none"`.
+- Cockpit lock remains `960×540` default at 1440, four-corner `468→539px` resize, `16:9`, iframe identity/src, CLS `0`, reload persistence and fullscreen `aria-pressed`.
+- Real taste locks PASS: `empty-visual`, `spill`, `overlap-text`, `cut-text`, `contrast`, `text-contrast`, `button-contrast`, `card-layout`, `empty-area`, `tap-size`, `photo-upscale` and `nav-covers`.
+- `layout/check.mjs` passes the film page at 1440/1024/768/390.
+- Film page weight: `992342` bytes raw / `604225` bytes gzip, below 1 MB.
+- Character chronicle with all 18 portraits eager: `375867` bytes, below 1 MB.
+- Evidence: `docs/tests/shots/laputa-r3-*.png`.
+
+### Round 3 commit scope
+
+Stage only:
+
+- `HANDOFF.md`
+- `docs/film.html`, `docs/css/scene-laputa.css`, `docs/js/scenes/laputa.js`
+- `docs/data/laputa-characters.json`, `docs/data/character-images.json`, `docs/data/scenes.json`
+- `docs/img/scenes/laputa-castle.webp`, `laputa-garden.webp`, `laputa-airship.webp`
+- deleted `docs/img/scenes/portraits/laputa/kurotowa.png` and `mito.png`
+- `docs/tests/shots/laputa-r3-*.png`
+
+Do not push. Leave unrelated working-tree changes unstaged.
+
 ## Laputa Round 2 — ancient flight chronicle
 
 - Branch: `design-v2`; Round 2 is the current commit.

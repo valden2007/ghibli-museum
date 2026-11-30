@@ -125,9 +125,9 @@
       margin: 0;
       overflow: visible;
       color: #f4f1e8;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: system-ui, sans-serif;
       font-size: clamp(3.2rem, 7.4vw, 7rem);
-      font-weight: 600;
+      font-weight: 650;
       line-height: 0.94;
       letter-spacing: -0.035em;
     }
@@ -234,27 +234,17 @@
 
     <template id="laputa-route">
       <div class="laputa-hall" data-lap-route>
-        <aside class="lap-map-hud" aria-label="Карта полёта">
-          <span class="lap-map-hud__shade" aria-hidden="true"></span>
-          <button class="lap-map-hud__toggle" type="button" aria-expanded="false" aria-controls="lap-map-panel" aria-label="Открыть карту">
-            <img src="img/scenes/laputa-crystal.svg" alt="" width="40" height="40">
-          </button>
-          <div class="lap-map-hud__panel" id="lap-map-panel" hidden>
-            <button class="lap-map-hud__close" type="button" aria-label="Закрыть карту"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-            <div class="lap-map-hud__head"><strong data-lap-map-heading>Курс экспедиции</strong><span data-lap-map-subtitle>Лапута · небесный архив</span></div>
-            <svg class="lap-map-hud__chart" viewBox="0 0 320 420" aria-hidden="true">
-              <path class="lap-map-hud__route" d="M152 34 C80 75 98 121 196 138 S247 206 140 230 80 294 174 316 245 361 166 394"/>
-              <path class="lap-map-hud__land" d="m123 65 54-14 20 26-36 22-42-10Zm72 98 49-8 18 36-43 19-36-22Zm-97 97 42-15 22 35-30 27-39-18Zm78 89 52-8 16 30-43 24-32-18Z"/>
-            </svg>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="film-hero" style="--px:152px;--py:34px" aria-label="Небо"><span></span><span class="lap-map-hud__label">Небо</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-island" style="--px:128px;--py:112px" aria-label="Остров"><span></span><span class="lap-map-hud__label">Остров</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-garden" style="--px:196px;--py:190px" aria-label="Сад"><span></span><span class="lap-map-hud__label">Сад</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-tower" style="--px:133px;--py:274px" aria-label="Башня"><span></span><span class="lap-map-hud__label">Башня</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-music" style="--px:175px;--py:350px" aria-label="Борт"><span></span><span class="lap-map-hud__label">Борт</span></button>
-            <button class="lap-map-hud__point" type="button" data-lap-goto="lap-archive" style="--px:166px;--py:394px" aria-label="Архив"><span></span><span class="lap-map-hud__label">Архив</span></button>
-            <span class="lap-map-hud__ship" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 11c5-7 20-7 27-1l-3 4c-8 2-17 2-22 0Z"/><path d="m13 8 2-4h5l3 5M15 5v4m5-4v4M10 14v3m13-3v3M8 17h17"/></svg></span>
+        <nav class="lap-course" aria-label="Маршрут экспедиции">
+          <span class="lap-course__sigil" aria-hidden="true"><img src="img/scenes/laputa-crystal.svg" alt="" width="28" height="34"></span>
+          <div class="lap-course__links">
+            <a href="#film-hero" data-lap-goto="film-hero">Небо</a>
+            <a href="#lap-island" data-lap-goto="lap-island">Остров</a>
+            <a href="#lap-garden" data-lap-goto="lap-garden">Сад</a>
+            <a href="#lap-tower" data-lap-goto="lap-tower">Башня</a>
+            <a href="#lap-music" data-lap-goto="lap-music">Борт</a>
+            <a href="#lap-archive" data-lap-goto="lap-archive">Архив</a>
           </div>
-        </aside>
+        </nav>
 
         <div class="hall-wall hall-wall--sky" aria-hidden="true"></div>
         <section class="lap-location lap-location--island" id="lap-island" data-lap-location="island" aria-labelledby="lap-island-title">
@@ -275,8 +265,6 @@
         <section class="lap-location lap-location--garden" id="lap-garden" data-lap-location="garden" aria-labelledby="lap-garden-title">
           <div class="lap-vitrine lap-vitrine--garden">
             <img class="lap-vitrine__image" src="img/scenes/laputa-garden.webp" alt="" width="1200" height="649" loading="lazy" decoding="async">
-            <img class="lap-robot" src="img/scenes/laputa/robot-cutout.png" alt="Робот-садовник протягивает цветок" width="438" height="450" loading="lazy" decoding="async" data-lap-robot>
-            <svg class="lap-robot__flower" viewBox="0 0 80 80" aria-hidden="true" data-lap-flower><path d="M40 42v30M40 52c-16 0-24-8-24-18 16 0 24 8 24 18Zm0 6c16 0 24-8 24-18-16 0-24 8-24 18Z"/><circle cx="40" cy="28" r="10"/><circle cx="27" cy="34" r="9"/><circle cx="53" cy="34" r="9"/><circle cx="32" cy="19" r="8"/><circle cx="48" cy="19" r="8"/></svg>
             <div class="lap-vitrine__content">
               <div class="lap-log lap-glass" data-lap-reveal>
                 <span class="lap-log__day" data-lap-day="garden">День 3 · сад</span>
@@ -309,7 +297,7 @@
         <div class="hall-wall hall-wall--tower" aria-hidden="true"></div>
         <section class="lap-location lap-location--tower" id="lap-tower" data-lap-location="tower" aria-labelledby="lap-tower-title">
           <div class="lap-vitrine lap-vitrine--tower">
-            <img class="lap-vitrine__image" src="img/scenes/laputa-roots.webp" alt="" width="1200" height="760" loading="lazy" decoding="async">
+            <img class="lap-vitrine__image" src="img/scenes/laputa-castle.webp" alt="" width="1360" height="760" loading="lazy" decoding="async">
             <img class="lap-gear lap-gear--large" src="img/scenes/laputa-gear.svg" alt="" width="280" height="280">
             <img class="lap-gear lap-gear--small" src="img/scenes/laputa-gear.svg" alt="" width="144" height="144">
             <span class="lap-awakening-wave" aria-hidden="true"></span>
@@ -325,6 +313,10 @@
                 <div class="lap-slot lap-slot--creation" data-lap-slot="creation"></div>
                 <div class="lap-slot lap-slot--facts" data-lap-slot="facts"></div>
               </div>
+            </div>
+            <div class="lap-robot-slot">
+              <img class="lap-robot" src="img/scenes/laputa/robot-cutout.png" alt="Робот-садовник протягивает цветок" width="438" height="450" loading="lazy" decoding="async" data-lap-robot>
+              <svg class="lap-robot__flower" viewBox="0 0 80 80" aria-hidden="true" data-lap-flower><path d="M40 42v30M40 52c-16 0-24-8-24-18 16 0 24 8 24 18Zm0 6c16 0 24-8 24-18-16 0-24 8-24 18Z"/><circle cx="40" cy="28" r="10"/><circle cx="27" cy="34" r="9"/><circle cx="53" cy="34" r="9"/><circle cx="32" cy="19" r="8"/><circle cx="48" cy="19" r="8"/></svg>
             </div>
           </div>
         </section>
