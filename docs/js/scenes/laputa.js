@@ -702,7 +702,6 @@ export async function mount(ctx) {
   const crystal = route.querySelector('.lap-crystal');
   const wave = crystal?.querySelector('.lap-crystal__wave');
   const towerPhotos = route.querySelector('[data-lap-tower-photos]');
-  const flower = route.querySelector('[data-lap-flower]');
   const whisper = route.querySelector('[data-lap-whisper]');
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
@@ -741,11 +740,8 @@ export async function mount(ctx) {
       crystal.dataset.charged = 'false';
       crystal.setAttribute('aria-pressed', 'false');
     }
-    if (window.gsap) window.gsap.set([crystal, wave, towerPhotos, flower, whisper].filter(Boolean), { clearProps: 'transform,opacity,scale,rotate' });
-    else {
-      if (wave) wave.style.opacity = '0';
-      if (flower) flower.style.opacity = '0';
-    }
+    if (window.gsap) window.gsap.set([crystal, wave, towerPhotos, whisper].filter(Boolean), { clearProps: 'transform,opacity,scale,rotate' });
+    else if (wave) wave.style.opacity = '0';
   };
 
   const pulseCrystal = () => {
@@ -774,7 +770,6 @@ export async function mount(ctx) {
       ease: 'power2.out',
     }, 0);
     timeline.fromTo(towerPhotos, { y: 0 }, { y: -5, duration: 0.55, ease: 'power2.out' }, 0.18);
-    timeline.fromTo(flower, { opacity: 0, scale: 0.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, 0.34);
   };
 
   const revealNodes = route.querySelectorAll('[data-lap-reveal]');

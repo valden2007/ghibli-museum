@@ -124,6 +124,12 @@
         },
         {
           "file": "img/scenes/laputa-roots.webp",
+          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/8/84/Laputa_floating_in_the_space.jpg/revision/latest?cb=20181030235703",
+          "sourcePage": "https://ghibli.fandom.com/wiki/File:Laputa_floating_in_the_space.jpg",
+          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
+        },
+        {
+          "file": "img/scenes/laputa-roots-wide.webp",
           "source": "https://www.ghibli.jp/gallery/laputa036.jpg",
           "sourcePage": "https://www.ghibli.jp/works/laputa/",
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"

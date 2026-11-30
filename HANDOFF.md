@@ -1,5 +1,35 @@
 # Handoff — Nausicaa place hall
 
+## Laputa Round 5 — roots frame and non-invasive reveal
+
+- Branch: `design-v2`; Round 5 is the current commit.
+- The tower’s second photo now uses a true floating-island roots frame (`laputa-roots.webp`, Fandom source recorded in `docs/data/scenes.json`). The previous wide roots still is kept separately as `laputa-roots-wide.webp` for the crew background.
+- The flower no longer blooms over the characters. Crystal activation now keeps the two photographs intact, brightens them, reveals a separate star-seal in the empty lower zone, and shows “Память камня просыпается.”
+- No robot cutout, no face-adjacent effect, no extra ambient animation.
+- Flight chart, cockpit fill/resize/theater, dark archive and Laputa-only roster from Round 4 remain unchanged.
+
+### Verification
+
+- Film smoke at 1440/768/390: CLS `0`, console errors `0`, page width equals viewport.
+- Runtime locks: `rAF=1`, ambient rAF `0`, active events return to `0` after awakening; camera/text/figure rails `0`, scroll-linked transforms `0`, canvas/WebGL `0`.
+- Tower photos/log intersection `0`; seal appears in the empty lower zone, not over faces or captions.
+- Film page weight: `905027` bytes raw / `510555` bytes gzip, below 1 MB.
+- Character chronicle: `375867` bytes, 18 Laputa-only profiles.
+- Real taste locks remain PASS, including `spill`, `contrast`, `text-contrast`, `photo-upscale`, `overlap-text` and `empty-visual`.
+- Evidence: `docs/tests/shots/laputa-r5-*.png`.
+
+### Round 5 commit scope
+
+Stage only:
+
+- `HANDOFF.md`
+- `docs/film.html`, `docs/css/scene-laputa.css`, `docs/js/scenes/laputa.js`
+- `docs/data/scenes.json`, `docs/img/scenes/laputa/CREDITS.md`
+- `docs/img/scenes/laputa-roots.webp`, `docs/img/scenes/laputa-roots-wide.webp`
+- `docs/tests/shots/laputa-r5-*.png`
+
+Do not push. Leave unrelated working-tree changes unstaged.
+
 ## Laputa Round 4 — map navigation, tower reveal, functional cockpit
 
 - Branch: `design-v2`; Round 4 is the current commit.
