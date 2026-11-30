@@ -1,5 +1,28 @@
 # Handoff — Nausicaa place hall
 
+## Chronicle Round 7 — halls dressed as film rooms
+
+- Branch: `design-v2`; this is the current commit.
+- The chronicle now reads as a room of the museum, not a document: a film sign (kicker with title and year), a faint film sigil, a wall band (`character-wall`) above and below the exhibits, framed profile plates and a numbered wall directory.
+- Every film has its own palette block in `character-chronicle.css` (`--char-*` tokens only): Laputa dark teal/brass with the crystal cursor, Nausicaa forest green/ivory with the leaf cursor, plus ready token sets for Totoro, Kiki, Porco Rosso, Mononoke, Spirited Away, Howl, Ponyo, The Wind Rises and The Boy and the Heron.
+- The default (unknown world) palette is neutral, so a hall without data or tokens still renders correctly.
+- `character.html?id=<film>` without a character now opens on the film sign with the first profile selected instead of jumping past the intro; index clicks and deep links still write `&character=…#…` and land `87px` below the fixed nav.
+- Desktop directory is short-height safe: it scrolls inside `calc(100dvh - nav - 84px)` so 18 Laputa names stay reachable at 720px.
+- Mobile profile plates: portrait + name/role on the first row, description and actions full width below (`grid-template-areas`), so text lines are no longer squeezed into ~200px.
+- Meta files gained a `kicker` (film title + year) in RU/EN.
+
+### Verification
+
+- 1440/390 for both films: no horizontal overflow (`scrollWidth == viewport`), no console errors, no failed requests.
+- Deep link: selected profile top `87px` (nav 57/63px + gap) on both widths; EN ledger 0 Cyrillic; directory reachable at 720px height.
+- Contrast on plates: paper `13.38:1` / muted `8.99:1` (Laputa), `14.42:1` / `9.81:1` (Nausicaa).
+- Weight: Laputa chronicle `387622` bytes, Nausicaa `176105` bytes, both below 1 MB.
+- Evidence: `docs/tests/shots/character-{laputa,nausicaa}-r7-{1440,390}.png`, `…-r7-top-{1440,390}.png`, `character-nausicaa-r7-top-en-390.png`, `…-r7-foot-1440.png`, `character-laputa-r7-short-1440.png`.
+
+### Round 7 commit scope
+
+Stage only `HANDOFF.md`, `docs/character.html`, `docs/css/character-chronicle.css`, `docs/js/character-chronicle.js`, `docs/data/{laputa,nausicaa}-characters.json` and `docs/tests/shots/character-*-r7-*.png`. Player/audio/films data and unrelated dirty files stay unstaged. Do not push.
+
 ## Chronicle Round — shared character codex, Nausicaa added
 
 - Branch: `design-v2`; this is the current commit.

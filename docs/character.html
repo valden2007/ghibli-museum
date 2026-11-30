@@ -33,22 +33,29 @@
 
   <main id="character-main" class="wrap">
     <section class="character-intro" aria-labelledby="character-title">
+      <span class="character-intro__sigil" aria-hidden="true"></span>
       <div class="character-intro__inner">
         <div>
+          <p class="character-intro__kicker" id="character-kicker">Небесный замок Лапута · 1986</p>
           <h1 id="character-title">Хроника персонажей</h1>
-          <p>Люди, существа и свидетели, которые держат историю фильма.</p>
+          <p class="character-intro__lead">Люди, существа и свидетели, которые держат историю фильма.</p>
         </div>
         <a class="character-back" href="film.html?id=laputa">К экспозиции</a>
       </div>
     </section>
 
+    <div class="character-wall" aria-hidden="true"></div>
+
     <div class="character-shell">
       <aside class="character-index" aria-label="Персонажи">
+        <p class="character-index__cap" id="character-index-cap">Персонажи</p>
         <nav id="character-index-list"></nav>
       </aside>
       <div class="character-ledger" id="character-ledger"></div>
     </div>
   </main>
+
+  <div class="character-wall" aria-hidden="true"></div>
 
   <footer class="character-footer">
     <p>Ghibli Museum · хроника персонажей</p>

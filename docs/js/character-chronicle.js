@@ -14,6 +14,7 @@ let meta = null;
 let characters = [];
 let selectedId = '';
 let currentId = '';
+let anchored = true;
 let intersectionObserver = null;
 
 function updateNavHeight() {
@@ -25,6 +26,7 @@ function copy(lang) {
   return {
     ...UI[lang],
     title: filmMeta.title || UI[lang].index,
+    kicker: filmMeta.kicker || '',
     intro: filmMeta.intro || '',
     back: filmMeta.back || UI[lang].hall,
     hall: filmMeta.hall || UI[lang].hall,
@@ -50,6 +52,7 @@ function renderIndex() {
       event.preventDefault();
       selectedId = character.id;
       currentId = character.id;
+      anchored = true;
       history.replaceState(null, '', `?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`);
       renderLedger();
       document.getElementById(character.id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -91,6 +94,10 @@ function renderLedger() {
 
     const body = document.createElement('div');
     body.className = 'character-entry__body';
+    const head = document.createElement('div');
+    head.className = 'character-entry__head';
+    const text = document.createElement('div');
+    text.className = 'character-entry__text';
     const heading = document.createElement('h2');
     heading.textContent = name;
     const roleEl = document.createElement('p');
@@ -124,7 +131,9 @@ function renderLedger() {
     back.textContent = ui.hall;
     actions.append(back);
 
-    body.append(heading, roleEl, description, detail, actions);
+    head.append(heading, roleEl);
+    text.append(description, detail, actions);
+    body.append(head, text);
     article.append(portrait, body);
     ledger.append(article);
   });
@@ -148,9 +157,13 @@ function renderPage() {
   document.documentElement.dataset.chronicleWorld = filmId;
   document.body.dataset.chronicleWorld = filmId;
   document.body.dataset.filmWorld = filmId;
-  document.title = `${ui.title} — Ghibli Museum`;
+  document.title = [ui.title, ui.kicker, 'Ghibli Museum'].filter(Boolean).join(' — ');
   document.getElementById('character-title').textContent = ui.title;
-  document.querySelector('.character-intro p').textContent = ui.intro;
+  const kicker = document.getElementById('character-kicker');
+  kicker.textContent = ui.kicker;
+  kicker.hidden = !ui.kicker;
+  document.getElementById('character-index-cap').textContent = ui.index;
+  document.querySelector('.character-intro__lead').textContent = ui.intro;
   document.querySelector('.character-back').textContent = ui.back;
   document.querySelector('.character-back').href = `film.html?id=${encodeURIComponent(filmId)}`;
   document.querySelector('.character-footer p').textContent = ui.footer;
@@ -161,21 +174,25 @@ function renderPage() {
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
+  const keepY = window.scrollY;
   renderIndex();
   renderLedger();
-  if (selectedId) {
+  if (anchored && selectedId) {
     document.getElementById(selectedId)?.scrollIntoView({ block: 'start', behavior: 'instant' });
     requestAnimationFrame(() => document.getElementById(selectedId)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  } else {
+    window.scrollTo(0, keepY);
   }
 }
 
 function openSelected() {
   const hashId = decodeURIComponent(location.hash.replace(/^#/, '')).split('&')[0];
   const queryId = params.get('character') || '';
+  anchored = Boolean(hashId || queryId);
   const candidate = hashId || queryId || characters[0]?.id || '';
   selectedId = characters.some((character) => character.id === candidate) ? candidate : characters[0]?.id || '';
   currentId = selectedId;
-  if (selectedId) {
+  if (anchored && selectedId) {
     history.replaceState(null, '', `?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(selectedId)}#${encodeURIComponent(selectedId)}`);
   }
   renderPage();

@@ -4,6 +4,7 @@
   "meta": {
     "ru": {
       "title": "Экипаж и свидетели",
+      "kicker": "Небесный замок Лапута · 1986",
       "intro": "Люди, пираты, мечтатели и древние стражи, которые встречаются на пути к Лапуте.",
       "back": "Вернуться в зал Лапуты",
       "hall": "К экспозиции",
@@ -11,6 +12,7 @@
     },
     "en": {
       "title": "Crew and witnesses",
+      "kicker": "Castle in the Sky · 1986",
       "intro": "Pirates, dreamers and ancient guardians met on the way to Laputa.",
       "back": "Back to the Laputa hall",
       "hall": "To the exhibition",
