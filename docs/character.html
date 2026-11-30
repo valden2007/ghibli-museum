@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Подробные описания экипажа и свидетелей Небесного замка Лапута.">
+  <meta name="description" content="Подробные хроники персонажей фильмов Studio Ghibli.">
   <meta name="page-kind" content="place">
-  <title>Лапута — хроника персонажей</title>
+  <title>Ghibli Museum — хроника персонажей</title>
+  <script>
+    document.documentElement.dataset.chronicleWorld = new URLSearchParams(location.search).get('id') || 'laputa';
+  </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/scene-laputa-characters.css">
+  <link rel="stylesheet" href="css/character-chronicle.css">
 </head>
-<body class="character-page" data-film-world="laputa">
+<body class="character-page">
   <a class="skip-link" href="#character-main">К содержанию</a>
   <header class="site-header character-header">
     <a class="logo" href="index.html">Ghibli Museum</a>
@@ -32,10 +35,10 @@
     <section class="character-intro" aria-labelledby="character-title">
       <div class="character-intro__inner">
         <div>
-          <h1 id="character-title">Экипаж и свидетели</h1>
-          <p>Люди, пираты, мечтатели и древние стражи, которые встречаются на пути к Лапуте.</p>
+          <h1 id="character-title">Хроника персонажей</h1>
+          <p>Люди, существа и свидетели, которые держат историю фильма.</p>
         </div>
-        <a class="character-back" href="film.html?id=laputa">Вернуться в зал Лапуты</a>
+        <a class="character-back" href="film.html?id=laputa">К экспозиции</a>
       </div>
     </section>
 
@@ -48,10 +51,10 @@
   </main>
 
   <footer class="character-footer">
-    <p>Небесный замок Лапута · 1986 · Хаяо Миядзаки</p>
+    <p>Ghibli Museum · хроника персонажей</p>
     <a href="film.html?id=laputa">К экспозиции</a>
   </footer>
 
-  <script type="module" src="js/laputa-characters.js"></script>
+  <script type="module" src="js/character-chronicle.js"></script>
 </body>
 </html>

@@ -1,5 +1,37 @@
 # Handoff — Nausicaa place hall
 
+## Chronicle Round — shared character codex, Nausicaa added
+
+- Branch: `design-v2`; this is the current commit.
+- The character page is now generic: `character.html?id=<film>&character=<id>#<id>` loads `data/<film>-characters.json`, applies the film’s own palette and keeps the selected profile anchored below the fixed nav.
+- Laputa chronicle is no longer white: it uses the hall’s dark teal, brass rules and warm paper text.
+- Nausicaa chronicle uses a separate forest-green/ivory theme, leaf cursor and the same reading structure.
+- Nausicaa has a new `docs/data/nausicaa-characters.json` with 12 authored RU/EN profiles: Nausicaä, Asbel, Kushana, Yupa, Ohmu, Kurotowa, Mito, Jihl, Lastelle, Teto, Vai Emperor and Oh-baba.
+- Nausicaa People figures are now links; each card has “Подробнее”, and the People chapter has a “Вся хроника” link.
+- Old Laputa-only chronicle CSS/JS were replaced by `character-chronicle.css` and `character-chronicle.js`; the same path will serve future halls once their data/meta files exist.
+
+### Verification
+
+- Laputa chronicle: 18 profiles, selected Muska anchor at ~`93px` below nav at 1440/390, EN ledger 0 Cyrillic, width 390/1440.
+- Nausicaa chronicle: 12 profiles, selected Asbel anchor at ~`93px`, EN ledger 0 Cyrillic, width 390/1440.
+- Click from Nausicaa hall card opens `character.html?id=nausicaa&character=nausicaa#nausicaa` with the selected profile.
+- Character weight: Laputa `377580` bytes, Nausicaa `165649` bytes, both below 1 MB.
+- No console errors or local HTTP failures in the chronicle tests.
+- Evidence: `docs/tests/shots/character-laputa-r6-1440.png`, `character-laputa-r6-390.png`, `character-nausicaa-r6-1440.png`, `character-nausicaa-r6-390.png`, `character-nausicaa-hall-r6-1440.png`.
+
+### Chronicle commit scope
+
+Stage only:
+
+- `HANDOFF.md`, `docs/character.html`
+- `docs/css/character-chronicle.css`, deleted `docs/css/scene-laputa-characters.css`
+- `docs/js/character-chronicle.js`, deleted `docs/js/laputa-characters.js`
+- `docs/data/laputa-characters.json`, `docs/data/nausicaa-characters.json`
+- `docs/film.html`, `docs/css/scene-nausicaa.css`, `docs/js/scenes/nausicaa.js`
+- `docs/tests/shots/character-*-r6-*.png`
+
+Do not push. Leave unrelated working-tree changes unstaged.
+
 ## Laputa Round 5 — roots frame and non-invasive reveal
 
 - Branch: `design-v2`; Round 5 is the current commit.

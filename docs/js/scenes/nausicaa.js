@@ -96,6 +96,8 @@ function renderPeople(container, film, lang) {
       figure = document.createElement('figure');
       figure.className = `nau-person nau-person--${character.id}${primary ? '' : ' nau-person--secondary'}`;
       figure.style.setProperty('--person-index', index);
+      const link = document.createElement('a');
+      link.className = 'nau-person__link';
       const avatar = document.createElement('div');
       avatar.className = 'nau-person__avatar';
       if (character.image) {
@@ -112,26 +114,34 @@ function renderPeople(container, film, lang) {
         monogram.setAttribute('aria-hidden', 'true');
         avatar.append(monogram);
       }
-      figure.append(avatar);
       const caption = document.createElement('figcaption');
       caption.className = 'nau-person__caption';
       const nameEl = document.createElement('span');
       nameEl.className = 'nau-person__name';
       const roleEl = document.createElement('span');
       roleEl.className = 'nau-person__role';
-      caption.append(nameEl, roleEl);
-      figure.append(caption);
+      const more = document.createElement('span');
+      more.className = 'nau-person__more';
+      caption.append(nameEl, roleEl, more);
+      link.append(avatar, caption);
+      figure.append(link);
       container.append(figure);
     }
+    const link = figure.querySelector('.nau-person__link');
     figure.dataset.portrait = character.image ? 'png' : 'monogram';
     figure.setAttribute('aria-label', [name, role].filter(Boolean).join(', '));
+    link.href = `character.html?id=nausicaa&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`;
+    link.setAttribute('aria-label', `${[name, role].filter(Boolean).join(', ')}. ${lang === 'ru' ? 'Открыть описание' : 'Open profile'}`);
     const image = figure.querySelector('img');
     if (image) image.alt = name;
     const monogram = figure.querySelector('.nau-person__monogram');
     if (monogram) monogram.textContent = name.trim().charAt(0).toUpperCase();
     figure.querySelector('.nau-person__name').textContent = name;
     figure.querySelector('.nau-person__role').textContent = role;
+    figure.querySelector('.nau-person__more').textContent = lang === 'ru' ? 'Подробнее' : 'Read more';
   });
+  const chronicle = document.querySelector('.nau-chronicle-link');
+  if (chronicle) chronicle.textContent = lang === 'ru' ? 'Вся хроника' : 'Full chronicle';
 }
 
 function applyNausicaaCopy(route, lang) {

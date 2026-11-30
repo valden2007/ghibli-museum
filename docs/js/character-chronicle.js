@@ -1,33 +1,16 @@
 import { initI18n, getLang, setLang, onLangChange } from './i18n.js';
 
 const UI = {
-  ru: {
-    title: 'Экипаж и свидетели',
-    intro: 'Люди, пираты, мечтатели и древние стражи, которые встречаются на пути к Лапуте.',
-    back: 'Вернуться в зал Лапуты',
-    index: 'Персонажи',
-    prev: 'Предыдущий',
-    next: 'Следующиющий',
-    hall: 'К экспозиции',
-    footer: 'Небесный замок Лапута · 1986 · Хаяо Миядзаки',
-    error: 'Хроника персонажей пока недоступна.',
-  },
-  en: {
-    title: 'Crew and witnesses',
-    intro: 'Pirates, dreamers and ancient guardians met on the way to Laputa.',
-    back: 'Back to the Laputa hall',
-    index: 'Characters',
-    prev: 'Previous',
-    next: 'Next',
-    hall: 'To the exhibition',
-    footer: 'Castle in the Sky · 1986 · Hayao Miyazaki',
-    error: 'The character chronicle is not available yet.',
-  },
+  ru: { index: 'Персонажи', prev: 'Предыдущий', next: 'Следующий', hall: 'К экспозиции', error: 'Хроника персонажей пока недоступна.' },
+  en: { index: 'Characters', prev: 'Previous', next: 'Next', hall: 'To the exhibition', error: 'The character chronicle is not available yet.' },
 };
 
 const ledger = document.getElementById('character-ledger');
 const indexList = document.getElementById('character-index-list');
 const nav = document.querySelector('.character-header');
+const params = new URLSearchParams(location.search);
+const filmId = params.get('id') || 'laputa';
+let meta = null;
 let characters = [];
 let selectedId = '';
 let currentId = '';
@@ -37,9 +20,25 @@ function updateNavHeight() {
   if (nav) document.documentElement.style.setProperty('--char-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
 }
 
+function copy(lang) {
+  const filmMeta = meta?.[lang] || meta?.ru || {};
+  return {
+    ...UI[lang],
+    title: filmMeta.title || UI[lang].index,
+    intro: filmMeta.intro || '',
+    back: filmMeta.back || UI[lang].hall,
+    hall: filmMeta.hall || UI[lang].hall,
+    footer: filmMeta.footer || '',
+  };
+}
+
+function characterHref(id) {
+  return `character.html?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(id)}#${encodeURIComponent(id)}`;
+}
+
 function renderIndex() {
   const lang = getLang();
-  const ui = UI[lang];
+  const ui = copy(lang);
   indexList.replaceChildren();
   characters.forEach((character) => {
     const link = document.createElement('a');
@@ -51,7 +50,7 @@ function renderIndex() {
       event.preventDefault();
       selectedId = character.id;
       currentId = character.id;
-      history.replaceState(null, '', `?id=laputa&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`);
+      history.replaceState(null, '', `?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`);
       renderLedger();
       document.getElementById(character.id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
@@ -62,7 +61,7 @@ function renderIndex() {
 
 function renderLedger() {
   const lang = getLang();
-  const ui = UI[lang];
+  const ui = copy(lang);
   if (!characters.length) {
     const message = document.createElement('p');
     message.textContent = ui.error;
@@ -83,8 +82,8 @@ function renderLedger() {
     const image = document.createElement('img');
     image.src = character.image;
     image.alt = name;
-    image.width = 128;
-    image.height = 176;
+    image.width = 160;
+    image.height = 220;
     image.loading = 'eager';
     image.decoding = 'async';
     image.dataset.character = character.id;
@@ -109,19 +108,19 @@ function renderLedger() {
     if (index > 0) {
       const previous = characters[index - 1];
       const link = document.createElement('a');
-      link.href = `?id=laputa&character=${encodeURIComponent(previous.id)}#${encodeURIComponent(previous.id)}`;
+      link.href = characterHref(previous.id);
       link.textContent = `← ${ui.prev}: ${previous.name[lang] || previous.name.ru}`;
       actions.append(link);
     }
     if (index < characters.length - 1) {
       const next = characters[index + 1];
       const link = document.createElement('a');
-      link.href = `?id=laputa&character=${encodeURIComponent(next.id)}#${encodeURIComponent(next.id)}`;
+      link.href = characterHref(next.id);
       link.textContent = `${ui.next}: ${next.name[lang] || next.name.ru} →`;
       actions.append(link);
     }
     const back = document.createElement('a');
-    back.href = 'film.html?id=laputa';
+    back.href = `film.html?id=${encodeURIComponent(filmId)}`;
     back.textContent = ui.hall;
     actions.append(back);
 
@@ -144,14 +143,19 @@ function renderLedger() {
 
 function renderPage() {
   const lang = getLang();
-  const ui = UI[lang];
+  const ui = copy(lang);
   document.documentElement.lang = lang;
-  document.title = `${ui.title} — Лапута`;
+  document.documentElement.dataset.chronicleWorld = filmId;
+  document.body.dataset.chronicleWorld = filmId;
+  document.body.dataset.filmWorld = filmId;
+  document.title = `${ui.title} — Ghibli Museum`;
   document.getElementById('character-title').textContent = ui.title;
   document.querySelector('.character-intro p').textContent = ui.intro;
   document.querySelector('.character-back').textContent = ui.back;
+  document.querySelector('.character-back').href = `film.html?id=${encodeURIComponent(filmId)}`;
   document.querySelector('.character-footer p').textContent = ui.footer;
   document.querySelector('.character-footer a').textContent = ui.hall;
+  document.querySelector('.character-footer a').href = `film.html?id=${encodeURIComponent(filmId)}`;
   document.querySelectorAll('[data-lang]').forEach((button) => {
     const active = button.dataset.lang === lang;
     button.classList.toggle('active', active);
@@ -166,14 +170,13 @@ function renderPage() {
 }
 
 function openSelected() {
-  const params = new URLSearchParams(location.search);
   const hashId = decodeURIComponent(location.hash.replace(/^#/, '')).split('&')[0];
   const queryId = params.get('character') || '';
   const candidate = hashId || queryId || characters[0]?.id || '';
   selectedId = characters.some((character) => character.id === candidate) ? candidate : characters[0]?.id || '';
   currentId = selectedId;
   if (selectedId) {
-    history.replaceState(null, '', `?id=laputa&character=${encodeURIComponent(selectedId)}#${encodeURIComponent(selectedId)}`);
+    history.replaceState(null, '', `?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(selectedId)}#${encodeURIComponent(selectedId)}`);
   }
   renderPage();
 }
@@ -186,12 +189,13 @@ onLangChange(renderPage);
 (async () => {
   await initI18n();
   try {
-    const response = await fetch('data/laputa-characters.json');
-    if (!response.ok) throw new Error(`laputa-characters.json ${response.status}`);
+    const response = await fetch(`data/${filmId}-characters.json`);
+    if (!response.ok) throw new Error(`${filmId}-characters.json ${response.status}`);
     const data = await response.json();
+    meta = data.meta || null;
     characters = Array.isArray(data.characters) ? data.characters : [];
   } catch (error) {
-    console.warn('Laputa character chronicle unavailable: data/laputa-characters.json');
+    console.warn(`Character chronicle unavailable: data/${filmId}-characters.json`);
   }
   openSelected();
 })().catch((error) => console.error(error));

@@ -1,0 +1,166 @@
+{
+  "film": "nausicaa",
+  "title": { "ru": "Люди и существа долины", "en": "People and creatures of the Valley" },
+  "meta": {
+    "ru": {
+      "title": "Люди и существа долины",
+      "intro": "Те, кто дышит одним ветром с Навсикаей, и те, кто хочет подчинить этот мир.",
+      "back": "Вернуться в зал Навсикаи",
+      "hall": "К экспозиции",
+      "footer": "Навсикая из Долины ветров · 1984 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People and creatures of the Valley",
+      "intro": "Those who share Nausicaä’s wind, and those who would command the living world.",
+      "back": "Back to the Nausicaä hall",
+      "hall": "To the exhibition",
+      "footer": "Nausicaä of the Valley of the Wind · 1984 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "nausicaa",
+      "name": { "ru": "Навсикая", "en": "Nausicaä" },
+      "role": { "ru": "принцесса Долины ветров", "en": "princess of the Valley of the Wind" },
+      "description": { "ru": "Девушка, которая слышит страх живого мира.", "en": "A girl who hears the fear inside the living world." },
+      "detail": {
+        "ru": "Навсикая исследует ядовитый лес не как враг, а как ученица. Она знает, что растения очищают землю, а страх людей делает войну неизбежной. Её сила не в оружии, а в способности остановиться, прислушаться и выбрать жизнь даже там, где все ждут крови.",
+        "en": "Nausicaä studies the toxic forest not as an enemy but as a student. She understands that the plants are cleansing the earth, and that human fear makes war inevitable. Her strength is not a weapon but the ability to stop, listen and choose life where everyone expects blood."
+      },
+      "image": "img/scenes/portraits/nausicaa/nausicaa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Nausica%C3%A4"
+    },
+    {
+      "id": "asbel",
+      "name": { "ru": "Асбел", "en": "Asbel" },
+      "role": { "ru": "принц Педжите", "en": "prince of Pejite" },
+      "description": { "ru": "Свидетель гибели своего города, который учится видеть врага вблизи.", "en": "A witness to his city’s ruin who learns to see the enemy up close." },
+      "detail": {
+        "ru": "Асбел сначала видит в Навсикае врага, но совместный полёт через лес меняет его. Он горяч, честен и долго несёт боль Педжите, постепенно понимая, что месть не вернёт дом.",
+        "en": "Asbel first sees Nausicaä as an enemy, but their flight through the forest changes him. He is hot-tempered, honest and carries the pain of Pejite, gradually understanding that revenge will not bring his home back."
+      },
+      "image": "img/scenes/portraits/nausicaa/asbel.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Asbel"
+    },
+    {
+      "id": "kushana",
+      "name": { "ru": "Кушана", "en": "Kushana" },
+      "role": { "ru": "командующая Тормекии", "en": "Torumekian commander" },
+      "description": { "ru": "Полководец, который хочет сжечь лес и вернуть людям землю.", "en": "A commander who would burn the forest and reclaim the land for humanity." },
+      "detail": {
+        "ru": "Кушана потеряла близких в лесу и отвечает на страх наступлением. Она жестока в бою, но не лишена чести: умеет признавать силу противника и видит, что победа над природой может стать поражением для людей.",
+        "en": "Kushana lost those closest to her to the forest and answers fear with attack. She is ruthless in battle but not without honour: she can recognise an opponent’s strength and sees that victory over nature may become humanity’s defeat."
+      },
+      "image": "img/scenes/portraits/nausicaa/kushana.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kushana"
+    },
+    {
+      "id": "yupa",
+      "name": { "ru": "Юпа", "en": "Yupa" },
+      "role": { "ru": "наставник", "en": "mentor" },
+      "description": { "ru": "Старый воин, который доверяет Навсикае больше, чем мечу.", "en": "An old warrior who trusts Nausicaä more than his sword." },
+      "detail": {
+        "ru": "Юпа учит не только владеть оружием, но и видеть последствия каждого удара. Он спокоен там, где другие кричат, и первым понимает, что Навсикая видит мир иначе — глубже и опаснее для старого порядка.",
+        "en": "Yupa teaches not only how to wield a weapon but how to see the consequence of every strike. He is calm where others shout, and he is the first to understand that Nausicaä sees the world differently — more deeply, and more dangerously for the old order."
+      },
+      "image": "img/scenes/portraits/nausicaa/yupa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yupa"
+    },
+    {
+      "id": "ohmu",
+      "name": { "ru": "Ом", "en": "Ohmu" },
+      "role": { "ru": "стражи леса", "en": "guardians of the forest" },
+      "description": { "ru": "Гигантские существа, чей гнев способен изменить землю.", "en": "Giant creatures whose anger can reshape the land." },
+      "detail": {
+        "ru": "Омы кажутся чудовищами тем, кто видит только их панцирь и ярость. Навсикая узнаёт, что они чувствуют боль, защищают лес и способны на благодарность. Их глаза становятся одной из главных загадок фильма.",
+        "en": "The Ohmu seem monstrous to those who see only their shells and fury. Nausicaä learns that they feel pain, protect the forest and are capable of gratitude. Their eyes become one of the film’s central mysteries."
+      },
+      "image": "img/scenes/portraits/nausicaa/ohmu.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ohmu"
+    },
+    {
+      "id": "kurotowa",
+      "name": { "ru": "Кротова", "en": "Kurotowa" },
+      "role": { "ru": "советник Кушаны", "en": "Kushana’s aide" },
+      "description": { "ru": "Циничный выживший среди имперских интриг.", "en": "A cynical survivor of imperial intrigue." },
+      "detail": {
+        "ru": "Кротова служит силе и не скрывает этого. Он осторожен, ироничен и всегда ищет выход для себя. Но рядом с Кушаной его расчёт постепенно уступает место неожиданной верности.",
+        "en": "Kurotowa serves power and does not pretend otherwise. He is cautious, ironic and always looking for a way out. Yet beside Kushana his calculation slowly gives way to an unexpected loyalty."
+      },
+      "image": "img/scenes/portraits/nausicaa/kurotowa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kurotowa"
+    },
+    {
+      "id": "mito",
+      "name": { "ru": "Мито", "en": "Mito" },
+      "role": { "ru": "пилот Долины", "en": "Valley pilot" },
+      "description": { "ru": "Практик, который держит Долину на земле.", "en": "A practical man who keeps the Valley grounded." },
+      "detail": {
+        "ru": "Мито — опытный помощник Юпы и один из тех, кто отвечает за оборону Долины. Он спорит с Навсикаей, но в решающий момент действует не из страха, а из ответственности за людей.",
+        "en": "Mito is Yupa’s experienced aide and one of those responsible for the Valley’s defence. He argues with Nausicaä, but in the decisive moment he acts from responsibility for people rather than fear."
+      },
+      "image": "img/scenes/portraits/nausicaa/mito.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mito"
+    },
+    {
+      "id": "jihl",
+      "name": { "ru": "Джил", "en": "Jihl" },
+      "role": { "ru": "правитель Долины", "en": "ruler of the Valley" },
+      "description": { "ru": "Отец Навсикаи, уставший защищать хрупкий мир.", "en": "Nausicaä’s father, weary of defending a fragile peace." },
+      "detail": {
+        "ru": "Джил видит, что Долина слишком мала для большой войны. Его болезнь и тревога за дочь делают власть ещё тяжелее. Он пытается удержать людей от гибельного шага, даже когда сам уже не может сражаться.",
+        "en": "Jihl sees that the Valley is too small for a great war. His illness and fear for his daughter make authority even heavier. He tries to keep his people from a fatal step even when he can no longer fight himself."
+      },
+      "image": "img/scenes/portraits/nausicaa/jihl.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Jihl"
+    },
+    {
+      "id": "lastelle",
+      "name": { "ru": "Ластель", "en": "Lastelle" },
+      "role": { "ru": "принцесса Педжите", "en": "princess of Pejite" },
+      "description": { "ru": "Раненая принцесса, чьё последнее слово меняет маршрут истории.", "en": "A wounded princess whose final words redirect the story." },
+      "detail": {
+        "ru": "Ластель появляется ненадолго, но её просьба спасает Навсикаю и связывает Педжите с долиной. В ней нет пафоса — только усталость, страх за брата и надежда, что лес не станет только полем боя.",
+        "en": "Lastelle appears briefly, but her request saves Nausicaä and links Pejite to the Valley. There is no rhetoric in her — only exhaustion, fear for her brother and hope that the forest will not become only a battlefield."
+      },
+      "image": "img/scenes/portraits/nausicaa/lastelle.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Lastelle"
+    },
+    {
+      "id": "teto",
+      "name": { "ru": "Тэто", "en": "Teto" },
+      "role": { "ru": "спутник Навсикаи", "en": "Nausicaä’s companion" },
+      "description": { "ru": "Маленький лис-белка, который выбирает доверие.", "en": "A small fox-squirrel who chooses trust." },
+      "detail": {
+        "ru": "Тэто сначала кусает руку, которая его кормит, но быстро становится тенью Навсикаи. Его страх и доверие показывают главный закон фильма: контакт начинается не с победы, а с терпения.",
+        "en": "Teto first bites the hand that feeds him, but quickly becomes Nausicaä’s shadow. His fear and trust show the film’s central law: contact begins not with victory, but with patience."
+      },
+      "image": "img/scenes/portraits/nausicaa/teto.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Teto"
+    },
+    {
+      "id": "vai-emperor",
+      "name": { "ru": "Император Вай", "en": "Vai Emperor" },
+      "role": { "ru": "правитель Тормекии", "en": "Torumekian emperor" },
+      "description": { "ru": "Власть, которая боится потерять контроль.", "en": "A power afraid of losing control." },
+      "detail": {
+        "ru": "Император Вай почти не появляется на экране, но его приказы двигают армии. Он видит в древней силе инструмент и не замечает, что страх перед ней уже разрушает его собственный дом.",
+        "en": "The Vai Emperor barely appears on screen, but his orders move armies. He sees ancient power as a tool and does not notice that fear of it is already destroying his own house."
+      },
+      "image": "img/scenes/portraits/nausicaa/vai-emperor.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Vai_Emperor"
+    },
+    {
+      "id": "oh-baba",
+      "name": { "ru": "О-баба", "en": "Oh-baba" },
+      "role": { "ru": "мудрая женщина Долины", "en": "Valley matriarch" },
+      "description": { "ru": "Хранительница памяти, которая узнаёт судьбу по глазам.", "en": "A keeper of memory who reads destiny in the eyes." },
+      "detail": {
+        "ru": "О-баба говорит мало, но её слова остаются после сцены. Она видит в Навсикае не ребёнка и не воина, а редкую связь между людьми и миром, которую старая Долина уже почти разучилась понимать.",
+        "en": "Oh-baba says little, but her words linger after the scene. She sees in Nausicaä neither a child nor a warrior, but a rare link between people and the world that the old Valley has almost forgotten how to understand."
+      },
+      "image": "img/scenes/portraits/nausicaa/oh-baba.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Oh-baba"
+    }
+  ]
+}
