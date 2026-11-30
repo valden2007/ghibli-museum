@@ -117,12 +117,6 @@
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         },
         {
-          "file": "img/scenes/laputa-castle.webp",
-          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e7/Laputa.png/revision/latest?cb=20181216165211",
-          "sourcePage": "https://ghibli.fandom.com/wiki/File:Laputa.png",
-          "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
-        },
-        {
           "file": "img/scenes/laputa-island.webp",
           "source": "https://static.wikia.nocookie.net/studio-ghibli/images/a/ae/Laputa2.png/revision/latest?cb=20181216165511",
           "sourcePage": "https://ghibli.fandom.com/wiki/File:Laputa2.png",
@@ -141,9 +135,9 @@
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         },
         {
-          "file": "img/scenes/laputa-airship.webp",
-          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e5/Goliath.png/revision/latest?cb=20181031011122",
-          "sourcePage": "https://ghibli.fandom.com/wiki/File:Goliath.png",
+          "file": "img/scenes/laputa-tower-tree.webp",
+          "source": "https://static.wikia.nocookie.net/studio-ghibli/images/5/59/Robot_-_Pazu_-_Sheeta.jpg/revision/latest?cb=20181215084056",
+          "sourcePage": "https://ghibli.fandom.com/wiki/File:Robot_-_Pazu_-_Sheeta.jpg",
           "credit": "© 1986 Hayao Miyazaki / Studio Ghibli"
         }
       ],

@@ -55,42 +55,74 @@ function makeHeroLink(root) {
   return footer;
 }
 
-function makeCourse(route, getMotion) {
-  const course = route.querySelector('.lap-course');
-  if (!course) return { setActive() {}, setLanguage() {}, destroy() {} };
-  const links = [...course.querySelectorAll('[data-lap-goto]')];
+function makeChart(route, getMotion) {
+  const chart = route.querySelector('.lap-chart');
+  if (!chart) return { setActive() {}, setLanguage() {}, destroy() {} };
+  const panel = chart.querySelector('.lap-chart__panel');
+  const toggle = chart.querySelector('.lap-chart__toggle');
+  const close = chart.querySelector('.lap-chart__close');
+  const shade = chart.querySelector('.lap-chart__shade');
+  const buttons = [...chart.querySelectorAll('[data-lap-goto]')];
   let currentId = null;
+  const applyScale = () => {
+    const scale = Math.min(1, (window.innerWidth - 28) / 380, (window.innerHeight - 120) / 520);
+    chart.style.setProperty('--chart-scale', Math.max(0.62, Number(scale.toFixed(3))));
+  };
+  const setOpen = (open) => {
+    chart.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    (open ? close : toggle).focus({ preventScroll: true });
+  };
+  const onToggle = () => setOpen(!chart.classList.contains('is-open'));
+  const onClose = () => setOpen(false);
+  const onKeyDown = (event) => { if (event.key === 'Escape' && chart.classList.contains('is-open')) setOpen(false); };
   const setActive = (id) => {
     if (currentId === id) return;
     currentId = id;
-    links.forEach((link) => {
-      const active = link.dataset.lapGoto === id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    buttons.forEach((button) => {
+      const active = button.dataset.lapGoto === id;
+      button.classList.toggle('is-active', active);
+      if (active) button.setAttribute('aria-current', 'location');
+      else button.removeAttribute('aria-current');
     });
   };
   const onPoint = (event) => {
-    const link = event.currentTarget;
-    const target = document.getElementById(link.dataset.lapGoto);
+    const button = event.currentTarget;
+    const target = document.getElementById(button.dataset.lapGoto);
     if (!target) return;
-    event.preventDefault();
     target.scrollIntoView({ behavior: getMotion() ? 'smooth' : 'instant', block: 'start' });
-    setActive(link.dataset.lapGoto);
+    setActive(button.dataset.lapGoto);
+    setOpen(false);
   };
-  links.forEach((link) => link.addEventListener('click', onPoint));
+  buttons.forEach((button) => button.addEventListener('click', onPoint));
+  toggle.addEventListener('click', onToggle);
+  close.addEventListener('click', onClose);
+  shade.addEventListener('click', onClose);
+  document.addEventListener('keydown', onKeyDown);
+  window.addEventListener('resize', applyScale, { passive: true });
+  applyScale();
   setActive('film-hero');
   return {
     setActive,
     setLanguage(lang) {
-      course.setAttribute('aria-label', lang === 'ru' ? 'Маршрут экспедиции' : 'Expedition route');
-      links.forEach((link) => {
-        const location = LOCATIONS.find((item) => item.target === link.dataset.lapGoto);
-        if (location) link.textContent = location[lang];
+      chart.setAttribute('aria-label', lang === 'ru' ? 'Карта полёта' : 'Flight chart');
+      toggle.setAttribute('aria-label', lang === 'ru' ? 'Открыть карту полёта' : 'Open flight chart');
+      close.setAttribute('aria-label', lang === 'ru' ? 'Закрыть карту' : 'Close chart');
+      chart.querySelector('[data-lap-chart-heading]').textContent = lang === 'ru' ? 'Небесный маршрут' : 'Sky route';
+      chart.querySelector('[data-lap-chart-subtitle]').textContent = lang === 'ru' ? 'Лапута · хроника полёта' : 'Laputa · flight chronicle';
+      buttons.forEach((button) => {
+        const location = LOCATIONS.find((item) => item.target === button.dataset.lapGoto);
+        if (location) button.lastChild.textContent = location[lang];
       });
     },
     destroy() {
-      links.forEach((link) => link.removeEventListener('click', onPoint));
+      toggle.removeEventListener('click', onToggle);
+      close.removeEventListener('click', onClose);
+      shade.removeEventListener('click', onClose);
+      buttons.forEach((button) => button.removeEventListener('click', onPoint));
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', applyScale);
     },
   };
 }
@@ -199,7 +231,7 @@ function mountTrailerResizer(route) {
   const isDesktop = () => desktop.matches && handles.some((handle) => getComputedStyle(handle).display !== 'none');
   const limits = () => {
     const max = Math.max(1, Math.floor(bay.getBoundingClientRect().width));
-    return { min: Math.min(420, max), max };
+    return { min: Math.min(320, max), max };
   };
   const applyWidth = (value, persist = false) => {
     const { min, max } = limits();
@@ -220,7 +252,7 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch { /* private mode */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 960));
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 880));
   };
   const detach = () => {
     if (activeHandle) {
@@ -282,7 +314,7 @@ function mountTrailerResizer(route) {
     event.preventDefault();
     applyWidth(next, true);
   };
-  const isFullscreen = () => document.fullscreenElement === resizer || resizer.classList.contains('is-fullscreen-fallback');
+  const isFullscreen = () => resizer.classList.contains('is-fullscreen-fallback');
   const syncFullscreen = () => {
     const active = isFullscreen();
     fullscreenButton?.setAttribute('aria-pressed', String(active));
@@ -290,18 +322,20 @@ function mountTrailerResizer(route) {
     if (label) label.textContent = getLang() === 'ru' ? (active ? 'Выйти из полного экрана' : 'На весь экран') : (active ? 'Exit fullscreen' : 'Fullscreen');
   };
   const onFullscreen = () => {
-    if (isFullscreen()) {
-      if (document.fullscreenElement) document.exitFullscreen?.().then(syncFullscreen).catch(() => {});
-      resizer.classList.remove('is-fullscreen-fallback');
-    } else if (resizer.requestFullscreen) {
-      resizer.requestFullscreen().then(syncFullscreen).catch(() => resizer.classList.add('is-fullscreen-fallback'));
-    } else {
-      resizer.classList.add('is-fullscreen-fallback');
-    }
+    const active = !isFullscreen();
+    resizer.classList.toggle('is-fullscreen-fallback', active);
+    document.body.classList.toggle('lap-theater', active);
     syncFullscreen();
   };
+  const onTheaterKey = (event) => {
+    if (event.key === 'Escape' && isFullscreen()) {
+      resizer.classList.remove('is-fullscreen-fallback');
+      document.body.classList.remove('lap-theater');
+      syncFullscreen();
+    }
+  };
   fullscreenButton?.addEventListener('click', onFullscreen);
-  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('keydown', onTheaterKey);
   syncFullscreen();
 
   handles.forEach((handle) => {
@@ -322,7 +356,8 @@ function mountTrailerResizer(route) {
       observer?.disconnect();
       desktop.removeEventListener?.('change', restore);
       fullscreenButton?.removeEventListener('click', onFullscreen);
-      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('keydown', onTheaterKey);
+      document.body.classList.remove('lap-theater');
       handles.forEach((handle) => {
         handle.removeEventListener('pointerdown', onDown);
         handle.removeEventListener('keydown', onKey);
@@ -661,13 +696,14 @@ export async function mount(ctx) {
   const musicSlot = document.getElementById('film-music-player');
   const originalMusicChildren = musicSlot ? [...musicSlot.childNodes] : [];
   const restoreSections = moveSections(route);
-  const course = makeCourse(route, () => motionEnabled);
+  const chart = makeChart(route, () => motionEnabled);
   const crew = route.querySelector('[data-lap-crew]');
   const othersButton = route.querySelector('[data-lap-others]');
   const crystal = route.querySelector('.lap-crystal');
   const wave = crystal?.querySelector('.lap-crystal__wave');
-  const robot = route.querySelector('[data-lap-robot]');
+  const towerPhotos = route.querySelector('[data-lap-tower-photos]');
   const flower = route.querySelector('[data-lap-flower]');
+  const whisper = route.querySelector('[data-lap-whisper]');
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
   const trailerResizer = mountTrailerResizer(route);
@@ -705,7 +741,7 @@ export async function mount(ctx) {
       crystal.dataset.charged = 'false';
       crystal.setAttribute('aria-pressed', 'false');
     }
-    if (window.gsap) window.gsap.set([crystal, wave, robot, flower].filter(Boolean), { clearProps: 'transform,opacity,scale,rotate' });
+    if (window.gsap) window.gsap.set([crystal, wave, towerPhotos, flower, whisper].filter(Boolean), { clearProps: 'transform,opacity,scale,rotate' });
     else {
       if (wave) wave.style.opacity = '0';
       if (flower) flower.style.opacity = '0';
@@ -737,7 +773,7 @@ export async function mount(ctx) {
       duration: 1.05,
       ease: 'power2.out',
     }, 0);
-    timeline.fromTo(robot, { y: 0, rotate: 0 }, { y: -10, rotate: -2, duration: 0.55, ease: 'power2.out' }, 0.18);
+    timeline.fromTo(towerPhotos, { y: 0 }, { y: -5, duration: 0.55, ease: 'power2.out' }, 0.18);
     timeline.fromTo(flower, { opacity: 0, scale: 0.25 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, 0.34);
   };
 
@@ -775,7 +811,7 @@ export async function mount(ctx) {
       const rect = element.getBoundingClientRect();
       return rect.bottom > 0 && rect.top < window.innerHeight;
     });
-    if (current) course.setActive(current.id === 'lap-crew' ? 'lap-garden' : current.id);
+    if (current) chart.setActive(current.id === 'lap-crew' ? 'lap-garden' : current.id);
     body.dataset.lapVisible = String(Boolean(current));
   };
   const activeObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(updateActive, {
@@ -831,7 +867,7 @@ export async function mount(ctx) {
       if (labels) handle.setAttribute('aria-label', lang === 'ru' ? labels[0] : labels[1]);
     });
     trailerResizer.setLanguage(lang);
-    course.setLanguage(lang);
+    chart.setLanguage(lang);
     musicUI?.updateLanguage(lang);
     if (heroLink) {
       heroLink.querySelector('.lap-hero__kicker').textContent = lang === 'ru' ? 'Мир фильма' : 'The world of the film';
@@ -891,7 +927,7 @@ export async function mount(ctx) {
       stopEvent();
       trailerResizer.destroy();
       crewKeyboard.destroy();
-      course.destroy();
+      chart.destroy();
       revealObserver?.disconnect();
       archiveObserver?.disconnect();
       activeObserver?.disconnect();

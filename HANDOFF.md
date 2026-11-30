@@ -1,5 +1,43 @@
 # Handoff — Nausicaa place hall
 
+## Laputa Round 4 — map navigation, tower reveal, functional cockpit
+
+- Branch: `design-v2`; Round 4 is the current commit.
+- Restored the old map-navigation idea as a polished fixed flight chart: crystal toggle, dark teal panel, brass route drawing, explicit numbered waypoint list and backing shade. No bright white labels, no floating chapter bar.
+- Tower no longer uses a cutout robot or a full-bleed castle background. It now shows two framed photographs — the robot/children tree scene and the roots of Laputa — over a dark teal mechanism ground. Crystal activation brightens the photographs, blooms a flower over the tree image and reveals the line “Память камня просыпается.”
+- Cockpit background is now the cloud frame. The iframe fills the full screen after removing the inherited `max-width:62ch` constraint. Default width is `880px`; resize range is `320px…bay width`, with four-corner drag and persisted width.
+- Fullscreen is a guaranteed CSS theater mode rather than a browser-permission API: fixed viewport stage, 16:9 kept, header/chart/audio hidden, Escape or the same button exits.
+- Field archive is back in the room palette: dark teal ground, brass rules, warm parchment text; no white/bright panel.
+- Added `laputa-tower-tree.webp` from the Ghibli Wiki; removed now-unused `laputa-castle.webp` and `laputa-airship.webp`.
+- Current roster remains Laputa-only: **10 PNG characters in the film strip / 18 profiles in the chronicle**.
+
+### Verification
+
+- Film smoke at 1440/768/390: CLS `0`, console errors `0`, page width equals viewport.
+- Runtime locks: `rAF=1`, ambient rAF `0`, active events `0` at rest / `1` during awakening; camera/text/figure rails `0`, scroll-linked transforms `0`, canvas/WebGL `0`.
+- Flight chart: opens/closes by crystal button, Escape and shade; active waypoint follows the chapter; panel remains within 390 viewport.
+- Tower: photo/log intersection `0`; crystal replay reveals flower and whisper; no robot cutout in the hall.
+- Cockpit: screen and internal film section both fill `878px` of the `880px` screen at 1440; drag changed `880→983px`, kept `16:9`, stored width and iframe identity. Theater mode filled `1440×900`, kept a `1440×810` 16:9 screen, set `aria-pressed=true`, and Escape restored the page.
+- Pixel contrast after final pass: minimum `4.86:1`; archive remains ≥`7.9:1` at the tested sizes.
+- Real taste locks PASS: `empty-visual`, `spill`, `overlap-text`, `cut-text`, `contrast`, `text-contrast`, `button-contrast`, `card-layout`, `empty-area`, `tap-size` and `photo-upscale`. The open chart intentionally covers text like any modal map.
+- Film page weight: `891339` bytes raw / `496687` bytes gzip, below 1 MB.
+- Character chronicle with all 18 portraits eager: `375867` bytes, below 1 MB.
+- Evidence: `docs/tests/shots/laputa-r4-*.png`.
+
+### Round 4 commit scope
+
+Stage only:
+
+- `HANDOFF.md`
+- `docs/film.html`, `docs/css/scene-laputa.css`, `docs/js/scenes/laputa.js`
+- `docs/data/scenes.json`
+- `docs/img/scenes/laputa-tower-tree.webp`
+- `docs/img/scenes/laputa/CREDITS.md`
+- deleted `docs/img/scenes/laputa-castle.webp` and `laputa-airship.webp`
+- `docs/tests/shots/laputa-r4-*.png`
+
+Do not push. Leave unrelated working-tree changes unstaged.
+
 ## Laputa Round 3 — regression repair
 
 - Branch: `design-v2`; Round 3 is the current commit.
