@@ -282,7 +282,7 @@ class FilmAudioPlayer extends HTMLElement {
       this.audio.play().then(() => {
         this.state.playing = true;
         this.updatePlay();
-        window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+        window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId, uid: this.uid } }));
       }).catch(() => {});
       this.state.playing = true;
     }
