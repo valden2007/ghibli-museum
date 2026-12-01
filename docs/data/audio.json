@@ -77,8 +77,332 @@
       ]
     },
     "totoro": {
-      "main_track_id": null,
-      "tracks": []
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "01 Hey, Let's Go (Opening Theme)",
+          "file": "audio/totoro/track_01.mp3",
+          "is_main": true
+        },
+        {
+          "id": "track_02",
+          "title": "02 The Village in May",
+          "file": "audio/totoro/track_02.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_03",
+          "title": "03 A Haunted House!",
+          "file": "audio/totoro/track_03.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_04",
+          "title": "04 Mei and the Dust Bunnies",
+          "file": "audio/totoro/track_04.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_05",
+          "title": "05 Evening Wind",
+          "file": "audio/totoro/track_05.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_06",
+          "title": "06 Not Afraid",
+          "file": "audio/totoro/track_06.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_07",
+          "title": "07 Let's Go to the Hospital",
+          "file": "audio/totoro/track_07.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_08",
+          "title": "08 Mother",
+          "file": "audio/totoro/track_08.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_09",
+          "title": "09 A Little Monster",
+          "file": "audio/totoro/track_09.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_10",
+          "title": "10 Totoro",
+          "file": "audio/totoro/track_10.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_11",
+          "title": "11 A Huge Tree in the Tsukamori",
+          "file": "audio/totoro/track_11.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_12",
+          "title": "12 A Lost Child",
+          "file": "audio/totoro/track_12.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_13",
+          "title": "13 The Path of the Wind (Instrumental)",
+          "file": "audio/totoro/track_13.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_14",
+          "title": "14 A Soaking Wet Monster",
+          "file": "audio/totoro/track_14.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_15",
+          "title": "15 Moonlight Flight",
+          "file": "audio/totoro/track_15.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_16",
+          "title": "16 Mei Is Missing!",
+          "file": "audio/totoro/track_16.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_17",
+          "title": "17 The Cat Bus",
+          "file": "audio/totoro/track_17.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_18",
+          "title": "18 I'm So Glad",
+          "file": "audio/totoro/track_18.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_19",
+          "title": "19 My Neighbor Totoro (Ending)",
+          "file": "audio/totoro/track_19.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_20",
+          "title": "20 Hey, Let's Go (With Chorus)",
+          "file": "audio/totoro/track_20.mp3",
+          "is_main": false
+        }
+      ]
+    },
+    "mononoke": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "01 The Legend of Ashitaka",
+          "file": "audio/mononoke/track_01.mp3",
+          "is_main": true
+        },
+        {
+          "id": "track_02",
+          "title": "02 The Demon God I",
+          "file": "audio/mononoke/track_02.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_03",
+          "title": "03 The Journey to the West",
+          "file": "audio/mononoke/track_03.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_04",
+          "title": "04 The Demon Power",
+          "file": "audio/mononoke/track_04.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_05",
+          "title": "05 Land of the Impure",
+          "file": "audio/mononoke/track_05.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_06",
+          "title": "06 The Encounter",
+          "file": "audio/mononoke/track_06.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_07",
+          "title": "07 The Kodamas",
+          "file": "audio/mononoke/track_07.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_08",
+          "title": "08 Forest of the Gods",
+          "file": "audio/mononoke/track_08.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_09",
+          "title": "09 Evening at the Ironworks",
+          "file": "audio/mononoke/track_09.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_10",
+          "title": "10 The Demon God II - The Lost Mountains",
+          "file": "audio/mononoke/track_10.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_11",
+          "title": "11 Lady Eboshi",
+          "file": "audio/mononoke/track_11.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_12",
+          "title": "12 The Tatara Women's Work Song",
+          "file": "audio/mononoke/track_12.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_13",
+          "title": "13 The Furies",
+          "file": "audio/mononoke/track_13.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_14",
+          "title": "14 The Young Man From the East",
+          "file": "audio/mononoke/track_14.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_15",
+          "title": "15 Requiem I",
+          "file": "audio/mononoke/track_15.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_16",
+          "title": "16 The Will to Live",
+          "file": "audio/mononoke/track_16.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_17",
+          "title": "17 San and Ashitaka in the Forest of the Deer God",
+          "file": "audio/mononoke/track_17.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_18",
+          "title": "18 Princess Mononoke (Instrumental)",
+          "file": "audio/mononoke/track_18.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_19",
+          "title": "19 Requiem II",
+          "file": "audio/mononoke/track_19.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_20",
+          "title": "20 Princess Mononoke (Vocal)",
+          "file": "audio/mononoke/track_20.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_21",
+          "title": "21 Battle Drums",
+          "file": "audio/mononoke/track_21.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_22",
+          "title": "22 The Battle in the Front of the Ironworks",
+          "file": "audio/mononoke/track_22.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_23",
+          "title": "23 The Demon Power II",
+          "file": "audio/mononoke/track_23.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_24",
+          "title": "24 Requiem III",
+          "file": "audio/mononoke/track_24.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_25",
+          "title": "25 Retreat",
+          "file": "audio/mononoke/track_25.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_26",
+          "title": "26 The Demon God III",
+          "file": "audio/mononoke/track_26.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_27",
+          "title": "27 Adagio of Life and Death I",
+          "file": "audio/mononoke/track_27.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_28",
+          "title": "28 The World of the Dead I",
+          "file": "audio/mononoke/track_28.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_29",
+          "title": "29 The World of the Dead II",
+          "file": "audio/mononoke/track_29.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_30",
+          "title": "30 Adagio of Life and Death II",
+          "file": "audio/mononoke/track_30.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_31",
+          "title": "31 Ashitaka and San",
+          "file": "audio/mononoke/track_31.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_32",
+          "title": "32 Princess Mononoke (Ending)",
+          "file": "audio/mononoke/track_32.mp3",
+          "is_main": false
+        },
+        {
+          "id": "track_33",
+          "title": "33 The Legend of Ashitaka (Ending)",
+          "file": "audio/mononoke/track_33.mp3",
+          "is_main": false
+        }
+      ]
     },
     "laputa": {
       "main_track_id": "track_02",
@@ -220,6 +544,93 @@
           "title": "23 The Eternal Tree of Life",
           "file": "audio/laputa/track_23.mp3",
           "is_main": false
+        }
+      ]
+    },
+    "kiki": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - Kiki's Delivery Service",
+          "file": "audio/kiki/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "porco-rosso": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - Il Porco Rosso",
+          "file": "audio/porco-rosso/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "spirited-away": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - One Summer's day",
+          "file": "audio/spirited-away/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "howl": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - Merry-Go-Round",
+          "file": "audio/howl/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "ponyo": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - Ponyo On The Cliff By The Sea",
+          "file": "audio/ponyo/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "wind-rises": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "久石 譲 (Joe Hisaishi) - The wind of life",
+          "file": "audio/wind-rises/track_01.opus",
+          "is_main": true
+        }
+      ]
+    },
+    "boy-heron": {
+      "main_track_id": "track_01",
+      "tracks": [
+        {
+          "id": "track_01",
+          "title": "The Great Collapse",
+          "file": "audio/boy-heron/track_01.m4a",
+          "is_main": true
+        },
+        {
+          "id": "track_02",
+          "title": "Saigo no Hohoemi",
+          "file": "audio/boy-heron/track_02.m4a"
+        },
+        {
+          "id": "track_03",
+          "title": "Hakobune",
+          "file": "audio/boy-heron/track_03.m4a"
         }
       ]
     }
