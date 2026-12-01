@@ -1,0 +1,15 @@
+{
+  "film": "porco-rosso",
+  "note": "Фон глав = реальные кадры фильма. Замена/докидка: положить файл по имени сцены в docs/img/scenes/porco/ — код не меняется. Нет файла = manual-drop слот в главе. Без военной символики: глава «Тень» = атмосфера.",
+  "source": "Официальная галерея Studio Ghibli: https://www.ghibli.jp/works/porco/",
+  "frames": [
+    { "scene": "hero", "file": "img/scenes/porco/hero.webp", "caption": "гидросамолёт над морем", "source": "https://www.ghibli.jp/gallery/porco007.jpg" },
+    { "scene": "sea", "file": "img/scenes/porco/sea.webp", "caption": "красный гидросамолёт на воде", "source": "https://www.ghibli.jp/gallery/porco041.jpg" },
+    { "scene": "hangar", "file": "img/scenes/porco/hangar.webp", "caption": "берег и мастерская", "source": "https://www.ghibli.jp/gallery/porco001.jpg" },
+    { "scene": "flight", "file": "img/scenes/porco/flight.webp", "caption": "полёт в облаках", "source": "https://www.ghibli.jp/gallery/porco002.jpg" },
+    { "scene": "flight-artifact", "file": "img/scenes/porco/flight-artifact.webp", "caption": "кабина Порко — кадр-артефакт", "source": "https://www.ghibli.jp/gallery/porco042.jpg" },
+    { "scene": "hotel", "file": "img/scenes/porco/hotel.webp", "caption": "отель Джины", "source": "https://www.ghibli.jp/gallery/porco008.jpg" },
+    { "scene": "news", "file": "img/scenes/porco/news.webp", "caption": "газета", "source": "https://www.ghibli.jp/gallery/porco010.jpg" },
+    { "scene": "war", "file": "img/scenes/porco/war.webp", "caption": "тень над морем", "source": "https://www.ghibli.jp/gallery/porco015.jpg" }
+  ]
+}

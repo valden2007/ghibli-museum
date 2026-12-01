@@ -22,6 +22,13 @@
         document.write('<link rel="stylesheet" href="css/scene-nausicaa.css" data-nausicaa-style>');
         return;
       }
+      if (new URLSearchParams(location.search).get('id') === 'porco-rosso') {
+        document.documentElement.dataset.porcoPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="stylesheet" href="css/scene-porco.css" data-porco-style>');
+        return;
+      }
       if (new URLSearchParams(location.search).get('id') === 'kiki') {
         document.documentElement.dataset.kikiPreflight = 'true';
         document.documentElement.dataset.type = 'place';
@@ -1014,6 +1021,166 @@
             <p>Портреты — источники перечислены в <a href="data/character-images.json">манифесте проекта</a>. Музыка — Дзэ Хисаиси. Кадры — официальная галерея Studio Ghibli.</p>
           </details>
           <button class="kik-return" type="button" data-kik-top><span data-kik-top-label>К началу маршрута</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+        </section>
+      </div>
+    </template>
+
+    <template id="porco-route">
+      <div class="prc-room" data-prc-route>
+        <div class="hall-wall hall-wall--prc" aria-hidden="true"></div>
+
+        <section class="prc-chapter prc-sea" id="prc-sea" aria-labelledby="prc-sea-title">
+          <div class="prc-art" data-prc-frame="sea" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/sea.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-ripple" data-prc-ripple></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: красный гидросамолёт на воде — manual drop · docs/img/scenes/porco/sea.webp</span>
+          </div>
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава I · Адриатика</p>
+            <h2 class="prc-title" id="prc-sea-title">Море<br>между войнами</h2>
+            <p class="prc-lead">Лазурь, соль и гидросамолёт на воде. Здесь никто не спрашивает, кем ты был на войне.</p>
+            <div class="prc-slot" data-prc-slot="world"></div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-hangar" id="prc-hangar" aria-labelledby="prc-hangar-title">
+          <div class="prc-art" data-prc-frame="hangar" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/hangar.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: берег и мастерская — manual drop · docs/img/scenes/porco/hangar.webp</span>
+          </div>
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава II · мастерская</p>
+            <h2 class="prc-title" id="prc-hangar-title">Клёпка<br>и кожа</h2>
+            <p class="prc-lead">Железо, дерево и руки, которые собирают самолёт заново. Здесь чинят не только машину.</p>
+            <div class="prc-slot" data-prc-slot="plot"></div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-flight" id="prc-flight" aria-labelledby="prc-flight-title">
+          <div class="prc-art" data-prc-frame="flight" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/flight.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-wave" aria-hidden="true"></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: полёт в облаках — manual drop · docs/img/scenes/porco/flight.webp</span>
+          </div>
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава III · кабина</p>
+            <h2 class="prc-title" id="prc-flight-title">Высота<br>и крен</h2>
+            <p class="prc-lead">Облака, приборы и один нырок, после которого море снова становится целым.</p>
+            <div class="prc-slot" data-prc-slot="facts"></div>
+            <p class="prc-moment"><span class="prc-moment__hint">нажми на кадр кабины — нырок и стрелка высотомера</span></p>
+            <p class="prc-sr" data-prc-status aria-live="polite"></p>
+          </div>
+          <div class="prc-dial" aria-hidden="true"><span class="prc-dial__hand" data-prc-needle></span><span class="prc-dial__val">высота</span></div>
+          <figure class="prc-artifact" data-prc-artifact tabindex="0" role="button" aria-pressed="false" aria-label="Нырнуть: волна от самолёта, один жест и стрелка высотомера">
+            <img src="img/scenes/porco/flight-artifact.webp" alt="Порко в кабине гидросамолёта" width="760" height="411" loading="lazy" decoding="async">
+            <figcaption>Порко · один нырок</figcaption>
+          </figure>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-hotel" id="prc-hotel" aria-labelledby="prc-hotel-title">
+          <div class="prc-art" data-prc-frame="hotel" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/hotel.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: отель Джины — manual drop · docs/img/scenes/porco/hotel.webp</span>
+          </div>
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава IV · отель</p>
+            <h2 class="prc-title" id="prc-hotel-title">Джаз<br>и ожидание</h2>
+            <p class="prc-lead">Сцена, свет и женщина, которая поёт о потерях, не жалуясь на свои.</p>
+            <div class="prc-slot" data-prc-slot="inspiration"></div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-news" id="prc-news" aria-labelledby="prc-news-title">
+          <div class="prc-art" data-prc-frame="news" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/news.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: газета — manual drop · docs/img/scenes/porco/news.webp</span>
+          </div>
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава V · газета</p>
+            <h2 class="prc-title" id="prc-news-title">Заголовки<br>и слухи</h2>
+            <p class="prc-lead">Пока в Европе считают самолёты, на Адриатике считают долги и рекорды.</p>
+            <div class="prc-slot" data-prc-slot="themes"></div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-war" id="prc-war" aria-labelledby="prc-war-title">
+          <div class="prc-art" data-prc-frame="war" aria-hidden="true">
+            <img class="prc-frame__img" src="img/scenes/porco/war.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="prc-frame__scrim"></span>
+            <span class="prc-frame__slot" data-prc-frame-slot hidden>кадр: тень над морем — manual drop · docs/img/scenes/porco/war.webp</span>
+          </div>
+          <div class="prc-copy prc-copy--shadow">
+            <p class="prc-overline">Глава VI · тень</p>
+            <h2 class="prc-title" id="prc-war-title">Война<br>на горизонте</h2>
+            <p class="prc-lead">Не фронт, а его тень: тревожное небо, чужие сводки и желание не участвовать.</p>
+            <div class="prc-slot" data-prc-slot="crew"></div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-people" id="prc-people" aria-labelledby="prc-people-title">
+          <div class="prc-people__main prc-glass">
+            <span class="prc-people__sigil" aria-hidden="true"></span>
+            <p class="prc-overline">Глава VII · люди и свинья</p>
+            <h2 class="prc-title" id="prc-people-title">Кто<br>рядом</h2>
+            <p class="prc-lead">Пилот-изгой, девочка-механик, певица и пират, который боится жены.</p>
+            <div class="prc-people__actions"><a class="prc-chronicle-link" href="character.html?id=porco-rosso&character=porco#porco" data-prc-codex>Люди и свинья →</a></div>
+          </div>
+          <div class="prc-teaser" data-prc-teaser tabindex="0" aria-label="Люди и свинья"></div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-chapter prc-cockpit" id="prc-cockpit" aria-labelledby="prc-cockpit-title">
+          <div class="prc-copy prc-glass">
+            <p class="prc-overline">Глава VIII · борт</p>
+            <h2 class="prc-title" id="prc-cockpit-title">Радио<br>в кабине</h2>
+            <p class="prc-lead">Джаз, шкалы и экран, который можно растянуть. Музыка Хисаиси держит высоту.</p>
+          </div>
+          <div class="prc-cockpit__grid">
+            <div class="prc-audio" data-prc-audio aria-label="Музыка Порко"></div>
+            <div class="prc-bay" data-prc-trailer-bay>
+              <div class="prc-resizer" data-prc-trailer-resizer>
+                <div class="prc-screen" data-prc-slot="trailer" role="region" aria-label="Официальный трейлер"></div>
+                <button class="prc-handle prc-handle--top-left" type="button" data-prc-trailer-handle="top-left" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
+                <button class="prc-handle prc-handle--top-right" type="button" data-prc-trailer-handle="top-right" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
+                <button class="prc-handle prc-handle--bottom-left" type="button" data-prc-trailer-handle="bottom-left" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
+                <button class="prc-handle prc-handle--bottom-right" type="button" data-prc-trailer-handle="bottom-right" aria-label="Изменить размер трейлера"><span aria-hidden="true"></span></button>
+              </div>
+              <p class="prc-bay__hint">Потяни угол, чтобы изменить размер · сохраняется</p>
+            </div>
+          </div>
+          <span class="prc-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="prc-archive" id="prc-archive" aria-labelledby="prc-archive-title">
+          <header class="prc-archive__head">
+            <p class="prc-overline">Приложение · бортовой журнал</p>
+            <h2 class="prc-title" id="prc-archive-title">Полёты<br>и вырезки</h2>
+            <p class="prc-lead">Карта Адриатики, высоты, газета и открытки с берега.</p>
+          </header>
+          <div class="prc-archive__grid">
+            <article class="prc-note"><span class="prc-note__index">01</span><h3>Карта Адриатики</h3><p>Порт, мастерская, отель и точка, где море снова становится целым.</p></article>
+            <article class="prc-note"><span class="prc-note__index">02</span><h3>Журнал высот</h3><p>500, 1500, 3000 метров. Каждый нырок — минус одна строка из сводки.</p></article>
+            <article class="prc-note"><span class="prc-note__index">03</span><h3>Газета</h3><p>Рекорды, долги и война на третьей странице. Пилот читает только первую.</p></article>
+            <div class="prc-archive__strip">
+              <figure><img src="img/scenes/porco/news.webp" alt="Газета с новостями" width="720" height="389" loading="lazy" decoding="async"><figcaption>газета · кадр</figcaption></figure>
+              <figure><img src="img/scenes/porco/hotel.webp" alt="Отель Джины" width="720" height="389" loading="lazy" decoding="async"><figcaption>отель · кадр</figcaption></figure>
+              <figure><img src="img/scenes/porco/hangar.webp" alt="Берег и мастерская" width="720" height="389" loading="lazy" decoding="async"><figcaption>берег · кадр</figcaption></figure>
+            </div>
+            <div class="prc-archive__extra" data-prc-slot="archive"></div>
+          </div>
+          <details class="prc-credits"><summary><span>Материалы и права</span></summary><p>Портреты — источники в <a href="data/character-images.json">манифесте проекта</a>. Музыка — Дзэ Хисаиси. Кадры — официальная галерея Studio Ghibli.</p></details>
+          <button class="prc-return" type="button" data-prc-top><span data-prc-top-label>К началу полёта</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
         </section>
       </div>
     </template>

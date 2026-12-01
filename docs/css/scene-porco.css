@@ -1,0 +1,211 @@
+/* Porco — Adriatic between wars: azure sea, ochre shore, bordeaux plane,
+   aviation copper and leather. Real stills only. */
+
+html[data-porco-preflight] { scrollbar-gutter: stable; }
+
+body.film-page[data-film-world="porco-rosso"] {
+  --prc-ink: #08161f;
+  --prc-mid: #12303e;
+  --prc-azure: #2f7f93;
+  --prc-ochre: #c98a4f;
+  --prc-cream: #f3e9d2;
+  --prc-bordeaux: #9c2f2a;
+  --prc-copper: #b87333;
+  --prc-leather: #6b4a32;
+  --prc-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --prc-gutter: clamp(22px, 7vw, 96px);
+  --prc-nav-height: 69px;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--prc-cream);
+  background: var(--prc-ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: url("../img/icons/goggles.svg") 4 4, auto;
+}
+body.film-page[data-film-world="porco-rosso"] a,
+body.film-page[data-film-world="porco-rosso"] button { cursor: url("../img/icons/goggles.svg") 4 4, pointer; }
+body.film-page[data-film-world="porco-rosso"] ::selection { color: #0d1a20; background: var(--prc-ochre); }
+body.film-page[data-film-world="porco-rosso"] :focus-visible { outline: 2px solid var(--prc-ochre); outline-offset: 4px; }
+
+body.film-page[data-film-world="porco-rosso"] #film-subnav,
+body.film-page[data-film-world="porco-rosso"] #film-content,
+body.film-page[data-film-world="porco-rosso"] #act-2,
+body.film-page[data-film-world="porco-rosso"] .hero-layer,
+body.film-page[data-film-world="porco-rosso"] .hero-vignette { display: none !important; }
+
+body.film-page[data-film-world="porco-rosso"] .site-header {
+  position: fixed; z-index: 80; top: 0; right: 0; left: 0;
+  padding-right: calc(var(--prc-gutter) + 46px); padding-left: var(--prc-gutter);
+  border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+  color: var(--prc-cream); background: rgba(6, 18, 25, 0.82);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+body.film-page[data-film-world="porco-rosso"] .site-header .logo,
+body.film-page[data-film-world="porco-rosso"] .site-header nav a { color: var(--prc-cream); background: none; -webkit-background-clip: initial; background-clip: initial; text-shadow: none; }
+body.film-page[data-film-world="porco-rosso"] .site-header nav a:hover { color: var(--prc-ochre); }
+body.film-page[data-film-world="porco-rosso"] .site-header .lang-switch button { color: var(--prc-cream); border-color: rgba(184, 115, 51, 0.5); box-shadow: none; }
+body.film-page[data-film-world="porco-rosso"] .site-header .lang-switch button.active { color: #0d1a20; background: var(--prc-cream); }
+body.film-page[data-film-world="porco-rosso"] .site-header .settings-btn { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); color: var(--prc-cream); }
+
+/* Hero */
+body.film-page[data-film-world="porco-rosso"] .film-hero {
+  position: relative; z-index: 1; display: flex; min-height: 100svh; align-items: center; overflow: hidden;
+  padding: clamp(96px, 12vh, 140px) 0 clamp(52px, 8vh, 92px);
+  background:
+    linear-gradient(90deg, rgba(5, 14, 20, 0.9) 0%, rgba(5, 14, 20, 0.62) 44%, rgba(5, 14, 20, 0.16) 78%),
+    linear-gradient(0deg, rgba(5, 14, 20, 0.72), transparent 55%),
+    url("../img/scenes/porco/hero.webp") center 52% / cover no-repeat !important;
+}
+body.film-page[data-film-world="porco-rosso"] .film-hero-content { position: relative; z-index: 2; width: min(calc(100% - 2 * var(--prc-gutter)), 1200px); margin-inline: auto; }
+body.film-page[data-film-world="porco-rosso"] .film-hero .film-meta { margin: 0 0 1rem; color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+body.film-page[data-film-world="porco-rosso"] .film-title { max-width: 13ch; margin: 0; color: var(--prc-cream); font-family: "Arial Narrow", "Helvetica Neue", Impact, sans-serif; font-size: clamp(2.9rem, 7vw, 6rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 18px 46px rgba(0, 0, 0, 0.55); }
+body.film-page[data-film-world="porco-rosso"] .film-title span { color: var(--prc-ochre); }
+body.film-page[data-film-world="porco-rosso"] .film-tagline { max-width: 40ch; margin: 1.2rem 0 0; color: #efe7d3; font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.65; }
+body.film-page[data-film-world="porco-rosso"] .prc-hero-actions { margin-top: clamp(24px, 4vh, 40px); }
+body.film-page[data-film-world="porco-rosso"] .prc-cta { display: inline-flex; min-height: 48px; padding: 0.7rem 1.2rem; align-items: center; gap: 0.6rem; border: 1px solid rgba(201, 138, 79, 0.6); border-radius: 2px; color: var(--prc-cream); background: rgba(18, 48, 62, 0.55); font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+body.film-page[data-film-world="porco-rosso"] .prc-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Chapters */
+body.film-page[data-film-world="porco-rosso"] .prc-chapter { position: relative; display: flex; min-height: min(100svh, 1000px); align-items: center; gap: clamp(28px, 5vw, 76px); overflow: clip; padding: clamp(96px, 12vh, 148px) var(--prc-gutter); background: var(--prc-ink); border-top: 1px solid rgba(184, 115, 51, 0.16); }
+body.film-page[data-film-world="porco-rosso"] .prc-sea { border-top: 0; }
+body.film-page[data-film-world="porco-rosso"] .prc-chapter,
+body.film-page[data-film-world="porco-rosso"] .prc-archive { scroll-margin-top: calc(var(--prc-nav-height) + 8px); }
+body.film-page[data-film-world="porco-rosso"] .prc-art { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #071219; pointer-events: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; transform: scale(1.03); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+body.film-page[data-film-world="porco-rosso"] .prc-frame__scrim { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 13, 19, 0.92) 0%, rgba(5, 13, 19, 0.66) 40%, rgba(5, 13, 19, 0.12) 78%), linear-gradient(0deg, rgba(5, 13, 19, 0.5), transparent 46%); }
+body.film-page[data-film-world="porco-rosso"] .prc-frame__slot { position: absolute; z-index: 2; inset: 18px; display: grid; padding: 24px; place-content: center; border: 1px dashed rgba(243, 233, 210, 0.4); border-radius: 2px; color: #d8d4c4; background: repeating-linear-gradient(135deg, rgba(243, 233, 210, 0.05) 0 12px, transparent 12px 24px), rgba(6, 16, 22, 0.85); font-size: 0.82rem; line-height: 1.6; text-align: center; }
+body.film-page[data-film-world="porco-rosso"] .prc-frame__slot[hidden] { display: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-copy { position: relative; z-index: 4; width: min(100%, 58ch); min-width: 0; overflow-wrap: break-word; }
+body.film-page[data-film-world="porco-rosso"] .prc-glass { height: auto; min-height: 0; padding: clamp(18px, 2.4vw, 30px); border: 1px solid rgba(243, 233, 210, 0.22); border-radius: 3px; background: rgba(7, 19, 26, 0.56); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+body.film-page[data-film-world="porco-rosso"] .prc-copy--shadow { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 26px rgba(0, 0, 0, 0.7); }
+body.film-page[data-film-world="porco-rosso"] .prc-overline { margin: 0 0 0.85rem; color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; line-height: 1.5; text-transform: uppercase; }
+body.film-page[data-film-world="porco-rosso"] .prc-title { max-width: 15ch; margin: 0; color: var(--prc-cream); font-family: "Arial Narrow", "Helvetica Neue", Impact, sans-serif; font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+body.film-page[data-film-world="porco-rosso"] .prc-lead { max-width: 54ch; margin: 1rem 0 0; color: #e9e3d1; font-size: clamp(1rem, 1.2vw, 1.08rem); line-height: 1.74; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot { margin-top: clamp(18px, 3vh, 30px); }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section,
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra .film-section { max-width: 58ch; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section + .film-section { margin-top: 1.4rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section[hidden],
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra .film-section[hidden] { display: none !important; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section > h2,
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra .film-section > h2 { margin: 0 0 0.65rem; color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.66rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section p,
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section li,
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-section blockquote,
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra p,
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra li { margin: 0; color: #e6e1d0; font-size: clamp(0.98rem, 1.1vw, 1.05rem); line-height: 1.76; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot #film-facts { display: grid; margin: 0; padding: 0; gap: 0; list-style: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot #film-facts li { padding: 0.5rem 0; border-bottom: 1px solid rgba(184, 115, 51, 0.26); }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .film-themes { display: flex; flex-wrap: wrap; margin: 0; gap: 0.5rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-slot .theme-pill { padding: 0.24rem 0.7rem; border: 1px solid rgba(201, 138, 79, 0.45); border-radius: 2px; color: #ece5d2; background: none; font-family: var(--prc-mono); font-size: 0.7rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-divider { position: absolute; z-index: 2; right: var(--prc-gutter); bottom: 26px; left: var(--prc-gutter); height: 1px; background: linear-gradient(90deg, rgba(184, 115, 51, 0.5), transparent 70%); }
+
+/* Sea ripple ambient (CSS only, paused off-screen) */
+body.film-page[data-film-world="porco-rosso"] .prc-ripple { position: absolute; z-index: 1; inset: auto 0 0 0; height: 46%; pointer-events: none; opacity: 0.35; background: repeating-linear-gradient(92deg, rgba(243, 233, 210, 0.22) 0 1px, transparent 1px 14px); -webkit-mask-image: linear-gradient(0deg, #000, transparent 82%); mask-image: linear-gradient(0deg, #000, transparent 82%); animation: prc-ripple 7s linear infinite; }
+@keyframes prc-ripple { from { transform: translate3d(0, 4px, 0); } to { transform: translate3d(-28px, -4px, 0); } }
+body.film-page[data-film-world="porco-rosso"] .prc-sea.is-paused .prc-ripple { animation-play-state: paused; }
+
+/* Moment: dive + altimeter needle */
+body.film-page[data-film-world="porco-rosso"] .prc-dial { position: absolute; z-index: 4; right: 10%; bottom: 18%; display: grid; width: 96px; height: 96px; place-items: center; border: 2px solid rgba(184, 115, 51, 0.7); border-radius: 50%; background: radial-gradient(circle at 40% 32%, #f3e9d2, #d8c7a4 70%, #b9a67f); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); }
+body.film-page[data-film-world="porco-rosso"] .prc-dial::before { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 1px; content: ""; background: repeating-linear-gradient(180deg, rgba(58, 42, 28, 0.55) 0 2px, transparent 2px 8px); }
+body.film-page[data-film-world="porco-rosso"] .prc-dial__hand { position: absolute; bottom: 50%; left: 50%; width: 2px; height: 34px; background: #9c2f2a; transform-origin: 50% 100%; transform: rotate(var(--needle, -40deg)); transition: transform 500ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+body.film-page[data-film-world="porco-rosso"] .prc-dial__val { position: absolute; bottom: 14px; color: #3a2a1c; font-family: var(--prc-mono); font-size: 0.58rem; letter-spacing: 0.06em; }
+body.film-page[data-film-world="porco-rosso"] .prc-wave { position: absolute; z-index: 1; inset: auto 0 0 0; height: 0; border: 1px solid rgba(243, 233, 210, 0.55); border-radius: 50%; opacity: 0; pointer-events: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-flight.is-diving .prc-wave { animation: prc-wave 1.1s ease-out 1; }
+@keyframes prc-wave { 0% { height: 0; opacity: 0.9; } 100% { height: 120px; opacity: 0; } }
+body.film-page[data-film-world="porco-rosso"] .prc-flight.is-diving .prc-artifact img { animation: prc-bank 1s cubic-bezier(0.3, 0.6, 0.3, 1) 1; }
+@keyframes prc-bank { 0% { transform: rotate(0); } 35% { transform: rotate(-2.2deg) translateY(-6px); } 70% { transform: rotate(1.2deg); } 100% { transform: rotate(0); } }
+body.film-page[data-film-world="porco-rosso"] .prc-moment { display: flex; margin-top: clamp(18px, 3vh, 28px); align-items: center; gap: 12px; }
+body.film-page[data-film-world="porco-rosso"] .prc-moment__hint { color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.7rem; letter-spacing: 0.06em; }
+body.film-page[data-film-world="porco-rosso"] .prc-artifact { position: absolute; z-index: 5; top: 16%; right: calc(var(--prc-gutter) + 3vw); width: clamp(190px, 19vw, 260px); margin: 0; padding: 7px; border: 1px solid rgba(243, 233, 210, 0.5); background: #101d24; box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52); }
+body.film-page[data-film-world="porco-rosso"] .prc-artifact img { display: block; width: 100%; height: auto; }
+body.film-page[data-film-world="porco-rosso"] .prc-artifact figcaption { padding-top: 0.35rem; color: #d8d4c4; font-family: var(--prc-mono); font-size: 0.62rem; text-align: center; }
+body.film-page[data-film-world="porco-rosso"] .prc-artifact:focus-visible { outline: 2px solid var(--prc-ochre); outline-offset: 4px; }
+/* People + cockpit + archive */
+body.film-page[data-film-world="porco-rosso"] .prc-people { align-items: flex-start; flex-wrap: wrap; }
+body.film-page[data-film-world="porco-rosso"] .prc-people__main { position: relative; z-index: 4; width: min(100%, 48ch); }
+body.film-page[data-film-world="porco-rosso"] .prc-people__sigil { position: absolute; z-index: -1; top: -12%; left: -16%; width: clamp(140px, 18vw, 240px); aspect-ratio: 1; background: var(--prc-ochre); opacity: 0.14; -webkit-mask: url("../img/icons/goggles.svg") center / contain no-repeat; mask: url("../img/icons/goggles.svg") center / contain no-repeat; pointer-events: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-people__actions { display: flex; margin-top: clamp(20px, 3vh, 30px); flex-wrap: wrap; gap: 14px; }
+body.film-page[data-film-world="porco-rosso"] .prc-chronicle-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--prc-cream); font-size: 0.9rem; font-weight: 700; text-underline-offset: 4px; }
+body.film-page[data-film-world="porco-rosso"] .prc-teaser { position: relative; z-index: 3; display: flex; width: 100%; min-width: 0; padding: 6px 2px 14px; overflow-x: auto; align-items: flex-start; gap: clamp(18px, 2.4vw, 32px); scroll-snap-type: x mandatory; scrollbar-width: thin; }
+body.film-page[data-film-world="porco-rosso"] .prc-person { display: flex; flex: 0 0 clamp(200px, calc((100% - 96px) / 4), 280px); min-width: 0; margin: 0; flex-direction: column; gap: 12px; scroll-snap-align: start; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__link { display: flex; width: 100%; min-width: 0; flex-direction: column; align-items: flex-start; gap: 12px; color: inherit; text-decoration: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__avatar { display: grid; width: clamp(128px, 11vw, 160px); aspect-ratio: 1; overflow: hidden; place-items: center; border: 1px solid rgba(201, 138, 79, 0.6); border-radius: 2px; background: linear-gradient(150deg, rgba(107, 74, 50, 0.45), rgba(8, 22, 31, 0.6)); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
+body.film-page[data-film-world="porco-rosso"] .prc-person__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__monogram { color: var(--prc-cream); font-family: Georgia, serif; font-size: 3rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__caption { display: grid; width: 100%; min-width: 0; gap: 2px; color: #d9d3c1; font-size: 0.92rem; line-height: 1.3; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__name { color: var(--prc-cream); font-weight: 700; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.film-page[data-film-world="porco-rosso"] .prc-person__more { margin-top: 3px; color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.66rem; text-decoration: underline; text-underline-offset: 3px; }
+body.film-page[data-film-world="porco-rosso"] .prc-cockpit { align-items: flex-start; flex-wrap: wrap; }
+body.film-page[data-film-world="porco-rosso"] .prc-cockpit__grid { position: relative; z-index: 4; display: grid; width: 100%; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(24px, 3vw, 44px); }
+body.film-page[data-film-world="porco-rosso"] .prc-audio { padding: 16px; border: 1px solid rgba(184, 115, 51, 0.4); border-radius: 3px; background: linear-gradient(160deg, rgba(107, 74, 50, 0.4), rgba(8, 22, 31, 0.6)); box-shadow: inset 0 1px 0 rgba(243, 233, 210, 0.1), 0 20px 44px rgba(0, 0, 0, 0.32); }
+body.film-page[data-film-world="porco-rosso"] .prc-audio__label { margin: 0 0 10px; color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; }
+body.film-page[data-film-world="porco-rosso"] .prc-audio film-audio-player[compact] { display: block; width: 100%; }
+body.film-page[data-film-world="porco-rosso"] .prc-audio__note { margin: 10px 0 0; color: #cfcbbb; font-size: 0.74rem; line-height: 1.5; }
+body.film-page[data-film-world="porco-rosso"] .prc-audio .film-section { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-audio .film-section > h2 { display: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-bay { min-width: 0; }
+body.film-page[data-film-world="porco-rosso"] .prc-resizer { position: relative; width: min(100%, 760px); }
+body.film-page[data-film-world="porco-rosso"] .prc-resizer.is-dragging { user-select: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-resizer.is-dragging .prc-screen { pointer-events: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(184, 115, 51, 0.5); border-radius: 3px; background: #06111a; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); }
+body.film-page[data-film-world="porco-rosso"] .prc-screen > .film-section { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+body.film-page[data-film-world="porco-rosso"] .prc-screen .film-section > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.film-page[data-film-world="porco-rosso"] .prc-screen .player-slot, body.film-page[data-film-world="porco-rosso"] .prc-screen iframe { width: 100%; height: 100%; }
+body.film-page[data-film-world="porco-rosso"] .prc-bay__hint { margin: 0.7rem 0 0; color: #c3c0b0; font-family: var(--prc-mono); font-size: 0.7rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-handle { position: absolute; z-index: 6; display: none; width: 26px; height: 26px; padding: 0; place-items: center; border: 0; background: none; }
+body.film-page[data-film-world="porco-rosso"] .prc-handle span { width: 13px; height: 13px; border: 1px solid var(--prc-cream); background: rgba(8, 22, 31, 0.72); }
+body.film-page[data-film-world="porco-rosso"] .prc-handle--top-left { top: 0; left: 0; cursor: nwse-resize; }
+body.film-page[data-film-world="porco-rosso"] .prc-handle--top-right { top: 0; right: 0; cursor: nesw-resize; }
+body.film-page[data-film-world="porco-rosso"] .prc-handle--bottom-left { bottom: 0; left: 0; cursor: nesw-resize; }
+body.film-page[data-film-world="porco-rosso"] .prc-handle--bottom-right { right: 0; bottom: 0; cursor: nwse-resize; }
+@media (min-width: 1000px) { body.film-page[data-film-world="porco-rosso"] .prc-handle { display: grid; } }
+body.film-page[data-film-world="porco-rosso"] .prc-archive { position: relative; padding: clamp(70px, 10vh, 118px) var(--prc-gutter) clamp(80px, 12vh, 130px); background: radial-gradient(60% 50% at 82% 6%, rgba(107, 74, 50, 0.24), transparent 62%), linear-gradient(180deg, #0a1a23, #061018); }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__head { max-width: 60ch; }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__grid { display: grid; margin-top: clamp(30px, 5vh, 52px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 34px); }
+body.film-page[data-film-world="porco-rosso"] .prc-note { display: flex; min-width: 0; padding: clamp(18px, 2vw, 26px); flex-direction: column; gap: 0.55rem; border: 1px solid rgba(184, 115, 51, 0.3); border-radius: 2px; background: rgba(243, 233, 210, 0.05); }
+body.film-page[data-film-world="porco-rosso"] .prc-note h3 { margin: 0; color: var(--prc-cream); font-family: "Arial Narrow", Georgia, serif; font-size: clamp(1.1rem, 1.5vw, 1.3rem); text-transform: uppercase; letter-spacing: 0.02em; }
+body.film-page[data-film-world="porco-rosso"] .prc-note p { margin: 0; color: #d9d4c2; font-size: 0.92rem; line-height: 1.7; }
+body.film-page[data-film-world="porco-rosso"] .prc-note__index { color: var(--prc-ochre); font-family: var(--prc-mono); font-size: 0.68rem; letter-spacing: 0.16em; }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__strip { display: grid; margin-top: clamp(20px, 3vh, 30px); grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__strip figure { margin: 0; padding: 5px; border: 1px solid rgba(184, 115, 51, 0.45); background: #0d1b23; }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__strip figcaption { padding-top: 0.3rem; color: #cfc9b7; font-family: var(--prc-mono); font-size: 0.62rem; text-align: center; }
+body.film-page[data-film-world="porco-rosso"] .prc-archive__extra { display: grid; grid-column: 1 / -1; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.film-page[data-film-world="porco-rosso"] .prc-credits { margin-top: clamp(26px, 4vh, 40px); padding-top: 14px; border-top: 1px solid rgba(184, 115, 51, 0.28); color: #c3c0b0; font-size: 0.8rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-credits summary { padding-left: 0; cursor: pointer; color: var(--prc-cream); }
+body.film-page[data-film-world="porco-rosso"] .prc-credits a { color: var(--prc-ochre); }
+body.film-page[data-film-world="porco-rosso"] .prc-return { display: inline-flex; min-height: 44px; margin-top: 22px; padding: 0.6rem 1rem; align-items: center; gap: 0.5rem; border: 1px solid rgba(201, 138, 79, 0.55); border-radius: 2px; color: var(--prc-cream); background: rgba(18, 48, 62, 0.5); font: inherit; font-size: 0.8rem; }
+body.film-page[data-film-world="porco-rosso"] .prc-return svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+@media (max-width: 1100px) { body.film-page[data-film-world="porco-rosso"] .prc-cockpit__grid { grid-template-columns: minmax(0, 1fr); } body.film-page[data-film-world="porco-rosso"] .prc-resizer { width: 100%; } }
+@media (max-width: 900px) {
+  body.film-page[data-film-world="porco-rosso"] .prc-chapter { min-height: auto; flex-direction: column; align-items: stretch; gap: 28px; }
+  body.film-page[data-film-world="porco-rosso"] .prc-copy { width: 100%; max-width: 62ch; }
+  body.film-page[data-film-world="porco-rosso"] .prc-frame__scrim { background: linear-gradient(180deg, rgba(5, 13, 19, 0.5), rgba(5, 13, 19, 0.4) 40%, rgba(5, 13, 19, 0.85)); }
+  body.film-page[data-film-world="porco-rosso"] .prc-artifact { position: relative; top: auto; right: auto; justify-self: end; margin: 0; }
+  body.film-page[data-film-world="porco-rosso"] .prc-dial { display: none; }
+  body.film-page[data-film-world="porco-rosso"] .prc-archive__grid, body.film-page[data-film-world="porco-rosso"] .prc-archive__extra, body.film-page[data-film-world="porco-rosso"] .prc-archive__strip { grid-template-columns: minmax(0, 1fr); }
+  body.film-page[data-film-world="porco-rosso"] .prc-person { flex: 0 0 min(46%, 260px); }
+  body.film-page[data-film-world="porco-rosso"] .prc-ripple { display: none; }
+}
+@media (max-width: 620px) {
+  body.film-page[data-film-world="porco-rosso"] { --prc-gutter: 22px; }
+  body.film-page[data-film-world="porco-rosso"] .site-header { min-height: 64px; gap: 8px; padding: 8px 60px 8px 16px; }
+  body.film-page[data-film-world="porco-rosso"] .film-title { font-size: clamp(2.4rem, 11vw, 3.3rem); }
+  body.film-page[data-film-world="porco-rosso"] .prc-chapter { padding-block: 66px; }
+  body.film-page[data-film-world="porco-rosso"] .prc-title { font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
+  body.film-page[data-film-world="porco-rosso"] .prc-glass { padding: 16px; }
+  body.film-page[data-film-world="porco-rosso"] .prc-person { flex: 0 0 76%; }
+  body.film-page[data-film-world="porco-rosso"] .prc-artifact { width: 62vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="porco-rosso"] .prc-ripple,
+  body.film-page[data-film-world="porco-rosso"] .prc-wave,
+  body.film-page[data-film-world="porco-rosso"] .prc-artifact img,
+  body.film-page[data-film-world="porco-rosso"] .prc-dial__hand { animation: none !important; transition: none !important; }
+  body.film-page[data-film-world="porco-rosso"] .prc-ripple { display: none; }
+}

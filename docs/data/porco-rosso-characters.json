@@ -1,0 +1,151 @@
+{
+  "film": "porco-rosso",
+  "title": {
+    "ru": "Люди и свинья",
+    "en": "People and the pig"
+  },
+  "meta": {
+    "ru": {
+      "title": "Люди и свинья",
+      "kicker": "Порко Россо · 1992",
+      "intro": "Лётчик-изгой, девочка-механик, певица и пират — Адриатика между войнами.",
+      "back": "Вернуться в зал Порко",
+      "hall": "К экспозиции",
+      "footer": "Порко Россо · 1992 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People and the pig",
+      "kicker": "Porco Rosso · 1992",
+      "intro": "An outcast pilot, a girl mechanic, a singer and a pirate — the Adriatic between wars.",
+      "back": "Back to the Porco hall",
+      "hall": "To the exhibition",
+      "footer": "Porco Rosso · 1992 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "porco",
+      "name": {
+        "ru": "Порко Россо",
+        "en": "Porco Rosso"
+      },
+      "role": {
+        "ru": "лётчик-изгой",
+        "en": "outcast pilot"
+      },
+      "description": {
+        "ru": "Человек, который выбрал свиное лицо вместо чужих ожиданий.",
+        "en": "A man who chose a pig's face over other people's expectations."
+      },
+      "detail": {
+        "ru": "Марко Паготт воевал, потерял товарищей и однажды перестал быть человеком в глазах окружающих — буквально. Порко летает, чинит самолёт, избегает войны и женщин, но каждый его поступок всё равно говорит о нём больше, чем он хотел бы. Его ирония — броня, а не характер.",
+        "en": "Marco Pagot fought, lost his comrades and one day stopped being a man in other people's eyes — literally. Porco flies, repairs his plane, avoids war and women, yet every action still says more about him than he would like. His irony is armour, not character."
+      },
+      "image": "img/scenes/portraits/porco-rosso/porco.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Porco_Rosso"
+    },
+    {
+      "id": "fio",
+      "name": {
+        "ru": "Фио Пикколо",
+        "en": "Fio Piccolo"
+      },
+      "role": {
+        "ru": "авиаконструктор",
+        "en": "aircraft designer"
+      },
+      "description": {
+        "ru": "Девочка, которая собирает самолёт и заодно возвращает пилоту веру.",
+        "en": "A girl who builds a plane and gives the pilot his faith back."
+      },
+      "detail": {
+        "ru": "Фио не просит скидок ни на возраст, ни на пол: она считает, чертит, спорит с механиками и поднимается в воздух, чтобы доказать расчёты. Для Порко она одновременно нахальная молодость и напоминание о том, что жизнь продолжается. Её смех и упрямство — самый ясный голос фильма.",
+        "en": "Fio asks for no discounts for age or gender: she calculates, drafts, argues with the mechanics and takes to the air to prove her numbers. For Porco she is both insolent youth and a reminder that life goes on. Her laugh and stubbornness are the film's clearest voice."
+      },
+      "image": "img/scenes/portraits/porco-rosso/fio.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Fio_Piccolo"
+    },
+    {
+      "id": "gina",
+      "name": {
+        "ru": "Джина",
+        "en": "Gina"
+      },
+      "role": {
+        "ru": "хозяйка отеля и певица",
+        "en": "hotel owner and singer"
+      },
+      "description": {
+        "ru": "Женщина, которая поёт о потерях, не жалуясь на свои.",
+        "en": "A woman who sings about loss without complaining about her own."
+      },
+      "detail": {
+        "ru": "Джина трижды была замужем за лётчиками и трижды осталась одна. Она не требует от Порко ни признаний, ни постоянства — только присутствия, когда он рядом. Её песня в отеле держит всю эмоциональную линию фильма: любовь здесь измеряется терпением, а не словами.",
+        "en": "Gina married pilots three times and was left alone three times. She asks Porco for no confessions or constancy — only presence when he is near. Her song in the hotel carries the film's emotional line: love here is measured by patience, not words."
+      },
+      "image": "img/scenes/portraits/porco-rosso/gina.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Gina"
+    },
+    {
+      "id": "curtis",
+      "name": {
+        "ru": "Дональд Кёртис",
+        "en": "Donald Curtis"
+      },
+      "role": {
+        "ru": "американский лётчик",
+        "en": "American aviator"
+      },
+      "description": {
+        "ru": "Соперник, который хочет и рекорд, и женщину, и славу.",
+        "en": "A rival who wants the record, the woman and the fame."
+      },
+      "detail": {
+        "ru": "Кёртис играет на публику: он громкий, самоуверенный и по-своему обаятельный. Для Порко он — зеркало, в котором видно, как выглядит тщеславие без внутренней опоры. Их дуэль в воздухе важна не победой, а тем, что оба наконец перестают прятаться за ролью.",
+        "en": "Curtis plays to the crowd: loud, self-assured and charming in his own way. For Porco he is a mirror showing what vanity looks like without inner support. Their duel in the air matters not for the victory but because both finally stop hiding behind a role."
+      },
+      "image": "img/scenes/portraits/porco-rosso/curtis.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Donald_Curtis"
+    },
+    {
+      "id": "piccolo",
+      "name": {
+        "ru": "Пикколо",
+        "en": "Piccolo"
+      },
+      "role": {
+        "ru": "глава мастерской",
+        "en": "head of the workshop"
+      },
+      "description": {
+        "ru": "Мастер, который доверяет расчётам внучки больше, чем своему опыту.",
+        "en": "A craftsman who trusts his granddaughter's numbers over his own experience."
+      },
+      "detail": {
+        "ru": "Пикколо ворчит, торгуется и делает вид, что всё решает сам, но именно он даёт Фио настоящую работу и место в мастерской. Его гордость за внучку видна в каждом споре. Мастерская Пикколо — место, где самолёт снова становится возможным.",
+        "en": "Piccolo grumbles, haggles and pretends to decide everything himself, yet he is the one who gives Fio real work and a place in the workshop. His pride in his granddaughter shows in every argument. Piccolo's workshop is where the plane becomes possible again."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Piccolo"
+    },
+    {
+      "id": "pirates",
+      "name": {
+        "ru": "Пираты Мамма Айуто",
+        "en": "Mamma Aiuto gang"
+      },
+      "role": {
+        "ru": "воздушные пираты",
+        "en": "air pirates"
+      },
+      "description": {
+        "ru": "Гроза моря, которая боится только собственных жён.",
+        "en": "The terror of the sea, afraid only of their own wives."
+      },
+      "detail": {
+        "ru": "Пираты должны быть злодеями, но фильм быстро делает их смешными и почти домашними: они спорят, делят добычу и смущаются при виде Фио. В финале именно они помогают и болеют за Порко. Их грубая простота — часть адриатического мира, где враг не всегда враг.",
+        "en": "The pirates should be villains, but the film quickly makes them funny and almost domestic: they argue, split loot and get shy around Fio. In the end they are the ones who help and cheer for Porco. Their rough simplicity is part of an Adriatic world where an enemy is not always an enemy."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mamma_Aiuto_Gang"
+    }
+  ]
+}
