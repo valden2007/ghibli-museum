@@ -221,7 +221,7 @@ export async function mount(ctx) {
 
   let characters = [];
   try {
-    const response = await fetch('data/porco-characters.json');
+    const response = await fetch('data/porco-rosso-characters.json');
     if (response.ok) { const data = await response.json(); characters = Array.isArray(data.characters) ? data.characters : []; }
   } catch (error) { console.warn('Porco profiles unavailable'); }
 
@@ -327,6 +327,11 @@ export async function mount(ctx) {
   }
 
   applyCopy(getLang());
+  const saveScroll = () => { try { sessionStorage.setItem('film-scroll:porco-rosso', String(Math.round(window.scrollY))); } catch (e) { /* private */ } };
+  window.addEventListener('scroll', saveScroll, { passive: true });
+  const fromChronicle = /character\.html/.test(document.referrer);
+  const wanted = Number(new URLSearchParams(location.search).get('scroll'));
+  if (fromChronicle && Number.isFinite(wanted) && wanted > 0) window.setTimeout(() => window.scrollTo(0, wanted), 60);
 
   window.__porcoStats = () => ({
     rafLoops: 0,
@@ -355,6 +360,7 @@ export async function mount(ctx) {
       artifact?.removeEventListener('click', onDive);
       artifact?.removeEventListener('keydown', onKey);
       returnButton?.removeEventListener('click', onReturn);
+      window.removeEventListener('scroll', saveScroll);
       restoreSections();
       document.documentElement.style.removeProperty('--prc-nav-height');
       delete window.__porcoStats;

@@ -175,10 +175,15 @@ function renderPage() {
   document.getElementById('character-index-cap').textContent = ui.index;
   document.querySelector('.character-intro__lead').textContent = ui.intro;
   document.querySelector('.character-back').textContent = ui.back;
-  document.querySelector('.character-back').href = `film.html?id=${encodeURIComponent(filmId)}`;
+  let backHref = `film.html?id=${encodeURIComponent(filmId)}`;
+  try {
+    const saved = sessionStorage.getItem(`film-scroll:${filmId}`);
+    if (saved) backHref += `&scroll=${encodeURIComponent(saved)}`;
+  } catch (error) { /* private mode */ }
+  document.querySelector('.character-back').href = backHref;
   document.querySelector('.character-footer p').textContent = ui.footer;
   document.querySelector('.character-footer a').textContent = ui.hall;
-  document.querySelector('.character-footer a').href = `film.html?id=${encodeURIComponent(filmId)}`;
+  document.querySelector('.character-footer a').href = backHref;
   document.querySelectorAll('[data-lang]').forEach((button) => {
     const active = button.dataset.lang === lang;
     button.classList.toggle('active', active);
@@ -196,10 +201,15 @@ function renderPage() {
 }
 
 function mountChronicleAudio() {
-  if (document.querySelector('film-audio-player:not([compact])')) return;
+  const host = document.querySelector('.character-intro__inner > div');
+  if (!host || document.querySelector('.character-audio')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'character-audio';
   const player = document.createElement('film-audio-player');
+  player.setAttribute('compact', '');
   player.setAttribute('film-id', filmId);
-  document.body.append(player);
+  wrap.append(player);
+  host.append(wrap);
 }
 
 function openSelected() {
