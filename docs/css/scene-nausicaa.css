@@ -1023,3 +1023,8 @@ body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: 
 }
 
 .nau-audio film-audio-player[compact] { display: block; width: 100%; }
+
+/* Variant A: floating player is visible in the hall (collapse + bubble), independent of the radio anchor. */
+body.film-page[data-film-world='nausicaa'] film-audio-player:not([compact]) { visibility: visible !important; }
+body.film-page[data-film-world='nausicaa'] film-audio-player:not([compact]) .fap-widget { position: fixed !important; position-anchor: none !important; top: auto !important; left: auto !important; right: 16px; bottom: 16px; width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: auto; visibility: visible !important; opacity: 1 !important; }
+body.film-page[data-film-world='nausicaa'].nau-radio-away film-audio-player:not([compact]) .fap-widget { visibility: visible !important; opacity: 1 !important; pointer-events: auto; }
