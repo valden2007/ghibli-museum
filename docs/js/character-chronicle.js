@@ -196,15 +196,10 @@ function renderPage() {
 }
 
 function mountChronicleAudio() {
-  const host = document.querySelector('.character-intro__inner > div');
-  if (!host || document.querySelector('.character-audio')) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'character-audio';
+  if (document.querySelector('film-audio-player:not([compact])')) return;
   const player = document.createElement('film-audio-player');
-  player.setAttribute('compact', '');
   player.setAttribute('film-id', filmId);
-  wrap.append(player);
-  host.append(wrap);
+  document.body.append(player);
 }
 
 function openSelected() {
