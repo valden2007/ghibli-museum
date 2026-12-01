@@ -98,6 +98,7 @@ class FilmAudioPlayer extends HTMLElement {
           <div class="fap-row">
             <button class="fap-play" type="button">▶</button>
             <div class="fap-title">Loading…</div>
+            <button class="fap-min" type="button" aria-label="Свернуть плеер" title="Свернуть">−</button>
             <button class="fap-arrow" type="button">▾</button>
           </div>
           <div class="fap-progress">
@@ -117,6 +118,15 @@ class FilmAudioPlayer extends HTMLElement {
     this.playBtn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.togglePlay(); });
     const arrow = this.querySelector('.fap-arrow');
     if (arrow) arrow.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.toggleList(); });
+    this.minBtn = this.querySelector('.fap-min');
+    if (this.minBtn) {
+      this.minBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.setMin(!this.classList.contains('is-min'));
+      });
+      try { if (localStorage.getItem('fap-min') === '1') this.setMin(true); } catch (e) { /* private mode */ }
+    }
     if (this.seekEl) {
       ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((ev) => {
         this.seekEl.addEventListener(ev, (e) => { e.stopPropagation(); });
@@ -287,6 +297,16 @@ class FilmAudioPlayer extends HTMLElement {
       this.state.playing = true;
     }
     this.updatePlay();
+  }
+
+  setMin(min) {
+    this.classList.toggle('is-min', min);
+    if (this.minBtn) {
+      this.minBtn.textContent = min ? '+' : '−';
+      this.minBtn.setAttribute('aria-label', min ? 'Развернуть плеер' : 'Свернуть плеер');
+      this.minBtn.title = min ? 'Развернуть' : 'Свернуть';
+    }
+    try { localStorage.setItem('fap-min', min ? '1' : '0'); } catch (e) { /* private mode */ }
   }
 
   updatePlay() {
