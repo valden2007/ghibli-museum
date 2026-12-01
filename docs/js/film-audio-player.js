@@ -260,7 +260,7 @@ class FilmAudioPlayer extends HTMLElement {
       });
       this.audio.addEventListener('ended', () => {
         const list = Array.isArray(this.state.tracks) ? this.state.tracks : [];
-        if (this.compact || list.length < 2) { this.state.playing = false; this.updatePlay(); return; }
+        if (list.length < 2) { this.state.playing = false; this.updatePlay(); return; }
         const main = list.find((t) => t.id === info.main_track_id) || list.find((t) => t.is_main) || list[0];
         const ordered = [main, ...list.filter((t) => t !== main)];
         const idx = ordered.findIndex((t) => t.id === this.state.current?.id);
