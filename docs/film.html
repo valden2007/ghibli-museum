@@ -22,6 +22,14 @@
         document.write('<link rel="stylesheet" href="css/scene-nausicaa.css" data-nausicaa-style>');
         return;
       }
+      if (new URLSearchParams(location.search).get('id') === 'totoro') {
+        document.documentElement.dataset.totoroPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css" data-totoro-style>');
+        return;
+      }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
       document.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
       const fontSheet = document.createElement('link');
@@ -582,6 +590,223 @@
       </div>
     </template>
 
+    <template id="totoro-route">
+      <div class="tot-room" data-tot-route>
+        <div class="hall-wall hall-wall--totoro" aria-hidden="true"></div>
+
+        <section class="tot-chapter tot-village" id="tot-village" aria-labelledby="tot-village-title">
+          <div class="tot-art tot-art--village" aria-hidden="true">
+            <span class="tot-sky"></span>
+            <span class="tot-ridge tot-ridge--far"></span>
+            <span class="tot-ridge tot-ridge--near"></span>
+            <span class="tot-house"></span>
+            <span class="tot-wires"></span>
+            <span class="tot-field"></span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава I · деревня</p>
+            <h2 class="tot-title" id="tot-village-title">Дом<br>на холме</h2>
+            <p class="tot-lead">Грузовик, узкая дорога, дом, который скрипит на ветру. Здесь начинается лето, в котором взрослые заняты, а дети — свободны.</p>
+            <div class="tot-slot" data-tot-slot="world"></div>
+          </div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--rain" aria-hidden="true"></div>
+        <section class="tot-chapter tot-rain" id="tot-rain" aria-labelledby="tot-rain-title">
+          <div class="tot-art tot-art--rain" aria-hidden="true">
+            <span class="tot-rainfall tot-rainfall--back"></span>
+            <span class="tot-rainfall tot-rainfall--front"></span>
+            <span class="tot-shelter"></span>
+            <span class="tot-puddle"></span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава II · дождь</p>
+            <h2 class="tot-title" id="tot-rain-title">Автобус<br>не пришёл</h2>
+            <p class="tot-lead">Фонарь, зонт на двоих и мокрые листья. Терпение здесь — тоже форма смелости.</p>
+            <div class="tot-slot" data-tot-slot="plot"></div>
+            <div class="tot-moment">
+              <button class="tot-drop" type="button" data-tot-drop aria-pressed="false" aria-label="Уронить каплю с листа: дождь станет громче, Тоторо ответит одним жестом">
+                <span class="tot-drop__ring" aria-hidden="true"></span>
+                <span class="tot-drop__core" aria-hidden="true"></span>
+              </button>
+              <span class="tot-drop__label">капля с листа</span>
+            </div>
+            <p class="tot-sr" data-tot-status aria-live="polite"></p>
+          </div>
+          <figure class="tot-actor" data-tot-actor>
+            <img src="img/scenes/portraits/totoro/totoro.png" alt="Тоторо под дождём" width="160" height="224" loading="lazy" decoding="async">
+            <figcaption>Тоторо · один жест</figcaption>
+          </figure>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--camphor" aria-hidden="true"></div>
+        <section class="tot-chapter tot-camphor" id="tot-camphor" aria-labelledby="tot-camphor-title">
+          <div class="tot-art tot-art--camphor" aria-hidden="true">
+            <svg class="tot-camphor-tree" viewBox="0 0 600 900" preserveAspectRatio="xMidYMax meet" focusable="false">
+              <path d="M268 900c10-160 6-300-8-430 6 132 16 268 44 430Z" fill="#1a2d1f"/>
+              <path d="M312 900c-8-150-2-286 16-402-2 124-6 252-2 402Z" fill="#16281c"/>
+              <path d="M282 512c-38-54-84-88-142-108 58 8 112 34 152 82Zm26 6c34-46 78-74 128-88-52 20-94 48-124 92Z" fill="#1f3624"/>
+              <ellipse cx="286" cy="316" rx="196" ry="132" fill="#122417"/>
+              <ellipse cx="196" cy="368" rx="118" ry="84" fill="#163020"/>
+              <ellipse cx="392" cy="356" rx="126" ry="88" fill="#142a1c"/>
+              <ellipse cx="292" cy="236" rx="126" ry="82" fill="#173422"/>
+              <circle cx="112" cy="430" r="46" fill="#182f20"/>
+              <circle cx="470" cy="418" r="52" fill="#152c1e"/>
+            </svg>
+            <span class="tot-acorn tot-acorn--a"></span>
+            <span class="tot-acorn tot-acorn--b"></span>
+            <span class="tot-acorn tot-acorn--c"></span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава III · камфорное дерево</p>
+            <h2 class="tot-title" id="tot-camphor-title">Дерево,<br>которое старше дома</h2>
+            <p class="tot-lead">Оно стоит на холме так давно, что деревня давно перестала считать его своим. Внутри ствола — тёплая нора и ещё один мир.</p>
+            <div class="tot-slot" data-tot-slot="facts"></div>
+          </div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--moss" aria-hidden="true"></div>
+        <section class="tot-chapter tot-forest" id="tot-forest" aria-labelledby="tot-forest-title">
+          <div class="tot-art tot-art--forest" aria-hidden="true">
+            <span class="tot-trunks"></span>
+            <span class="tot-pathway"></span>
+            <span class="tot-spirit tot-spirit--sm"></span>
+            <span class="tot-spirit tot-spirit--md"></span>
+            <span class="tot-soot tot-soot--a"></span>
+            <span class="tot-soot tot-soot--b"></span>
+            <span class="tot-soot tot-soot--c"></span>
+            <span class="tot-leaves"></span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава IV · лес духов</p>
+            <h2 class="tot-title" id="tot-forest-title">Тропа,<br>которую видно только детям</h2>
+            <p class="tot-lead">Между корнями живут маленькие духи. Они не показываются взрослым — не из хитрости, а потому что взрослые уже не смотрят под ноги.</p>
+            <div class="tot-slot" data-tot-slot="creation"></div>
+          </div>
+          <div class="tot-notes" data-tot-slot="inspiration"></div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--road" aria-hidden="true"></div>
+        <section class="tot-chapter tot-catbus" id="tot-catbus" aria-labelledby="tot-catbus-title">
+          <div class="tot-art tot-art--catbus" aria-hidden="true">
+            <span class="tot-road"></span>
+            <span class="tot-bus">
+              <span class="tot-bus__body"></span>
+              <span class="tot-bus__ear tot-bus__ear--l"></span>
+              <span class="tot-bus__ear tot-bus__ear--r"></span>
+              <span class="tot-bus__windows"></span>
+              <span class="tot-bus__legs"></span>
+              <span class="tot-bus__tail"></span>
+            </span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава V · котобус</p>
+            <h2 class="tot-title" id="tot-catbus-title">Транспорт,<br>который приходит сам</h2>
+            <p class="tot-lead">Он не ждёт на остановке и не спрашивает адрес. Он появляется, когда путь важнее расписания, и уносит в темноту, где горит табло с именем.</p>
+            <div class="tot-slot" data-tot-slot="themes"></div>
+          </div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--window" aria-hidden="true"></div>
+        <section class="tot-chapter tot-hospital" id="tot-hospital" aria-labelledby="tot-hospital-title">
+          <div class="tot-art tot-art--hospital" aria-hidden="true">
+            <span class="tot-window"></span>
+            <span class="tot-branch"></span>
+            <span class="tot-letter"></span>
+          </div>
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава VI · письмо</p>
+            <h2 class="tot-title" id="tot-hospital-title">Письмо<br>маме</h2>
+            <p class="tot-lead">Тихая палата, куст у окна и кукуруза, которую несут через поля. Самое важное здесь происходит без слов.</p>
+            <div class="tot-slot" data-tot-slot="crew"></div>
+          </div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--people" aria-hidden="true"></div>
+        <section class="tot-chapter tot-people" id="tot-people" aria-labelledby="tot-people-title">
+          <div class="tot-people__main tot-glass">
+            <span class="tot-people__sigil" aria-hidden="true"></span>
+            <p class="tot-overline">Глава VII · люди и духи</p>
+            <h2 class="tot-title" id="tot-people-title">Кто живёт<br>рядом</h2>
+            <p class="tot-lead">Сестры, отец, соседи и духи леса. Каждый по-своему учит смотреть на мир без спешки.</p>
+            <div class="tot-people__actions">
+              <a class="tot-chronicle-link" href="character.html?id=totoro&character=satsuki#satsuki" data-tot-codex>Люди и духи Тоторо →</a>
+            </div>
+          </div>
+          <div class="tot-teaser" data-tot-teaser tabindex="0" aria-label="Люди и духи Тоторо"></div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--cockpit" aria-hidden="true"></div>
+        <section class="tot-chapter tot-cockpit" id="tot-cockpit" aria-labelledby="tot-cockpit-title">
+          <div class="tot-copy tot-glass">
+            <p class="tot-overline">Глава VIII · борт</p>
+            <h2 class="tot-title" id="tot-cockpit-title">Тихая<br>радиостанция</h2>
+            <p class="tot-lead">Приёмник на подоконнике и экран, на котором можно растянуть картинку. Музыка Дзё Хисаиси остаётся главным прибором этого зала.</p>
+          </div>
+          <div class="tot-cockpit__grid">
+            <div class="tot-audio" data-tot-slot="audio" aria-label="Музыка Тоторо">
+              <p class="tot-audio__label">Приёмник · музыка</p>
+              <span class="tot-audio__radio" aria-hidden="true"></span>
+              <p class="tot-audio__note">Треки Дзё Хисаиси — в плеере музея, справа внизу.</p>
+            </div>
+            <div class="tot-bay" data-tot-trailer-bay>
+              <div class="tot-resizer" data-tot-trailer-resizer>
+                <div class="tot-screen" data-tot-slot="trailer" role="region" aria-label="Официальный трейлер"></div>
+                <button class="tot-handle tot-handle--top-left" type="button" data-tot-trailer-handle="top-left" aria-label="Изменить размер трейлера за левый верхний угол"><span aria-hidden="true"></span></button>
+                <button class="tot-handle tot-handle--top-right" type="button" data-tot-trailer-handle="top-right" aria-label="Изменить размер трейлера за правый верхний угол"><span aria-hidden="true"></span></button>
+                <button class="tot-handle tot-handle--bottom-left" type="button" data-tot-trailer-handle="bottom-left" aria-label="Изменить размер трейлера за левый нижний угол"><span aria-hidden="true"></span></button>
+                <button class="tot-handle tot-handle--bottom-right" type="button" data-tot-trailer-handle="bottom-right" aria-label="Изменить размер трейлера за правый нижний угол"><span aria-hidden="true"></span></button>
+              </div>
+              <p class="tot-bay__hint">Потяни угол, чтобы изменить размер · сохраняется</p>
+            </div>
+          </div>
+          <span class="tot-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="tot-archive" id="tot-archive" aria-labelledby="tot-archive-title">
+          <header class="tot-archive__head">
+            <p class="tot-overline">Приложение · находки</p>
+            <h2 class="tot-title" id="tot-archive-title">Полевые<br>заметки</h2>
+            <p class="tot-lead">Схема дерева, отчёт о дожде, запись музыки и тихие вещи, которые остаются после лета.</p>
+          </header>
+          <div class="tot-archive__grid">
+            <article class="tot-note" data-tot-note>
+              <span class="tot-note__index">01</span>
+              <h3>Схема камфорного дерева</h3>
+              <p>Толстый ствол, дупло на высоте двух детей и корни, под которыми тепло даже в дождь.</p>
+              <span class="tot-note__seal" aria-hidden="true">дерево</span>
+            </article>
+            <article class="tot-note" data-tot-note>
+              <span class="tot-note__index">02</span>
+              <h3>Отчёт о дожде</h3>
+              <p>Остановка, один зонт, мокрая шерсть и капли, которые падают с листьев громче, чем кажется.</p>
+              <span class="tot-note__seal" aria-hidden="true">дождь</span>
+            </article>
+            <article class="tot-note" data-tot-note>
+              <span class="tot-note__index">03</span>
+              <h3>Запись музыки</h3>
+              <p>Тема деревни и тема Тоторо — два способа сказать одно и то же без слов.</p>
+              <span class="tot-note__seal" aria-hidden="true">музыка</span>
+            </article>
+            <div class="tot-archive__extra" data-tot-slot="archive"></div>
+          </div>
+          <details class="tot-credits">
+            <summary><span>Материалы и права</span></summary>
+            <p>Портреты — источники перечислены в <a href="data/character-images.json">манифесте проекта</a>. Музыка — Дзё Хисаиси. Сцены зала нарисованы CSS/SVG по мотивам фильма.</p>
+          </details>
+          <button class="tot-return" type="button" data-tot-top><span data-tot-top-label>К началу лета</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+          <span class="tot-archive__seal" aria-hidden="true"></span>
+        </section>
+      </div>
+    </template>
+
     <nav class="film-subnav" id="film-subnav" aria-label="Sections">
       <a href="#world" data-i18n="film.world">Мир фильма</a>
       <a href="#plot" data-i18n="film.plot">Сюжет</a>
@@ -714,7 +939,7 @@
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script>
-    if (new URLSearchParams(location.search).get('id') !== 'nausicaa' && new URLSearchParams(location.search).get('id') !== 'laputa') {
+    if (new URLSearchParams(location.search).get('id') !== 'nausicaa' && new URLSearchParams(location.search).get('id') !== 'laputa' && new URLSearchParams(location.search).get('id') !== 'totoro') {
       document.write('<script src="js/vendor/ScrollTrigger.min.js" defer><\/script>');
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }

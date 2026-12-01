@@ -1,5 +1,35 @@
 # Handoff — Nausicaa place hall
 
+## Ф-2 — зал Тоторо + хроника по place-эталону
+
+- Branch: `design-v2`; это текущий коммит. База — `6702662` (хроника = обязательный слой, дубли убраны).
+- Зал `film.html?id=totoro` пересобран из generic-canvas в place-маршрут: `totoro-route` + `css/scene-totoro.css` + `js/scenes/totoro.js`; hero с CTA «Войти в лето», 8 глав + архив, `hall-wall`-полосы, glass-плакетки, паспарту.
+- Главы: деревня (холмы/дом/поле) → дождь на остановке → камфорное дерево → лес духов → котобус → письмо маме → люди и духи (тизер) → тихая радиостанция (cockpit) → полевые заметки (архив).
+- Фирменный момент: ОДИН клик по капле `[data-tot-drop]` → одна CSS-волна (дождь усиливается, PNG-Тоторо делает один жест), повторный клик = replay, `activeEvents` 1→0; reduced-motion = мгновенный финальный кадр; rAF-циклов 0, ambient 0.
+- Дискретный маршрут: без rail/pin/scroll-linked; котобус проезжает один раз по IO-классу `is-crossing`; архив статичный (без reveal-on-scroll).
+- Cockpit: радио-плакетка (CSS-приёмник) + экран трейлера 16:9 с drag-ручками (desktop-only, `localStorage`, pointer-слушатели только во время drag, `pointer-events:none` на экране при drag); на ≤900 стек, ручки скрыты, fluid 100%. Player/YT/audio-js не тронуты.
+- Per-film идентичность: зелёный/кремовый/дерево/дождь, курсор-жёлудь (`img/icons/acorn.svg`), без латуни Лапуты и спор Навсикаи.
+- Хроника `character.html?id=totoro`: `data/totoro-characters.json` (10 профилей: Сацуки, Мэй, Тоторо, Котобус, Отец, Мать, Бабушка, Канта, Малый и Средний Тоторо), 5 PNG + 5 монограмм; тема `--char-totoro` + acorn-курсор/сигил; ссылка из зала «Люди и духи Тоторо →» ведёт на первый профиль, `87px` под nav.
+- Общий код хроники: добавлен монограмм-фолбэк для профилей без PNG (раньше получался запрос `/undefined`); `boot-gate` + `scrollbar-gutter` закреплены в AGENTS.md.
+
+### Verification
+
+- Зал 1440/768/390: `scrollWidth == viewport`, консоль 0 (кроме наблюдаемого view-transition abort на dev), canvas 0, WebGL/THREE 0, `__totoroStats`: rAF 0, ambient 0, events 0, каналов 8, тизер 4, кнопок «Остальные» 0.
+- Момент: on → `activeEvents 1` + `aria-pressed=true`, off через 1.3с → 0; повторный клик = 1 волна (без накопления).
+- Cockpit: 710 → 557 px drag, `localStorage=557`, после reload 557, aspect 0.563 (16:9); на 390 ручек нет, ширина 346.
+- Хроника 1440/768/390: 10 профилей, CLS 0, контраст 13.97/9.41, canvas 0, `scrollWidth ≤ viewport`, смена профиля 87px под nav; EN без кириллицы (0).
+- Вес: зал `637001` Б, хроника `225641` Б (< 1 МБ).
+- `consistency.mjs --page place --widths 1440,768,390`: реальные замки PASS (spill/off-viewport/cut-text/contrast/scroll-linked/pinned/webgl на хронике — 0). Остались эвристики place-аудита (hero-fill, section-height/air, one-section, no-visual на текстовых карточках, tilt-сигил, cut-text на h3 триптиха, spill арт-слоёв, collide с фикс-плеером) — по whitelist не чиним. Отчёты: `docs/tests/consistency-totoro-{hall,chronicle}/report.json`.
+- Скриншоты: `docs/tests/shots/totoro-f2-*.png` (hero, village, rain, camphor, forest, catbus, hospital, people, cockpit, archive, moment, chronicle 1440/768/390, monogram, EN).
+
+### Ф-2 commit scope
+
+Stage only `AGENTS.md`, `HANDOFF.md`, `docs/film.html`, `docs/js/scenes/totoro.js`, `docs/css/scene-totoro.css`, `docs/css/character-chronicle.css`, `docs/js/character-chronicle.js`, `docs/data/totoro-characters.json`, `docs/img/icons/acorn.svg`, `docs/img/scenes/portraits/totoro/*.png`, `docs/tests/shots/totoro-f2-*.png`, `docs/tests/consistency-totoro-*/report.json`. `film.js`, player/audio/js-ядро, films.json/timeline/history, Навсикая/Лапута/Мононоке — не трогать. Не пушить.
+
+### Вход в Ф-3
+
+Следующий зал (Кики) тем же шаблоном: `data/kiki-characters.json` (или сразу 10 профилей) + палитра `--char-kiki` + главы/тизер/хроника. PNG-докидка Тоторо от Ярика по fandom-списку = замена монограмм 1:1 (Мать, Бабушка, Канта, Малый/Средний Тоторо). Мотивы/мини-игры Тоторо — отдельным раундом. `@view-transition` проверить на GitHub Pages при пуше.
+
 ## Ф-1 — хроника закреплена как обязательный слой, дубли в залах убраны
 
 - Branch: `design-v2`; this is the current commit. База — цепочка Лапуты + севшая хроника `character.html`.
@@ -16,15 +46,14 @@
 - Залы 1440/390: ровно 4 карточки, 0 кнопок «Остальные», 0 secondary, `__*Stats`: rAF 1, ambient 0, events 0, canvas 0; трейлер-ручки (4), аудио-виджет и ширина целы; консоль 0.
 - Вес хроники: Лапута `389116` Б, Навсикая `177599` Б (< 1 МБ).
 - Известное и не чинилось: pageerror `Transition was aborted because of invalid state. ViewTransition opt-in disabled` при уходе с `film.html` — предсуществующее поведение `@view-transition { navigation: auto }` в `film.html` (воспроизводится и на ссылке в `index.html`), вне этого раунда.
+- `@view-transition { navigation: auto }` = наблюдаемое только на dev-сервере (pageerror Transition aborted), НЕ регресс и НЕ чинить вслепую: это плавные переходы между залами, ценные для музея. Проверить на GitHub Pages при пуше; если ошибка остаётся и мешает продакшену — чинить по факту, не отключать заранее. Урок слоя «среда/сеть/код» — как перемотка-206 и VPN-youtube.
 - Скрин-пары: `docs/tests/shots/nausicaa-laputa-chronicle-fix-{before,after}-*-hall-{1440,390}.png`, `…-character-{film}-{1440,768,390}.png`, `…-landing-*.png`.
 
 ### Ф-1 commit scope
 
 Stage only `AGENTS.md`, `HANDOFF.md`, `docs/character.html`, `docs/css/character-chronicle.css`, `docs/css/scene-{nausicaa,laputa}.css`, `docs/js/character-chronicle.js`, `docs/js/scenes/{nausicaa,laputa}.js`, `docs/film.html` и `docs/tests/shots/nausicaa-laputa-chronicle-fix-*.png`. Звук-ядро, `player/*`, `films.json`, `character-images.json`, вкладочная Мононоке и прочие залы — не трогать. Не пушить.
 
-### Вход в Ф-2
-
-Зал Тоторо + хроника по обновлённому эталону: `data/totoro-characters.json` + палитра `--char-*` (уже есть `totoro`) + тизер 2–4 с ссылкой на `character.html?id=totoro`. Далее остальные залы тем же шаблоном: профиль + палитра + хроника. Мотивы/мини-игры — отдельными раундами.
+### Вход в Ф-2: `data/totoro-characters.json` + палитра `--char-*` (уже есть `totoro`) + тизер 2–4 с ссылкой на `character.html?id=totoro`. Далее остальные залы тем же шаблоном: профиль + палитра + хроника. Мотивы/мини-игры — отдельными раундами.
 
 ## Chronicle Round 7 — halls dressed as film rooms
 

@@ -82,15 +82,25 @@ function renderLedger() {
 
     const portrait = document.createElement('div');
     portrait.className = 'character-entry__portrait';
-    const image = document.createElement('img');
-    image.src = character.image;
-    image.alt = name;
-    image.width = 160;
-    image.height = 220;
-    image.loading = 'eager';
-    image.decoding = 'async';
-    image.dataset.character = character.id;
-    portrait.append(image);
+    if (character.image) {
+      portrait.dataset.portrait = 'png';
+      const image = document.createElement('img');
+      image.src = character.image;
+      image.alt = name;
+      image.width = 160;
+      image.height = 220;
+      image.loading = 'eager';
+      image.decoding = 'async';
+      image.dataset.character = character.id;
+      portrait.append(image);
+    } else {
+      portrait.dataset.portrait = 'monogram';
+      const monogram = document.createElement('span');
+      monogram.className = 'character-entry__monogram';
+      monogram.textContent = name.trim().charAt(0).toUpperCase();
+      monogram.setAttribute('aria-hidden', 'true');
+      portrait.append(monogram);
+    }
 
     const body = document.createElement('div');
     body.className = 'character-entry__body';
