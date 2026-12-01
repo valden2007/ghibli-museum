@@ -19,6 +19,10 @@ class FilmAudioPlayer extends HTMLElement {
   connectedCallback() {
     this.filmId = this.getAttribute('film-id') || filmIdFromUrl();
     this.compact = this.hasAttribute('compact');
+    if (!this.compact && this.parentElement && this.parentElement !== document.body) {
+      document.body.append(this);
+      return;
+    }
     this.renderShell();
     this.load(this.filmId);
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -168,6 +172,7 @@ class FilmAudioPlayer extends HTMLElement {
   initDrag() {
     const widget = this.querySelector('.fap-widget') || this.querySelector('.fap-compact');
     if (!widget) return;
+    if (!this.compact && this.filmId === 'nausicaa') widget.style.positionAnchor = 'none';
     widget.style.touchAction = 'none';
     let dragging = false;
     let startX = 0, startY = 0, startLeft = 0, startTop = 0;
@@ -195,19 +200,34 @@ class FilmAudioPlayer extends HTMLElement {
       if (!dragging) return;
       dragging = false;
       try { widget.releasePointerCapture(e.pointerId); } catch (err) {}
-      try { localStorage.setItem('ghibli-audio-player-pos', JSON.stringify({ left: widget.style.left, top: widget.style.top })); } catch (err) {}
+      if (!this.compact) {
+        try { localStorage.setItem('ghibli-audio-player-pos', JSON.stringify({ left: widget.style.left, top: widget.style.top })); } catch (err) {}
+      }
     };
     widget.addEventListener('pointerup', finish);
     widget.addEventListener('pointercancel', finish);
+    let restored = false;
     try {
-      const saved = JSON.parse(localStorage.getItem('ghibli-audio-player-pos') || 'null');
-      if (saved && saved.left && saved.top) {
+      if (this.filmId === 'nausicaa') localStorage.removeItem('ghibli-audio-player-pos');
+      const saved = this.filmId === 'nausicaa' ? null : JSON.parse(localStorage.getItem('ghibli-audio-player-pos') || 'null');
+      if (!this.compact && saved && saved.left && saved.top) {
+        const maxLeft = Math.max(8, window.innerWidth - widget.offsetWidth - 8);
+        const maxTop = Math.max(8, window.innerHeight - widget.offsetHeight - 8);
+        const left = Math.min(maxLeft, Math.max(8, parseFloat(saved.left) || 16));
+        const top = Math.min(maxTop, Math.max(8, parseFloat(saved.top) || 16));
         widget.style.right = 'auto';
         widget.style.bottom = 'auto';
-        widget.style.left = saved.left;
-        widget.style.top = saved.top;
+        widget.style.left = left + 'px';
+        widget.style.top = top + 'px';
+        restored = true;
       }
     } catch (e) {}
+    if (!restored && !this.compact && this.filmId === 'nausicaa') {
+      widget.style.right = '16px';
+      widget.style.bottom = '16px';
+      widget.style.left = 'auto';
+      widget.style.top = 'auto';
+    }
   }
 
   async load(filmId) {
