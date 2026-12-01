@@ -258,7 +258,7 @@ export async function mount(ctx) {
   const teaser = route.querySelector('[data-kik-teaser]');
   const codex = route.querySelector('[data-kik-codex]');
   const flight = route.querySelector('#kik-flight');
-  const broom = route.querySelector('[data-kik-broom]');
+  const momentEl = route.querySelector('[data-kik-artifact]');
   const status = route.querySelector('[data-kik-status]');
   const dots = [...route.querySelectorAll('.kik-route-dots i')];
   const harbor = route.querySelector('#kik-harbor');
@@ -311,8 +311,7 @@ export async function mount(ctx) {
       ['#kik-archive .kik-overline', copy.archiveOverline], ['#kik-archive .kik-title', copy.archiveTitle], ['#kik-archive .kik-lead', copy.archiveLead],
     ];
     pairs.forEach(([sel, html]) => put(sel, html));
-    const label = route.querySelector('.kik-broom__label'); if (label) label.textContent = copy.broomLabel;
-    if (broom) broom.setAttribute('aria-label', copy.broomAria);
+    if (momentEl) momentEl.setAttribute('aria-label', copy.broomAria);
     const artifactCaption = route.querySelector('.kik-artifact figcaption'); if (artifactCaption) artifactCaption.textContent = copy.artifactCaption;
     const hint = route.querySelector('.kik-bay__hint'); if (hint) hint.textContent = copy.hint;
     const audioLabel = route.querySelector('.kik-audio__label'); if (audioLabel) audioLabel.textContent = copy.audioLabel;
@@ -330,24 +329,26 @@ export async function mount(ctx) {
   const lift = () => {
     window.clearTimeout(ringTimer);
     lifting = true;
-    if (broom) broom.setAttribute('aria-pressed', 'true');
+    if (momentEl) momentEl.setAttribute('aria-pressed', 'true');
     if (status) status.textContent = COPY[getLang()].status;
     flight?.classList.remove('is-lifting');
     void flight?.offsetWidth;
     flight?.classList.add('is-lifting');
     dotIndex = (dotIndex + 1) % (dots.length || 1);
-    dots.forEach((dot, i) => dot.classList.toggle('is-on', i <= dotIndex));
+    dots.forEach((dot, i) => dot.classList.toggle('is-on', i === dotIndex));
     ringTimer = window.setTimeout(() => {
       lifting = false;
       flight?.classList.remove('is-lifting');
-      if (broom) broom.setAttribute('aria-pressed', 'false');
+      if (momentEl) momentEl.setAttribute('aria-pressed', 'false');
     }, reduced.matches ? 0 : 1150);
   };
 
-  const onBroom = () => { if (settings.get().effects === 'off') return; lift(); };
+  const onMoment = () => { if (settings.get().effects === 'off') return; lift(); };
+  const onMomentKey = (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onMoment(); } };
   const onReturn = () => root.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
 
-  broom?.addEventListener('click', onBroom);
+  momentEl?.addEventListener('click', onMoment);
+  momentEl?.addEventListener('keydown', onMomentKey);
   returnButton?.addEventListener('click', onReturn);
 
   const observers = [];
@@ -384,7 +385,8 @@ export async function mount(ctx) {
       observers.forEach((o) => o.disconnect());
       navObserver?.disconnect();
       trailerResizer.destroy();
-      broom?.removeEventListener('click', onBroom);
+      momentEl?.removeEventListener('click', onMoment);
+      momentEl?.removeEventListener('keydown', onMomentKey);
       returnButton?.removeEventListener('click', onReturn);
       restoreSections();
       document.documentElement.style.removeProperty('--kik-nav-height');

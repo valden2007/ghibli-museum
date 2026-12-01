@@ -111,7 +111,41 @@ body.film-page[data-film-world="kiki"] .kik-slot .film-themes { display: flex; f
 body.film-page[data-film-world="kiki"] .kik-slot .theme-pill { padding: 0.24rem 0.7rem; border: 1px solid rgba(232, 185, 106, 0.42); border-radius: 999px; color: #ece5d2; background: none; font-family: var(--kik-mono); font-size: 0.7rem; }
 body.film-page[data-film-world="kiki"] .kik-divider { position: absolute; z-index: 2; right: var(--kik-gutter); bottom: 26px; left: var(--kik-gutter); height: 1px; background: linear-gradient(90deg, rgba(232, 185, 106, 0.45), transparent 70%); }
 
-/* Ambient gulls (CSS only, pause off-screen) */
+/* Museum walls between stills: no photo-on-photo seams */
+body.film-page[data-film-world="kiki"] .hall-wall {
+  position: relative;
+  z-index: 3;
+  height: clamp(14px, 1.4vw, 22px);
+  background-color: var(--wall, #2a1f18);
+  background-image: repeating-linear-gradient(90deg, rgba(244, 237, 218, 0.06) 0 1px, transparent 1px 26px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+}
+body.film-page[data-film-world="kiki"] .hall-wall--kik { --wall: #3a2a20; }
+body.film-page[data-film-world="kiki"] .hall-wall--bakery { --wall: #4a3524; }
+body.film-page[data-film-world="kiki"] .hall-wall--flight { --wall: #1a2a3c; }
+body.film-page[data-film-world="kiki"] .hall-wall--night { --wall: #101c2c; }
+body.film-page[data-film-world="kiki"] .hall-wall--clock { --wall: #3d2b22; }
+body.film-page[data-film-world="kiki"] .hall-wall--parcel { --wall: #42301f; }
+body.film-page[data-film-world="kiki"] .hall-wall--people { --wall: #2b2030; }
+body.film-page[data-film-world="kiki"] .hall-wall--cockpit { --wall: #202a36; }
+
+/* Asymmetric wall labels: plates swap sides so the hall is not a Totoro clone */
+body.film-page[data-film-world="kiki"] .kik-bakery .kik-copy,
+body.film-page[data-film-world="kiki"] .kik-clock .kik-copy,
+body.film-page[data-film-world="kiki"] .kik-parcel .kik-copy { margin-left: auto; }
+body.film-page[data-film-world="kiki"] .kik-bakery .kik-frame__scrim,
+body.film-page[data-film-world="kiki"] .kik-clock .kik-frame__scrim,
+body.film-page[data-film-world="kiki"] .kik-parcel .kik-frame__scrim {
+  transform: scaleX(-1);
+}
+@media (max-width: 900px) {
+  body.film-page[data-film-world="kiki"] .kik-bakery .kik-copy,
+  body.film-page[data-film-world="kiki"] .kik-clock .kik-copy,
+  body.film-page[data-film-world="kiki"] .kik-parcel .kik-copy { margin-left: 0; }
+  body.film-page[data-film-world="kiki"] .kik-bakery .kik-frame__scrim,
+  body.film-page[data-film-world="kiki"] .kik-clock .kik-frame__scrim,
+  body.film-page[data-film-world="kiki"] .kik-parcel .kik-frame__scrim { transform: none; }
+}
 body.film-page[data-film-world="kiki"] .kik-gulls { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 body.film-page[data-film-world="kiki"] .kik-gulls span { position: absolute; width: 18px; height: 9px; border-top: 2px solid rgba(255, 255, 255, 0.7); border-radius: 50%; animation: kik-gull 26s linear infinite; }
 body.film-page[data-film-world="kiki"] .kik-gulls span:nth-child(1) { top: 18%; left: -10%; animation-delay: 0s; }
@@ -243,3 +277,8 @@ body.film-page[data-film-world="kiki"] .kik-return svg { width: 16px; height: 16
   body.film-page[data-film-world="kiki"] .kik-artifact img { animation: none !important; }
   body.film-page[data-film-world="kiki"] .kik-gulls { display: none; }
 }
+
+body.film-page[data-film-world='kiki'] .kik-broom__hint { margin: 12px 0 0; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.7rem; letter-spacing: 0.06em; }
+body.film-page[data-film-world='kiki'] .kik-artifact { cursor: pointer; transition: transform 200ms ease; }
+body.film-page[data-film-world='kiki'] .kik-artifact:hover { transform: rotate(-1deg) translateY(-2px); }
+body.film-page[data-film-world='kiki'] .kik-artifact:focus-visible { outline: 2px solid var(--kik-amber); outline-offset: 4px; }
