@@ -2128,3 +2128,7 @@ film-audio-player:not([compact]) .fap-bubble { display: none; }
 film-audio-player:not([compact]).is-min .fap-widget { display: none !important; }
 film-audio-player:not([compact]).is-min .fap-bubble { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: grid; width: 54px; height: 54px; padding: 0; place-items: center; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f1ecda; background: radial-gradient(circle at 34% 28%, #2b3a2c, #131d16 72%); box-shadow: 0 12px 26px rgba(0,0,0,.45); font-size: 20px; line-height: 1; cursor: pointer; }
 film-audio-player:not([compact]).is-min .fap-bubble:hover { border-color: #f1ecda; }
+
+film-audio-player:not([compact]).is-min .fap-bubble { right: auto; bottom: auto; z-index: 95; touch-action: none; }
+html[data-nausicaa-preflight] film-audio-player:not([compact]) .fap-bubble { visibility: visible !important; }
+body.film-page[data-film-world='nausicaa'] film-audio-player:not([compact]) .fap-bubble { visibility: visible !important; }

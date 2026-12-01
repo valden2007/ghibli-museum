@@ -132,6 +132,7 @@ class FilmAudioPlayer extends HTMLElement {
         this.setMin(false);
       });
       this.append(this.bubbleBtn);
+      this.bindBubbleDrag();
     }
     if (this.minBtn) {
       this.minBtn.addEventListener('click', (ev) => {
@@ -314,6 +315,17 @@ class FilmAudioPlayer extends HTMLElement {
   }
 
   setMin(min) {
+    const widget = this.querySelector('.fap-widget');
+    if (min && widget && this.bubbleBtn) {
+      const r = widget.getBoundingClientRect();
+      const left = Math.max(8, Math.min(window.innerWidth - 62, r.left));
+      const top = Math.max(8, Math.min(window.innerHeight - 62, r.top));
+      this.bubbleBtn.style.left = `${left}px`;
+      this.bubbleBtn.style.top = `${top}px`;
+      this.bubbleBtn.style.right = 'auto';
+      this.bubbleBtn.style.bottom = 'auto';
+      try { localStorage.setItem('fap-bubble-pos', JSON.stringify({ left, top })); } catch (e) { /* private */ }
+    }
     this.classList.toggle('is-min', min);
     if (this.minBtn) {
       this.minBtn.textContent = min ? '+' : '−';
@@ -321,6 +333,45 @@ class FilmAudioPlayer extends HTMLElement {
       this.minBtn.title = min ? 'Развернуть' : 'Свернуть';
     }
     try { localStorage.setItem('fap-min', min ? '1' : '0'); } catch (e) { /* private mode */ }
+  }
+
+  bindBubbleDrag() {
+    const el = this.bubbleBtn;
+    if (!el) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem('fap-bubble-pos') || 'null');
+      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+        el.style.left = `${saved.left}px`;
+        el.style.top = `${saved.top}px`;
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+      }
+    } catch (e) { /* private */ }
+    let drag = null;
+    el.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) return;
+      ev.preventDefault();
+      const r = el.getBoundingClientRect();
+      drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top };
+      try { el.setPointerCapture(ev.pointerId); } catch (e) { drag = null; }
+    });
+    el.addEventListener('pointermove', (ev) => {
+      if (!drag) return;
+      const left = Math.max(8, Math.min(window.innerWidth - 62, ev.clientX - drag.dx));
+      const top = Math.max(8, Math.min(window.innerHeight - 62, ev.clientY - drag.dy));
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    });
+    el.addEventListener('pointerup', (ev) => {
+      if (!drag) return;
+      drag = null;
+      const left = parseFloat(el.style.left) || 16;
+      const top = parseFloat(el.style.top) || 16;
+      try { localStorage.setItem('fap-bubble-pos', JSON.stringify({ left, top })); } catch (e) { /* private */ }
+      try { el.releasePointerCapture(ev.pointerId); } catch (e) { /* noop */ }
+    });
   }
 
   updatePlay() {
