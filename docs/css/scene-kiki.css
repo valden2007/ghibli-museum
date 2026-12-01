@@ -297,3 +297,36 @@ html[data-kiki-texture="on"] body.film-page[data-film-world="kiki"] .kik-chapter
   opacity: 0.05; mix-blend-mode: overlay;
   -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent);
 }
+
+/* Themed route navigation: a postcard panel with a dashed delivery line. */
+body.film-page[data-film-world="kiki"] .kik-toc { position: fixed; z-index: 85; bottom: 18px; left: 18px; display: grid; justify-items: start; gap: 10px; }
+body.film-page[data-film-world="kiki"] .kik-toc__toggle { display: inline-flex; min-height: 46px; padding: 0.5rem 0.9rem; align-items: center; gap: 0.55rem; border: 1px solid rgba(232, 185, 106, 0.55); border-radius: 3px; color: var(--kik-cream); background: rgba(9, 18, 30, 0.9); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42); font: inherit; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-toc__stamp { display: grid; width: 26px; height: 26px; place-items: center; border: 1px dashed rgba(232, 185, 106, 0.8); color: var(--kik-amber); font-size: 0.8rem; }
+body.film-page[data-film-world="kiki"] .kik-toc__label { font-family: var(--kik-mono); }
+body.film-page[data-film-world="kiki"] .kik-toc__panel { position: absolute; bottom: 58px; left: 0; width: min(280px, calc(100vw - 36px)); padding: 16px 16px 14px; border: 1px solid rgba(58, 42, 28, 0.5); border-radius: 4px; background: #f2ead6; box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5); }
+body.film-page[data-film-world="kiki"] .kik-toc__panel[hidden] { display: none; }
+body.film-page[data-film-world="kiki"] .kik-toc__head { margin: 0 0 10px; color: #6a4a2c; font-family: var(--kik-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-toc__panel a { position: relative; display: flex; padding: 6px 0 6px 26px; align-items: baseline; gap: 8px; color: #3a2a1c; font-size: 0.86rem; text-decoration: none; }
+body.film-page[data-film-world="kiki"] .kik-toc__panel a::before { position: absolute; top: 14px; bottom: -14px; left: 8px; width: 1px; content: ""; background: repeating-linear-gradient(180deg, rgba(58, 42, 28, 0.5) 0 3px, transparent 3px 7px); }
+body.film-page[data-film-world="kiki"] .kik-toc__panel a:last-child::before { display: none; }
+body.film-page[data-film-world="kiki"] .kik-toc__panel i { position: absolute; left: 1px; top: 8px; display: grid; width: 15px; height: 15px; place-items: center; border: 1px solid rgba(58, 42, 28, 0.55); border-radius: 50%; background: #f2ead6; color: #6a4a2c; font-family: var(--kik-mono); font-size: 0.5rem; font-style: normal; }
+body.film-page[data-film-world="kiki"] .kik-toc__panel a:hover span,
+body.film-page[data-film-world="kiki"] .kik-toc__panel a:focus-visible span { color: #8a4a35; text-decoration: underline; text-underline-offset: 3px; }
+body.film-page[data-film-world="kiki"] .kik-toc__panel a.is-current i { border-color: #8a4a35; background: #8a4a35; color: #f2ead6; }
+@media (max-width: 620px) {
+  body.film-page[data-film-world="kiki"] .kik-toc { bottom: 12px; left: 12px; }
+  body.film-page[data-film-world="kiki"] .kik-toc__label { display: none; }
+  body.film-page[data-film-world="kiki"] .kik-toc__panel { max-height: 60vh; overflow: auto; }
+}
+
+/* Parcel chapter toy: a mail slot that hands out delivery orders. */
+body.film-page[data-film-world="kiki"] .kik-orders { position: relative; margin-top: clamp(18px, 3vh, 28px); padding: 16px 18px 14px; border: 1px dashed rgba(58, 42, 28, 0.6); border-radius: 3px; background: #f2ead6; color: #3a2a1c; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4); }
+body.film-page[data-film-world="kiki"] .kik-orders::before { position: absolute; top: -1px; right: -1px; width: 34px; height: 34px; content: ""; border-left: 1px dashed rgba(58, 42, 28, 0.5); border-bottom: 1px dashed rgba(58, 42, 28, 0.5); background: repeating-linear-gradient(135deg, rgba(138, 74, 53, 0.25) 0 4px, transparent 4px 8px); }
+body.film-page[data-film-world="kiki"] .kik-orders.is-new { animation: kik-slip 420ms ease-out 1; }
+@keyframes kik-slip { from { transform: translateY(8px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+body.film-page[data-film-world="kiki"] .kik-orders__label { margin: 0 0 6px; color: #8a4a35; font-family: var(--kik-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-orders__title { margin: 0; color: #2e2116; font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; font-weight: 600; }
+body.film-page[data-film-world="kiki"] .kik-orders__text { margin: 6px 0 12px; color: #4a3826; font-size: 0.9rem; line-height: 1.6; }
+body.film-page[data-film-world="kiki"] .kik-orders__btn { min-height: 38px; padding: 0.4rem 0.9rem; border: 1px solid rgba(58, 42, 28, 0.6); border-radius: 2px; color: #f2ead6; background: #6a4a2c; font: inherit; font-family: var(--kik-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-orders__btn:hover { background: #8a4a35; }
+@media (prefers-reduced-motion: reduce) { body.film-page[data-film-world="kiki"] .kik-orders.is-new { animation: none !important; } }

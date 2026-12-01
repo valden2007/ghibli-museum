@@ -324,6 +324,14 @@ export async function mount(ctx) {
       const id = lead?.id || 'kiki';
       codex.href = `character.html?id=kiki&character=${encodeURIComponent(id)}#${encodeURIComponent(id)}`;
     }
+    const tocNames = lang === 'ru'
+      ? ['Корико', 'Пекарня', 'Первый полёт', 'Ночь', 'Площадь', 'Доставка', 'Люди и кот', 'Радио', 'Журнал']
+      : ['Koriko', 'Bakery', 'First flight', 'Night', 'Square', 'Delivery', 'People and the cat', 'Radio', 'Journal'];
+    const tocHead = route.querySelector('.kik-toc__head');
+    if (tocHead) tocHead.textContent = lang === 'ru' ? 'Корико · маршрут доставки' : 'Koriko · delivery route';
+    route.querySelectorAll('.kik-toc__panel a span').forEach((el, i) => { if (tocNames[i]) el.textContent = tocNames[i]; });
+    const tocToggleEl = route.querySelector('[data-kik-toc-toggle]');
+    if (tocToggleEl) tocToggleEl.setAttribute('aria-label', lang === 'ru' ? 'Маршрут зала' : 'Hall route');
     renderTeaser(teaser, characters, lang);
   };
 
@@ -361,6 +369,72 @@ export async function mount(ctx) {
 
   applyCopy(getLang());
 
+  // Themed route navigation (postal panel).
+  const toc = route.querySelector('[data-kik-toc]');
+  const tocToggle = route.querySelector('[data-kik-toc-toggle]');
+  const tocPanel = route.querySelector('[data-kik-toc-panel]');
+  const setToc = (open) => {
+    if (!tocPanel || !tocToggle) return;
+    tocPanel.hidden = !open;
+    tocToggle.setAttribute('aria-expanded', String(open));
+    toc?.classList.toggle('is-open', open);
+  };
+  const onTocToggle = (event) => { event.preventDefault(); setToc(Boolean(tocPanel?.hidden)); };
+  const onTocDoc = (event) => {
+    if (!tocPanel || tocPanel.hidden) return;
+    if (event.key === 'Escape') { setToc(false); tocToggle?.focus(); return; }
+    if (event.type === 'pointerdown' && toc && !toc.contains(event.target)) setToc(false);
+  };
+  tocToggle?.addEventListener('click', onTocToggle);
+  tocPanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setToc(false)));
+  document.addEventListener('keydown', onTocDoc);
+  document.addEventListener('pointerdown', onTocDoc);
+  if (typeof IntersectionObserver === 'function' && tocPanel) {
+    const tocObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        tocPanel.querySelectorAll('a').forEach((a) => a.classList.toggle('is-current', a.dataset.kikToc === entry.target.id));
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    route.querySelectorAll('.kik-chapter, .kik-archive').forEach((section) => tocObserver.observe(section));
+    observers.push(tocObserver);
+  }
+
+  // Delivery orders toy: a mail slot that hands out the next request.
+  const ORDERS = {
+    ru: [
+      ['Пирог мадам', 'Ещё тёплый, завёрнут в бумагу и перевязан бечёвкой. Не трясти.'],
+      ['Свёрток с адресом', 'Улица за площадью, третий дом с синей дверью. Отдать лично.'],
+      ['Коробка для художницы', 'Ящик с красками и холстом. Держать ровно, не переворачивать.'],
+      ['Письмо без имени', 'Только улица и чернильный штемпель. Спросить у пекаря.'],
+      ['Мелкий пакет', 'Специи для кухни. Пахнет так, что Дзидзи чихает.'],
+    ],
+    en: [
+      ['Madame’s pie', 'Still warm, wrapped in paper and tied with string. Do not shake.'],
+      ['A parcel with an address', 'The street behind the square, third house with a blue door. Hand it over in person.'],
+      ['A box for the artist', 'Paints and a canvas. Keep it level, do not turn it over.'],
+      ['A letter without a name', 'Only a street and an ink stamp. Ask the baker.'],
+      ['A small packet', 'Spices for the kitchen. It smells so much that Jiji sneezes.'],
+    ],
+  };
+  const ordersBox = route.querySelector('[data-kik-orders]');
+  const orderTitle = route.querySelector('[data-kik-order-title]');
+  const orderText = route.querySelector('[data-kik-order-text]');
+  const orderStatus = route.querySelector('[data-kik-order-status]');
+  let orderIndex = 0;
+  function showOrder(advance) {
+    const list = ORDERS[getLang()] || ORDERS.ru;
+    if (advance) orderIndex = (orderIndex + 1) % list.length;
+    const [title, text] = list[orderIndex];
+    if (orderTitle) orderTitle.textContent = title;
+    if (orderText) orderText.textContent = text;
+    if (orderStatus) orderStatus.textContent = `${title}. ${text}`;
+    if (ordersBox) { ordersBox.classList.remove('is-new'); void ordersBox.offsetWidth; ordersBox.classList.add('is-new'); }
+  }
+  const onNextOrder = () => showOrder(true);
+  route.querySelector('[data-kik-order-next]')?.addEventListener('click', onNextOrder);
+  showOrder(false);
+
   window.__kikiStats = () => ({
     rafLoops: 0,
     ambientRaf: 0,
@@ -378,7 +452,7 @@ export async function mount(ctx) {
   });
 
   return {
-    updateContent(_film, lang = getLang()) { applyCopy(lang); },
+    updateContent(_film, lang = getLang()) { applyCopy(lang); showOrder(false); },
     onEffects() {},
     resize() { updateNavHeight(); },
     unmount() {
@@ -388,6 +462,10 @@ export async function mount(ctx) {
       trailerResizer.destroy();
       momentEl?.removeEventListener('click', onMoment);
       momentEl?.removeEventListener('keydown', onMomentKey);
+      tocToggle?.removeEventListener('click', onTocToggle);
+      document.removeEventListener('keydown', onTocDoc);
+      document.removeEventListener('pointerdown', onTocDoc);
+      route.querySelector('[data-kik-order-next]')?.removeEventListener('click', onNextOrder);
       returnButton?.removeEventListener('click', onReturn);
       restoreSections();
       document.documentElement.style.removeProperty('--kik-nav-height');

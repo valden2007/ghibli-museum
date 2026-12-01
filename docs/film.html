@@ -909,6 +909,13 @@
             <h2 class="kik-title" id="kik-parcel-title">Свёртки<br>и адреса</h2>
             <p class="kik-lead">Пирог, коробка, записка. Работа ведьмы — это чужие просьбы, которые надо донести вовремя и не потерять по дороге.</p>
             <div class="kik-slot" data-kik-slot="crew"></div>
+            <div class="kik-orders" data-kik-orders>
+              <p class="kik-orders__label">ящик заказов</p>
+              <p class="kik-orders__title" data-kik-order-title>Пирог мадам</p>
+              <p class="kik-orders__text" data-kik-order-text>Ещё тёплый, завёрнут в бумагу и перевязан бечёвкой. Не трясти.</p>
+              <button class="kik-orders__btn" type="button" data-kik-order-next>новый заказ</button>
+            </div>
+            <p class="kik-sr" data-kik-order-status aria-live="polite"></p>
           </div>
           <span class="kik-divider" aria-hidden="true"></span>
         </section>
@@ -950,6 +957,25 @@
           </div>
           <span class="kik-divider" aria-hidden="true"></span>
         </section>
+
+        <div class="kik-toc" data-kik-toc>
+          <button class="kik-toc__toggle" type="button" data-kik-toc-toggle aria-expanded="false" aria-controls="kik-toc-panel" aria-label="Маршрут зала">
+            <span class="kik-toc__stamp" aria-hidden="true">✉</span>
+            <span class="kik-toc__label">маршрут</span>
+          </button>
+          <nav class="kik-toc__panel" id="kik-toc-panel" aria-label="Главы зала" data-kik-toc-panel hidden>
+            <p class="kik-toc__head">Корико · маршрут доставки</p>
+            <a href="#kik-harbor" data-kik-toc="kik-harbor"><i>I</i><span>Корико</span></a>
+            <a href="#kik-bakery" data-kik-toc="kik-bakery"><i>II</i><span>Пекарня</span></a>
+            <a href="#kik-flight" data-kik-toc="kik-flight"><i>III</i><span>Первый полёт</span></a>
+            <a href="#kik-night" data-kik-toc="kik-night"><i>IV</i><span>Ночь</span></a>
+            <a href="#kik-clock" data-kik-toc="kik-clock"><i>V</i><span>Площадь</span></a>
+            <a href="#kik-parcel" data-kik-toc="kik-parcel"><i>VI</i><span>Доставка</span></a>
+            <a href="#kik-people" data-kik-toc="kik-people"><i>VII</i><span>Люди и кот</span></a>
+            <a href="#kik-cockpit" data-kik-toc="kik-cockpit"><i>VIII</i><span>Радио</span></a>
+            <a href="#kik-archive" data-kik-toc="kik-archive"><i>IX</i><span>Журнал</span></a>
+          </nav>
+        </div>
 
         <section class="kik-archive" id="kik-archive" aria-labelledby="kik-archive-title">
           <header class="kik-archive__head">
