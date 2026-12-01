@@ -146,6 +146,46 @@
         "en": "The pirates should be villains, but the film quickly makes them funny and almost domestic: they argue, split loot and get shy around Fio. In the end they are the ones who help and cheer for Porco. Their rough simplicity is part of an Adriatic world where an enemy is not always an enemy."
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Mamma_Aiuto_Gang"
+    },
+    {
+      "id": "ferrarin",
+      "name": {
+        "ru": "Феррарин",
+        "en": "Ferrarin"
+      },
+      "role": {
+        "ru": "лётчик-гонщик",
+        "en": "racing pilot"
+      },
+      "description": {
+        "ru": "Соперник по гонкам, который живёт скоростью и ставками.",
+        "en": "A racing rival who lives on speed and bets."
+      },
+      "detail": {
+        "ru": "Феррарин появляется в гонке и в разговорах о рекордах: он олицетворяет азарт эпохи, когда самолёт был ещё и спортивным снарядом. Для Порко он не враг, а часть мира, из которого тот ушёл в тень.",
+        "en": "Ferrarin appears in the race and in talk of records: he embodies the era’s appetite, when a plane was also a sports machine. For Porco he is not an enemy but part of the world Porco left for the shadows."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ferrarin"
+    },
+    {
+      "id": "capo",
+      "name": {
+        "ru": "Капо",
+        "en": "Capo"
+      },
+      "role": {
+        "ru": "главарь воздушных пиратов",
+        "en": "air pirate boss"
+      },
+      "description": {
+        "ru": "Большой начальник маленькой войны за добычу.",
+        "en": "The big boss of a small war over loot."
+      },
+      "detail": {
+        "ru": "Капо держит пиратов вместе: договаривается с наёмниками, делит добычу и пытается сохранить лицо перед своими. Под грубостью — обычная усталость человека, который живёт чужой работой и боится потерять авторитет.",
+        "en": "Capo holds the pirates together: he bargains with mercenaries, splits the loot and tries to keep face before his own. Under the roughness is the ordinary weariness of a man living off other people’s work and afraid of losing authority."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Capo"
     }
   ]
 }

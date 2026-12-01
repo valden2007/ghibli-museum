@@ -209,3 +209,7 @@ body.film-page[data-film-world="porco-rosso"] .prc-return svg { width: 16px; hei
   body.film-page[data-film-world="porco-rosso"] .prc-dial__hand { animation: none !important; transition: none !important; }
   body.film-page[data-film-world="porco-rosso"] .prc-ripple { display: none; }
 }
+
+body.film-page[data-film-world=\"porco-rosso\"] .hall-wall { display: none; }
+
+body.film-page[data-film-world="porco-rosso"] .hall-wall { display: none !important; }
