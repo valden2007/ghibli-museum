@@ -1,0 +1,245 @@
+/* Kiki — port town Koriko: sea blue, terracotta, cream, bakery amber.
+   Real stills only (no drawn locations), postcard-frame artifacts, mono labels. */
+
+html[data-kiki-preflight] { scrollbar-gutter: stable; }
+
+body.film-page[data-film-world="kiki"] {
+  --kik-ink: #0b1524;
+  --kik-sea: #16324a;
+  --kik-terra: #8a4a35;
+  --kik-tile: #b8613f;
+  --kik-cream: #f4edda;
+  --kik-paper: #e4d6b8;
+  --kik-amber: #e8b96a;
+  --kik-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --kik-gutter: clamp(22px, 7vw, 96px);
+  --kik-nav-height: 69px;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--kik-cream);
+  background: var(--kik-ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: url("../img/icons/broom.svg") 4 4, auto;
+}
+body.film-page[data-film-world="kiki"] a,
+body.film-page[data-film-world="kiki"] button { cursor: url("../img/icons/broom.svg") 4 4, pointer; }
+body.film-page[data-film-world="kiki"] ::selection { color: #101a26; background: var(--kik-amber); }
+body.film-page[data-film-world="kiki"] :focus-visible { outline: 2px solid var(--kik-amber); outline-offset: 4px; }
+
+body.film-page[data-film-world="kiki"] #film-subnav,
+body.film-page[data-film-world="kiki"] #film-content,
+body.film-page[data-film-world="kiki"] #act-2,
+body.film-page[data-film-world="kiki"] .hero-layer,
+body.film-page[data-film-world="kiki"] .hero-vignette { display: none !important; }
+
+body.film-page[data-film-world="kiki"] .site-header {
+  position: fixed; z-index: 80; top: 0; right: 0; left: 0;
+  padding-right: calc(var(--kik-gutter) + 46px); padding-left: var(--kik-gutter);
+  border-bottom: 1px solid rgba(228, 214, 184, 0.22);
+  color: var(--kik-cream); background: rgba(8, 17, 29, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+body.film-page[data-film-world="kiki"] .site-header .logo,
+body.film-page[data-film-world="kiki"] .site-header nav a { color: var(--kik-cream); background: none; -webkit-background-clip: initial; background-clip: initial; text-shadow: none; }
+body.film-page[data-film-world="kiki"] .site-header nav a:hover { color: var(--kik-amber); }
+body.film-page[data-film-world="kiki"] .site-header .lang-switch button { color: var(--kik-cream); border-color: rgba(228, 214, 184, 0.4); box-shadow: none; }
+body.film-page[data-film-world="kiki"] .site-header .lang-switch button.active { color: #101a26; background: var(--kik-paper); }
+body.film-page[data-film-world="kiki"] .site-header .settings-btn { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); color: var(--kik-cream); }
+
+/* Hero */
+body.film-page[data-film-world="kiki"] .film-hero {
+  position: relative; z-index: 1; display: flex; min-height: 100svh; align-items: center; overflow: hidden;
+  padding: clamp(96px, 12vh, 140px) 0 clamp(52px, 8vh, 92px);
+  background:
+    linear-gradient(90deg, rgba(7, 15, 26, 0.9) 0%, rgba(7, 15, 26, 0.64) 44%, rgba(7, 15, 26, 0.18) 78%),
+    linear-gradient(0deg, rgba(7, 15, 26, 0.75), transparent 55%),
+    url("../img/scenes/kiki/hero.webp") center 52% / cover no-repeat !important;
+}
+body.film-page[data-film-world="kiki"] .film-hero-content { position: relative; z-index: 2; width: min(calc(100% - 2 * var(--kik-gutter)), 1200px); margin-inline: auto; }
+body.film-page[data-film-world="kiki"] .film-hero .film-meta { margin: 0 0 1rem; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .film-title { max-width: 14ch; margin: 0; color: var(--kik-cream); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.8rem, 6.6vw, 5.8rem); font-weight: 500; line-height: 0.96; letter-spacing: -0.03em; text-shadow: 0 18px 46px rgba(0, 0, 0, 0.55); }
+body.film-page[data-film-world="kiki"] .film-title span { color: var(--kik-amber); }
+body.film-page[data-film-world="kiki"] .film-tagline { max-width: 42ch; margin: 1.2rem 0 0; color: var(--kik-paper); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.02rem, 1.6vw, 1.3rem); font-style: italic; line-height: 1.6; }
+body.film-page[data-film-world="kiki"] .kik-hero-actions { margin-top: clamp(24px, 4vh, 40px); }
+body.film-page[data-film-world="kiki"] .kik-cta { display: inline-flex; min-height: 48px; padding: 0.7rem 1.2rem; align-items: center; gap: 0.6rem; border: 1px solid rgba(232, 185, 106, 0.6); border-radius: 3px; color: var(--kik-cream); background: rgba(22, 50, 74, 0.55); font: inherit; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em; }
+body.film-page[data-film-world="kiki"] .kik-cta:hover { border-color: var(--kik-amber); background: rgba(22, 50, 74, 0.8); }
+body.film-page[data-film-world="kiki"] .kik-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Chapters + stills */
+body.film-page[data-film-world="kiki"] .kik-chapter { position: relative; display: flex; min-height: min(100svh, 1000px); align-items: center; gap: clamp(28px, 5vw, 76px); overflow: clip; padding: clamp(78px, 10vh, 120px) var(--kik-gutter); background: var(--kik-ink); }
+body.film-page[data-film-world="kiki"] .kik-chapter,
+body.film-page[data-film-world="kiki"] .kik-archive { scroll-margin-top: calc(var(--kik-nav-height) + 8px); }
+body.film-page[data-film-world="kiki"] .kik-art { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #0a131f; pointer-events: none; }
+body.film-page[data-film-world="kiki"] .kik-frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; transform: scale(1.03); }
+body.film-page[data-film-world="kiki"] .kik-frame__scrim {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6, 12, 22, 0.92) 0%, rgba(6, 12, 22, 0.66) 40%, rgba(6, 12, 22, 0.12) 78%),
+    linear-gradient(0deg, rgba(6, 12, 22, 0.55), transparent 48%);
+}
+body.film-page[data-film-world="kiki"] .kik-frame__scrim--night {
+  background: linear-gradient(90deg, rgba(4, 10, 20, 0.8) 0%, rgba(4, 10, 20, 0.45) 46%, rgba(4, 10, 20, 0.08) 80%);
+}
+body.film-page[data-film-world="kiki"] .kik-frame__slot { position: absolute; z-index: 2; inset: 18px; display: grid; padding: 24px; place-content: center; border: 1px dashed rgba(228, 214, 184, 0.4); border-radius: 4px; color: #d8d6c8; background: repeating-linear-gradient(135deg, rgba(228, 214, 184, 0.05) 0 12px, transparent 12px 24px), rgba(7, 14, 24, 0.84); font-size: 0.82rem; line-height: 1.6; letter-spacing: 0.04em; text-align: center; }
+body.film-page[data-film-world="kiki"] .kik-frame__slot[hidden] { display: none; }
+body.film-page[data-film-world="kiki"] .kik-copy { position: relative; z-index: 4; width: min(100%, 58ch); min-width: 0; overflow-wrap: break-word; }
+body.film-page[data-film-world="kiki"] .kik-glass { height: auto; min-height: 0; padding: clamp(18px, 2.4vw, 30px); border: 1px solid rgba(244, 237, 218, 0.24); border-radius: 6px; background: rgba(9, 18, 30, 0.56); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+body.film-page[data-film-world="kiki"] .kik-copy--night { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 26px rgba(0, 0, 0, 0.7); }
+body.film-page[data-film-world="kiki"] .kik-overline { margin: 0 0 0.85rem; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; line-height: 1.5; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-title { max-width: 15ch; margin: 0; color: var(--kik-cream); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 4.8vw, 4.2rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+body.film-page[data-film-world="kiki"] .kik-lead { max-width: 54ch; margin: 1rem 0 0; color: #e9e4d4; font-size: clamp(1rem, 1.2vw, 1.08rem); line-height: 1.74; }
+body.film-page[data-film-world="kiki"] .kik-slot { margin-top: clamp(18px, 3vh, 30px); }
+body.film-page[data-film-world="kiki"] .kik-slot .film-section,
+body.film-page[data-film-world="kiki"] .kik-archive__extra .film-section { max-width: 58ch; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+body.film-page[data-film-world="kiki"] .kik-slot .film-section + .film-section { margin-top: 1.4rem; }
+body.film-page[data-film-world="kiki"] .kik-slot .film-section[hidden],
+body.film-page[data-film-world="kiki"] .kik-archive__extra .film-section[hidden] { display: none !important; }
+body.film-page[data-film-world="kiki"] .kik-slot .film-section > h2,
+body.film-page[data-film-world="kiki"] .kik-archive__extra .film-section > h2 { margin: 0 0 0.65rem; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.66rem; font-weight: 750; letter-spacing: 0.18em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-slot .film-section p,
+body.film-page[data-film-world="kiki"] .kik-slot .film-section li,
+body.film-page[data-film-world="kiki"] .kik-slot .film-section blockquote,
+body.film-page[data-film-world="kiki"] .kik-archive__extra p,
+body.film-page[data-film-world="kiki"] .kik-archive__extra li { margin: 0; color: #e8e4d6; font-size: clamp(0.98rem, 1.1vw, 1.05rem); line-height: 1.76; }
+body.film-page[data-film-world="kiki"] .kik-slot #film-facts { display: grid; margin: 0; padding: 0; gap: 0; list-style: none; }
+body.film-page[data-film-world="kiki"] .kik-slot #film-facts li { padding: 0.5rem 0; border-bottom: 1px solid rgba(232, 185, 106, 0.24); }
+body.film-page[data-film-world="kiki"] .kik-slot #film-facts li:last-child { border-bottom: 0; }
+body.film-page[data-film-world="kiki"] .kik-slot .film-themes { display: flex; flex-wrap: wrap; margin: 0; gap: 0.5rem; }
+body.film-page[data-film-world="kiki"] .kik-slot .theme-pill { padding: 0.24rem 0.7rem; border: 1px solid rgba(232, 185, 106, 0.42); border-radius: 999px; color: #ece5d2; background: none; font-family: var(--kik-mono); font-size: 0.7rem; }
+body.film-page[data-film-world="kiki"] .kik-divider { position: absolute; z-index: 2; right: var(--kik-gutter); bottom: 26px; left: var(--kik-gutter); height: 1px; background: linear-gradient(90deg, rgba(232, 185, 106, 0.45), transparent 70%); }
+
+/* Ambient gulls (CSS only, pause off-screen) */
+body.film-page[data-film-world="kiki"] .kik-gulls { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+body.film-page[data-film-world="kiki"] .kik-gulls span { position: absolute; width: 18px; height: 9px; border-top: 2px solid rgba(255, 255, 255, 0.7); border-radius: 50%; animation: kik-gull 26s linear infinite; }
+body.film-page[data-film-world="kiki"] .kik-gulls span:nth-child(1) { top: 18%; left: -10%; animation-delay: 0s; }
+body.film-page[data-film-world="kiki"] .kik-gulls span:nth-child(2) { top: 27%; left: -18%; width: 14px; animation-delay: -9s; animation-duration: 32s; }
+body.film-page[data-film-world="kiki"] .kik-gulls span:nth-child(3) { top: 12%; left: -24%; width: 22px; animation-delay: -17s; animation-duration: 38s; }
+@keyframes kik-gull { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(140vw, -4vh, 0); } }
+body.film-page[data-film-world="kiki"] .kik-harbor.is-paused .kik-gulls span { animation-play-state: paused; }
+
+/* Signature moment: one broom push */
+body.film-page[data-film-world="kiki"] .kik-wind { position: absolute; z-index: 1; inset: 0; opacity: 0; background: repeating-linear-gradient(102deg, rgba(232, 236, 240, 0.5) 0 1px, transparent 1px 22px); mix-blend-mode: screen; }
+body.film-page[data-film-world="kiki"] .kik-route-dots { position: absolute; z-index: 3; right: 12%; bottom: 18%; display: flex; gap: 26px; }
+body.film-page[data-film-world="kiki"] .kik-route-dots i { width: 7px; height: 7px; border: 1px solid rgba(244, 237, 218, 0.7); border-radius: 50%; background: transparent; transition: background-color 300ms ease, box-shadow 300ms ease; }
+body.film-page[data-film-world="kiki"] .kik-route-dots i.is-on { background: var(--kik-amber); box-shadow: 0 0 12px rgba(232, 185, 106, 0.8); }
+body.film-page[data-film-world="kiki"] .kik-flight.is-lifting .kik-wind { animation: kik-gust 1.1s ease-out 1; }
+@keyframes kik-gust { 0% { opacity: 0; transform: translate3d(-6%, 0, 0); } 30% { opacity: 0.85; } 100% { opacity: 0; transform: translate3d(6%, 0, 0); } }
+body.film-page[data-film-world="kiki"] .kik-flight.is-lifting .kik-artifact img { animation: kik-lift 1.05s cubic-bezier(0.3, 0.6, 0.3, 1) 1; }
+@keyframes kik-lift { 0% { transform: rotate(-1deg) translateY(0); } 35% { transform: rotate(1.4deg) translateY(-9px); } 70% { transform: rotate(-0.6deg) translateY(2px); } 100% { transform: rotate(0) translateY(0); } }
+body.film-page[data-film-world="kiki"] .kik-moment { display: flex; margin-top: clamp(18px, 3vh, 28px); align-items: center; gap: 12px; }
+body.film-page[data-film-world="kiki"] .kik-broom { position: relative; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(232, 185, 106, 0.66); border-radius: 3px; background: rgba(9, 18, 30, 0.66); }
+body.film-page[data-film-world="kiki"] .kik-broom__icon { width: 24px; height: 24px; background: var(--kik-amber); -webkit-mask: url("../img/icons/broom.svg") center / contain no-repeat; mask: url("../img/icons/broom.svg") center / contain no-repeat; }
+body.film-page[data-film-world="kiki"] .kik-broom__label { color: var(--kik-paper); font-family: var(--kik-mono); font-size: 0.74rem; letter-spacing: 0.1em; }
+body.film-page[data-film-world="kiki"] .kik-artifact { position: absolute; z-index: 5; top: 16%; right: calc(var(--kik-gutter) + 3vw); width: clamp(180px, 18vw, 250px); margin: 0; padding: 8px 8px 0; border: 1px dashed rgba(244, 237, 218, 0.6); background: #f2ead6; box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5); transform: rotate(-2deg); }
+body.film-page[data-film-world="kiki"] .kik-artifact img { display: block; width: 100%; height: auto; }
+body.film-page[data-film-world="kiki"] .kik-artifact figcaption { padding: 0.4rem 0.2rem 0.5rem; color: #3a2a1c; font-family: var(--kik-mono); font-size: 0.66rem; letter-spacing: 0.04em; text-align: center; }
+
+/* People teaser */
+body.film-page[data-film-world="kiki"] .kik-people { align-items: flex-start; flex-wrap: wrap; }
+body.film-page[data-film-world="kiki"] .kik-people__main { position: relative; z-index: 4; width: min(100%, 48ch); }
+body.film-page[data-film-world="kiki"] .kik-people__sigil { position: absolute; z-index: -1; top: -12%; left: -16%; width: clamp(150px, 20vw, 280px); aspect-ratio: 1; background: var(--kik-amber); opacity: 0.14; -webkit-mask: url("../img/icons/broom.svg") center / contain no-repeat; mask: url("../img/icons/broom.svg") center / contain no-repeat; pointer-events: none; }
+body.film-page[data-film-world="kiki"] .kik-people__actions { display: flex; margin-top: clamp(20px, 3vh, 30px); flex-wrap: wrap; align-items: center; gap: 14px; }
+body.film-page[data-film-world="kiki"] .kik-chronicle-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--kik-cream); font-size: 0.9rem; font-weight: 700; text-underline-offset: 4px; }
+body.film-page[data-film-world="kiki"] .kik-chronicle-link:hover { color: var(--kik-amber); }
+body.film-page[data-film-world="kiki"] .kik-teaser { position: relative; z-index: 3; display: flex; width: 100%; min-width: 0; padding: 6px 2px 14px; overflow-x: auto; align-items: flex-start; gap: clamp(18px, 2.4vw, 32px); scroll-snap-type: x mandatory; scrollbar-width: thin; }
+body.film-page[data-film-world="kiki"] .kik-teaser::-webkit-scrollbar { height: 8px; }
+body.film-page[data-film-world="kiki"] .kik-teaser::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(228, 214, 184, 0.45); }
+body.film-page[data-film-world="kiki"] .kik-person { display: flex; flex: 0 0 clamp(200px, calc((100% - 96px) / 4), 280px); min-width: 0; margin: 0; flex-direction: column; gap: 12px; scroll-snap-align: start; }
+body.film-page[data-film-world="kiki"] .kik-person__link { display: flex; width: 100%; min-width: 0; flex-direction: column; align-items: flex-start; gap: 12px; color: inherit; text-decoration: none; }
+body.film-page[data-film-world="kiki"] .kik-person__avatar { display: grid; width: clamp(128px, 11vw, 160px); aspect-ratio: 1; overflow: hidden; place-items: center; border: 1px solid rgba(228, 214, 184, 0.55); border-radius: 3px; background: linear-gradient(150deg, rgba(138, 74, 53, 0.4), rgba(11, 21, 36, 0.5)); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42); transition: transform 180ms ease, border-color 180ms ease; }
+body.film-page[data-film-world="kiki"] .kik-person__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+body.film-page[data-film-world="kiki"] .kik-person__link:hover .kik-person__avatar,
+body.film-page[data-film-world="kiki"] .kik-person__link:focus-visible .kik-person__avatar { border-color: var(--kik-amber); transform: translateY(-3px); }
+body.film-page[data-film-world="kiki"] .kik-person__monogram { color: var(--kik-paper); font-family: Georgia, "Times New Roman", serif; font-size: 3rem; }
+body.film-page[data-film-world="kiki"] .kik-person__caption { display: grid; width: 100%; min-width: 0; gap: 2px; color: #d9d4c2; font-size: 0.92rem; line-height: 1.3; }
+body.film-page[data-film-world="kiki"] .kik-person__name { color: var(--kik-cream); font-weight: 700; }
+body.film-page[data-film-world="kiki"] .kik-person__role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.film-page[data-film-world="kiki"] .kik-person__more { margin-top: 3px; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cockpit */
+body.film-page[data-film-world="kiki"] .kik-cockpit { align-items: flex-start; flex-wrap: wrap; }
+body.film-page[data-film-world="kiki"] .kik-cockpit__grid { position: relative; z-index: 4; display: grid; width: 100%; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(24px, 3vw, 44px); }
+body.film-page[data-film-world="kiki"] .kik-audio { position: relative; min-width: 0; padding: 16px; border: 1px solid rgba(228, 214, 184, 0.3); border-radius: 6px; background: linear-gradient(160deg, rgba(138, 74, 53, 0.3), rgba(9, 18, 30, 0.55)); box-shadow: inset 0 1px 0 rgba(244, 237, 218, 0.12), 0 20px 44px rgba(0, 0, 0, 0.3); }
+body.film-page[data-film-world="kiki"] .kik-audio__label { margin: 0 0 10px; color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-audio film-audio-player[compact] { display: block; width: 100%; }
+body.film-page[data-film-world="kiki"] .kik-audio__note { margin: 10px 0 0; color: #cfd0c2; font-size: 0.74rem; line-height: 1.5; }
+body.film-page[data-film-world="kiki"] .kik-audio .film-section { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+body.film-page[data-film-world="kiki"] .kik-audio .film-section > h2 { display: none; }
+body.film-page[data-film-world="kiki"] .kik-bay { min-width: 0; }
+body.film-page[data-film-world="kiki"] .kik-resizer { position: relative; width: min(100%, 760px); }
+body.film-page[data-film-world="kiki"] .kik-resizer.is-dragging { user-select: none; }
+body.film-page[data-film-world="kiki"] .kik-resizer.is-dragging .kik-screen { pointer-events: none; }
+body.film-page[data-film-world="kiki"] .kik-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(228, 214, 184, 0.45); border-radius: 4px; background: #07101a; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.44); }
+body.film-page[data-film-world="kiki"] .kik-screen > .film-section { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+body.film-page[data-film-world="kiki"] .kik-screen .film-section > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.film-page[data-film-world="kiki"] .kik-screen .player-slot,
+body.film-page[data-film-world="kiki"] .kik-screen iframe { width: 100%; height: 100%; }
+body.film-page[data-film-world="kiki"] .kik-bay__hint { margin: 0.7rem 0 0; color: #c3c4b4; font-family: var(--kik-mono); font-size: 0.7rem; letter-spacing: 0.04em; }
+body.film-page[data-film-world="kiki"] .kik-handle { position: absolute; z-index: 6; display: none; width: 26px; height: 26px; padding: 0; place-items: center; border: 0; background: none; }
+body.film-page[data-film-world="kiki"] .kik-handle span { width: 13px; height: 13px; border: 1px solid var(--kik-paper); background: rgba(9, 18, 30, 0.72); }
+body.film-page[data-film-world="kiki"] .kik-handle--top-left { top: 0; left: 0; border-bottom-right-radius: 4px; cursor: nwse-resize; }
+body.film-page[data-film-world="kiki"] .kik-handle--top-right { top: 0; right: 0; border-bottom-left-radius: 4px; cursor: nesw-resize; }
+body.film-page[data-film-world="kiki"] .kik-handle--bottom-left { bottom: 0; left: 0; border-top-right-radius: 4px; cursor: nesw-resize; }
+body.film-page[data-film-world="kiki"] .kik-handle--bottom-right { right: 0; bottom: 0; border-top-left-radius: 4px; cursor: nwse-resize; }
+@media (min-width: 1000px) { body.film-page[data-film-world="kiki"] .kik-handle { display: grid; } }
+
+/* Archive */
+body.film-page[data-film-world="kiki"] .kik-archive { position: relative; padding: clamp(70px, 10vh, 118px) var(--kik-gutter) clamp(80px, 12vh, 130px); background: radial-gradient(60% 50% at 82% 6%, rgba(138, 74, 53, 0.22), transparent 62%), linear-gradient(180deg, #0d1826, #08111c); }
+body.film-page[data-film-world="kiki"] .kik-archive__head { max-width: 60ch; }
+body.film-page[data-film-world="kiki"] .kik-archive__grid { display: grid; margin-top: clamp(30px, 5vh, 52px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 34px); }
+body.film-page[data-film-world="kiki"] .kik-note { position: relative; display: flex; min-width: 0; padding: clamp(18px, 2vw, 26px); flex-direction: column; gap: 0.55rem; border: 1px solid rgba(228, 214, 184, 0.26); border-radius: 4px; background: rgba(228, 214, 184, 0.06); }
+body.film-page[data-film-world="kiki"] .kik-note h3 { margin: 0; color: var(--kik-cream); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; }
+body.film-page[data-film-world="kiki"] .kik-note p { margin: 0; color: #d9d6c6; font-size: 0.94rem; line-height: 1.7; }
+body.film-page[data-film-world="kiki"] .kik-note__index { color: var(--kik-amber); font-family: var(--kik-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; }
+body.film-page[data-film-world="kiki"] .kik-note__seal { margin-top: auto; align-self: flex-start; padding: 0.2rem 0.6rem; border: 1px dashed rgba(232, 185, 106, 0.5); color: #d8ccae; font-family: var(--kik-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; }
+body.film-page[data-film-world="kiki"] .kik-archive__strip { display: grid; margin-top: clamp(20px, 3vh, 30px); grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+body.film-page[data-film-world="kiki"] .kik-archive__strip figure { margin: 0; padding: 6px; border: 1px dashed rgba(244, 237, 218, 0.45); background: #f2ead6; }
+body.film-page[data-film-world="kiki"] .kik-archive__strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+body.film-page[data-film-world="kiki"] .kik-archive__strip figcaption { padding-top: 0.35rem; color: #3a2a1c; font-family: var(--kik-mono); font-size: 0.64rem; text-align: center; }
+body.film-page[data-film-world="kiki"] .kik-archive__extra { display: grid; grid-column: 1 / -1; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.film-page[data-film-world="kiki"] .kik-extra .film-section,
+body.film-page[data-film-world="kiki"] .kik-archive__extra .film-section { max-width: 62ch; }
+body.film-page[data-film-world="kiki"] .kik-credits { margin-top: clamp(26px, 4vh, 40px); padding-top: 14px; border-top: 1px solid rgba(228, 214, 184, 0.24); color: #c3c4b4; font-size: 0.8rem; }
+body.film-page[data-film-world="kiki"] .kik-credits summary { padding-left: 0; cursor: pointer; color: var(--kik-paper); }
+body.film-page[data-film-world="kiki"] .kik-credits a { color: var(--kik-amber); }
+body.film-page[data-film-world="kiki"] .kik-return { display: inline-flex; min-height: 44px; margin-top: 22px; padding: 0.6rem 1rem; align-items: center; gap: 0.5rem; border: 1px solid rgba(232, 185, 106, 0.5); border-radius: 3px; color: var(--kik-cream); background: rgba(22, 50, 74, 0.5); font: inherit; font-size: 0.82rem; }
+body.film-page[data-film-world="kiki"] .kik-return svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  body.film-page[data-film-world="kiki"] .kik-cockpit__grid { grid-template-columns: minmax(0, 1fr); }
+  body.film-page[data-film-world="kiki"] .kik-resizer { width: 100%; }
+}
+@media (max-width: 900px) {
+  body.film-page[data-film-world="kiki"] .kik-chapter { min-height: auto; flex-direction: column; align-items: stretch; gap: 28px; }
+  body.film-page[data-film-world="kiki"] .kik-copy { width: 100%; max-width: 62ch; }
+  body.film-page[data-film-world="kiki"] .kik-frame__scrim { background: linear-gradient(180deg, rgba(6, 12, 22, 0.5), rgba(6, 12, 22, 0.4) 40%, rgba(6, 12, 22, 0.84)); }
+  body.film-page[data-film-world="kiki"] .kik-artifact { position: relative; top: auto; right: auto; justify-self: end; margin: 0; transform: none; }
+  body.film-page[data-film-world="kiki"] .kik-archive__grid,
+  body.film-page[data-film-world="kiki"] .kik-archive__extra,
+  body.film-page[data-film-world="kiki"] .kik-archive__strip { grid-template-columns: minmax(0, 1fr); }
+  body.film-page[data-film-world="kiki"] .kik-person { flex: 0 0 min(46%, 260px); }
+  body.film-page[data-film-world="kiki"] .kik-gulls { display: none; }
+  body.film-page[data-film-world="kiki"] .kik-frame__img { transform: none; }
+}
+@media (max-width: 620px) {
+  body.film-page[data-film-world="kiki"] { --kik-gutter: 22px; }
+  body.film-page[data-film-world="kiki"] .site-header { min-height: 64px; gap: 8px; padding: 8px 60px 8px 16px; }
+  body.film-page[data-film-world="kiki"] .site-header .logo { display: inline-flex; min-height: 44px; align-items: center; font-size: 1rem; }
+  body.film-page[data-film-world="kiki"] .film-title { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  body.film-page[data-film-world="kiki"] .kik-chapter { padding-block: 66px; }
+  body.film-page[data-film-world="kiki"] .kik-title { font-size: clamp(2rem, 9vw, 2.7rem); }
+  body.film-page[data-film-world="kiki"] .kik-glass { padding: 16px; }
+  body.film-page[data-film-world="kiki"] .kik-teaser { margin-inline: -8px; padding-inline: 8px; }
+  body.film-page[data-film-world="kiki"] .kik-person { flex: 0 0 76%; }
+  body.film-page[data-film-world="kiki"] .kik-artifact { width: 60vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="kiki"] .kik-gulls span,
+  body.film-page[data-film-world="kiki"] .kik-wind,
+  body.film-page[data-film-world="kiki"] .kik-artifact img { animation: none !important; }
+  body.film-page[data-film-world="kiki"] .kik-gulls { display: none; }
+}

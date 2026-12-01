@@ -1,0 +1,16 @@
+{
+  "film": "kiki",
+  "note": "Фон глав = реальные кадры фильма. Замена/докидка: положить файл по имени сцены в docs/img/scenes/kiki/ — код не меняется. Нет файла = manual-drop слот в главе.",
+  "source": "Официальная галерея Studio Ghibli: https://www.ghibli.jp/works/majo/",
+  "frames": [
+    { "scene": "hero", "file": "img/scenes/kiki/hero.webp", "caption": "вход в Корико", "source": "https://www.ghibli.jp/gallery/majo014.jpg" },
+    { "scene": "harbor", "file": "img/scenes/kiki/harbor.webp", "caption": "улица Корико", "source": "https://www.ghibli.jp/gallery/majo046.jpg" },
+    { "scene": "bakery", "file": "img/scenes/kiki/bakery.webp", "caption": "пекарня Осоно", "source": "https://www.ghibli.jp/gallery/majo028.jpg" },
+    { "scene": "flight", "file": "img/scenes/kiki/flight.webp", "caption": "первый полёт над городом", "source": "https://www.ghibli.jp/gallery/majo011.jpg" },
+    { "scene": "flight-artifact", "file": "img/scenes/kiki/flight-artifact.webp", "caption": "Кики на метле — кадр-артефакт", "source": "https://www.ghibli.jp/gallery/majo012.jpg" },
+    { "scene": "night", "file": "img/scenes/kiki/night.webp", "caption": "ночь над Корико", "source": "https://www.ghibli.jp/gallery/majo024.jpg" },
+    { "scene": "clock", "file": "img/scenes/kiki/clock.webp", "caption": "площадь и часы", "source": "https://www.ghibli.jp/gallery/majo047.jpg" },
+    { "scene": "parcel", "file": "img/scenes/kiki/parcel.webp", "caption": "улица доставки", "source": "https://www.ghibli.jp/gallery/majo022.jpg" },
+    { "scene": "jiji", "file": "img/scenes/kiki/jiji.webp", "caption": "Дзидзи", "source": "https://www.ghibli.jp/gallery/majo018.jpg" }
+  ]
+}

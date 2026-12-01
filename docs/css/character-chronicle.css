@@ -128,6 +128,10 @@ html[data-chronicle-world="kiki"] body.character-page {
   --char-accent-rgb: 232 192 122;
   --char-accent-strong: #ffe3ac;
   --char-header: rgb(8 15 26 / 97%);
+  --char-motif: url("../img/icons/broom.svg");
+  --char-sigil: block;
+  --char-cursor: url("../img/icons/broom.svg") 4 4, auto;
+  --char-cursor-hot: url("../img/icons/broom.svg") 4 4, pointer;
 }
 
 html[data-chronicle-world="porco-rosso"] body.character-page {

@@ -22,8 +22,14 @@
         document.write('<link rel="stylesheet" href="css/scene-nausicaa.css" data-nausicaa-style>');
         return;
       }
-      if (new URLSearchParams(location.search).get('id') === 'totoro') {
-        document.documentElement.dataset.totoroPreflight = 'true';
+      if (new URLSearchParams(location.search).get('id') === 'kiki') {
+        document.documentElement.dataset.kikiPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="stylesheet" href="css/scene-kiki.css" data-kiki-style>');
+        return;
+      }
+      if (new URLSearchParams(location.search).get('id') === 'totoro') {        document.documentElement.dataset.totoroPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
@@ -795,6 +801,198 @@
           </details>
           <button class="tot-return" type="button" data-tot-top><span data-tot-top-label>К началу лета</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
           <span class="tot-archive__seal" aria-hidden="true"></span>
+        </section>
+      </div>
+    </template>
+
+    <template id="kiki-route">
+      <div class="kik-room" data-kik-route>
+        <div class="hall-wall hall-wall--kik" aria-hidden="true"></div>
+
+        <section class="kik-chapter kik-harbor" id="kik-harbor" aria-labelledby="kik-harbor-title">
+          <div class="kik-art" data-kik-frame="harbor" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/harbor.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim"></span>
+            <span class="kik-gulls" data-kik-gulls><span></span><span></span><span></span></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: дорога к морю — manual drop · docs/img/scenes/kiki/harbor.webp</span>
+          </div>
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава I · Корико</p>
+            <h2 class="kik-title" id="kik-harbor-title">Город<br>у моря</h2>
+            <p class="kik-lead">Черепица, порт и ветер с воды. Здесь девочка на метле впервые остаётся одна — и начинает работать.</p>
+            <div class="kik-slot" data-kik-slot="world"></div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--bakery" aria-hidden="true"></div>
+        <section class="kik-chapter kik-bakery" id="kik-bakery" aria-labelledby="kik-bakery-title">
+          <div class="kik-art" data-kik-frame="bakery" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/bakery.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim"></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: пекарня Осоно — manual drop · docs/img/scenes/kiki/bakery.webp</span>
+          </div>
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава II · пекарня</p>
+            <h2 class="kik-title" id="kik-bakery-title">Хлеб<br>и работа</h2>
+            <p class="kik-lead">Тёплый прилавок, мука на полу и первая комната над чужим делом. Здесь ведьма учится не летать, а быть нужной.</p>
+            <div class="kik-slot" data-kik-slot="plot"></div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--flight" aria-hidden="true"></div>
+        <section class="kik-chapter kik-flight" id="kik-flight" aria-labelledby="kik-flight-title">
+          <div class="kik-art" data-kik-frame="flight" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/flight.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim"></span>
+            <span class="kik-wind" aria-hidden="true"></span>
+            <span class="kik-route-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: первый полёт — manual drop · docs/img/scenes/kiki/flight.webp</span>
+          </div>
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава III · первый полёт</p>
+            <h2 class="kik-title" id="kik-flight-title">Небо<br>над городом</h2>
+            <p class="kik-lead">Метла, ветер в плаще и город, который видно целиком. Один жест — и маршрут сдвигается на точку вперёд.</p>
+            <div class="kik-slot" data-kik-slot="facts"></div>
+            <div class="kik-moment">
+              <button class="kik-broom" type="button" data-kik-broom aria-pressed="false" aria-label="Оттолкнуться метлой: ветер усилится, плащ поведёт, маршрут сдвинется на одну точку">
+                <span class="kik-broom__icon" aria-hidden="true"></span>
+              </button>
+              <span class="kik-broom__label">оттолкнуться</span>
+            </div>
+            <p class="kik-sr" data-kik-status aria-live="polite"></p>
+          </div>
+          <figure class="kik-artifact" data-kik-artifact>
+            <img src="img/scenes/kiki/flight-artifact.webp" alt="Кики на метле над городом" width="760" height="411" loading="lazy" decoding="async">
+            <figcaption>Кики · один жест</figcaption>
+          </figure>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--night" aria-hidden="true"></div>
+        <section class="kik-chapter kik-night" id="kik-night" aria-labelledby="kik-night-title">
+          <div class="kik-art" data-kik-frame="night" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/night.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim kik-frame__scrim--night"></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: ночь над Корико — manual drop · docs/img/scenes/kiki/night.webp</span>
+          </div>
+          <div class="kik-copy kik-copy--night">
+            <p class="kik-overline">Глава IV · ночь</p>
+            <h2 class="kik-title" id="kik-night-title">Море<br>без огней</h2>
+            <p class="kik-lead">Синяя темнота, редкие окна и тишина, в которой слышно только ветер. Ночью город принадлежит тем, кто летит.</p>
+            <div class="kik-slot" data-kik-slot="inspiration"></div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--clock" aria-hidden="true"></div>
+        <section class="kik-chapter kik-clock" id="kik-clock" aria-labelledby="kik-clock-title">
+          <div class="kik-art" data-kik-frame="clock" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/clock.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim"></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: площадь и часы — manual drop · docs/img/scenes/kiki/clock.webp</span>
+          </div>
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава V · площадь</p>
+            <h2 class="kik-title" id="kik-clock-title">Часы<br>и люди</h2>
+            <p class="kik-lead">Башня считает время, а площадь живёт по своему: велосипед, толпа, случайная встреча. Город запоминает её раньше, чем она сама.</p>
+            <div class="kik-slot" data-kik-slot="themes"></div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--parcel" aria-hidden="true"></div>
+        <section class="kik-chapter kik-parcel" id="kik-parcel" aria-labelledby="kik-parcel-title">
+          <div class="kik-art" data-kik-frame="parcel" aria-hidden="true">
+            <img class="kik-frame__img" src="img/scenes/kiki/parcel.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="kik-frame__scrim"></span>
+            <span class="kik-frame__slot" data-kik-frame-slot hidden>кадр: улица доставки — manual drop · docs/img/scenes/kiki/parcel.webp</span>
+          </div>
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава VI · доставка</p>
+            <h2 class="kik-title" id="kik-parcel-title">Свёртки<br>и адреса</h2>
+            <p class="kik-lead">Пирог, коробка, записка. Работа ведьмы — это чужие просьбы, которые надо донести вовремя и не потерять по дороге.</p>
+            <div class="kik-slot" data-kik-slot="crew"></div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--people" aria-hidden="true"></div>
+        <section class="kik-chapter kik-people" id="kik-people" aria-labelledby="kik-people-title">
+          <div class="kik-people__main kik-glass">
+            <span class="kik-people__sigil" aria-hidden="true"></span>
+            <p class="kik-overline">Глава VII · люди и кот</p>
+            <h2 class="kik-title" id="kik-people-title">Кто живёт<br>рядом</h2>
+            <p class="kik-lead">Пекарня, художница, мальчик с велосипедом и кот, который говорит правду.</p>
+            <div class="kik-people__actions">
+              <a class="kik-chronicle-link" href="character.html?id=kiki&character=kiki#kiki" data-kik-codex>Люди и кот →</a>
+            </div>
+          </div>
+          <div class="kik-teaser" data-kik-teaser tabindex="0" aria-label="Люди и кот"></div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <div class="hall-wall hall-wall--cockpit" aria-hidden="true"></div>
+        <section class="kik-chapter kik-cockpit" id="kik-cockpit" aria-labelledby="kik-cockpit-title">
+          <div class="kik-copy kik-glass">
+            <p class="kik-overline">Глава VIII · борт</p>
+            <h2 class="kik-title" id="kik-cockpit-title">Радио<br>на крыше</h2>
+            <p class="kik-lead">Приёмник у окна и экран, который можно растянуть. Музыка Дзэ Хисаиси держит высоту.</p>
+          </div>
+          <div class="kik-cockpit__grid">
+            <div class="kik-audio" data-kik-audio aria-label="Музыка Кики"></div>
+            <div class="kik-bay" data-kik-trailer-bay>
+              <div class="kik-resizer" data-kik-trailer-resizer>
+                <div class="kik-screen" data-kik-slot="trailer" role="region" aria-label="Официальный трейлер"></div>
+                <button class="kik-handle kik-handle--top-left" type="button" data-kik-trailer-handle="top-left" aria-label="Изменить размер трейлера за левый верхний угол"><span aria-hidden="true"></span></button>
+                <button class="kik-handle kik-handle--top-right" type="button" data-kik-trailer-handle="top-right" aria-label="Изменить размер трейлера за правый верхний угол"><span aria-hidden="true"></span></button>
+                <button class="kik-handle kik-handle--bottom-left" type="button" data-kik-trailer-handle="bottom-left" aria-label="Изменить размер трейлера за левый нижний угол"><span aria-hidden="true"></span></button>
+                <button class="kik-handle kik-handle--bottom-right" type="button" data-kik-trailer-handle="bottom-right" aria-label="Изменить размер трейлера за правый нижний угол"><span aria-hidden="true"></span></button>
+              </div>
+              <p class="kik-bay__hint">Потяни угол, чтобы изменить размер · сохраняется</p>
+            </div>
+          </div>
+          <span class="kik-divider" aria-hidden="true"></span>
+        </section>
+
+        <section class="kik-archive" id="kik-archive" aria-labelledby="kik-archive-title">
+          <header class="kik-archive__head">
+            <p class="kik-overline">Приложение · журнал доставок</p>
+            <h2 class="kik-title" id="kik-archive-title">Маршрут<br>и адреса</h2>
+            <p class="kik-lead">Карта Корико, отметки о доставках и кадры, которые остаются после полёта.</p>
+          </header>
+          <div class="kik-archive__grid">
+            <article class="kik-note" data-kik-note>
+              <span class="kik-note__index">01</span>
+              <h3>Карта Корико</h3>
+              <p>Порт, черепичные крыши, башня с часами и пекарня — четыре точки, между которыми проходит день.</p>
+              <span class="kik-note__seal" aria-hidden="true">маршрут</span>
+            </article>
+            <article class="kik-note">
+              <span class="kik-note__index">02</span>
+              <h3>Журнал доставок</h3>
+              <p>Пирог мадам, свёрток с адресом и коробка, которую нельзя трясти. Точность важнее скорости.</p>
+              <span class="kik-note__seal" aria-hidden="true">письма</span>
+            </article>
+            <article class="kik-note">
+              <span class="kik-note__index">03</span>
+              <h3>Ночной лог</h3>
+              <p>Полёты над водой без огней: ветер, тишина и город, который видно только сверху.</p>
+              <span class="kik-note__seal" aria-hidden="true">ночь</span>
+            </article>
+            <div class="kik-archive__strip">
+              <figure><img src="img/scenes/kiki/jiji.webp" alt="Дзидзи" width="720" height="389" loading="lazy" decoding="async"><figcaption>Дзидзи · кадр</figcaption></figure>
+              <figure><img src="img/scenes/kiki/parcel.webp" alt="Улица доставки" width="720" height="389" loading="lazy" decoding="async"><figcaption>улица · кадр</figcaption></figure>
+              <figure><img src="img/scenes/kiki/night.webp" alt="Ночь над Корико" width="720" height="389" loading="lazy" decoding="async"><figcaption>ночь · кадр</figcaption></figure>
+            </div>
+            <div class="kik-archive__extra" data-kik-slot="archive"></div>
+          </div>
+          <details class="kik-credits">
+            <summary><span>Материалы и права</span></summary>
+            <p>Портреты — источники перечислены в <a href="data/character-images.json">манифесте проекта</a>. Музыка — Дзэ Хисаиси. Кадры — официальная галерея Studio Ghibli.</p>
+          </details>
+          <button class="kik-return" type="button" data-kik-top><span data-kik-top-label>К началу маршрута</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
         </section>
       </div>
     </template>

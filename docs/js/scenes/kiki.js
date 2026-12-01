@@ -1,199 +1,395 @@
-// Kiki scene: seaside town with tiled roofs and a bakery, laundry and flags
-// swaying, seagulls, a stylized girl on a broom crossing on scroll with a
-// leaf trail, sparkles on water, windows lighting up at evening.
-import { createCanvasLayer, createLoop, createPointerTracker, clamp, drawHills, addSvgFilter } from './kit.js';
+// Kiki hall: real stills, postcard artifact, one broom gesture, CSS gulls.
 
-const rand = (a, b) => a + Math.random() * (b - a);
+import { getLang } from '../i18n.js';
+
+const TEASER_IDS = ['kiki', 'jiji', 'tombo', 'osono'];
+
+const COPY = {
+  ru: {
+    harborOverline: 'Глава I · Корико', harborTitle: 'Город<br>у моря',
+    harborLead: 'Черепица, порт и ветер с воды. Здесь девочка на метле впервые остаётся одна — и начинает работать.',
+    bakeryOverline: 'Глава II · пекарня', bakeryTitle: 'Хлеб<br>и работа',
+    bakeryLead: 'Тёплый прилавок, мука на полу и первая комната над чужим делом. Здесь ведьма учится не летать, а быть нужной.',
+    flightOverline: 'Глава III · первый полёт', flightTitle: 'Небо<br>над городом',
+    flightLead: 'Метла, ветер в плаще и город, который видно целиком. Один жест — и маршрут сдвигается на точку вперёд.',
+    nightOverline: 'Глава IV · ночь', nightTitle: 'Море<br>без огней',
+    nightLead: 'Синяя темнота, редкие окна и тишина, в которой слышно только ветер. Ночью город принадлежит тем, кто летит.',
+    clockOverline: 'Глава V · площадь', clockTitle: 'Часы<br>и люди',
+    clockLead: 'Башня считает время, а площадь живёт по своему: велосипед, толпа, случайная встреча. Город запоминает её раньше, чем она сама.',
+    parcelOverline: 'Глава VI · доставка', parcelTitle: 'Свёртки<br>и адреса',
+    parcelLead: 'Пирог, коробка, записка. Работа ведьмы — это чужие просьбы, которые надо донести вовремя и не потерять по дороге.',
+    peopleOverline: 'Глава VII · люди и кот', peopleTitle: 'Кто живёт<br>рядом',
+    peopleLead: 'Пекарня, художница, мальчик с велосипедом и кот, который говорит правду.',
+    cockpitOverline: 'Глава VIII · борт', cockpitTitle: 'Радио<br>на крыше',
+    cockpitLead: 'Приёмник у окна и экран, который можно растянуть. Музыка Дзэ Хисаиси держит высоту.',
+    archiveOverline: 'Приложение · журнал доставок', archiveTitle: 'Маршрут<br>и адреса',
+    archiveLead: 'Карта Корико, отметки о доставках и кадры, которые остаются после полёта.',
+    broomLabel: 'оттолкнуться', broomAria: 'Оттолкнуться метлой: ветер усилится, плащ поведёт, маршрут сдвинется на одну точку',
+    status: 'Ветер усилился, плащ повёл, маршрут сдвинулся на точку.',
+    artifactCaption: 'Кики · один жест',
+    codex: 'Люди и кот →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
+    audioLabel: 'Приёмник · музыка', audioNote: 'Треки Дзэ Хисаиси — прямо в приёмнике.',
+    returnLabel: 'К началу маршрута', more: 'Подробнее',
+  },
+  en: {
+    harborOverline: 'Chapter I · Koriko', harborTitle: 'A town<br>by the sea',
+    harborLead: 'Tiles, harbour and wind from the water. Here a girl on a broom is alone for the first time — and starts to work.',
+    bakeryOverline: 'Chapter II · the bakery', bakeryTitle: 'Bread<br>and work',
+    bakeryLead: 'A warm counter, flour on the floor and a first room above someone else’s trade. Here the witch learns not to fly but to be needed.',
+    flightOverline: 'Chapter III · first flight', flightTitle: 'Sky<br>above the town',
+    flightLead: 'A broom, wind in the cape and a town seen whole. One gesture — and the route moves one dot forward.',
+    nightOverline: 'Chapter IV · night', nightTitle: 'Sea<br>without lights',
+    nightLead: 'Blue darkness, rare windows and a silence where only the wind is heard. At night the town belongs to those who fly.',
+    clockOverline: 'Chapter V · the square', clockTitle: 'Clocks<br>and people',
+    clockLead: 'The tower counts time while the square lives its own: a bicycle, a crowd, a chance meeting. The town remembers her before she does.',
+    parcelOverline: 'Chapter VI · delivery', parcelTitle: 'Parcels<br>and addresses',
+    parcelLead: 'A pie, a box, a note. A witch’s work is other people’s requests, to be carried on time and not lost on the way.',
+    peopleOverline: 'Chapter VII · people and the cat', peopleTitle: 'Who lives<br>nearby',
+    peopleLead: 'The bakery, the artist, the boy with a bicycle and the cat who tells the truth.',
+    cockpitOverline: 'Chapter VIII · on board', cockpitTitle: 'Radio<br>on the roof',
+    cockpitLead: 'A receiver by the window and a screen you can stretch. Joe Hisaishi’s music keeps the altitude.',
+    archiveOverline: 'Appendix · delivery log', archiveTitle: 'Route<br>and addresses',
+    archiveLead: 'A map of Koriko, delivery marks and the frames that stay after a flight.',
+    broomLabel: 'push off', broomAria: 'Push off with the broom: the wind rises, the cape moves and the route moves one dot forward',
+    status: 'The wind rose, the cape moved, the route advanced one dot.',
+    artifactCaption: 'Kiki · one gesture',
+    codex: 'People and the cat →', hint: 'Drag a corner to resize · remembered',
+    audioLabel: 'Receiver · music', audioNote: 'Joe Hisaishi’s tracks live in the receiver itself.',
+    returnLabel: 'Back to the start of the route', more: 'Read more',
+  },
+};
+
+function moveSections(route) {
+  const content = document.getElementById('film-content');
+  if (!content) return () => {};
+  const original = [...content.children];
+  const assignments = {
+    world: ['world'], plot: ['plot'], facts: ['facts'], inspiration: ['inspiration'],
+    themes: ['themes'], crew: ['crew'], archive: ['gallery', 'opinion', 'sources'],
+    audio: ['music'], trailer: ['trailer'],
+  };
+  Object.entries(assignments).forEach(([slotName, ids]) => {
+    const slot = route.querySelector(`[data-kik-slot="${slotName}"]`);
+    if (!slot) return;
+    ids.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) slot.append(section);
+    });
+  });
+  return () => content.replaceChildren(...original);
+}
+
+function renderTeaser(container, characters, lang) {
+  if (!container) return;
+  const entries = TEASER_IDS.map((id) => (Array.isArray(characters) ? characters.find((c) => c.id === id) : null)).filter(Boolean);
+  const current = [...container.children];
+  if (current.length !== entries.length) container.replaceChildren();
+  entries.forEach((character, index) => {
+    const name = character.name?.[lang] || character.name?.ru || character.id;
+    const role = character.role?.[lang] || character.role?.ru || '';
+    let figure = container.children[index];
+    if (!figure) {
+      figure = document.createElement('figure');
+      figure.className = 'kik-person';
+      const link = document.createElement('a');
+      link.className = 'kik-person__link';
+      const avatar = document.createElement('div');
+      avatar.className = 'kik-person__avatar';
+      if (character.image) {
+        const image = document.createElement('img');
+        image.src = character.image;
+        image.width = 160;
+        image.height = 224;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        avatar.append(image);
+      } else {
+        const monogram = document.createElement('span');
+        monogram.className = 'kik-person__monogram';
+        monogram.setAttribute('aria-hidden', 'true');
+        avatar.append(monogram);
+      }
+      const caption = document.createElement('figcaption');
+      caption.className = 'kik-person__caption';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'kik-person__name';
+      const roleEl = document.createElement('span');
+      roleEl.className = 'kik-person__role';
+      const more = document.createElement('span');
+      more.className = 'kik-person__more';
+      caption.append(nameEl, roleEl, more);
+      link.append(avatar, caption);
+      figure.append(link);
+      container.append(figure);
+    }
+    const link = figure.querySelector('.kik-person__link');
+    link.href = `character.html?id=kiki&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`;
+    link.setAttribute('aria-label', `${[name, role].filter(Boolean).join(', ')}. ${lang === 'ru' ? 'Открыть описание' : 'Open profile'}`);
+    const image = figure.querySelector('img');
+    if (image) image.alt = name;
+    const monogram = figure.querySelector('.kik-person__monogram');
+    if (monogram) monogram.textContent = name.trim().charAt(0).toUpperCase();
+    figure.querySelector('.kik-person__name').textContent = name;
+    figure.querySelector('.kik-person__role').textContent = role;
+    figure.querySelector('.kik-person__more').textContent = COPY[lang].more;
+  });
+}
+
+function mountTrailerResizer(route) {
+  const bay = route.querySelector('[data-kik-trailer-bay]');
+  const resizer = route.querySelector('[data-kik-trailer-resizer]');
+  const handles = [...route.querySelectorAll('[data-kik-trailer-handle]')];
+  if (!bay || !resizer || !handles.length) return { dragging: false, width: 0, destroy() {} };
+  const storageKey = 'kiki-trailer-width';
+  const desktop = window.matchMedia('(min-width: 1000px)');
+  let dragging = false; let activeHandle = null; let corner = 'bottom-right';
+  let startX = 0; let startY = 0; let startWidth = 0;
+  const isDesktop = () => desktop.matches && handles.some((h) => getComputedStyle(h).display !== 'none');
+  const limits = () => { const max = Math.max(1, Math.floor(bay.getBoundingClientRect().width)); return { min: Math.min(480, max), max }; };
+  const applyWidth = (value, persist = false) => {
+    const { min, max } = limits();
+    const width = Math.round(Math.max(min, Math.min(max, value)));
+    resizer.style.width = `${width}px`;
+    resizer.dataset.width = String(width);
+    if (persist) { try { localStorage.setItem(storageKey, String(width)); } catch (e) { /* private */ } }
+  };
+  const restore = () => {
+    if (!isDesktop()) { resizer.style.removeProperty('width'); delete resizer.dataset.width; return; }
+    let stored = 0;
+    try { stored = Number(localStorage.getItem(storageKey)); } catch (e) { /* private */ }
+    const { max } = limits();
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 760));
+  };
+  const detach = () => {
+    if (activeHandle) {
+      activeHandle.removeEventListener('pointermove', onMove);
+      activeHandle.removeEventListener('pointerup', onEnd);
+      activeHandle.removeEventListener('pointercancel', onEnd);
+    }
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onEnd, true);
+    window.removeEventListener('pointercancel', onEnd, true);
+    activeHandle = null;
+  };
+  const onMove = (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    const horizontal = corner.endsWith('left') ? startX - event.clientX : event.clientX - startX;
+    const vertical = corner.startsWith('top') ? startY - event.clientY : event.clientY - startY;
+    applyWidth(startWidth + (Math.abs(horizontal) >= Math.abs(vertical * 16 / 9) ? horizontal : vertical * 16 / 9));
+  };
+  const onEnd = (event) => {
+    if (!dragging) return;
+    const handle = activeHandle;
+    dragging = false;
+    resizer.classList.remove('is-dragging');
+    detach();
+    try { handle?.releasePointerCapture(event.pointerId); } catch (e) { /* noop */ }
+    applyWidth(resizer.getBoundingClientRect().width, true);
+  };
+  const onDown = (event) => {
+    if (!isDesktop() || event.button !== 0) return;
+    event.preventDefault();
+    activeHandle = event.currentTarget;
+    corner = activeHandle.dataset.kikTrailerHandle;
+    dragging = true;
+    startX = event.clientX; startY = event.clientY;
+    startWidth = resizer.getBoundingClientRect().width;
+    resizer.classList.add('is-dragging');
+    try { activeHandle.setPointerCapture(event.pointerId); } catch (e) { dragging = false; resizer.classList.remove('is-dragging'); activeHandle = null; return; }
+    activeHandle.addEventListener('pointermove', onMove, { passive: false });
+    activeHandle.addEventListener('pointerup', onEnd);
+    activeHandle.addEventListener('pointercancel', onEnd);
+    window.addEventListener('pointermove', onMove, { capture: true, passive: false });
+    window.addEventListener('pointerup', onEnd, true);
+    window.addEventListener('pointercancel', onEnd, true);
+  };
+  const onKey = (event) => {
+    if (!isDesktop()) return;
+    const { min, max } = limits();
+    const current = resizer.getBoundingClientRect().width;
+    const next = event.key === 'ArrowLeft' ? current - 24 : event.key === 'ArrowRight' ? current + 24 : event.key === 'Home' ? min : event.key === 'End' ? max : null;
+    if (next === null) return;
+    event.preventDefault();
+    applyWidth(next, true);
+  };
+  handles.forEach((h) => { h.addEventListener('pointerdown', onDown); h.addEventListener('keydown', onKey); h.addEventListener('lostpointercapture', onEnd); });
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (!dragging) restore(); }) : null;
+  observer?.observe(bay);
+  desktop.addEventListener?.('change', restore);
+  restore();
+  return {
+    get dragging() { return dragging; },
+    get width() { return Math.round(resizer.getBoundingClientRect().width); },
+    destroy() {
+      observer?.disconnect();
+      desktop.removeEventListener?.('change', restore);
+      handles.forEach((h) => { h.removeEventListener('pointerdown', onDown); h.removeEventListener('keydown', onKey); h.removeEventListener('lostpointercapture', onEnd); });
+      detach();
+      resizer.classList.remove('is-dragging');
+      resizer.style.removeProperty('width');
+      delete resizer.dataset.width;
+    },
+  };
+}
 
 export async function mount(ctx) {
-  const { root, audio, kit, settings } = ctx;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let level = reduced ? 'off' : settings.get().effects;
-  const canvasLayer = createCanvasLayer(root, 'scene-canvas');
-  addSvgFilter(root);
-  const pointer = createPointerTracker(root, level);
-  const c = canvasLayer.ctx;
+  const { root, settings } = ctx;
+  const template = document.getElementById('kiki-route');
+  if (!template || !root) return { unmount() {} };
+  const route = template.content.firstElementChild.cloneNode(true);
+  route.dataset.kikRoute = '';
+  root.after(route);
 
-  const seagulls = Array.from({ length: 9 }, () => ({ x: rand(0, 1), y: rand(0.08, 0.36), speed: rand(0.0003, 0.0009), phase: rand(0, 6.28) }));
-  const laundry = Array.from({ length: 14 }, (_, i) => ({ x: 0.1 + i * 0.055, y: 0.46 + (i % 3) * 0.01, phase: rand(0, 6.28), color: i % 2 === 0 ? '#f0d9a0' : '#8fa8d9' }));
-  const trail = [];
-  let broomNext = performance.now() + rand(12000, 22000);
-  let broomStart = -1e9;
-  let nextBell = performance.now() + rand(9000, 16000);
-  let nextSeagull = performance.now() + rand(6000, 12000);
-  let nextSea = performance.now() + rand(5000, 9000);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.querySelector('.site-header');
+  const updateNavHeight = () => { if (nav) document.documentElement.style.setProperty('--kik-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`); };
+  updateNavHeight();
+  const navObserver = typeof ResizeObserver === 'function' && nav ? new ResizeObserver(updateNavHeight) : null;
+  navObserver?.observe(nav);
 
-  const soundOn = () => !reduced && level !== 'off' && settings.get().sound;
+  let characters = [];
+  try {
+    const response = await fetch('data/kiki-characters.json');
+    if (response.ok) { const data = await response.json(); characters = Array.isArray(data.characters) ? data.characters : []; }
+  } catch (error) { console.warn('Kiki profiles unavailable'); }
 
-  function draw(now, single) {
-    const w = canvasLayer.width, h = canvasLayer.height;
-    const p = pointer.get();
-    const progress = clamp((window.scrollY - h * 0.2) / (h * 1.4));
-    const evening = progress > 0.45;
+  const restoreSections = moveSections(route);
+  const teaser = route.querySelector('[data-kik-teaser]');
+  const codex = route.querySelector('[data-kik-codex]');
+  const flight = route.querySelector('#kik-flight');
+  const broom = route.querySelector('[data-kik-broom]');
+  const status = route.querySelector('[data-kik-status]');
+  const dots = [...route.querySelectorAll('.kik-route-dots i')];
+  const harbor = route.querySelector('#kik-harbor');
+  const returnButton = route.querySelector('[data-kik-top]');
+  const trailerResizer = mountTrailerResizer(route);
 
-    if (!single) {
-      if (now >= broomNext) { broomNext = now + rand(25000, 40000); broomStart = now; }
-      if (now >= nextBell) { nextBell = now + rand(9000, 16000); if (soundOn()) audio.scene('bell', { frequency: 920 }); }
-      if (now >= nextSeagull) { nextSeagull = now + rand(6000, 12000); if (soundOn()) audio.scene('bird', { frequency: 1500 }); }
-      if (now >= nextSea) { nextSea = now + rand(5000, 9000); if (soundOn()) audio.scene('water', { volume: 0.018 }); }
-    }
-
-    // day to evening sky
-    const sky = c.createLinearGradient(0, 0, 0, h * 0.5);
-    sky.addColorStop(0, evening ? '#2a2a4a' : '#6fa8dc');
-    sky.addColorStop(0.6, evening ? '#6b4a7a' : '#b8d4e8');
-    sky.addColorStop(1, evening ? '#c94a4a' : '#f0d9a0');
-    c.fillStyle = sky;
-    c.fillRect(0, 0, w, h * 0.5);
-
-    // sea band
-    const sea = c.createLinearGradient(0, h * 0.5, 0, h);
-    sea.addColorStop(0, '#4aa8a8');
-    sea.addColorStop(1, '#1a3a5a');
-    c.fillStyle = sea;
-    c.fillRect(0, h * 0.5, w, h * 0.5);
-
-    // distant hills
-    drawHills(c, { w, h, y: h * 0.5, amp: 18, color: '#2a4a5a', offset: -(p.x - 0.5) * 10, seed: 5 });
-
-    // town rooftops silhouette
-    c.fillStyle = '#2a2a3a';
-    for (let i = 0; i < 11; i++) {
-      const x = i * (w / 10) - 20;
-      const rw = 40 + (i % 3) * 22;
-      const rh = 28 + (i % 4) * 18;
-      c.fillRect(x, h * 0.46 - rh, rw, rh);
-      // chimney
-      if (i % 2 === 0) c.fillRect(x + rw * 0.5 - 3, h * 0.46 - rh - 14, 6, 14);
-    }
-    // bakery (a slightly taller, warmer building)
-    c.fillStyle = '#3a2a2a';
-    c.fillRect(w * 0.42, h * 0.46 - 70, 90, 70);
-    c.fillStyle = evening ? 'rgba(255,200,120,0.7)' : 'rgba(255,220,160,0.3)';
-    c.fillRect(w * 0.44, h * 0.46 - 58, 14, 14);
-    c.fillRect(w * 0.48, h * 0.46 - 58, 14, 14);
-
-    // laundry and flags swaying
-    c.strokeStyle = '#e8e4d7';
-    c.lineWidth = 1;
-    for (const l of laundry) {
-      const sway = single ? 0 : Math.sin(now * 0.0015 + l.phase) * 4 + (level === 'full' ? (p.x - 0.5) * 3 : 0);
-      const lx = l.x * w, ly = l.y * h;
-      c.beginPath();
-      c.moveTo(lx - 16, ly);
-      c.lineTo(lx + 16, ly);
-      c.stroke();
-      c.fillStyle = l.color;
-      c.beginPath();
-      c.moveTo(lx - 14, ly);
-      c.quadraticCurveTo(lx - 8 + sway * 0.5, ly + 6, lx + sway, ly + 12);
-      c.lineTo(lx + sway + 2, ly + 12);
-      c.quadraticCurveTo(lx - 6 + sway * 0.5, ly + 6, lx - 12, ly);
-      c.closePath();
-      c.fill();
-    }
-
-    // windows lighting up at evening
-    if (evening) {
-      c.fillStyle = 'rgba(255,200,120,0.55)';
-      for (let i = 0; i < 11; i++) {
-        const x = i * (w / 10) - 20 + 14;
-        const y = h * 0.46 - (28 + (i % 4) * 18) + 6;
-        c.fillRect(x, y, 8, 8);
-      }
-    }
-
-    // broom silhouette crossing on scroll
-    const broomAge = now - broomStart;
-    if (broomAge >= 0 && broomAge < 7000) {
-      const t = broomAge / 7000;
-      const x = -120 + t * (w + 240);
-      const y = h * 0.22 + Math.sin(t * Math.PI) * -h * 0.08;
-      c.save();
-      c.translate(x, y);
-      c.fillStyle = '#1a1a2a';
-      // girl silhouette
-      c.beginPath();
-      c.ellipse(0, -6, 8, 12, 0, 0, Math.PI * 2);
-      c.fill();
-      c.fillRect(-3, 6, 6, 14);
-      // broom
-      c.strokeStyle = '#5a3a1f';
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(-14, 14);
-      c.lineTo(22, 14);
-      c.stroke();
-      c.fillStyle = '#8a6a3a';
-      c.beginPath();
-      c.ellipse(26, 14, 6, 3, 0, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
-      // leaf trail
-      if (!single && Math.random() < 0.12) trail.push({ x: x / w, y: y / h, life: 1, vx: rand(-0.0004, 0.0004), vy: rand(0.0002, 0.0008) });
-    }
-    if (!single && now >= broomNext) {
-      broomNext = now + rand(25000, 40000);
-      broomStart = now;
-      if (soundOn()) audio.scene('wind', { volume: 0.02 });
-    }
-    // draw leaf trail
-    for (let i = trail.length - 1; i >= 0; i--) {
-      const l = trail[i];
-      if (!single) { l.x += l.vx; l.y += l.vy; l.life -= 0.012; }
-      if (l.life <= 0) { trail.splice(i, 1); continue; }
-      c.save();
-      c.globalAlpha = l.life * 0.7;
-      c.fillStyle = '#6b8f4e';
-      c.beginPath();
-      c.ellipse(l.x * w, l.y * h, 3, 1.5, l.life * 2, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
-    }
-    c.globalAlpha = 1;
-
-    // seagulls
-    c.fillStyle = '#f4efe1';
-    for (const g of seagulls) {
-      if (!single) { g.x += g.speed; if (g.x > 1.05) g.x = -0.05; }
-      const gx = g.x * w, gy = g.y * h + Math.sin(now * 0.001 + g.phase) * 6;
-      c.save();
-      c.translate(gx, gy);
-      c.beginPath();
-      c.moveTo(-6, 0); c.quadraticCurveTo(0, -4, 6, 0);
-      c.stroke();
-      c.restore();
-    }
-
-    // sparkles on water
-    c.fillStyle = 'rgba(255,240,180,0.7)';
-    for (let i = 0; i < 14; i++) {
-      const sx = (i * 0.073 + now * 0.00002) % 1 * w;
-      const sy = h * 0.52 + (i % 3) * 4;
-      const tw = 0.3 + Math.sin(now * 0.003 + i) * 0.7;
-      c.globalAlpha = Math.max(0, tw);
-      c.fillRect(sx, sy, 2, 1);
-    }
-    c.globalAlpha = 1;
-
-    if (!single) {
-      if (now >= nextBell) { nextBell = now + rand(9000, 16000); if (soundOn()) audio.scene('bell', { frequency: 900 }); }
-      if (now >= nextSeagull) { nextSeagull = now + rand(6000, 12000); if (soundOn()) audio.scene('bird', { frequency: 1600 }); }
-      if (now >= nextSea) { nextSea = now + rand(5000, 9000); if (soundOn()) audio.scene('water', { volume: 0.018 }); }
-    }
+  // Compact music player lives in the radio plate.
+  const audio = route.querySelector('[data-kik-audio]');
+  if (audio && !audio.querySelector('film-audio-player')) {
+    const label = document.createElement('p');
+    label.className = 'kik-audio__label';
+    label.textContent = 'Приёмник · музыка';
+    const player = document.createElement('film-audio-player');
+    player.setAttribute('compact', '');
+    player.setAttribute('film-id', 'kiki');
+    const note = document.createElement('p');
+    note.className = 'kik-audio__note';
+    audio.prepend(label);
+    audio.append(player, note);
   }
 
-  const loop = createLoop(draw, root, { fps: 60, effects: level });
-  draw(performance.now(), level === 'off');
-  loop.start();
+  const frames = [...route.querySelectorAll('[data-kik-frame]')];
+  frames.forEach((figure) => {
+    const image = figure.querySelector('.kik-frame__img');
+    const slot = figure.querySelector('[data-kik-frame-slot]');
+    if (!image || !slot) return;
+    const missing = () => { figure.classList.add('is-missing'); slot.hidden = false; image.remove(); };
+    const loaded = () => { slot.hidden = true; figure.classList.add('is-loaded'); };
+    if (image.complete) { if (image.naturalWidth > 0) loaded(); else missing(); return; }
+    image.addEventListener('load', loaded, { once: true });
+    image.addEventListener('error', missing, { once: true });
+  });
+
+  let dotIndex = 0;
+  let ringTimer = 0;
+  let lifting = false;
+
+  const applyCopy = (lang = getLang()) => {
+    const copy = COPY[lang] || COPY.ru;
+    const put = (selector, html) => { const el = route.querySelector(selector); if (el) el.innerHTML = html; };
+    const pairs = [
+      ['#kik-harbor .kik-overline', copy.harborOverline], ['#kik-harbor .kik-title', copy.harborTitle], ['#kik-harbor .kik-lead', copy.harborLead],
+      ['#kik-bakery .kik-overline', copy.bakeryOverline], ['#kik-bakery .kik-title', copy.bakeryTitle], ['#kik-bakery .kik-lead', copy.bakeryLead],
+      ['#kik-flight .kik-overline', copy.flightOverline], ['#kik-flight .kik-title', copy.flightTitle], ['#kik-flight .kik-lead', copy.flightLead],
+      ['#kik-night .kik-overline', copy.nightOverline], ['#kik-night .kik-title', copy.nightTitle], ['#kik-night .kik-lead', copy.nightLead],
+      ['#kik-clock .kik-overline', copy.clockOverline], ['#kik-clock .kik-title', copy.clockTitle], ['#kik-clock .kik-lead', copy.clockLead],
+      ['#kik-parcel .kik-overline', copy.parcelOverline], ['#kik-parcel .kik-title', copy.parcelTitle], ['#kik-parcel .kik-lead', copy.parcelLead],
+      ['#kik-people .kik-overline', copy.peopleOverline], ['#kik-people .kik-title', copy.peopleTitle], ['#kik-people .kik-lead', copy.peopleLead],
+      ['#kik-cockpit .kik-overline', copy.cockpitOverline], ['#kik-cockpit .kik-title', copy.cockpitTitle], ['#kik-cockpit .kik-lead', copy.cockpitLead],
+      ['#kik-archive .kik-overline', copy.archiveOverline], ['#kik-archive .kik-title', copy.archiveTitle], ['#kik-archive .kik-lead', copy.archiveLead],
+    ];
+    pairs.forEach(([sel, html]) => put(sel, html));
+    const label = route.querySelector('.kik-broom__label'); if (label) label.textContent = copy.broomLabel;
+    if (broom) broom.setAttribute('aria-label', copy.broomAria);
+    const artifactCaption = route.querySelector('.kik-artifact figcaption'); if (artifactCaption) artifactCaption.textContent = copy.artifactCaption;
+    const hint = route.querySelector('.kik-bay__hint'); if (hint) hint.textContent = copy.hint;
+    const audioLabel = route.querySelector('.kik-audio__label'); if (audioLabel) audioLabel.textContent = copy.audioLabel;
+    const audioNote = route.querySelector('.kik-audio__note'); if (audioNote) audioNote.textContent = copy.audioNote;
+    const returnLabel = route.querySelector('[data-kik-top-label]'); if (returnLabel) returnLabel.textContent = copy.returnLabel;
+    if (codex) {
+      codex.textContent = copy.codex;
+      const lead = characters.find((c) => c.id === 'kiki') || characters[0];
+      const id = lead?.id || 'kiki';
+      codex.href = `character.html?id=kiki&character=${encodeURIComponent(id)}#${encodeURIComponent(id)}`;
+    }
+    renderTeaser(teaser, characters, lang);
+  };
+
+  const lift = () => {
+    window.clearTimeout(ringTimer);
+    lifting = true;
+    if (broom) broom.setAttribute('aria-pressed', 'true');
+    if (status) status.textContent = COPY[getLang()].status;
+    flight?.classList.remove('is-lifting');
+    void flight?.offsetWidth;
+    flight?.classList.add('is-lifting');
+    dotIndex = (dotIndex + 1) % (dots.length || 1);
+    dots.forEach((dot, i) => dot.classList.toggle('is-on', i <= dotIndex));
+    ringTimer = window.setTimeout(() => {
+      lifting = false;
+      flight?.classList.remove('is-lifting');
+      if (broom) broom.setAttribute('aria-pressed', 'false');
+    }, reduced.matches ? 0 : 1150);
+  };
+
+  const onBroom = () => { if (settings.get().effects === 'off') return; lift(); };
+  const onReturn = () => root.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+
+  broom?.addEventListener('click', onBroom);
+  returnButton?.addEventListener('click', onReturn);
+
+  const observers = [];
+  if (harbor && typeof IntersectionObserver === 'function') {
+    const gullObserver = new IntersectionObserver(([entry]) => harbor.classList.toggle('is-paused', !entry.isIntersecting), { threshold: 0.01 });
+    gullObserver.observe(harbor);
+    observers.push(gullObserver);
+  }
+
+  applyCopy(getLang());
+
+  window.__kikiStats = () => ({
+    rafLoops: 0,
+    ambientRaf: 0,
+    activeEvents: lifting ? 1 : 0,
+    canvas: document.querySelectorAll('canvas').length,
+    chapters: route.querySelectorAll('.kik-chapter').length,
+    teaser: teaser?.children.length || 0,
+    stills: route.querySelectorAll('.kik-frame__img').length,
+    slots: route.querySelectorAll('[data-kik-frame-slot]:not([hidden])').length,
+    dots: dotIndex,
+    trailerWidth: trailerResizer.width,
+    trailerDragging: trailerResizer.dragging,
+    audioWidgets: document.querySelectorAll('film-audio-player').length,
+    width: document.documentElement.scrollWidth,
+  });
 
   return {
-    unmount() { loop.destroy(); pointer.destroy(); canvasLayer.destroy(); },
-    resize() { canvasLayer.resize(); },
-    onEffects(next) {
-      level = reduced ? 'off' : next;
-      loop.setEffects(level);
-      pointer.setEffects(level);
+    updateContent(_film, lang = getLang()) { applyCopy(lang); },
+    onEffects() {},
+    resize() { updateNavHeight(); },
+    unmount() {
+      window.clearTimeout(ringTimer);
+      observers.forEach((o) => o.disconnect());
+      navObserver?.disconnect();
+      trailerResizer.destroy();
+      broom?.removeEventListener('click', onBroom);
+      returnButton?.removeEventListener('click', onReturn);
+      restoreSections();
+      document.documentElement.style.removeProperty('--kik-nav-height');
+      delete window.__kikiStats;
+      route.remove();
     },
   };
 }
