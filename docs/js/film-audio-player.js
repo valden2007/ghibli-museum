@@ -129,6 +129,7 @@ class FilmAudioPlayer extends HTMLElement {
       this.bubbleBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
+        if (this._suppressBubbleClick) { this._suppressBubbleClick = false; return; }
         this.setMin(false);
       });
       this.append(this.bubbleBtn);
@@ -316,6 +317,17 @@ class FilmAudioPlayer extends HTMLElement {
 
   setMin(min) {
     const widget = this.querySelector('.fap-widget');
+    if (!min && this.classList.contains('is-min') && widget && this.bubbleBtn) {
+      const b = this.bubbleBtn.getBoundingClientRect();
+      const w = Math.min(340, Math.max(240, widget.offsetWidth || 320));
+      const left = Math.max(8, Math.min(window.innerWidth - w - 8, b.left));
+      const top = Math.max(8, Math.min(window.innerHeight - 140, b.top));
+      widget.style.left = `${left}px`;
+      widget.style.top = `${top}px`;
+      widget.style.right = 'auto';
+      widget.style.bottom = 'auto';
+      try { localStorage.setItem('ghibli-audio-player-pos', JSON.stringify({ left: widget.style.left, top: widget.style.top })); } catch (e) { /* private */ }
+    }
     if (min && widget && this.bubbleBtn) {
       const r = widget.getBoundingClientRect();
       const left = Math.max(8, Math.min(window.innerWidth - 62, r.left));
@@ -352,11 +364,12 @@ class FilmAudioPlayer extends HTMLElement {
       if (ev.button !== 0) return;
       ev.preventDefault();
       const r = el.getBoundingClientRect();
-      drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top };
+      drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, x0: ev.clientX, y0: ev.clientY, moved: false };
       try { el.setPointerCapture(ev.pointerId); } catch (e) { drag = null; }
     });
     el.addEventListener('pointermove', (ev) => {
       if (!drag) return;
+      if (Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) > 6) drag.moved = true;
       const left = Math.max(8, Math.min(window.innerWidth - 62, ev.clientX - drag.dx));
       const top = Math.max(8, Math.min(window.innerHeight - 62, ev.clientY - drag.dy));
       el.style.left = `${left}px`;
@@ -366,7 +379,9 @@ class FilmAudioPlayer extends HTMLElement {
     });
     el.addEventListener('pointerup', (ev) => {
       if (!drag) return;
+      const moved = drag.moved;
       drag = null;
+      if (moved) this._suppressBubbleClick = true;
       const left = parseFloat(el.style.left) || 16;
       const top = parseFloat(el.style.top) || 16;
       try { localStorage.setItem('fap-bubble-pos', JSON.stringify({ left, top })); } catch (e) { /* private */ }
