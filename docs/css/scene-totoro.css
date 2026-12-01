@@ -73,9 +73,9 @@ body.film-page[data-film-world="totoro"] .film-hero {
   overflow: hidden;
   padding: clamp(96px, 12vh, 140px) 0 clamp(52px, 8vh, 92px);
   background:
-    radial-gradient(120% 90% at 76% 8%, rgba(240, 236, 200, 0.28), transparent 46%),
-    radial-gradient(90% 70% at 18% 92%, rgba(47, 93, 58, 0.55), transparent 62%),
-    linear-gradient(168deg, #14251a, #0b1510 72%) !important;
+    linear-gradient(90deg, rgba(6, 15, 10, 0.94) 0%, rgba(6, 15, 10, 0.72) 42%, rgba(6, 15, 10, 0.25) 78%),
+    linear-gradient(0deg, rgba(6, 15, 10, 0.8), transparent 55%),
+    url("../img/scenes/totoro/catbus.webp") center 58% / cover no-repeat !important;
 }
 body.film-page[data-film-world="totoro"] .film-hero-content {
   position: relative;
