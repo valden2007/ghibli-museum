@@ -647,6 +647,32 @@ body.film-page[data-film-world="totoro"] .tot-note__seal {
   text-transform: uppercase;
 }
 body.film-page[data-film-world="totoro"] .tot-archive__extra { display: grid; grid-column: 1 / -1; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.film-page[data-film-world="totoro"] .tot-strip { display: grid; margin-top: clamp(20px, 3vh, 30px); grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+body.film-page[data-film-world="totoro"] .tot-strip figure { margin: 0; }
+body.film-page[data-film-world="totoro"] .tot-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgba(222, 208, 173, 0.28); border-radius: 12px; }
+body.film-page[data-film-world="totoro"] .tot-strip figcaption { margin-top: 0.45rem; color: #d9dccb; font-size: 0.76rem; letter-spacing: 0.06em; }
+body.film-page[data-film-world="totoro"] .tot-audio { anchor-name: --tot-radio; }
+@supports (position-anchor: --tot-radio) {
+  body.film-page[data-film-world="totoro"] film-audio-player:not([compact]) .fap-widget {
+    position: fixed;
+    position-anchor: --tot-radio;
+    top: calc(anchor(top) + 62px);
+    left: calc(anchor(left) + 14px);
+    right: auto;
+    bottom: auto;
+    width: calc(anchor-size(width) - 28px);
+    max-height: calc(100dvh - var(--tot-nav-height, 69px) - 24px);
+    overflow: auto;
+  }
+  body.film-page[data-film-world="totoro"].tot-radio-away film-audio-player:not([compact]) .fap-widget {
+    position-anchor: none;
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    width: min(340px, calc(100vw - 32px));
+  }
+}
 body.film-page[data-film-world="totoro"] .tot-archive__extra .film-section { max-width: 62ch; }
 body.film-page[data-film-world="totoro"] .tot-credits { margin-top: clamp(26px, 4vh, 40px); padding-top: 14px; border-top: 1px solid rgba(222, 208, 173, 0.24); color: #c3c6b4; font-size: 0.8rem; }
 body.film-page[data-film-world="totoro"] .tot-credits summary { padding-left: 0; list-style-position: outside; cursor: pointer; color: var(--tot-paper); }

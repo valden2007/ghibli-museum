@@ -48,7 +48,7 @@ const COPY = {
     note3Text: 'Тема деревни и тема Тоторо — два способа сказать одно и то же без слов.',
     hint: 'Потяни угол, чтобы изменить размер · сохраняется',
     audioLabel: 'Приёмник · музыка',
-    audioNote: 'Треки Дзё Хисаиси — в плеере музея, справа внизу.',
+    audioNote: 'Треки Дзё Хисаиси — прямо в приёмнике: играй, сворачивай, перетаскивай.',
     creditsSummary: 'Материалы и права',
     creditsText: 'Портреты — источники перечислены в <a href="data/character-images.json">манифесте проекта</a>. Музыка — Дзё Хисаиси. Сцены зала нарисованы CSS/SVG по мотивам фильма.',
     seal1: 'дерево',
@@ -99,7 +99,7 @@ const COPY = {
     note3Text: 'The village theme and the Totoro theme — two ways of saying the same thing without words.',
     hint: 'Drag a corner to resize · remembered',
     audioLabel: 'Receiver · music',
-    audioNote: 'Joe Hisaishi’s tracks live in the museum player, bottom right.',
+    audioNote: 'Joe Hisaishi’s tracks live in the receiver itself — play, collapse, drag.',
     creditsSummary: 'Materials and rights',
     creditsText: 'Portraits — sources are listed in the <a href="data/character-images.json">project manifest</a>. Music — Joe Hisaishi. The hall’s scenes are painted in CSS/SVG after the film.',
     seal1: 'tree',
@@ -477,8 +477,7 @@ export async function mount(ctx) {
     const ctaLabel = root.querySelector('[data-tot-cta-label]');
     if (ctaLabel) ctaLabel.textContent = copy.cta;
     if (codex) {
-      codex.textContent = copy.codex;
-      const lead = Array.isArray(characters) ? characters.find((character) => character.id === 'satsuki') : null;
+      codex.textContent = copy.codex;      const lead = Array.isArray(characters) ? characters.find((character) => character.id === 'satsuki') : null;
       const id = lead?.id || 'satsuki';
       codex.href = `character.html?id=totoro&character=${encodeURIComponent(id)}#${encodeURIComponent(id)}`;
     }
@@ -537,6 +536,14 @@ export async function mount(ctx) {
     catbus.classList.add('is-crossing');
   });
 
+  const cockpitSection = route.querySelector('#tot-cockpit');
+  const radioObserver = typeof IntersectionObserver === 'function' && cockpitSection
+    ? new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('tot-radio-away', !entry.isIntersecting);
+    }, { rootMargin: '-15% 0px -35% 0px' })
+    : null;
+  radioObserver?.observe(cockpitSection);
+
   applyCopy(getLang());
   const heroCta = makeHeroCta(root, COPY[getLang()].cta, reduced);
 
@@ -575,6 +582,8 @@ export async function mount(ctx) {
       navObserver?.disconnect();
       trailerResizer.destroy();
       drop?.removeEventListener('click', onDrop);
+      radioObserver?.disconnect();
+      document.body.classList.remove('tot-radio-away');
       returnButton?.removeEventListener('click', onReturn);
       heroCta?.remove();
       route.remove();
