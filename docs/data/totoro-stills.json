@@ -1,0 +1,14 @@
+{
+  "film": "totoro",
+  "note": "Фон глав = реальные кадры фильма. Замена/докидка: положить файл по имени сцены в docs/img/scenes/totoro/ — код не меняется. Нет файла = manual-drop слот в главе.",
+  "source": "Официальная галерея Studio Ghibli: https://www.ghibli.jp/works/totoro/",
+  "frames": [
+    { "scene": "village", "file": "img/scenes/totoro/village.webp", "caption": "дом на холме", "source": "https://www.ghibli.jp/gallery/totoro001.jpg" },
+    { "scene": "stop", "file": "img/scenes/totoro/stop.webp", "caption": "остановка под дождём", "source": "https://www.ghibli.jp/gallery/totoro035.jpg" },
+    { "scene": "camphor", "file": "img/scenes/totoro/camphor.webp", "caption": "дупло камфорного дерева", "source": "https://www.ghibli.jp/gallery/totoro020.jpg" },
+    { "scene": "forest", "file": "img/scenes/totoro/forest.webp", "caption": "тропа в лесу", "source": "https://www.ghibli.jp/gallery/totoro018.jpg" },
+    { "scene": "catbus", "file": "img/scenes/totoro/catbus.webp", "caption": "поле на закате", "source": "https://www.ghibli.jp/gallery/totoro041.jpg" },
+    { "scene": "hospital", "file": "img/scenes/totoro/hospital.webp", "caption": "вечер у больницы", "source": "https://www.ghibli.jp/gallery/totoro047.jpg" },
+    { "scene": "stop-totoro-artifact", "file": "img/scenes/totoro/stop-totoro-artifact.webp", "caption": "Тоторо под зонтом — кадр-артефакт главы II", "source": "https://www.ghibli.jp/gallery/totoro036.jpg (кроп)" }
+  ]
+}

@@ -381,6 +381,28 @@ export async function mount(ctx) {
 
   const restoreSections = moveSections(route);
   const teaser = route.querySelector('[data-tot-teaser]');
+  const frames = [...route.querySelectorAll('[data-tot-frame]')];
+  frames.forEach((figure) => {
+    const image = figure.querySelector('.tot-frame__img');
+    const slot = figure.querySelector('[data-tot-frame-slot]');
+    if (!image || !slot) return;
+    const markMissing = () => {
+      figure.classList.add('is-missing');
+      slot.hidden = false;
+      image.remove();
+    };
+    const markLoaded = () => {
+      slot.hidden = true;
+      figure.classList.add('is-loaded');
+    };
+    if (image.complete) {
+      if (image.naturalWidth > 0) markLoaded();
+      else markMissing();
+      return;
+    }
+    image.addEventListener('load', markLoaded, { once: true });
+    image.addEventListener('error', markMissing, { once: true });
+  });
   const codex = route.querySelector('[data-tot-codex]');
   const drop = route.querySelector('[data-tot-drop]');
   const status = route.querySelector('[data-tot-status]');
@@ -526,6 +548,9 @@ export async function mount(ctx) {
     chapters: route.querySelectorAll('.tot-chapter').length,
     teaser: teaser?.children.length || 0,
     teaserPng: teaser?.querySelectorAll('.tot-person img').length || 0,
+    stills: route.querySelectorAll('.tot-frame__img').length,
+    stillsLoaded: [...route.querySelectorAll('.tot-frame__img')].filter((img) => img.complete && img.naturalWidth > 0).length,
+    frameSlots: route.querySelectorAll('[data-tot-frame-slot]:not([hidden])').length,
     rosterButtons: route.querySelectorAll('[data-tot-others]').length,
     catbusOnce: catbusSeen,
     trailerWidth: trailerResizer.width,

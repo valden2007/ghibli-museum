@@ -1,5 +1,27 @@
 # Handoff — Nausicaa place hall
 
+## Ф-3 — Тоторо переведён с нарисованных сцен на реальные кадры
+
+- `AGENTS.md`: новый замок «Фон зала = реальный кадр» для всех 11 залов: процедурный CSS/SVG-фон/рисунок локации = 0, нет кадра = manual-drop слот с подписью, ambient = CSS-keyframes, момент = клик по реальному артефакту.
+- Все нарисованные сцены Тоторо удалены (домик/яйца/треугольник-тропа/нарисованная капля): `grep` по `tot-house|tot-ridge|tot-sky|tot-field|tot-shelter|tot-puddle|tot-camphor-tree|tot-acorn|tot-trunks|tot-pathway|tot-spirit|tot-soot|tot-leaves|tot-road|tot-window|tot-branch|tot-letter` = 0.
+- Фоны глав = реальные кадры официальной галереи Studio Ghibli (ghibli.jp/works/totoro), сжаты в WebP 1280w, 38–83 КБ: village=001, stop=035, camphor=020, forest=018, catbus=041, hospital=047. Карта и источники: `docs/data/totoro-stills.json`.
+- Артефакт момента = кроп реального кадра (totoro036) `stop-totoro-artifact.webp`; капля = SVG-контур, не «яйцо». Клик/Enter → одна волна: дождь (CSS) громче + один жест артефакта; replay без накопления; reduced-motion = мгновенный кадр.
+- Котобус сохранён как ОДИН ambient: тёмный CSS-силуэт поверх реального кадра поля, `@keyframes` translateX, без rAF, один проход по IO-классу.
+- Manual-drop: у каждой главы `<img data-tot-frame>` + скрытый слот «кадр: [сцена] — manual drop · путь»; при `error` картинка убирается и слот показывается. Докидка файла по имени в `docs/img/scenes/totoro/` включает кадр без правок кода.
+- Текст поверх пёстрых кадров: glass 0.55 + левый скрим, колонка ≤62ch; хроника/тизер/кабинет/архив не менялись по структуре.
+
+### Verification (Ф-3)
+
+- `__totoroStats`: stills 6/6, manual-drop слотов 0, rAF 0, ambient 0, events 0, canvas 0, тизер 4, «Остальных» 0.
+- Ширина: 1425/1440 и 375/390 (переполнения нет); консоль 0 кроме ожидаемого YouTube IFrame timeout в headless без VPN.
+- Вес: зал `1 004 363` Б (< 1 МиБ), хроника `225 641` Б.
+- `consistency.mjs --page place` (1440/768/390): реальные замки чистые; остались place-эвристики (no-visual на текстовых секциях, empty hero, spill декоративного сигила, cut-text h3 триптиха, collide с фикс-плеером) — по whitelist не чиним; контраст подписи радио исправлен на cream.
+- Скриншоты: `docs/tests/shots/totoro-rework-*.png` (до/после по главам, 1440/390); отчёт: `docs/tests/consistency-totoro-rework/report.json`.
+
+### Вход в Ф-4
+
+Замок «реальный кадр, не рисуй» действует для остальных 8 залов: искать кадры по карте сцен (`docs/data/<film>-stills.json`), иначе manual-drop слот. Ярику: докидка PNG-персонажей Тоторо и замена кадров по map = 1:1 без правок кода. Мотивы/мини-игры — отдельно.
+
 ## Ф-2 — зал Тоторо + хроника по place-эталону
 
 - Branch: `design-v2`; это текущий коммит. База — `6702662` (хроника = обязательный слой, дубли убраны).

@@ -595,13 +595,10 @@
         <div class="hall-wall hall-wall--totoro" aria-hidden="true"></div>
 
         <section class="tot-chapter tot-village" id="tot-village" aria-labelledby="tot-village-title">
-          <div class="tot-art tot-art--village" aria-hidden="true">
-            <span class="tot-sky"></span>
-            <span class="tot-ridge tot-ridge--far"></span>
-            <span class="tot-ridge tot-ridge--near"></span>
-            <span class="tot-house"></span>
-            <span class="tot-wires"></span>
-            <span class="tot-field"></span>
+          <div class="tot-art tot-art--village" data-tot-frame="village" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/village.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: дом на холме — manual drop · docs/img/scenes/totoro/village.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава I · деревня</p>
@@ -614,11 +611,12 @@
 
         <div class="hall-wall hall-wall--rain" aria-hidden="true"></div>
         <section class="tot-chapter tot-rain" id="tot-rain" aria-labelledby="tot-rain-title">
-          <div class="tot-art tot-art--rain" aria-hidden="true">
+          <div class="tot-art tot-art--rain" data-tot-frame="stop" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/stop.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
             <span class="tot-rainfall tot-rainfall--back"></span>
             <span class="tot-rainfall tot-rainfall--front"></span>
-            <span class="tot-shelter"></span>
-            <span class="tot-puddle"></span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: остановка под дождём — manual drop · docs/img/scenes/totoro/stop.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава II · дождь</p>
@@ -627,15 +625,17 @@
             <div class="tot-slot" data-tot-slot="plot"></div>
             <div class="tot-moment">
               <button class="tot-drop" type="button" data-tot-drop aria-pressed="false" aria-label="Уронить каплю с листа: дождь станет громче, Тоторо ответит одним жестом">
-                <span class="tot-drop__ring" aria-hidden="true"></span>
-                <span class="tot-drop__core" aria-hidden="true"></span>
+                <svg class="tot-drop__svg" viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+                  <path d="M12 1.5c4.6 6.2 8.4 11.6 8.4 16.4A8.4 8.4 0 0 1 12 26.3 8.4 8.4 0 0 1 3.6 17.9C3.6 13.1 7.4 7.7 12 1.5Z" />
+                  <path d="M8.7 17.6a3.6 3.6 0 0 0 3.3 3.4" class="tot-drop__glint" />
+                </svg>
               </button>
               <span class="tot-drop__label">капля с листа</span>
             </div>
             <p class="tot-sr" data-tot-status aria-live="polite"></p>
           </div>
           <figure class="tot-actor" data-tot-actor>
-            <img src="img/scenes/portraits/totoro/totoro.png" alt="Тоторо под дождём" width="160" height="224" loading="lazy" decoding="async">
+            <img src="img/scenes/totoro/stop-totoro-artifact.webp" alt="Тоторо под зонтом в ночном дожде" width="760" height="582" loading="lazy" decoding="async">
             <figcaption>Тоторо · один жест</figcaption>
           </figure>
           <span class="tot-divider" aria-hidden="true"></span>
@@ -643,21 +643,10 @@
 
         <div class="hall-wall hall-wall--camphor" aria-hidden="true"></div>
         <section class="tot-chapter tot-camphor" id="tot-camphor" aria-labelledby="tot-camphor-title">
-          <div class="tot-art tot-art--camphor" aria-hidden="true">
-            <svg class="tot-camphor-tree" viewBox="0 0 600 900" preserveAspectRatio="xMidYMax meet" focusable="false">
-              <path d="M268 900c10-160 6-300-8-430 6 132 16 268 44 430Z" fill="#1a2d1f"/>
-              <path d="M312 900c-8-150-2-286 16-402-2 124-6 252-2 402Z" fill="#16281c"/>
-              <path d="M282 512c-38-54-84-88-142-108 58 8 112 34 152 82Zm26 6c34-46 78-74 128-88-52 20-94 48-124 92Z" fill="#1f3624"/>
-              <ellipse cx="286" cy="316" rx="196" ry="132" fill="#122417"/>
-              <ellipse cx="196" cy="368" rx="118" ry="84" fill="#163020"/>
-              <ellipse cx="392" cy="356" rx="126" ry="88" fill="#142a1c"/>
-              <ellipse cx="292" cy="236" rx="126" ry="82" fill="#173422"/>
-              <circle cx="112" cy="430" r="46" fill="#182f20"/>
-              <circle cx="470" cy="418" r="52" fill="#152c1e"/>
-            </svg>
-            <span class="tot-acorn tot-acorn--a"></span>
-            <span class="tot-acorn tot-acorn--b"></span>
-            <span class="tot-acorn tot-acorn--c"></span>
+          <div class="tot-art tot-art--camphor" data-tot-frame="camphor" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/camphor.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: дупло камфорного дерева — manual drop · docs/img/scenes/totoro/camphor.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава III · камфорное дерево</p>
@@ -670,15 +659,10 @@
 
         <div class="hall-wall hall-wall--moss" aria-hidden="true"></div>
         <section class="tot-chapter tot-forest" id="tot-forest" aria-labelledby="tot-forest-title">
-          <div class="tot-art tot-art--forest" aria-hidden="true">
-            <span class="tot-trunks"></span>
-            <span class="tot-pathway"></span>
-            <span class="tot-spirit tot-spirit--sm"></span>
-            <span class="tot-spirit tot-spirit--md"></span>
-            <span class="tot-soot tot-soot--a"></span>
-            <span class="tot-soot tot-soot--b"></span>
-            <span class="tot-soot tot-soot--c"></span>
-            <span class="tot-leaves"></span>
+          <div class="tot-art tot-art--forest" data-tot-frame="forest" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/forest.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: лес духов — manual drop · docs/img/scenes/totoro/forest.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава IV · лес духов</p>
@@ -692,8 +676,9 @@
 
         <div class="hall-wall hall-wall--road" aria-hidden="true"></div>
         <section class="tot-chapter tot-catbus" id="tot-catbus" aria-labelledby="tot-catbus-title">
-          <div class="tot-art tot-art--catbus" aria-hidden="true">
-            <span class="tot-road"></span>
+          <div class="tot-art tot-art--catbus" data-tot-frame="catbus" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/catbus.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
             <span class="tot-bus">
               <span class="tot-bus__body"></span>
               <span class="tot-bus__ear tot-bus__ear--l"></span>
@@ -702,6 +687,7 @@
               <span class="tot-bus__legs"></span>
               <span class="tot-bus__tail"></span>
             </span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: котобус в поле — manual drop · docs/img/scenes/totoro/catbus.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава V · котобус</p>
@@ -714,10 +700,10 @@
 
         <div class="hall-wall hall-wall--window" aria-hidden="true"></div>
         <section class="tot-chapter tot-hospital" id="tot-hospital" aria-labelledby="tot-hospital-title">
-          <div class="tot-art tot-art--hospital" aria-hidden="true">
-            <span class="tot-window"></span>
-            <span class="tot-branch"></span>
-            <span class="tot-letter"></span>
+          <div class="tot-art tot-art--hospital" data-tot-frame="hospital" aria-hidden="true">
+            <img class="tot-frame__img" src="img/scenes/totoro/hospital.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
+            <span class="tot-frame__scrim"></span>
+            <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: палата мамы — manual drop · docs/img/scenes/totoro/hospital.webp</span>
           </div>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава VI · письмо</p>
