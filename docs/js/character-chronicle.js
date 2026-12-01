@@ -195,6 +195,18 @@ function renderPage() {
   }
 }
 
+function mountChronicleAudio() {
+  const host = document.querySelector('.character-intro__inner > div');
+  if (!host || document.querySelector('.character-audio')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'character-audio';
+  const player = document.createElement('film-audio-player');
+  player.setAttribute('compact', '');
+  player.setAttribute('film-id', filmId);
+  wrap.append(player);
+  host.append(wrap);
+}
+
 function openSelected() {
   const hashId = decodeURIComponent(location.hash.replace(/^#/, '')).split('&')[0];
   const queryId = params.get('character') || '';
@@ -207,6 +219,7 @@ function openSelected() {
   }
   renderPage();
   document.documentElement.classList.remove('character-booting');
+  mountChronicleAudio();
 }
 
 updateNavHeight();

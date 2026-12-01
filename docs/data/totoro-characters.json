@@ -134,6 +134,28 @@
         "en": "Chū-Totoro stays close to the small one and is the first to answer the big Totoro's call. His habits already hint at the future heavy gentleness of Totoro, but he is still small enough to hide in the grass and carry acorns."
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Ch%C5%AB-Totoro"
+    },
+    {
+      "id": "susuwatari",
+      "name": { "ru": "Сусуватари", "en": "Susuwatari" },
+      "role": { "ru": "духи сажи", "en": "soot sprites" },
+      "description": { "ru": "Чёрные пушистые шарики, которые заводятся в пустых домах.", "en": "Tiny black fuzzballs that gather in empty houses." },
+      "detail": {
+        "ru": "Сусуватари живут в тёмных углах старого дома и разбегаются, когда зажигают свет. Они не страшные и не злые — просто любопытные соседи, которые первыми встречают сестёр в новом месте и делают пустой дом живым.",
+        "en": "Susuwatari live in the dark corners of the old house and scatter when the light comes on. They are neither scary nor wicked — just curious neighbours who greet the sisters first and make an empty house feel alive."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Susuwatari"
+    },
+    {
+      "id": "camphor-tree",
+      "name": { "ru": "Камфорное дерево", "en": "Camphor tree" },
+      "role": { "ru": "древний дух места", "en": "ancient spirit of the place" },
+      "description": { "ru": "Дерево на холме, которое помнит деревню до деревни.", "en": "The tree on the hill that remembers the village before the village." },
+      "detail": {
+        "ru": "Камфорное дерево — не декорация, а полноправный персонаж: его корни держат холм, дупло служит домом, а крона прячет Тоторо от взрослых. Оно старше дома, старше семьи и старше самой истории, и именно рядом с ним дети впервые понимают, что мир больше, чем кажется.",
+        "en": "The camphor tree is no decoration but a full character: its roots hold the hill, its hollow is a home and its crown hides Totoro from adults. It is older than the house, older than the family and older than the story itself, and beside it the children first understand that the world is larger than it seems."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Camphor_tree"
     }
   ]
 }
