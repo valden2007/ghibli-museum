@@ -1,8 +1,8 @@
 import { initI18n, getLang, setLang, onLangChange } from './i18n.js';
 
 const UI = {
-  ru: { index: 'Персонажи', prev: 'Предыдущий', next: 'Следующий', hall: 'К экспозиции', error: 'Хроника персонажей пока недоступна.' },
-  en: { index: 'Characters', prev: 'Previous', next: 'Next', hall: 'To the exhibition', error: 'The character chronicle is not available yet.' },
+  ru: { index: 'Персонажи', prev: 'Предыдущий', next: 'Следующий', hall: 'К экспозиции', source: 'Источник', error: 'Хроника персонажей пока недоступна.' },
+  en: { index: 'Characters', prev: 'Previous', next: 'Next', hall: 'To the exhibition', source: 'Source', error: 'The character chronicle is not available yet.' },
 };
 
 const ledger = document.getElementById('character-ledger');
@@ -140,6 +140,15 @@ function renderLedger() {
     back.href = `film.html?id=${encodeURIComponent(filmId)}`;
     back.textContent = ui.hall;
     actions.append(back);
+
+    if (character.sourcePage) {
+      const source = document.createElement('a');
+      source.href = character.sourcePage;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      source.textContent = ui.source;
+      actions.append(source);
+    }
 
     head.append(heading, roleEl);
     text.append(description, detail, actions);
