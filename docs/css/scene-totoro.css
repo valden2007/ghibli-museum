@@ -75,7 +75,7 @@ body.film-page[data-film-world="totoro"] .film-hero {
   background:
     linear-gradient(90deg, rgba(6, 15, 10, 0.94) 0%, rgba(6, 15, 10, 0.72) 42%, rgba(6, 15, 10, 0.25) 78%),
     linear-gradient(0deg, rgba(6, 15, 10, 0.8), transparent 55%),
-    url("../img/scenes/totoro/catbus.webp") center 58% / cover no-repeat !important;
+    url("../img/scenes/totoro/archive-catbus.webp") center 58% / cover no-repeat !important;
 }
 body.film-page[data-film-world="totoro"] .film-hero-content {
   position: relative;

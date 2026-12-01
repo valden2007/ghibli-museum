@@ -13,6 +13,7 @@ class FilmAudioPlayer extends HTMLElement {
     this.audio = null;
     this.filmId = null;
     this.compact = false;
+    this.uid = Math.random().toString(36).slice(2);
   }
 
   connectedCallback() {
@@ -58,7 +59,7 @@ class FilmAudioPlayer extends HTMLElement {
   };
 
   onAudioPlay = (e) => {
-    if (!this.audio || e?.detail?.id === this.filmId) return;
+    if (!this.audio || e?.detail?.uid === this.uid) return;
     try { this.audio.pause(); } catch (e) { /* ignore */ }
     this.state.playing = false;
     this.updatePlay();
@@ -219,7 +220,7 @@ class FilmAudioPlayer extends HTMLElement {
         this.audio.play().then(() => {
           this.state.playing = true;
           this.updatePlay();
-          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId, uid: this.uid } }));
         }).catch(() => { this.state.playing = false; this.updatePlay(); });
       }
     } catch (e) {
@@ -265,7 +266,7 @@ class FilmAudioPlayer extends HTMLElement {
         this.audio.play().then(() => {
           this.state.playing = true;
           this.updatePlay();
-          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId } }));
+          window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId, uid: this.uid } }));
         }).catch(() => {});
       }
     }
