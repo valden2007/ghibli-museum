@@ -189,3 +189,17 @@ export function drawTreeRow(c, { w, base, top, count, color, offset = 0, seed = 
     c.fill();
   }
 }
+
+// Remember the film page position so "back to the exhibition" returns there.
+try {
+  const filmId = new URLSearchParams(location.search).get('id');
+  if (filmId) {
+    window.addEventListener('scroll', () => {
+      try { sessionStorage.setItem(`film-scroll:${filmId}`, String(Math.round(window.scrollY))); } catch (e) { /* private */ }
+    }, { passive: true });
+    const wanted = Number(new URLSearchParams(location.search).get('scroll'));
+    if (Number.isFinite(wanted) && wanted > 0) {
+      window.addEventListener('load', () => window.setTimeout(() => window.scrollTo(0, wanted), 80), { once: true });
+    }
+  }
+} catch (e) { /* ignore */ }

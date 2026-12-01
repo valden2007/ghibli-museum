@@ -258,7 +258,16 @@ class FilmAudioPlayer extends HTMLElement {
         this.titleEl.textContent = main.title + ' (file missing)';
         this.playBtn.classList.remove('playing');
       });
-      this.audio.addEventListener('ended', () => { this.state.playing = false; this.updatePlay(); });
+      this.audio.addEventListener('ended', () => {
+        const list = Array.isArray(this.state.tracks) ? this.state.tracks : [];
+        if (this.compact || list.length < 2) { this.state.playing = false; this.updatePlay(); return; }
+        const main = list.find((t) => t.id === info.main_track_id) || list.find((t) => t.is_main) || list[0];
+        const ordered = [main, ...list.filter((t) => t !== main)];
+        const idx = ordered.findIndex((t) => t.id === this.state.current?.id);
+        const next = ordered[(idx + 1) % ordered.length];
+        this.state.current = next; this.titleEl.textContent = next.title; this.audio.src = next.file; this.buildList();
+        this.audio.play().then(() => { this.state.playing = true; this.updatePlay(); window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId, uid: this.uid } })); }).catch(() => { this.state.playing = false; this.updatePlay(); });
+      });
       this.audio.addEventListener('timeupdate', () => this.updateProgress());
       this.audio.addEventListener('loadedmetadata', () => this.updateProgress());
 
