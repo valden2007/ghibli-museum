@@ -2123,3 +2123,8 @@ film-audio-player:not([compact]).is-min .fap-widget .fap-arrow { display: none; 
 film-audio-player:not([compact]).is-min .fap-widget .fap-row { height: 100%; align-items: center; justify-content: center; }
 film-audio-player:not([compact]).is-min .fap-widget .fap-play { width: 42px; height: 42px; }
 film-audio-player:not([compact]).is-min .fap-widget .fap-min { position: absolute; top: -6px; right: -6px; min-width: 22px; min-height: 22px; padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: #16211a; font-size: 14px; }
+
+film-audio-player:not([compact]) .fap-bubble { display: none; }
+film-audio-player:not([compact]).is-min .fap-widget { display: none !important; }
+film-audio-player:not([compact]).is-min .fap-bubble { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: grid; width: 54px; height: 54px; padding: 0; place-items: center; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f1ecda; background: radial-gradient(circle at 34% 28%, #2b3a2c, #131d16 72%); box-shadow: 0 12px 26px rgba(0,0,0,.45); font-size: 20px; line-height: 1; cursor: pointer; }
+film-audio-player:not([compact]).is-min .fap-bubble:hover { border-color: #f1ecda; }

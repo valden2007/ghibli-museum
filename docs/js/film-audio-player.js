@@ -119,6 +119,20 @@ class FilmAudioPlayer extends HTMLElement {
     const arrow = this.querySelector('.fap-arrow');
     if (arrow) arrow.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); this.toggleList(); });
     this.minBtn = this.querySelector('.fap-min');
+    this.bubbleBtn = this.querySelector('.fap-bubble');
+    if (!this.compact) {
+      this.bubbleBtn = document.createElement('button');
+      this.bubbleBtn.className = 'fap-bubble';
+      this.bubbleBtn.type = 'button';
+      this.bubbleBtn.setAttribute('aria-label', 'Открыть плеер');
+      this.bubbleBtn.textContent = '♪';
+      this.bubbleBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.setMin(false);
+      });
+      this.append(this.bubbleBtn);
+    }
     if (this.minBtn) {
       this.minBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
@@ -310,6 +324,7 @@ class FilmAudioPlayer extends HTMLElement {
   }
 
   updatePlay() {
+    if (this.bubbleBtn) this.bubbleBtn.textContent = this.state.playing ? '❚❚' : '♪';
     this.playBtn.textContent = this.state.playing ? '⏸' : '▶';
     this.playBtn.classList.toggle('playing', this.state.playing);
   }
