@@ -8,6 +8,10 @@
   <title>Ghibli Museum — хроника персонажей</title>
   <script>
     document.documentElement.dataset.chronicleWorld = new URLSearchParams(location.search).get('id') || 'laputa';
+    /* Hide the reading body until the film data has rendered: the JSON arrives after
+       first paint and would otherwise push the intro/footer (CLS). */
+    document.documentElement.classList.add('character-booting');
+    setTimeout(() => document.documentElement.classList.remove('character-booting'), 3000);
   </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/tokens.css">

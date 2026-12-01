@@ -2,6 +2,14 @@
    A world only swaps tokens; layout, anchors and behaviour stay identical,
    so every new hall is data + a palette block, never a new page. */
 
+/* Reserve the scrollbar gutter up front: the ledger renders after the first paint,
+   so a late scrollbar would shift every centred block (CLS). */
+html[data-chronicle-world] { scrollbar-gutter: stable; }
+html.character-booting .character-intro,
+html.character-booting .character-shell,
+html.character-booting .character-wall,
+html.character-booting .character-footer { visibility: hidden; }
+
 body.character-page {
   /* Neutral fallback world; every film below overrides the same tokens. */
   --char-bg: #101418;
@@ -28,6 +36,9 @@ body.character-page {
   --char-plate-active: rgb(var(--char-accent-rgb) / 12%);
   --char-select: rgb(var(--char-accent-rgb) / 11%);
   --char-nav-height: 69px;
+  /* Static nav reserve for layout; the measured height is only used for scroll offsets,
+     so the first nav measurement never reflows the page (CLS = 0). */
+  --char-nav-space: 70px;
 
   margin: 0;
   min-width: 0;
@@ -238,7 +249,7 @@ body.character-page .skip-link:focus { transform: none; }
 
 /* ---------- Hall header ---------- */
 
-.character-intro { position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--char-nav-height) + clamp(46px, 8vh, 84px)) max(22px, calc((100vw - 1200px) / 2)) clamp(38px, 6vh, 64px); }
+.character-intro { position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--char-nav-space) + clamp(46px, 8vh, 84px)) max(22px, calc((100vw - 1200px) / 2)) clamp(38px, 6vh, 64px); }
 .character-intro__inner { position: relative; z-index: 2; display: flex; width: min(1200px, 100%); margin: 0 auto; align-items: end; justify-content: space-between; gap: 32px; }
 .character-intro__kicker { margin: 0 0 0.9rem; color: var(--char-accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; line-height: 1.4; text-transform: uppercase; }
 .character-intro h1 { max-width: 14ch; margin: 0; color: var(--char-heading); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.6rem, 5.4vw, 4.8rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
@@ -253,9 +264,9 @@ body.character-page .skip-link:focus { transform: none; }
 /* ---------- Directory + exhibits ---------- */
 
 .character-shell { display: grid; width: min(1200px, calc(100% - 44px)); margin: 0 auto; padding: clamp(30px, 4.5vh, 48px) 0 clamp(20px, 3vh, 30px); grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: clamp(30px, 5vw, 64px); }
-.character-index { position: sticky; top: calc(var(--char-nav-height) + 22px); padding-left: 16px; border-left: 1px solid var(--char-line); }
+.character-index { position: sticky; top: calc(var(--char-nav-space) + 22px); padding-left: 16px; border-left: 1px solid var(--char-line); }
 .character-index__cap { margin: 0 0 0.7rem; color: var(--char-accent); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-.character-index nav { display: grid; max-height: calc(100dvh - var(--char-nav-height) - 84px); overflow-y: auto; overscroll-behavior: contain; counter-reset: char-index; gap: 1px; scrollbar-width: thin; }
+.character-index nav { display: grid; max-height: calc(100dvh - var(--char-nav-space) - 84px); overflow-y: auto; overscroll-behavior: contain; counter-reset: char-index; gap: 1px; scrollbar-width: thin; }
 .character-index a { display: flex; min-height: 38px; padding: 0.5rem 0.6rem; align-items: baseline; gap: 0.55rem; color: var(--char-muted); font-size: 0.83rem; line-height: 1.35; text-decoration: none; counter-increment: char-index; }
 .character-index a::before { content: counter(char-index, decimal-leading-zero); color: var(--char-accent); font-size: 0.66rem; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; opacity: 0.75; }
 .character-index a:hover,
@@ -283,6 +294,7 @@ body.character-page .skip-link:focus { transform: none; }
 .character-footer a { color: var(--char-accent); font-weight: 700; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
+  body.character-page { --char-nav-space: 66px; }
   .character-shell { grid-template-columns: 176px minmax(0, 1fr); gap: 24px; }
   .character-intro__sigil { top: auto; bottom: -34px; right: -58px; width: 186px; opacity: 0.1; }
 }
@@ -297,9 +309,16 @@ body.character-page .skip-link:focus { transform: none; }
   .character-index a { flex: 0 0 auto; min-height: 44px; padding-inline: 0.75rem; border: 1px solid var(--char-line); scroll-snap-align: start; white-space: nowrap; }
   .character-index a.is-current { box-shadow: inset 0 -2px 0 var(--char-accent); }
   .character-ledger { margin-top: 18px; }
+  /* ≤768: plaque = portrait + name on the first row, reading text full width below. */
+  .character-entry { grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "portrait head" "text text"; padding: 18px; column-gap: 16px; row-gap: 14px; }
+  .character-entry__portrait { grid-area: portrait; padding: 5px; }
+  .character-entry__body { display: contents; }
+  .character-entry__head { grid-area: head; }
+  .character-entry__text { grid-area: text; }
 }
 
 @media (max-width: 600px) {
+  body.character-page { --char-nav-space: 60px; }
   .character-header { padding-inline: 10px; }
   .character-header .logo { font-size: 0.78rem; }
   .character-intro { padding-inline: 16px; }
@@ -307,11 +326,8 @@ body.character-page .skip-link:focus { transform: none; }
   .character-intro__kicker { font-size: 0.66rem; letter-spacing: 0.14em; }
   .character-shell,
   .character-footer { width: calc(100% - 32px); }
-  .character-entry { grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "portrait head" "text text"; padding: 14px; column-gap: 14px; row-gap: 12px; }
-  .character-entry__portrait { grid-area: portrait; padding: 4px; }
-  .character-entry__body { display: contents; }
-  .character-entry__head { grid-area: head; }
-  .character-entry__text { grid-area: text; }
+  .character-entry { grid-template-columns: 92px minmax(0, 1fr); padding: 14px; column-gap: 14px; row-gap: 12px; }
+  .character-entry__portrait { padding: 4px; }
   .character-entry h2 { font-size: 1.62rem; }
   .character-entry__description { font-size: 0.98rem; }
   .character-entry__detail { font-size: 0.92rem; line-height: 1.68; }

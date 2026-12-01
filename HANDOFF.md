@@ -1,5 +1,31 @@
 # Handoff — Nausicaa place hall
 
+## Ф-1 — хроника закреплена как обязательный слой, дубли в залах убраны
+
+- Branch: `design-v2`; this is the current commit. База — цепочка Лапуты + севшая хроника `character.html`.
+- `AGENTS.md`: добавлен раздел «Хроника персонажей — обязательный слой place-эталона» (master-detail, адаптив 768/390, все gre-замки эталона, per-film палитры, конвейер). Пункт place-эталона про персонажей переписан: в зале только тизер 2–4 + ссылка. Фраза «страница уже не нужна» разрешена явно: не нужна глава-список внутри зала, `character.html` нужна всегда.
+- Зал Навсикаи: 12 карточек с «Остальные» → тизер 4 главных (Навсикая, Асбел, Кушана, Юпа) + «Люди долины →». Secondary-карточки, кнопка и её CSS/JS удалены.
+- Зал Лапуты: 10 карточек с «Остальные» → тизер 4 главных (Пазу, Шита, Муска, Дола) + «Весь экипаж →». То же удаление secondary-слоя.
+- Обе ссылки ведут сразу на первый профиль: `character.html?id=<film>&character=<id>#<id>`; профиль встаёт `87px` под fixed-nav (nav 63 desktop / 57 mobile).
+- `character.html`: master-detail сохранён; на ≤768 плакетка = портрет+имя в первой строке, текст во всю ширину ниже. CLS = 0 за счёт boot-gate (данные рендерятся до показа) и `scrollbar-gutter: stable`; nav-высота для layout статична (`--char-nav-space`), измеренная — только для scroll-margin.
+- Конвейер: у всех 11 фильмов есть `films.json.<film>.characters` (4–12), `character-images.json` (73 PNG, пропусков нет) и палитра `--char-*` в `character-chronicle.css`. Мононоке: вкладки не тронуты, хроника обязательна по AGENTS, реализация — в конвейере.
+
+### Verification
+
+- Хроника 1440/768/390 на обоих фильмах: 12/18 профилей, `scrollWidth ≤ viewport`, CLS 0, rAF 0, canvas 0, WebGL/THREE 0, консоль 0, контраст paper 13.38–14.42 / muted 8.99–9.81.
+- Залы 1440/390: ровно 4 карточки, 0 кнопок «Остальные», 0 secondary, `__*Stats`: rAF 1, ambient 0, events 0, canvas 0; трейлер-ручки (4), аудио-виджет и ширина целы; консоль 0.
+- Вес хроники: Лапута `389116` Б, Навсикая `177599` Б (< 1 МБ).
+- Известное и не чинилось: pageerror `Transition was aborted because of invalid state. ViewTransition opt-in disabled` при уходе с `film.html` — предсуществующее поведение `@view-transition { navigation: auto }` в `film.html` (воспроизводится и на ссылке в `index.html`), вне этого раунда.
+- Скрин-пары: `docs/tests/shots/nausicaa-laputa-chronicle-fix-{before,after}-*-hall-{1440,390}.png`, `…-character-{film}-{1440,768,390}.png`, `…-landing-*.png`.
+
+### Ф-1 commit scope
+
+Stage only `AGENTS.md`, `HANDOFF.md`, `docs/character.html`, `docs/css/character-chronicle.css`, `docs/css/scene-{nausicaa,laputa}.css`, `docs/js/character-chronicle.js`, `docs/js/scenes/{nausicaa,laputa}.js`, `docs/film.html` и `docs/tests/shots/nausicaa-laputa-chronicle-fix-*.png`. Звук-ядро, `player/*`, `films.json`, `character-images.json`, вкладочная Мононоке и прочие залы — не трогать. Не пушить.
+
+### Вход в Ф-2
+
+Зал Тоторо + хроника по обновлённому эталону: `data/totoro-characters.json` + палитра `--char-*` (уже есть `totoro`) + тизер 2–4 с ссылкой на `character.html?id=totoro`. Далее остальные залы тем же шаблоном: профиль + палитра + хроника. Мотивы/мини-игры — отдельными раундами.
+
 ## Chronicle Round 7 — halls dressed as film rooms
 
 - Branch: `design-v2`; this is the current commit.

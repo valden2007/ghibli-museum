@@ -1,7 +1,6 @@
 import { getLang, t } from '../i18n.js';
 
-const PEOPLE_IDS = ['nausicaa', 'yupa', 'asbel', 'kushana', 'kurotowa', 'mito', 'jihl', 'lastelle', 'teto', 'ohmu', 'vai-emperor', 'oh-baba'];
-const PRIMARY_PEOPLE_IDS = new Set(['nausicaa', 'yupa', 'asbel', 'kushana']);
+const PEOPLE_IDS = ['nausicaa', 'yupa', 'asbel', 'kushana'];
 
 function makeSpores() {
   return Array.from({ length: 26 }, (_, index) => {
@@ -90,11 +89,10 @@ function renderPeople(container, film, lang) {
   entries.forEach((character, index) => {
     const name = character.name?.[lang] || character.name?.ru || character.id;
     const role = character.role?.[lang] || character.role?.ru || '';
-    const primary = PRIMARY_PEOPLE_IDS.has(character.id);
     let figure = container.children[index];
     if (!figure) {
       figure = document.createElement('figure');
-      figure.className = `nau-person nau-person--${character.id}${primary ? '' : ' nau-person--secondary'}`;
+      figure.className = `nau-person nau-person--${character.id}`;
       figure.style.setProperty('--person-index', index);
       const link = document.createElement('a');
       link.className = 'nau-person__link';
@@ -141,7 +139,11 @@ function renderPeople(container, film, lang) {
     figure.querySelector('.nau-person__more').textContent = lang === 'ru' ? 'Подробнее' : 'Read more';
   });
   const chronicle = document.querySelector('.nau-chronicle-link');
-  if (chronicle) chronicle.textContent = lang === 'ru' ? 'Вся хроника' : 'Full chronicle';
+  if (chronicle) {
+    chronicle.textContent = lang === 'ru' ? 'Люди долины →' : 'Valley people →';
+    const lead = entries[0];
+    if (lead) chronicle.href = `character.html?id=nausicaa&character=${encodeURIComponent(lead.id)}#${encodeURIComponent(lead.id)}`;
+  }
 }
 
 function applyNausicaaCopy(route, lang) {
@@ -547,7 +549,6 @@ export async function mount(ctx) {
 
   const forest = route.querySelector('#nau-forest');
   const people = route.querySelector('[data-nau-portraits]');
-  const othersButton = route.querySelector('[data-nau-others]');
   const returnButton = route.querySelector('[data-nau-top]');
   const sporesHost = route.querySelector('[data-nau-spores]');
   const heroContent = root.querySelector('.film-hero-content');
@@ -578,14 +579,6 @@ export async function mount(ctx) {
   body.classList.add('nau-room');
   body.dataset.nauMotion = motionEnabled ? 'on' : 'off';
   root.classList.add('nau-hero');
-
-  const setOthersOpen = (open, lang = getLang()) => {
-    if (!othersButton || !people) return;
-    people.classList.toggle('is-expanded', open);
-    othersButton.setAttribute('aria-expanded', String(open));
-    const label = othersButton.querySelector('[data-nau-others-label]');
-    if (label) label.textContent = open ? (lang === 'ru' ? 'Свернуть' : 'Close') : (lang === 'ru' ? 'Остальные' : 'Others');
-  };
 
   let audioStateObserver = null;
   const bindAudio = () => {
@@ -676,7 +669,6 @@ export async function mount(ctx) {
     applyNausicaaCopy(route, lang);
     galleryA11y.refresh();
     bindAudio();
-    setOthersOpen(othersButton?.getAttribute('aria-expanded') === 'true', lang);
     if (heroActions) heroActions.querySelector('[data-nau-cta-label]').textContent = lang === 'ru' ? 'Войти в долину' : 'Enter the valley';
     if (returnButton) returnButton.querySelector('[data-nau-top-label]').textContent = lang === 'ru' ? 'К началу долины' : 'Back to the valley';
     if (beacon) beacon.setAttribute('aria-label', lang === 'ru' ? 'Разбудить семя' : 'Wake the seed');
@@ -694,13 +686,11 @@ export async function mount(ctx) {
     if (motionEnabled) buildAnimations();
   }
 
-  const onOthersToggle = () => setOthersOpen(!people?.classList.contains('is-expanded'), getLang());
   const onReturn = () => root.scrollIntoView({
     behavior: mediaQuery.matches ? 'auto' : 'smooth',
     block: 'start',
   });
   beacon?.addEventListener('click', pulseBeacon);
-  othersButton?.addEventListener('click', onOthersToggle);
   returnButton?.addEventListener('click', onReturn);
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
@@ -719,7 +709,6 @@ export async function mount(ctx) {
       canvas: document.querySelectorAll('canvas').length,
       persons: document.querySelectorAll('.nau-person').length,
       pngPersons: document.querySelectorAll('.nau-person img[src$=".png"]').length,
-      othersOpen: Boolean(people?.classList.contains('is-expanded')),
       rosterSlots: document.querySelectorAll('.nau-person__monogram').length,
       artifacts: document.querySelectorAll('.nau-artifact').length,
       floatingOhmu: document.querySelectorAll('.nau-ohmu-fly').length,
@@ -758,7 +747,6 @@ export async function mount(ctx) {
       audioStateObserver?.disconnect();
       unsubscribeSettings?.();
       beacon?.removeEventListener('click', pulseBeacon);
-      othersButton?.removeEventListener('click', onOthersToggle);
       returnButton?.removeEventListener('click', onReturn);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

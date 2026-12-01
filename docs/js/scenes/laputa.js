@@ -26,7 +26,6 @@ const DAY_LABELS = {
 };
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
-const STRIP_CREW_IDS = ['muoro', 'uncle-pom', 'duffi', 'okami', 'louis', 'charles'];
 
 async function loadLaputaCharacters() {
   try {
@@ -151,22 +150,18 @@ function moveSections(route) {
 
 function renderCrew(container, characters, lang) {
   if (!container) return;
-  const primary = PRIMARY_CREW_IDS.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
-  const extras = STRIP_CREW_IDS.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
-  const entries = [...primary, ...extras];
+  const entries = PRIMARY_CREW_IDS.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
   const current = [...container.children];
   const sameSet = current.length === entries.length && current.every((node, index) => node.dataset.characterId === entries[index]?.id);
   if (!sameSet) container.replaceChildren();
   entries.forEach((character, index) => {
     const name = character.name?.[lang] || character.name?.ru || character.id;
     const role = character.role?.[lang] || character.role?.ru || '';
-    const isPrimary = index < PRIMARY_CREW_IDS.length;
     let figure = container.children[index];
     if (!figure) {
       figure = document.createElement('figure');
-      figure.className = `lap-person${isPrimary ? '' : ' lap-person--secondary'}`;
+      figure.className = 'lap-person';
       figure.dataset.characterId = character.id;
-      figure.style.setProperty('--person-index', String(index));
       const link = document.createElement('a');
       link.className = 'lap-person__link';
       link.href = `character.html?id=laputa&character=${encodeURIComponent(character.id)}#${encodeURIComponent(character.id)}`;
@@ -698,7 +693,6 @@ export async function mount(ctx) {
   const restoreSections = moveSections(route);
   const chart = makeChart(route, () => motionEnabled);
   const crew = route.querySelector('[data-lap-crew]');
-  const othersButton = route.querySelector('[data-lap-others]');
   const crystal = route.querySelector('.lap-crystal');
   const wave = crystal?.querySelector('.lap-crystal__wave');
   const towerPhotos = route.querySelector('[data-lap-tower-photos]');
@@ -718,14 +712,6 @@ export async function mount(ctx) {
   route.classList.add('laputa-route');
   body.classList.add('laputa-room');
   body.dataset.lapMotion = motionEnabled ? 'on' : 'off';
-
-  const setOthersOpen = (open, lang = getLang()) => {
-    if (!othersButton || !crew) return;
-    crew.classList.toggle('is-expanded', open);
-    othersButton.setAttribute('aria-expanded', String(open));
-    const label = othersButton.querySelector('[data-lap-others-label]');
-    if (label) label.textContent = open ? (lang === 'ru' ? 'Свернуть' : 'Close') : (lang === 'ru' ? 'Остальные' : 'Others');
-  };
 
   const musicUI = await mountMusicDrawer(musicSlot, () => document.querySelector('film-audio-player:not([compact])'));
   const floatingAudioUI = setupFloatingAudioWidget();
@@ -818,7 +804,6 @@ export async function mount(ctx) {
 
   const updateContent = (film, lang = getLang()) => {
     renderCrew(crew, characterData, lang);
-    setOthersOpen(othersButton?.getAttribute('aria-expanded') === 'true', lang);
     route.querySelectorAll('[data-lap-title]').forEach((heading) => {
       const location = LOCATIONS.find((item) => item.id === heading.dataset.lapTitle);
       const translated = location && location[lang === 'ru' ? 'titleRu' : 'titleEn'];
@@ -839,7 +824,11 @@ export async function mount(ctx) {
     const crewCopy = route.querySelector('#lap-crew .lap-log__copy');
     if (crewCopy) crewCopy.textContent = lang === 'ru' ? 'Те, кто поднялся в небо рядом с нами.' : 'Those who took to the sky beside us.';
     const codexLink = route.querySelector('[data-lap-codex]');
-    if (codexLink) codexLink.textContent = lang === 'ru' ? 'Вся хроника' : 'Full chronicle';
+    if (codexLink) {
+      codexLink.textContent = lang === 'ru' ? 'Весь экипаж →' : 'Full crew →';
+      const lead = characterData[0];
+      if (lead) codexLink.href = `character.html?id=laputa&character=${encodeURIComponent(lead.id)}#${encodeURIComponent(lead.id)}`;
+    }
     const archiveCopy = route.querySelector('.lap-archive__head p');
     if (archiveCopy) archiveCopy.textContent = lang === 'ru' ? 'Находки экспедиции: схемы, механизмы, музыка и свидетели полёта.' : 'Expedition finds: diagrams, mechanisms, music and witnesses of flight.';
     route.querySelectorAll('[data-lap-ledger]').forEach((entry) => {
@@ -884,10 +873,7 @@ export async function mount(ctx) {
     stopEvent();
   }
 
-  const onOthersToggle = () => setOthersOpen(!crew?.classList.contains('is-expanded'), getLang());
-
   crystal?.addEventListener('click', pulseCrystal);
-  othersButton?.addEventListener('click', onOthersToggle);
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
   mediaQuery.addEventListener?.('change', onMotionPreference);
@@ -932,7 +918,6 @@ export async function mount(ctx) {
       musicUI?.destroy();
       if (musicSlot) musicSlot.replaceChildren(...originalMusicChildren);
       crystal?.removeEventListener('click', pulseCrystal);
-      othersButton?.removeEventListener('click', onOthersToggle);
       archiveTop?.removeEventListener('click', onArchiveTop);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

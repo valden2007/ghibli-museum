@@ -196,6 +196,7 @@ function openSelected() {
     history.replaceState(null, '', `?id=${encodeURIComponent(filmId)}&character=${encodeURIComponent(selectedId)}#${encodeURIComponent(selectedId)}`);
   }
   renderPage();
+  document.documentElement.classList.remove('character-booting');
 }
 
 updateNavHeight();
