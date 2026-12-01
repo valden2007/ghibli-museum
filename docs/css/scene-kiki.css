@@ -283,12 +283,6 @@ body.film-page[data-film-world='kiki'] .kik-artifact { cursor: pointer; transiti
 body.film-page[data-film-world='kiki'] .kik-artifact:hover { transform: rotate(-1deg) translateY(-2px); }
 body.film-page[data-film-world='kiki'] .kik-artifact:focus-visible { outline: 2px solid var(--kik-amber); outline-offset: 4px; }
 
-/* Seamless gallery rhythm: no heavy bands, stills dissolve into the page (Totoro lesson). */
-body.film-page[data-film-world='kiki'] .hall-wall { display: none; }
-body.film-page[data-film-world='kiki'] .kik-frame__img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
-body.film-page[data-film-world='kiki'] .kik-chapter { border-top: 1px solid rgba(232, 185, 106, 0.16); }
-body.film-page[data-film-world='kiki'] .kik-harbor { border-top: 0; }
-
 /* Optional texture pass (toggle: html[data-kiki-texture="off"] or revert this commit). */
 html[data-kiki-texture="on"] body.film-page[data-film-world="kiki"] .kik-chapter { padding-block: clamp(96px, 12vh, 148px); }
 html[data-kiki-texture="on"] body.film-page[data-film-world="kiki"] .kik-chapter::before {
@@ -343,7 +337,7 @@ body.film-page[data-film-world="kiki"] .kik-artifact::after {
   border: 1px dashed rgba(138, 74, 53, 0.85); border-radius: 50%;
   color: #8a4a35; background: rgba(242, 234, 214, 0.55);
   font-family: var(--kik-mono); font-size: 0.52rem; letter-spacing: 0.1em; white-space: nowrap;
-  content: "йнпхйн ╥ днярюбкемн"; opacity: 0; pointer-events: none;
+  content: "О©╫О©╫О©╫О©╫О©╫О©╫ О©╫ О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫"; opacity: 0; pointer-events: none;
   transform: translateX(-50%) rotate(-12deg) scale(1.7);
 }
 body.film-page[data-film-world="kiki"] .kik-flight.is-sending .kik-artifact { animation: kik-card-pick 0.5s ease-out 1; }
@@ -377,7 +371,7 @@ body.film-page[data-film-world="kiki"] .kik-artifact::after {
   padding: 3px 7px; border: 1px dashed #8a4a35; border-radius: 2px;
   background: rgba(242, 234, 214, 0.55); color: #7a3f2c;
   font-family: var(--kik-mono); font-size: 0.5rem; letter-spacing: 0.08em; white-space: nowrap;
-  content: "йнпхйн ╥ днярюбкемн"; opacity: 0; pointer-events: none;
+  content: "О©╫О©╫О©╫О©╫О©╫О©╫ О©╫ О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫"; opacity: 0; pointer-events: none;
 }
 body.film-page[data-film-world="kiki"] .kik-flight.is-sending .kik-artifact::after { animation: kik-stamp 0.5s 0.1s ease-out 1 both; }
 @keyframes kik-stamp { 0% { opacity: 0; transform: rotate(-7deg) scale(1.35); } 55% { opacity: 0.9; transform: rotate(-7deg) scale(0.97); } 100% { opacity: 0.8; transform: rotate(-7deg) scale(1); } }
