@@ -282,3 +282,9 @@ body.film-page[data-film-world='kiki'] .kik-broom__hint { margin: 12px 0 0; colo
 body.film-page[data-film-world='kiki'] .kik-artifact { cursor: pointer; transition: transform 200ms ease; }
 body.film-page[data-film-world='kiki'] .kik-artifact:hover { transform: rotate(-1deg) translateY(-2px); }
 body.film-page[data-film-world='kiki'] .kik-artifact:focus-visible { outline: 2px solid var(--kik-amber); outline-offset: 4px; }
+
+/* Seamless gallery rhythm: no heavy bands, stills dissolve into the page (Totoro lesson). */
+body.film-page[data-film-world='kiki'] .hall-wall { display: none; }
+body.film-page[data-film-world='kiki'] .kik-frame__img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+body.film-page[data-film-world='kiki'] .kik-chapter { border-top: 1px solid rgba(232, 185, 106, 0.16); }
+body.film-page[data-film-world='kiki'] .kik-harbor { border-top: 0; }
