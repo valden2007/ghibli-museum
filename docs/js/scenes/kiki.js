@@ -240,6 +240,7 @@ export async function mount(ctx) {
   const route = template.content.firstElementChild.cloneNode(true);
   route.dataset.kikRoute = '';
   root.after(route);
+  document.documentElement.dataset.kikiTexture = 'on';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const nav = document.querySelector('.site-header');
@@ -391,6 +392,7 @@ export async function mount(ctx) {
       restoreSections();
       document.documentElement.style.removeProperty('--kik-nav-height');
       delete window.__kikiStats;
+      delete document.documentElement.dataset.kikiTexture;
       route.remove();
     },
   };

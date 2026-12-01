@@ -288,3 +288,12 @@ body.film-page[data-film-world='kiki'] .hall-wall { display: none; }
 body.film-page[data-film-world='kiki'] .kik-frame__img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
 body.film-page[data-film-world='kiki'] .kik-chapter { border-top: 1px solid rgba(232, 185, 106, 0.16); }
 body.film-page[data-film-world='kiki'] .kik-harbor { border-top: 0; }
+
+/* Optional texture pass (toggle: html[data-kiki-texture="off"] or revert this commit). */
+html[data-kiki-texture="on"] body.film-page[data-film-world="kiki"] .kik-chapter { padding-block: clamp(96px, 12vh, 148px); }
+html[data-kiki-texture="on"] body.film-page[data-film-world="kiki"] .kik-chapter::before {
+  position: absolute; z-index: 1; top: 0; right: 0; left: 0; height: 180px; content: ""; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.05; mix-blend-mode: overlay;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent);
+}
