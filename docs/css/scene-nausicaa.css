@@ -1021,3 +1021,5 @@ body[data-nau-motion="off"] .nau-hero-art::before { animation: none; transform: 
   .nau-radar-toggle, .nau-radar-panel, .nau-radar-toggle__label, .nau-radar__node { transition: none !important; }
   .nau-radar__sweep, .nau-radar-dial__sweep { animation: none !important; }
 }
+
+.nau-audio film-audio-player[compact] { display: block; width: 100%; }

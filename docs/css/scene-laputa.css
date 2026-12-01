@@ -464,3 +464,5 @@ body.lap-theater film-audio-player:not([compact]) .fap-widget { visibility: hidd
 
 body.film-page[data-film-world="laputa"][data-lap-motion="off"] [data-lap-reveal],
 body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__content > * { opacity: 1; transform: none; }
+
+.lap-radio film-audio-player[compact] { display: block; width: 100%; }
