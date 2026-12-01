@@ -342,10 +342,11 @@ class FilmAudioPlayer extends HTMLElement {
       const w = Math.min(340, Math.max(240, widget.offsetWidth || 320));
       const left = Math.max(8, Math.min(window.innerWidth - w - 8, b.left));
       const top = Math.max(8, Math.min(window.innerHeight - 140, b.top));
-      widget.style.left = `${left}px`;
-      widget.style.top = `${top}px`;
-      widget.style.right = 'auto';
-      widget.style.bottom = 'auto';
+      widget.style.setProperty('left', `${left}px`, 'important');
+      widget.style.setProperty('top', `${top}px`, 'important');
+      widget.style.setProperty('right', 'auto', 'important');
+      widget.style.setProperty('bottom', 'auto', 'important');
+      widget.style.setProperty('position-anchor', 'none', 'important');
       try { localStorage.setItem('ghibli-audio-player-pos', JSON.stringify({ left: widget.style.left, top: widget.style.top })); } catch (e) { /* private */ }
     }
     if (min && widget && this.bubbleBtn) {
