@@ -24,8 +24,8 @@ const COPY = {
     cockpitLead: 'Приёмник у окна и экран, который можно растянуть. Музыка Дзэ Хисаиси держит высоту.',
     archiveOverline: 'Приложение · журнал доставок', archiveTitle: 'Маршрут<br>и адреса',
     archiveLead: 'Карта Корико, отметки о доставках и кадры, которые остаются после полёта.',
-    broomLabel: 'оттолкнуться', broomAria: 'Оттолкнуться метлой: ветер усилится, плащ поведёт, маршрут сдвинется на одну точку',
-    status: 'Ветер усилился, плащ повёл, маршрут сдвинулся на точку.',
+    broomLabel: 'отправить', broomAria: 'Поставить штемпель и отправить открытку: маршрут сдвинется на одну точку',
+    status: 'Открытка отправлена: штемпель и одна точка маршрута.',
     artifactCaption: 'Кики · один жест',
     codex: 'Люди и кот →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
     audioLabel: 'Приёмник · музыка', audioNote: 'Треки Дзэ Хисаиси — прямо в приёмнике.',
@@ -50,8 +50,8 @@ const COPY = {
     cockpitLead: 'A receiver by the window and a screen you can stretch. Joe Hisaishi’s music keeps the altitude.',
     archiveOverline: 'Appendix · delivery log', archiveTitle: 'Route<br>and addresses',
     archiveLead: 'A map of Koriko, delivery marks and the frames that stay after a flight.',
-    broomLabel: 'push off', broomAria: 'Push off with the broom: the wind rises, the cape moves and the route moves one dot forward',
-    status: 'The wind rose, the cape moved, the route advanced one dot.',
+    broomLabel: 'send', broomAria: 'Stamp and send the postcard: the route moves one dot forward',
+    status: 'Postcard sent: the stamp and one route dot.',
     artifactCaption: 'Kiki · one gesture',
     codex: 'People and the cat →', hint: 'Drag a corner to resize · remembered',
     audioLabel: 'Receiver · music', audioNote: 'Joe Hisaishi’s tracks live in the receiver itself.',
@@ -338,16 +338,16 @@ export async function mount(ctx) {
   const lift = () => {
     window.clearTimeout(ringTimer);
     lifting = true;
-    if (momentEl) momentEl.setAttribute('aria-pressed', 'true');
+    if (momentEl) { momentEl.setAttribute('aria-pressed', 'true'); momentEl.classList.add('has-stamp'); }
     if (status) status.textContent = COPY[getLang()].status;
-    flight?.classList.remove('is-lifting');
+    flight?.classList.remove('is-sending');
     void flight?.offsetWidth;
-    flight?.classList.add('is-lifting');
+    flight?.classList.add('is-sending');
     dotIndex = (dotIndex + 1) % (dots.length || 1);
     dots.forEach((dot, i) => dot.classList.toggle('is-on', i === dotIndex));
     ringTimer = window.setTimeout(() => {
       lifting = false;
-      flight?.classList.remove('is-lifting');
+      flight?.classList.remove('is-sending');
       if (momentEl) momentEl.setAttribute('aria-pressed', 'false');
     }, reduced.matches ? 0 : 1150);
   };
