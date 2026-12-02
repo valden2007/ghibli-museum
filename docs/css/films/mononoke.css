@@ -1,51 +1,734 @@
-/* Mononoke — dark green / gold, angular runic dividers, ocher accent line */
+﻿/* Mononoke вЂ” emerald forest, ochre earth, blood-red mask, iron/ore, ghost-white.
+   The page stays tabbed editorial: real stills, journal plates, no diorama walls. */
+
 body.film-page[data-film-world="mononoke"] {
-  --film-scene-accent: #c9a227;
+  --mon-ink: #0a130f;
+  --mon-deep: #060d09;
+  --mon-emerald: #14281d;
+  --mon-moss: #2f4a33;
+  --mon-ochre: #b98a3e;
+  --mon-ochre-light: #e0bd7e;
+  --mon-blood: #8c2f27;
+  --mon-steel: #7d8981;
+  --mon-ghost: #dbe5d5;
+  --mon-bone: #efe5ca;
+  --mon-muted: #b4b8a6;
+  --mon-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --mon-serif: Georgia, "Times New Roman", serif;
+  --mon-gutter: clamp(20px, 7vw, 96px);
+  --mon-nav-height: 63px;
+  --mon-subnav-height: 51px;
+  --film-scene-accent: var(--mon-ochre);
   --film-card-radius: 2px;
-  --film-rule: linear-gradient(90deg, #8c3023, #c9a227 40%, transparent 90%);
+  --film-rule: linear-gradient(90deg, var(--mon-blood), var(--mon-ochre) 42%, transparent 92%);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--mon-ghost);
+  background:
+    radial-gradient(90% 50% at 78% -8%, rgba(185, 138, 62, 0.08), transparent 60%),
+    radial-gradient(70% 40% at 6% 38%, rgba(47, 74, 51, 0.22), transparent 62%),
+    linear-gradient(168deg, #0d1a13, #060d09 78%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: auto;
 }
 
-body.film-page[data-film-world="mononoke"] .film-section h2 {
-  border-bottom: 1px solid #8c3023;
-  clip-path: polygon(0 0, 100% 0, 99% 100%, 0 60%); /* runic slanted edge */
+body.film-page[data-film-world="mononoke"] ::selection { color: #0a130f; background: var(--mon-ochre-light); }
+body.film-page[data-film-world="mononoke"] :focus-visible { outline: 2px solid var(--mon-ochre-light); outline-offset: 4px; }
+
+/* ---------- Hero: one real still, no canvas ---------- */
+
+body.film-page[data-film-world="mononoke"] .site-header {
+  position: sticky;
+  z-index: 70;
+  justify-content: flex-start;
 }
 
-body.film-page[data-film-world="mononoke"] .film-character { border-left: 3px solid #8c3023; }
+body.film-page[data-film-world="mononoke"] .site-header .logo { margin-right: clamp(20px, 3vw, 44px); }
+body.film-page[data-film-world="mononoke"] .site-header #main-nav { margin-right: auto; }
 
-body.film-page[data-film-world="mononoke"] #creation { position: relative; }
+body.film-page[data-film-world="mononoke"] .film-hero {
+  position: relative;
+  min-height: 100svh;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(4, 10, 7, 0.94) 0%, rgba(4, 10, 7, 0.72) 42%, rgba(4, 10, 7, 0.24) 76%),
+    linear-gradient(0deg, rgba(4, 10, 7, 0.85), transparent 58%),
+    url("../../img/scenes/mononoke/hero.webp") center 46% / cover no-repeat !important;
+}
 
-/* cursed tendrils creeping along the creation section edges */
-.curse-tendril {
+body.film-page[data-film-world="mononoke"] .film-hero-content {
+  position: relative;
+  z-index: 3;
+  width: min(calc(100% - 2 * var(--mon-gutter)), 1200px);
+  margin-inline: auto;
+  min-height: 300px;
+}
+
+body.film-page[data-film-world="mononoke"] .film-meta {
+  min-height: 1.25em;
+  margin: 0 0 1rem;
+  color: var(--mon-ochre-light);
+  font-family: var(--mon-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="mononoke"] .film-title {
+  max-width: 15ch;
+  min-height: 1.92em;
+  margin: 0;
+  color: var(--mon-bone);
+  font-family: var(--mon-serif);
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+body.film-page[data-film-world="mononoke"] .film-title span { color: var(--mon-ochre-light); }
+body.film-page[data-film-world="mononoke"] .film-tagline {
+  max-width: 44ch;
+  min-height: 1.6em;
+  margin: 1.2rem 0 0;
+  color: var(--mon-bone);
+  font-family: var(--mon-serif);
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  font-style: italic;
+  line-height: 1.6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+body.film-page[data-film-world="mononoke"] .film-hero .hero-vignette { display: none; }
+
+body.film-page[data-film-world="mononoke"] .mon-hero__slot {
+  position: absolute;
+  z-index: 4;
+  right: var(--mon-gutter);
+  bottom: 34px;
+  max-width: 320px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(239, 229, 202, 0.55);
+  color: var(--mon-bone);
+  background: rgba(6, 13, 9, 0.82);
+  font-family: var(--mon-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-hero__slot[hidden] { display: none; }
+
+/* Kodama ambient: outline silhouettes without faces, CSS only, IO pause. */
+body.film-page[data-film-world="mononoke"] .mon-kodama {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-kodama span {
+  position: absolute;
+  width: 11px;
+  height: 20px;
+  border: 1px solid rgba(219, 229, 213, 0.55);
+  border-radius: 46% 46% 40% 40%;
+  opacity: 0;
+  animation: mon-kodama-drift 11s ease-in-out infinite;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-kodama span::before {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  content: "";
+  border: 1px solid rgba(219, 229, 213, 0.55);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(1) { top: 26%; left: 62%; animation-delay: -1s; }
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(2) { top: 38%; left: 78%; width: 9px; height: 17px; animation-delay: -5s; animation-duration: 14s; }
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(3) { top: 54%; left: 68%; animation-delay: -8s; animation-duration: 16s; }
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(4) { top: 32%; left: 88%; width: 8px; height: 15px; animation-delay: -3s; animation-duration: 13s; }
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(5) { top: 62%; left: 84%; width: 10px; height: 18px; animation-delay: -11s; }
+body.film-page[data-film-world="mononoke"] .mon-kodama span:nth-child(6) { top: 48%; left: 94%; animation-delay: -7s; animation-duration: 15s; }
+
+body.film-page[data-film-world="mononoke"] .mon-kodama.is-paused span { animation-play-state: paused; }
+
+@keyframes mon-kodama-drift {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  18% { opacity: 0.62; }
+  50% { opacity: 0.28; transform: translate3d(-6px, -4px, 0); }
+  78% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate3d(-12px, -10px, 0); }
+}
+
+body.film-page[data-film-world="mononoke"][data-mon-effects="off"] .mon-kodama,
+html[data-effects="off"] body.film-page[data-film-world="mononoke"] .mon-kodama { display: none; }
+
+/* ---------- Tabs: shrine / Irontown journal plates ---------- */
+
+body.film-page[data-film-world="mononoke"] .film-subnav {
+  position: sticky;
+  z-index: 60;
+  top: var(--mon-nav-height, 63px);
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  padding: 0 var(--mon-gutter);
+  overflow-x: auto;
+  border-top: 1px solid rgba(185, 138, 62, 0.28);
+  border-bottom: 1px solid var(--mon-blood);
+  background: rgba(6, 13, 9, 0.94);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 138, 62, 0.55) transparent;
+}
+
+body.film-page[data-film-world="mononoke"] .film-subnav::-webkit-scrollbar { height: 4px; }
+body.film-page[data-film-world="mononoke"] .film-subnav::-webkit-scrollbar-thumb { background: rgba(185, 138, 62, 0.5); }
+
+body.film-page[data-film-world="mononoke"] .film-subnav a[hidden] { display: none; }
+
+body.film-page[data-film-world="mononoke"] .film-subnav a {
+  position: relative;
+  display: inline-flex;
+  min-height: 48px;
+  padding: 0 15px;
+  align-items: center;
+  flex: 0 0 auto;
+  border: 0;
+  border-right: 1px solid rgba(185, 138, 62, 0.2);
+  border-radius: 0;
+  color: #cfd4c3;
+  background: transparent;
+  font-family: var(--mon-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+body.film-page[data-film-world="mononoke"] .film-subnav a::before {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: 14px;
-  pointer-events: none;
+  right: 12px;
+  left: 12px;
+  height: 2px;
+  content: "";
+  background: var(--mon-blood);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+body.film-page[data-film-world="mononoke"] .film-subnav a:hover,
+body.film-page[data-film-world="mononoke"] .film-subnav a:focus-visible {
+  color: var(--mon-ochre-light);
+  background: rgba(185, 138, 62, 0.08);
+  transform: none;
+}
+
+body.film-page[data-film-world="mononoke"] .film-subnav a.is-active {
+  color: var(--mon-bone);
+  background: linear-gradient(180deg, rgba(185, 138, 62, 0.2), rgba(185, 138, 62, 0.05));
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(185, 138, 62, 0.24);
+}
+
+body.film-page[data-film-world="mononoke"] .film-subnav a.is-active::before { opacity: 1; }
+
+/* the fang notch of the open journal page */
+body.film-page[data-film-world="mononoke"] .film-subnav a.is-active::after {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  content: "";
+  background: var(--mon-ochre-light);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  transform: translateX(-50%);
+}
+
+/* ---------- Editorial spreads on real stills ---------- */
+
+body.film-page[data-film-world="mononoke"] #act-2 { display: none !important; }
+
+body.film-page[data-film-world="mononoke"] .film-body { padding-top: clamp(26px, 4vw, 44px); padding-bottom: 120px; }
+
+body.film-page[data-film-world="mononoke"] .film-section {
+  position: relative;
+  margin: 0;
+  padding: clamp(34px, 5vw, 58px) 0;
+  border: 0;
+  border-top: 1px solid rgba(185, 138, 62, 0.2);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  scroll-margin-top: calc(var(--mon-nav-height, 63px) + var(--mon-subnav-height, 51px) + 14px);
+}
+
+body.film-page[data-film-world="mononoke"] .film-section:first-of-type { border-top: 0; }
+
+body.film-page[data-film-world="mononoke"] .film-section h2 {
+  max-width: 22ch;
+  margin: 0 0 clamp(14px, 2vw, 22px);
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(140, 47, 39, 0.7);
+  clip-path: none;
+  color: var(--mon-bone);
+  font-family: var(--mon-serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+body.film-page[data-film-world="mononoke"] .film-section p,
+body.film-page[data-film-world="mononoke"] .film-section li {
+  max-width: 68ch;
+  color: #dde3d2;
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  line-height: 1.76;
+}
+
+body.film-page[data-film-world="mononoke"] .film-section p { margin: 0 0 0.9rem; }
+body.film-page[data-film-world="mononoke"] .film-section ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+body.film-page[data-film-world="mononoke"] .film-section li { margin: 0 0 0.45rem; }
+
+body.film-page[data-film-world="mononoke"] #film-facts {
+  padding: 0;
+  list-style: none;
+  counter-reset: mon-fact;
+}
+
+body.film-page[data-film-world="mononoke"] #film-facts li {
+  position: relative;
+  padding: 9px 0 9px 2.4rem;
+  border-bottom: 1px solid rgba(185, 138, 62, 0.18);
+  counter-increment: mon-fact;
+}
+
+body.film-page[data-film-world="mononoke"] #film-facts li::before {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  color: var(--mon-ochre);
+  content: "0" counter(mon-fact);
+  font-family: var(--mon-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+}
+
+body.film-page[data-film-world="mononoke"] .film-themes > * {
+  padding: 5px 10px;
+  border: 1px solid rgba(185, 138, 62, 0.38);
+  border-radius: 1px;
+  color: #e2d8bd;
+  background: rgba(185, 138, 62, 0.06);
+  font-family: var(--mon-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+body.film-page[data-film-world="mononoke"] #film-inspiration {
+  display: grid;
+  margin-top: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+body.film-page[data-film-world="mononoke"] .film-inspiration-item {
+  padding-top: 12px;
+  border-top: 1px solid rgba(185, 138, 62, 0.4);
+}
+
+body.film-page[data-film-world="mononoke"] .film-inspiration-item h3 {
+  margin: 0 0 6px;
+  color: var(--mon-ochre-light);
+  font-family: var(--mon-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+body.film-page[data-film-world="mononoke"] .film-inspiration-item p {
+  margin: 0;
+  color: #cfd5c5;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-still {
+  max-width: 100%;
+  margin: 4px 0 clamp(20px, 3vw, 30px);
+  padding: 6px;
+  border: 1px solid rgba(185, 138, 62, 0.32);
+  background: #08120d;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-still img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0a130f;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-still figcaption {
+  display: flex;
+  padding: 8px 3px 2px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  color: #d8cdb0;
+  font-family: var(--mon-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-credit { color: #8d8873; white-space: nowrap; }
+
+body.film-page[data-film-world="mononoke"] .mon-still.is-missing img { display: none; }
+
+body.film-page[data-film-world="mononoke"] .mon-slot {
+  display: grid;
+  min-height: 180px;
+  padding: 16px;
+  place-content: center;
+  border: 1px dashed rgba(239, 229, 202, 0.42);
+  color: #cfc9b2;
+  background: repeating-linear-gradient(135deg, rgba(239, 229, 202, 0.04) 0 12px, transparent 12px 24px);
+  font-family: var(--mon-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-slot[hidden] { display: none; }
+
+/* ---------- Characters: teaser of four, full roster in the chronicle ---------- */
+
+body.film-page[data-film-world="mononoke"] .mon-teaser {
+  display: grid;
+  margin-top: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card {
+  min-width: 0;
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(185, 138, 62, 0.28);
+  border-left: 1px solid rgba(185, 138, 62, 0.28);
+  border-radius: 2px;
+  background: rgba(7, 14, 10, 0.72);
+  box-shadow: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card img {
+  height: clamp(190px, 19vw, 250px);
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 1px;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card strong {
+  margin: 8px 0 3px;
+  color: var(--mon-bone);
+  font-family: var(--mon-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card p {
+  margin: 0 0 4px;
+  color: #c9cec0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card__role {
+  color: var(--mon-ochre);
+  font-family: var(--mon-mono);
+  font-size: 0.6rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-card__monogram {
+  display: grid;
+  height: clamp(190px, 19vw, 250px);
+  place-items: center;
+  border: 1px solid rgba(185, 138, 62, 0.24);
+  color: var(--mon-ochre-light);
+  background: #0d1a13;
+  font-family: var(--mon-serif);
+  font-size: 3rem;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-teaser__actions { margin-top: 18px; }
+
+body.film-page[data-film-world="mononoke"] .mon-teaser__link {
+  display: inline-flex;
+  min-height: 46px;
+  padding: 0 16px;
+  align-items: center;
+  border: 1px solid rgba(185, 138, 62, 0.6);
+  border-radius: 2px;
+  color: var(--mon-ochre-light);
+  background: rgba(185, 138, 62, 0.08);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-teaser__link:hover,
+body.film-page[data-film-world="mononoke"] .mon-teaser__link:focus-visible {
+  color: var(--mon-bone);
+  background: rgba(185, 138, 62, 0.18);
+}
+
+/* ---------- One moment: San's still and one breath of the forest ---------- */
+
+body.film-page[data-film-world="mononoke"] .mon-moment {
+  width: min(520px, 100%);
+  margin: clamp(22px, 3vw, 32px) 0 0;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-moment__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 138, 62, 0.48);
+  border-radius: 2px;
+  background: #08120d;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.36);
+  cursor: pointer;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-moment__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform 1.1s cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-moment__fog {
+  position: absolute;
+  inset: 6px;
   background:
-    radial-gradient(circle at 50% 18%, #05070a 34%, transparent 36%),
-    radial-gradient(circle at 42% 44%, #0b0f14 30%, transparent 32%),
-    radial-gradient(circle at 58% 72%, #05070a 26%, transparent 28%),
-    linear-gradient(180deg, rgba(11,15,20,.9), rgba(11,15,20,.2));
-  filter: url(#scene-watercolor);
-  transform-origin: top;
-  animation: tendril-crawl 9s ease-in-out infinite;
-  opacity: 0.75;
-  transition: transform 0.9s ease, opacity 0.9s ease;
-  z-index: 3;
+    radial-gradient(70% 90% at 52% 74%, rgba(219, 229, 213, 0.62), transparent 68%),
+    linear-gradient(180deg, transparent 42%, rgba(219, 229, 213, 0.28));
+  opacity: 0;
+  pointer-events: none;
 }
 
-.curse-tendril--left { left: -4px; }
-.curse-tendril--right { right: -4px; animation-delay: -4.5s; }
+body.film-page[data-film-world="mononoke"] .mon-moment.is-breathing .mon-moment__frame img { transform: scale(1.025); }
+body.film-page[data-film-world="mononoke"] .mon-moment.is-breathing .mon-moment__fog { animation: mon-breath 1.15s ease-out 1; }
 
-@keyframes tendril-crawl {
-  0%, 100% { transform: scaleY(0.25); }
-  45%, 60% { transform: scaleY(1); }
+@keyframes mon-breath {
+  0% { opacity: 0; transform: translateY(10px); }
+  34% { opacity: 0.82; }
+  100% { opacity: 0; transform: translateY(-12px); }
 }
 
-#creation:hover .curse-tendril,
-#creation:focus-within .curse-tendril {
-  transform: scaleY(0.12);
-  opacity: 0.25;
+body.film-page[data-film-world="mononoke"] .mon-moment figcaption {
+  display: flex;
+  padding-top: 8px;
+  align-items: baseline;
+  gap: 10px;
+  color: #d8cdb0;
+  font-family: var(--mon-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-html[data-effects="off"] .curse-tendril { animation: none; transform: scaleY(0.6); }
+body.film-page[data-film-world="mononoke"] .mon-moment__kicker { color: var(--mon-ochre); }
+body.film-page[data-film-world="mononoke"] .mon-moment__status {
+  min-height: 1.3em;
+  margin: 8px 0 0;
+  color: var(--mon-muted);
+  font-family: var(--mon-mono);
+  font-size: 0.62rem !important;
+  letter-spacing: 0.04em;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-inset {
+  width: min(340px, 72%);
+  margin: clamp(20px, 3vw, 30px) 0 0 auto;
+  padding: 5px;
+  border: 1px solid rgba(140, 47, 39, 0.5);
+  background: #08120d;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-inset img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(0.62) brightness(0.78);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-inset figcaption {
+  padding: 6px 2px 2px;
+  color: #b9a98b;
+  font-family: var(--mon-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Trailer: wide real still + existing player in a drag frame ---------- */
+
+body.film-page[data-film-world="mononoke"] .mon-trailer { margin-top: 6px; }
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__bay {
+  position: relative;
+  width: min(100%, 980px);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__resizer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(185, 138, 62, 0.42);
+  border-radius: 2px;
+  background: #050b08;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__resizer.is-dragging { user-select: none; }
+body.film-page[data-film-world="mononoke"] .mon-trailer__resizer.is-dragging .mon-trailer__screen { pointer-events: none; }
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__screen,
+body.film-page[data-film-world="mononoke"] .mon-trailer__screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle span {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--mon-ochre-light);
+  background: rgba(6, 13, 9, 0.7);
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle--top-left { top: 0; left: 0; border-bottom-right-radius: 4px; cursor: nwse-resize; }
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle--top-right { top: 0; right: 0; border-bottom-left-radius: 4px; cursor: nesw-resize; }
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle--bottom-left { bottom: 0; left: 0; border-top-right-radius: 4px; cursor: nesw-resize; }
+body.film-page[data-film-world="mononoke"] .mon-trailer__handle--bottom-right { right: 0; bottom: 0; border-top-left-radius: 4px; cursor: nwse-resize; }
+
+@media (min-width: 1000px) {
+  body.film-page[data-film-world="mononoke"] .mon-trailer__handle { display: grid; }
+}
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__hint {
+  margin: 8px 0 0;
+  color: #9f9c86;
+  font-family: var(--mon-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Responsive: lighter, never a rail ---------- */
+
+@media (max-width: 1000px) {
+  body.film-page[data-film-world="mononoke"] .mon-teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  body.film-page[data-film-world="mononoke"] {
+    --mon-gutter: 22px;
+  }
+
+  body.film-page[data-film-world="mononoke"] .film-hero-content { min-height: 210px; }
+
+  body.film-page[data-film-world="mononoke"] .film-hero {
+    min-height: 92svh;
+    background:
+      linear-gradient(90deg, rgba(4, 10, 7, 0.9), rgba(4, 10, 7, 0.52) 72%, rgba(4, 10, 7, 0.4)),
+      linear-gradient(0deg, rgba(4, 10, 7, 0.9), transparent 62%),
+      url("../../img/scenes/mononoke/hero.webp") 58% center / cover no-repeat !important;
+  }
+
+  body.film-page[data-film-world="mononoke"] .film-title { font-size: clamp(2.4rem, 10vw, 3.7rem); }
+  body.film-page[data-film-world="mononoke"] .film-tagline { font-size: 1rem; }
+
+  body.film-page[data-film-world="mononoke"] .film-subnav { padding-inline: 12px; }
+  body.film-page[data-film-world="mononoke"] .film-subnav a { min-height: 44px; padding: 0 11px; font-size: 0.8rem; }
+
+  body.film-page[data-film-world="mononoke"] .film-section { padding: 28px 0; }
+  body.film-page[data-film-world="mononoke"] .film-section h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+  body.film-page[data-film-world="mononoke"] .mon-still { padding: 4px; }
+  body.film-page[data-film-world="mononoke"] .mon-still figcaption { flex-wrap: wrap; gap: 4px 10px; font-size: 0.56rem; }
+  body.film-page[data-film-world="mononoke"] .mon-credit { white-space: normal; }
+
+  body.film-page[data-film-world="mononoke"] .mon-teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.film-page[data-film-world="mononoke"] #film-inspiration { grid-template-columns: minmax(0, 1fr); }
+  body.film-page[data-film-world="mononoke"] .mon-card { padding: 8px; }
+  body.film-page[data-film-world="mononoke"] .mon-card img,
+  body.film-page[data-film-world="mononoke"] .mon-card__monogram { height: 150px; }
+  body.film-page[data-film-world="mononoke"] .mon-card p { font-size: 0.76rem; }
+
+  body.film-page[data-film-world="mononoke"] .mon-moment { width: 100%; }
+  body.film-page[data-film-world="mononoke"] .mon-inset { width: min(300px, 100%); margin-left: 0; }
+  body.film-page[data-film-world="mononoke"] .mon-kodama { display: none; }
+}
+
+@media (max-width: 430px) {
+  body.film-page[data-film-world="mononoke"] .site-header { min-height: 102px; }
+  body.film-page[data-film-world="mononoke"] .mon-teaser { grid-template-columns: minmax(0, 1fr); }
+  body.film-page[data-film-world="mononoke"] .mon-card img,
+  body.film-page[data-film-world="mononoke"] .mon-card__monogram { height: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="mononoke"] .mon-kodama { display: none; }
+  body.film-page[data-film-world="mononoke"] .mon-moment__frame img,
+  body.film-page[data-film-world="mononoke"] .mon-moment__fog { transition: none !important; animation: none !important; }
+  body.film-page[data-film-world="mononoke"] .mon-moment.is-breathing .mon-moment__fog { opacity: 0.7; }
+}

@@ -1,0 +1,17 @@
+{
+  "film": "mononoke",
+  "note": "Официальные кадры Studio Ghibli. Все фоны и витрины — реальные stills; нет кадра = manual-drop слот, сцену кодом не рисуем.",
+  "source": "https://www.ghibli.jp/works/mononoke/",
+  "frames": [
+    { "scene": "hero", "file": "img/scenes/mononoke/hero.webp", "caption": { "ru": "лес кодама", "en": "the kodama forest" }, "source": "https://www.ghibli.jp/gallery/mononoke023.jpg", "role": "hero" },
+    { "scene": "forest", "file": "img/scenes/mononoke/forest.webp", "caption": { "ru": "дух леса в чаще", "en": "the forest spirit in the thicket" }, "source": "https://www.ghibli.jp/gallery/mononoke010.jpg", "role": "world" },
+    { "scene": "river", "file": "img/scenes/mononoke/river.webp", "caption": { "ru": "встреча на реке", "en": "meeting at the river" }, "source": "https://www.ghibli.jp/gallery/mononoke043.jpg", "role": "plot" },
+    { "scene": "wolves", "file": "img/scenes/mononoke/wolves.webp", "caption": { "ru": "волки Моро", "en": "Moro's wolves" }, "source": "https://www.ghibli.jp/gallery/mononoke014.jpg", "role": "characters" },
+    { "scene": "irontown", "file": "img/scenes/mononoke/irontown.webp", "caption": { "ru": "кузня Иронтауна", "en": "the Irontown forge" }, "source": "https://www.ghibli.jp/gallery/mononoke012.jpg", "role": "creation" },
+    { "scene": "shishigami", "file": "img/scenes/mononoke/shishigami.webp", "caption": { "ru": "Шисигами", "en": "Shishigami" }, "source": "https://www.ghibli.jp/gallery/mononoke026.jpg", "role": "inspiration" },
+    { "scene": "kodama", "file": "img/scenes/mononoke/kodama.webp", "caption": { "ru": "кодама в ночном лесу", "en": "kodama in the night forest" }, "source": "https://www.ghibli.jp/gallery/mononoke024.jpg", "role": "facts" },
+    { "scene": "boars", "file": "img/scenes/mononoke/boars.webp", "caption": { "ru": "боги леса", "en": "the gods of the forest" }, "source": "https://www.ghibli.jp/gallery/mononoke034.jpg", "role": "themes" },
+    { "scene": "san", "file": "img/scenes/mononoke/san.webp", "caption": { "ru": "Сан · один вдох", "en": "San · one breath" }, "source": "https://www.ghibli.jp/gallery/mononoke049.jpg", "role": "moment" },
+    { "scene": "nago", "file": "img/scenes/mononoke/nago.webp", "caption": { "ru": "тень проклятия", "en": "the shadow of the curse" }, "source": "https://www.ghibli.jp/gallery/mononoke002.jpg", "role": "inset" }
+  ]
+}

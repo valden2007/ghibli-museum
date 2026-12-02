@@ -154,18 +154,18 @@ html[data-chronicle-world="porco-rosso"] body.character-page {
 }
 
 html[data-chronicle-world="mononoke"] body.character-page {
-  --char-bg: #12110d;
-  --char-bg-deep: #090806;
-  --char-surface: #201d16;
-  --char-surface-rgb: 32 29 22;
-  --char-wall: #2a2519;
-  --char-paper: #e7e1cf;
-  --char-heading: #f1e9d4;
-  --char-muted: #bcb39d;
-  --char-accent: #c96a4a;
-  --char-accent-rgb: 201 106 74;
-  --char-accent-strong: #ee9a76;
-  --char-header: rgb(12 11 8 / 97%);
+  --char-bg: #0b1510;
+  --char-bg-deep: #060d09;
+  --char-surface: #14241a;
+  --char-surface-rgb: 20 36 26;
+  --char-wall: #1d3022;
+  --char-paper: #e8e3d1;
+  --char-heading: #f1ecd9;
+  --char-muted: #b7bda9;
+  --char-accent: #c08b45;
+  --char-accent-rgb: 192 139 69;
+  --char-accent-strong: #e6c489;
+  --char-header: rgb(7 15 11 / 97%);
 }
 
 html[data-chronicle-world="spirited-away"] body.character-page {

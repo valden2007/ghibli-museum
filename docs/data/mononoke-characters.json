@@ -1,0 +1,130 @@
+{
+  "film": "mononoke",
+  "title": {
+    "ru": "Люди и боги",
+    "en": "People and gods"
+  },
+  "meta": {
+    "ru": {
+      "title": "Люди и боги",
+      "kicker": "Принцесса Мононоке · 1997",
+      "intro": "Лес, железо и клятва: те, кто делит один мир и не хочет уступать его целиком.",
+      "back": "Вернуться в зал Мононоке",
+      "hall": "К экспозиции",
+      "footer": "Принцесса Мононоке · 1997 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People and gods",
+      "kicker": "Princess Mononoke · 1997",
+      "intro": "Forest, iron and a vow: those who share one world and refuse to give it away whole.",
+      "back": "Back to the Mononoke hall",
+      "hall": "To the exhibition",
+      "footer": "Princess Mononoke · 1997 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "san",
+      "name": { "ru": "Сан (Мононоке)", "en": "San (Mononoke)" },
+      "role": { "ru": "девушка, выросшая среди волков", "en": "girl raised by wolves" },
+      "description": {
+        "ru": "Ненавидит людей, но не может от них отвернуться.",
+        "en": "Hates humans but cannot turn away from them."
+      },
+      "detail": {
+        "ru": "Сан выросла среди волков и считает лес своим домом, а не пейзажем. Её ярость направлена не на людей вообще, а на тех, кто рубит деревья и жжёт землю. Встреча с Аситакой впервые ставит её перед выбором: можно ли защищать лес, не убив в себе всё человеческое.",
+        "en": "San grew up among wolves and calls the forest home, not scenery. Her fury is aimed not at people in general but at those who cut trees and burn the ground. Meeting Ashitaka puts her before a choice for the first time: can she defend the forest without killing everything human in herself?"
+      },
+      "image": "img/scenes/portraits/mononoke/san.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/San"
+    },
+    {
+      "id": "ashitaka",
+      "name": { "ru": "Аситака", "en": "Ashitaka" },
+      "role": { "ru": "проклятый принц", "en": "cursed prince" },
+      "description": {
+        "ru": "Ищет исцеление и мир.",
+        "en": "Seeks healing and peace."
+      },
+      "detail": {
+        "ru": "Аситака покидает родную деревню с проклятием на руке и без права вернуться. Он хочет понять, откуда пришёл гнев, а не найти виновного. Его сила — не в победе над врагом, а в способности видеть чужую правду даже тогда, когда она стоит против его собственной.",
+        "en": "Ashitaka leaves his village with a curse on his arm and no right to return. He wants to understand where the anger came from, not to find someone to blame. His strength is not victory over an enemy but the ability to see another person's truth even when it stands against his own."
+      },
+      "image": "img/scenes/portraits/mononoke/ashitaka.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ashitaka"
+    },
+    {
+      "id": "eboshi",
+      "name": { "ru": "Эбоси", "en": "Eboshi" },
+      "role": { "ru": "лидер поселения", "en": "leader of the settlement" },
+      "description": {
+        "ru": "Строит город, вырубая лес.",
+        "en": "Builds a town by cutting the forest."
+      },
+      "detail": {
+        "ru": "Эбоси даёт дом изгоям, больным и женщинам, у которых нет другой защиты. Ради этого города она готова рубить лес и идти против богов. В ней нет злодейской усмешки: её жестокость — продолжение ответственности за людей, которых она взяла под руку.",
+        "en": "Eboshi gives a home to outcasts, the sick and women with no other protection. For that town she is ready to cut the forest and stand against the gods. There is no villainous smirk in her: her cruelty is an extension of responsibility for the people she has taken under her wing."
+      },
+      "image": "img/scenes/portraits/mononoke/eboshi.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Lady_Eboshi"
+    },
+    {
+      "id": "moro",
+      "name": { "ru": "Моро", "en": "Moro" },
+      "role": { "ru": "волчица", "en": "wolf" },
+      "description": {
+        "ru": "Приёмная мать Сан.",
+        "en": "San's adoptive mother."
+      },
+      "detail": {
+        "ru": "Моро — древняя волчица, которая помнит лес до людей и не ждёт от них ничего хорошего. Она приняла Сан как дочь и научила её защищать стаю. Её презрение к Эбоси — не каприз, а память о том, что уже было отнято.",
+        "en": "Moro is an ancient wolf who remembers the forest before people and expects nothing good from them. She took San in as a daughter and taught her to defend the pack. Her contempt for Eboshi is not a whim but the memory of what has already been taken."
+      },
+      "image": "img/scenes/portraits/mononoke/moro.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Moro"
+    },
+    {
+      "id": "shishigami",
+      "name": { "ru": "Шисигами", "en": "Shishigami" },
+      "role": { "ru": "дух леса", "en": "forest spirit" },
+      "description": {
+        "ru": "Хранитель леса, дарующий жизнь и смерть.",
+        "en": "Guardian of the forest, giver of life and death."
+      },
+      "detail": {
+        "ru": "Шисигами не добрый и не злой: он — мера леса, в которой жизнь и смерть уравновешены. Днём его силуэт почти растворяется в свете, ночью он становится огромным существом с человеческим лицом. Люди хотят получить его голову, не понимая, что вместе с ней уйдёт и сам лес.",
+        "en": "Shishigami is neither kind nor cruel: he is the forest's measure, where life and death are held in balance. By day his silhouette almost dissolves into the light; by night he becomes a huge creature with a human face. People want his head without understanding that the forest itself would leave with it."
+      },
+      "image": "img/scenes/portraits/mononoke/shishigami.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Forest_Spirit"
+    },
+    {
+      "id": "jigo",
+      "name": { "ru": "Дзиго", "en": "Jigo" },
+      "role": { "ru": "монах-наёмник", "en": "mercenary monk" },
+      "description": {
+        "ru": "Ищет голову духа леса.",
+        "en": "Seeks the head of the forest spirit."
+      },
+      "detail": {
+        "ru": "Дзиго появляется как насмешливый проводник и остаётся человеком, который всегда знает, кому выгоден следующий шаг. Он не воюет мечом: его оружие — обещание, слух и чужая жадность. Голова Шисигами для него не святыня, а товар, за который платят императорские заказчики.",
+        "en": "Jigo arrives as a mocking guide and remains a man who always knows who benefits from the next step. He does not fight with a sword: his weapons are a promise, a rumour and someone else's greed. To him the head of Shishigami is not a relic but goods paid for by imperial patrons."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Jigo"
+    },
+    {
+      "id": "nago",
+      "name": { "ru": "Наго", "en": "Nago" },
+      "role": { "ru": "проклятый кабан-бог", "en": "cursed boar god" },
+      "description": {
+        "ru": "Его гнев приносит проклятие в деревню Аситаки.",
+        "en": "His fury brings the curse to Ashitaka's village."
+      },
+      "detail": {
+        "ru": "Наго приходит из леса раненым и ослеплённым яростью; его тело уже не принадлежит ему. Именно эта встреча оставляет на руке Аситаки проклятие и отправляет его в путь. Наго не злодей, а первая жертва войны, у которой ещё нет названия.",
+        "en": "Nago comes out of the forest wounded and blinded by fury; his body no longer belongs to him. This encounter leaves the curse on Ashitaka's arm and sends him on his journey. Nago is not a villain but the first victim of a war that has not yet been named."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Nago"
+    }
+  ]
+}
