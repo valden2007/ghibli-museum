@@ -1,6 +1,7 @@
 // Porco hall: real Adriatic stills, aviation panel, one dive gesture.
 
 import { getLang } from '../i18n.js';
+import { mountPorcoLog } from './porco-log.js';
 
 const TEASER_IDS = ['porco', 'gina', 'fio', 'curtis'];
 
@@ -214,7 +215,7 @@ export async function mount(ctx) {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const nav = document.querySelector('.site-header');
-  const updateNavHeight = () => { if (nav) document.documentElement.style.setProperty('--prc-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`); };
+  const updateNavHeight = () => { if (nav) document.body.style.setProperty('--prc-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`); };
   updateNavHeight();
   const navObserver = typeof ResizeObserver === 'function' && nav ? new ResizeObserver(updateNavHeight) : null;
   navObserver?.observe(nav);
@@ -327,6 +328,7 @@ export async function mount(ctx) {
   }
 
   applyCopy(getLang());
+  const log = mountPorcoLog(route, { reduced });
   const saveScroll = () => { try { sessionStorage.setItem('film-scroll:porco-rosso', String(Math.round(window.scrollY))); } catch (e) { /* private */ } };
   window.addEventListener('scroll', saveScroll, { passive: true });
   const fromChronicle = /character\.html/.test(document.referrer);
@@ -343,13 +345,16 @@ export async function mount(ctx) {
     stills: route.querySelectorAll('.prc-frame__img').length,
     slots: route.querySelectorAll('[data-prc-frame-slot]:not([hidden])').length,
     needle: needle ? needle.style.getPropertyValue('--needle') : '',
+    logSheets: log.stats().sheets,
+    logCurrent: log.stats().current,
+    logOpen: log.stats().open,
     trailerWidth: trailerResizer.width,
     trailerDragging: trailerResizer.dragging,
     width: document.documentElement.scrollWidth,
   });
 
   return {
-    updateContent(_film, lang = getLang()) { applyCopy(lang); },
+    updateContent(_film, lang = getLang()) { applyCopy(lang); log.update(lang); },
     onEffects() {},
     resize() { updateNavHeight(); },
     unmount() {
@@ -361,8 +366,9 @@ export async function mount(ctx) {
       artifact?.removeEventListener('keydown', onKey);
       returnButton?.removeEventListener('click', onReturn);
       window.removeEventListener('scroll', saveScroll);
+      log.destroy();
       restoreSections();
-      document.documentElement.style.removeProperty('--prc-nav-height');
+      document.body.style.removeProperty('--prc-nav-height');
       delete window.__porcoStats;
       route.remove();
     },

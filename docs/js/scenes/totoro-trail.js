@@ -131,6 +131,7 @@ export function mountTotoroTrail(route, { reduced } = {}) {
       return link;
     });
     updateCurrent();
+    if (!panel.hidden) links[current]?.focus({ preventScroll: true });
   }
 
   function updateCurrent() {

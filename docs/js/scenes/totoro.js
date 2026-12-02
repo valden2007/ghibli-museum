@@ -363,7 +363,7 @@ export async function mount(ctx) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const nav = document.querySelector('.site-header');
   const updateNavHeight = () => {
-    if (nav) document.documentElement.style.setProperty('--tot-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+    if (nav) document.body.style.setProperty('--tot-nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
   };
   updateNavHeight();
   const navObserver = typeof ResizeObserver === 'function' && nav ? new ResizeObserver(updateNavHeight) : null;
@@ -595,7 +595,7 @@ export async function mount(ctx) {
       trail.destroy();
       route.remove();
       restoreSections();
-      document.documentElement.style.removeProperty('--tot-nav-height');
+      document.body.style.removeProperty('--tot-nav-height');
       delete window.__totoroStats;
     },
   };
