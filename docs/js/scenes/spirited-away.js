@@ -50,7 +50,6 @@ const UI = {
     navNote: 'девять этажей',
     charactersIntro: 'В зале бани каждый занят своим делом: девочка, речной дух, хозяйка и молчаливый гость. Полные истории — в хронике.',
     charactersMore: 'Все обитатели →',
-    nofaceCaption: 'Безликий · гость без лица',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
     sootHint: 'сажа · разгони',
@@ -68,7 +67,6 @@ const UI = {
     navNote: 'nine floors',
     charactersIntro: 'Everyone in the bathhouse is busy with their own work: a girl, a river spirit, the owner and a silent guest. Full stories live in the chronicle.',
     charactersMore: 'All residents →',
-    nofaceCaption: 'No-Face · the guest without a face',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
     sootHint: 'soot · scatter',
@@ -96,7 +94,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261202-sa7';
+  link.href = 'css/films/spirited-away.css?v=20261202-sa8';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -433,22 +431,6 @@ function buildFrame(stills, lang) {
       credit.dataset.saCredit = scene || '';
       credit.textContent = copy.slot.replace('{scene}', text(frame?.caption, lang) || 'manual drop');
       plate.append(credit);
-    }
-
-    if (id === 'themes') {
-      const noface = document.createElement('figure');
-      noface.className = 'sa-artifact sa-noface';
-      noface.dataset.saInjected = 'noface';
-      const image = document.createElement('img');
-      image.src = 'img/scenes/portraits/spirited-away/no-face.png';
-      image.alt = copy.nofaceCaption;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      const caption = document.createElement('figcaption');
-      caption.dataset.saI18n = 'nofaceCaption';
-      caption.textContent = copy.nofaceCaption;
-      noface.append(image, caption);
-      section.append(noface);
     }
 
     if (id === 'trailer') {

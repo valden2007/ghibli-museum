@@ -34,10 +34,10 @@
     {
       "scene": "zeniba-house",
       "file": "img/scenes/spirited-away/zeniba-house-bg.webp",
-      "caption": { "ru": "дом Дзенибы — чайный стол", "en": "Zeniba's house — the tea table" },
+      "caption": { "ru": "дом Дзенибы · чай", "en": "Zeniba's house — tea" },
       "source": "https://www.ghibli.jp/gallery/chihiro044.jpg",
       "role": "inspiration",
-      "note": "Cropped from the official frame to the tea table, away from the large No-Face mask and Yubaba's face. No faces in the background."
+      "note": "Full official frame. The face-as-background lock is cancelled by Yarik: real faces are allowed; procedural faces are not."
     },
     {
       "scene": "corridor-lanterns",
@@ -56,10 +56,10 @@
     {
       "scene": "noface-train",
       "file": "img/scenes/spirited-away/noface-train-bg.webp",
-      "caption": { "ru": "ночной вагон", "en": "the night carriage" },
+      "caption": { "ru": "поезд в мир духов", "en": "the train to the spirit world" },
       "source": "https://www.ghibli.jp/gallery/chihiro042.jpg",
       "role": "themes",
-      "note": "Cropped to the left window and red seat so the background has no large faces. No-Face appears only as a small artifact inset with a caption below."
+      "note": "Full official frame with Chihiro and No-Face. The face-as-background lock is cancelled; the separate No-Face artifact was removed to avoid duplication."
     },
     {
       "scene": "trailer-poster",
