@@ -1,0 +1,72 @@
+{
+  "film": "spirited-away",
+  "note": "Real Studio Ghibli stills from the official Spirited Away gallery. Backgrounds are never drawn in code; a missing safe frame stays a manual-drop slot. No-Face and Yubaba are kept out of backgrounds (artifact insets only).",
+  "source": "https://www.ghibli.jp/works/chihiro/",
+  "frames": [
+    {
+      "scene": "bath-facade",
+      "file": "img/scenes/spirited-away/bath-facade-bg.webp",
+      "caption": { "ru": "фасад бани ночью", "en": "the bathhouse at night" },
+      "source": "https://www.ghibli.jp/gallery/chihiro011.jpg",
+      "role": "hero"
+    },
+    {
+      "scene": "tunnel-bridge",
+      "file": "img/scenes/spirited-away/tunnel-bridge-bg.webp",
+      "caption": { "ru": "красный мост в сумерках", "en": "the red bridge at dusk" },
+      "source": "https://www.ghibli.jp/gallery/chihiro005.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "hall",
+      "file": "img/scenes/spirited-away/hall-bg.webp",
+      "caption": { "ru": "зал бани без гостей", "en": "the bathhouse hall, empty" },
+      "source": "https://www.ghibli.jp/gallery/chihiro007.jpg",
+      "role": "characters"
+    },
+    {
+      "scene": "kamaji-boiler",
+      "file": "img/scenes/spirited-away/kamaji-boiler-bg.webp",
+      "caption": { "ru": "котельная Камадзи", "en": "Kamaji's boiler room" },
+      "source": "https://www.ghibli.jp/gallery/chihiro013.jpg",
+      "role": "creation"
+    },
+    {
+      "scene": "zeniba-house",
+      "file": "img/scenes/spirited-away/zeniba-house-bg.webp",
+      "caption": { "ru": "дом Дзенибы — чайный стол", "en": "Zeniba's house — the tea table" },
+      "source": "https://www.ghibli.jp/gallery/chihiro044.jpg",
+      "role": "inspiration",
+      "note": "Cropped from the official frame to the tea table, away from the large No-Face mask and Yubaba's face. No faces in the background."
+    },
+    {
+      "scene": "corridor-lanterns",
+      "file": "img/scenes/spirited-away/corridor-lanterns-bg.webp",
+      "caption": { "ru": "фонарный переулок", "en": "the lantern alley" },
+      "source": "https://www.ghibli.jp/gallery/chihiro008.jpg",
+      "role": "crew"
+    },
+    {
+      "scene": "train-water",
+      "file": "img/scenes/spirited-away/train-water-bg.webp",
+      "caption": { "ru": "поезд над водой", "en": "the train over water" },
+      "source": "https://www.ghibli.jp/gallery/chihiro043.jpg",
+      "role": "facts"
+    },
+    {
+      "scene": "noface-train",
+      "file": "img/scenes/spirited-away/noface-train-bg.webp",
+      "caption": { "ru": "ночной вагон", "en": "the night carriage" },
+      "source": "https://www.ghibli.jp/gallery/chihiro042.jpg",
+      "role": "themes",
+      "note": "Cropped to the left window and red seat so the background has no large faces. No-Face appears only as a small artifact inset with a caption below."
+    },
+    {
+      "scene": "trailer-poster",
+      "file": "img/scenes/spirited-away/trailer-poster.webp",
+      "caption": { "ru": "официальный постер", "en": "official poster" },
+      "source": "https://www.ghibli.jp/images/chihiro.jpg",
+      "role": "trailer"
+    }
+  ]
+}

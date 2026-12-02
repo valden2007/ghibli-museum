@@ -1,280 +1,502 @@
-// Spirited Away scene: night bathhouse road over water, rows of red lanterns
-// igniting on scroll (click a lantern to light it early), rising steam,
-// susuwati soot balls scattering from the cursor, a distant No-Face that
-// occasionally turns its mask toward the pointer, and a rare water train.
-import { createCanvasLayer, createLoop, createPointerTracker, clamp, drawHills, addSvgFilter } from './kit.js';
+// Spirited Away hall: real stills in wooden vitrines on a night-bath wall.
+// No generated location art. A missing safe frame stays a manual-drop slot.
+// Corner ticket opens the bath-floor index; active floor is class-only
+// (IntersectionObserver), never scroll-linked.
 
-const rand = (a, b) => a + Math.random() * (b - a);
+import { getLang, onLangChange } from '../i18n.js';
 
-const LANTERNS = Array.from({ length: 10 }, (_, i) => ({
-  x: 0.05 + i * 0.095,
-  y: 0.56 + (i % 2) * 0.02,
-  lit: 0,
-  boost: 0,
-  flicker: Math.random() * 6.28,
-}));
+const STILL_FOR = {
+  world: 'bath-facade',
+  plot: 'tunnel-bridge',
+  characters: 'hall',
+  creation: 'kamaji-boiler',
+  inspiration: 'zeniba-house',
+  crew: 'corridor-lanterns',
+  facts: 'train-water',
+  themes: 'noface-train',
+};
+
+const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
+const SIDE = {
+  world: 'left',
+  plot: 'left',
+  characters: 'center',
+  creation: 'right',
+  inspiration: 'left',
+  crew: 'right',
+  facts: 'left',
+  themes: 'right',
+  trailer: 'center',
+};
+
+const ARTIFACTS = [
+  { id: 'chihiro', file: 'img/scenes/portraits/spirited-away/chihiro.png', name: { ru: 'Тихиро', en: 'Chihiro' } },
+  { id: 'haku', file: 'img/scenes/portraits/spirited-away/haku.png', name: { ru: 'Хаку', en: 'Haku' } },
+  { id: 'yubaba', file: 'img/scenes/portraits/spirited-away/yubaba.png', name: { ru: 'Юбаба', en: 'Yubaba' } },
+  { id: 'no-face', file: 'img/scenes/portraits/spirited-away/no-face.png', name: { ru: 'Безликий', en: 'No-Face' } },
+];
+
+const UI = {
+  ru: {
+    heroKicker: 'ночная баня · билет в мир духов',
+    heroNote: 'девять этажей · реальные кадры · Studio Ghibli',
+    heroSlot: 'кадр: фасад бани ночью — manual drop · img/scenes/spirited-away/bath-facade-bg.webp',
+    slot: 'кадр: {scene} — manual drop',
+    stillCredit: 'Studio Ghibli · кадр',
+    navTitle: 'Этажи бани',
+    navKicker: 'билет в мир духов',
+    navAria: 'Открыть этажи бани',
+    navClose: 'Закрыть этажи бани',
+    navNote: 'девять этажей',
+    charactersIntro: 'В зале бани каждый занят своим делом: девочка, речной дух, хозяйка и молчаливый гость. Полные истории — в хронике.',
+    charactersMore: 'Все обитатели →',
+    nofaceCaption: 'Безликий · гость без лица',
+    posterCaption: 'Официальный постер',
+    trailerCredit: 'YouTube · официальный трейлер',
+  },
+  en: {
+    heroKicker: 'night bathhouse · a ticket to the spirit world',
+    heroNote: 'nine floors · real stills · Studio Ghibli',
+    heroSlot: 'still: the bathhouse facade at night — manual drop · img/scenes/spirited-away/bath-facade-bg.webp',
+    slot: 'still: {scene} — manual drop',
+    stillCredit: 'Studio Ghibli · still',
+    navTitle: 'Bathhouse floors',
+    navKicker: 'a ticket to the spirit world',
+    navAria: 'Open the bathhouse floors',
+    navClose: 'Close the bathhouse floors',
+    navNote: 'nine floors',
+    charactersIntro: 'Everyone in the bathhouse is busy with their own work: a girl, a river spirit, the owner and a silent guest. Full stories live in the chronicle.',
+    charactersMore: 'All residents →',
+    nofaceCaption: 'No-Face · the guest without a face',
+    posterCaption: 'Official poster',
+    trailerCredit: 'YouTube · official trailer',
+  },
+};
+
+const nav = () => document.querySelector('.site-header');
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const text = (value, lang) => (value && (value[lang] || value.ru)) || '';
+const slugLang = (lang) => (lang === 'en' ? 'en' : 'ru');
+
+const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
+
+function removeLegacySections() {
+  LEGACY_SECTIONS.forEach((id) => document.getElementById(id)?.remove());
+  document.getElementById('film-lightbox')?.remove();
+}
+
+function ensureTheme() {
+  const themed = document.querySelector('link[data-film-theme="spirited-away"]');
+  const ready = document.querySelector('link[data-sa-style]');
+  if (ready) {
+    themed?.remove();
+    return;
+  }
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'css/films/spirited-away.css?v=20261202-sa4';
+  link.dataset.saStyle = '';
+  themed?.remove();
+  document.head.append(link);
+}
 
 export async function mount(ctx) {
-  const { root, audio, kit, settings } = ctx;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let level = reduced ? 'off' : settings.get().effects;
-  const canvasLayer = createCanvasLayer(root, 'scene-canvas');
-  addSvgFilter(root);
-  const pointer = createPointerTracker(root, level);
-  const c = canvasLayer.ctx;
+  const { root } = ctx;
+  if (!root) return { unmount() {} };
+  const langNow = () => slugLang(getLang());
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.body.classList.add('sa-hall');
+  root.classList.add('sa-hero');
+  ensureTheme();
 
-  const steam = [];
-  const soot = Array.from({ length: 7 }, () => ({
-    x: Math.random(), y: 0.62 + Math.random() * 0.28,
-    vx: 0, vy: 0, phase: rand(0, 6.28), jitter: rand(0.6, 1.4),
-  }));
-  let trainNext = performance.now() + rand(18000, 32000);
-  let trainStart = -1e9;
-  let nextBell = performance.now() + rand(9000, 15000);
-  let nextWater = performance.now() + rand(6000, 10000);
-  let noFaceTurnUntil = 0;
-  let noFaceNext = performance.now() + rand(12000, 24000);
-
-  const soundOn = () => !reduced && level !== 'off' && settings.get().sound;
-
-  function ensureSteam() {
-    const target = level === 'off' ? 0 : level === 'lite' ? 10 : 26;
-    while (steam.length < target) steam.push({ x: rand(0.2, 0.8), y: rand(0.6, 1), size: rand(8, 22), speed: rand(0.012, 0.03) });
-    while (steam.length > target) steam.pop();
+  let stills = {};
+  try {
+    const response = await fetch('data/spirited-away-stills.json');
+    if (response.ok) {
+      const data = await response.json();
+      stills = Object.fromEntries((data.frames || []).map((frame) => [frame.scene, frame]));
+      window.__saStills = stills;
+    }
+  } catch (error) {
+    console.warn('Spirited Away stills unavailable', error);
   }
-  ensureSteam();
 
-  const onClick = (event) => {
-    if (level === 'off') return;
-    if (event.target?.closest?.('a,button,input,header,.film-subnav')) return;
-    const w = canvasLayer.width, h = canvasLayer.height;
-    const x = event.clientX, y = event.clientY;
-    if (y < 0 || y > h) return;
-    for (const l of LANTERNS) {
-      const lx = l.x * w, ly = l.y * h;
-      if (Math.hypot(x - lx, y - ly) < 34) {
-        l.boost = 1;
-        if (soundOn()) audio.scene('bell', { frequency: rand(720, 900) });
-        return;
-      }
+  const heroSlot = document.createElement('div');
+  heroSlot.className = 'sa-hero-slot';
+  heroSlot.dataset.saInjected = 'hero-slot';
+  heroSlot.textContent = UI[langNow()].heroSlot;
+  heroSlot.hidden = true;
+  root.append(heroSlot);
+  if (stills['bath-facade']?.file) {
+    const probe = new Image();
+    probe.addEventListener('error', () => {
+      root.classList.add('is-missing');
+      heroSlot.hidden = false;
+    }, { once: true });
+    probe.src = new URL(stills['bath-facade'].file, document.baseURI).href;
+  } else {
+    root.classList.add('is-missing');
+    heroSlot.hidden = false;
+  }
+
+  const measure = () => {
+    const header = nav();
+    document.body.style.setProperty('--sa-nav-height', `${Math.ceil(header ? header.getBoundingClientRect().height : 63)}px`);
+    document.body.style.setProperty('--sa-subnav-height', '0px');
+  };
+  measure();
+  const layoutObserver = typeof ResizeObserver === 'function' && nav() ? new ResizeObserver(measure) : null;
+  layoutObserver?.observe(nav());
+
+  removeLegacySections();
+
+  const scrollToSection = (target, id) => {
+    const header = nav();
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduced.matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
+    const heading = target.querySelector('h2');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
     }
   };
-  window.addEventListener('click', onClick);
 
-  function drawLantern(l, w, h, now, single) {
-    const x = l.x * w, y = l.y * h;
-    const flicker = single ? 1 : 0.85 + Math.sin(now * 0.003 + l.flicker) * 0.12;
-    const glow = clamp(l.lit + l.boost);
-    if (glow > 0.05) {
-      const grad = c.createRadialGradient(x, y, 2, x, y, 42 * glow);
-      grad.addColorStop(0, `rgba(255,170,80,${0.32 * glow * flicker})`);
-      grad.addColorStop(1, 'rgba(255,170,80,0)');
-      c.fillStyle = grad;
-      c.fillRect(x - 46, y - 46, 92, 92);
-    }
-    c.fillStyle = `rgba(198,58,58,${0.35 + glow * 0.65})`;
-    c.beginPath();
-    c.ellipse(x, y, 9, 12, 0, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#241014';
-    c.fillRect(x - 5, y - 15, 10, 3);
-    c.fillRect(x - 5, y + 12, 10, 3);
-  }
+  const cornerNav = buildCornerNav(scrollToSection, langNow());
+  buildFrame(stills, langNow());
+  const heroKicker = document.createElement('p');
+  heroKicker.className = 'sa-hero__kicker';
+  heroKicker.dataset.saI18n = 'heroKicker';
+  document.querySelector('.film-hero-content')?.prepend(heroKicker);
+  updateCopy(langNow());
 
-  function drawTrain(now, w, h) {
-    const age = now - trainStart;
-    if (age < 0 || age > 11000) return;
-    const t = age / 11000;
-    const x = -260 + t * (w + 520);
-    const y = h * 0.74;
-    c.save();
-    c.globalAlpha = Math.sin(t * Math.PI) * 0.95;
-    c.fillStyle = '#7a1f1f';
-    c.fillRect(x, y, 210, 26); // engine + cars silhouette band
-    c.fillRect(x - 96, y + 4, 92, 22);
-    c.fillStyle = '#f5d089';
-    for (let i = 0; i < 6; i++) c.fillRect(x + 12 + i * 32, y + 7, 10, 8);
-    for (let i = 0; i < 3; i++) c.fillRect(x - 88 + i * 30, y + 9, 8, 7);
-    // wavy reflection on water
-    c.globalAlpha *= 0.35;
-    c.fillStyle = '#c9a227';
-    for (let i = 0; i < 8; i++) {
-      const rx = x + i * 26 + Math.sin(now * 0.002 + i) * 3;
-      c.fillRect(rx, y + 34 + i % 2 * 4, 14, 2);
-    }
-    c.restore();
-  }
-
-  function draw(now, single) {
-    const w = canvasLayer.width, h = canvasLayer.height;
-    const p = pointer.get();
-    const px = p.x * w, py = p.y * h;
-    const progress = clamp((window.scrollY - h * 0.4) / (h * 1.6));
-
-    if (!single) {
-      if (now >= trainNext) {
-        trainNext = now + rand(38000, 60000);
-        trainStart = now;
-        if (soundOn()) audio.scene('engine');
-      }
-      if (now >= nextBell) { nextBell = now + rand(9000, 16000); if (soundOn()) audio.scene('bells'); }
-      if (now >= nextWater) { nextWater = now + rand(5000, 9000); if (soundOn()) audio.scene('water', { volume: 0.02 }); }
-      if (now >= noFaceNext && now > noFaceTurnUntil) {
-        noFaceNext = now + rand(16000, 28000);
-        noFaceTurnUntil = now + 2200;
-      }
-    }
-
-    // night sky and distant bathhouse
-    const sky = c.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#0b1026');
-    sky.addColorStop(0.55, '#1a2340');
-    sky.addColorStop(0.78, '#25221c');
-    sky.addColorStop(1, '#05070d');
-    c.fillStyle = sky;
-    c.fillRect(0, 0, w, h);
-
-    // bathhouse silhouette on the far bank (own vector composition)
-    const bx = w * 0.5 + Math.sin(now * 0.00003) * 6 - (p.x - 0.5) * 10;
-    c.fillStyle = '#141225';
-    c.fillRect(bx - 120, h * 0.36, 240, 90);
-    c.fillRect(bx - 86, h * 0.28, 172, 60);
-    c.fillRect(bx - 52, h * 0.21, 104, 50);
-    for (const [ox, oy, rw] of [[-100, 0.36], [-60, 0.28], [0, 0.21]]) {
-      c.beginPath();
-      c.moveTo(bx + ox - rw * 0.5 - 14, h * oy + 6);
-      c.lineTo(bx + ox, h * oy - 12);
-      c.lineTo(bx + ox + rw * 0.5 + 14, h * oy + 6);
-      c.closePath();
-      c.fill();
-    }
-    // lit bathhouse windows twinkle
-    c.fillStyle = 'rgba(255,196,110,0.55)';
-    for (let i = 0; i < 10; i++) {
-      const wx = bx - 100 + (i % 5) * 46;
-      const wy = h * 0.4 + Math.floor(i / 5) * 26;
-      const tw = single ? 0.6 : 0.35 + Math.abs(Math.sin(now * 0.0012 + i * 2.1)) * 0.5;
-      c.globalAlpha = tw;
-      c.fillRect(wx, wy, 7, 10);
-    }
-    c.globalAlpha = 1;
-
-    drawHills(c, { w, h, y: h * 0.5, amp: 14, color: '#101a2e', offset: -(p.x - 0.5) * 14, seed: 7 });
-
-    // water band with moon shimmer
-    const water = c.createLinearGradient(0, h * 0.62, 0, h);
-    water.addColorStop(0, '#0c1a33');
-    water.addColorStop(1, '#04070f');
-    c.fillStyle = water;
-    c.fillRect(0, h * 0.62, w, h * 0.38);
-    c.strokeStyle = 'rgba(180,200,235,0.09)';
-    c.lineWidth = 1.5;
-    for (let i = 0; i < 9; i++) {
-      const yy = h * (0.66 + i * 0.036);
-      c.beginPath();
-      for (let x = 0; x <= w; x += 24) {
-        const wave = single ? 2 : Math.sin(x * 0.02 + now * 0.0011 + i) * 2.4;
-        if (x === 0) c.moveTo(x, yy + wave); else c.lineTo(x, yy + wave);
-      }
-      c.stroke();
-    }
-
-    // No-Face drifting in the distance, occasionally turning to the pointer
-    const nf = { x: w * 0.16 + Math.sin(now * 0.00008) * w * 0.05, y: h * 0.52 };
-    c.save();
-    c.globalAlpha = 0.55;
-    c.fillStyle = '#0a0c18';
-    c.beginPath();
-    c.ellipse(nf.x, nf.y, 20, 34, 0, 0, Math.PI * 2);
-    c.fill();
-    const turned = !single && now < noFaceTurnUntil;
-    const shift = turned ? clamp((p.x - nf.x / w) * 0.4, -1, 1) * 4 : 0;
-    c.fillStyle = '#f2efe6'; // mask
-    c.beginPath();
-    c.ellipse(nf.x + shift, nf.y - 12, 12, 14, 0, 0, Math.PI * 2);
-    c.fill();
-    c.strokeStyle = '#4c5570';
-    c.lineWidth = 1.6;
-    c.beginPath();
-    c.moveTo(nf.x + shift - 6, nf.y - 16); c.lineTo(nf.x + shift - 2, nf.y - 16);
-    c.moveTo(nf.x + shift + 2, nf.y - 16); c.lineTo(nf.x + shift + 6, nf.y - 16);
-    c.stroke();
-    c.restore();
-
-    // steam rising from the water road
-    c.save();
-    for (const s of steam) {
-      if (!single) {
-        s.y -= s.speed * 0.01;
-        s.x += Math.sin(now * 0.0006 + s.y * 9) * 0.0004;
-        if (s.y < 0.4) { s.y = rand(0.75, 1); s.x = rand(0.2, 0.8); }
-      }
-      const grad = c.createRadialGradient(s.x * w, s.y * h, 1, s.x * w, s.y * h, s.size * 2.2);
-      grad.addColorStop(0, 'rgba(214,222,235,0.1)');
-      grad.addColorStop(1, 'rgba(214,222,235,0)');
-      c.fillStyle = grad;
-      c.beginPath();
-      c.arc(s.x * w, s.y * h, s.size * 2.2, 0, Math.PI * 2);
-      c.fill();
-    }
-    c.restore();
-
-    // lantern row igniting with scroll
-    for (const l of LANTERNS) {
-      const target = clamp((progress - (l.x - 0.05) * 0.5) * 3);
-      l.lit += (target - l.lit) * (single ? 1 : 0.04);
-      if (l.boost > 0) l.boost = single ? 0 : Math.max(0, l.boost - 0.002);
-      drawLantern(l, w, h, now, single);
-    }
-
-    // susuwati scatter away from the cursor "light"
-    for (const so of soot) {
-      const sx = so.x * w, sy = so.y * h;
-      const dx = sx - px, dy = sy - py;
-      const dist = Math.hypot(dx, dy);
-      if (level === 'full' && !single && dist < 160) {
-        so.vx += (dx / (dist || 1)) * 0.0035 * so.jitter;
-        so.vy += (dy / (dist || 1)) * 0.0035 * so.jitter;
-      }
-      so.vx *= 0.92; so.vy *= 0.92;
-      so.x = clamp(so.x + so.vx, 0.02, 0.98);
-      so.y = clamp(so.y + so.vy, 0.6, 0.94);
-      const wig = single ? 0 : Math.sin(now * 0.004 + so.phase) * 1.5;
-      c.fillStyle = '#0c0d10';
-      c.beginPath();
-      c.arc(sx, sy, 9, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = 'rgba(12,13,16,0.85)';
-      c.lineWidth = 1.4;
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + wig * 0.05;
-        c.beginPath();
-        c.moveTo(sx + Math.cos(a) * 8, sy + Math.sin(a) * 8);
-        c.lineTo(sx + Math.cos(a) * 13, sy + Math.sin(a) * 13);
-        c.stroke();
-      }
-      c.fillStyle = '#eef2f7';
-      c.beginPath();
-      c.arc(sx - 3, sy - 2, 2, 0, Math.PI * 2);
-      c.arc(sx + 3, sy - 2, 2, 0, Math.PI * 2);
-      c.fill();
-    }
-
-    drawTrain(now, w, h);
-  }
-
-  const loop = createLoop(draw, root, { fps: 60, effects: level });
-  draw(performance.now(), level === 'off');
-  loop.start();
+  let enhanceTimer = 0;
+  const enhance = () => {
+    const lang = langNow();
+    document.getElementById('film-characters')?.setAttribute('hidden', '');
+    updateCopy(lang);
+    cornerNav.update(lang);
+  };
+  enhanceTimer = window.setTimeout(enhance, 0);
+  const offLang = onLangChange(() => {
+    window.clearTimeout(enhanceTimer);
+    enhanceTimer = window.setTimeout(enhance, 0);
+  });
 
   return {
-    unmount() { loop.destroy(); pointer.destroy(); canvasLayer.destroy(); window.removeEventListener('click', onClick); },
-    resize() { canvasLayer.resize(); },
-    onEffects(next) {
-      level = reduced ? 'off' : next;
-      loop.setEffects(level);
-      pointer.setEffects(level);
-      ensureSteam();
+    updateContent() { enhance(); },
+    onEffects(level) { document.body.dataset.saEffects = level; },
+    resize() { measure(); },
+    unmount() {
+      window.clearTimeout(enhanceTimer);
+      offLang?.();
+      layoutObserver?.disconnect();
+      cornerNav.destroy();
+      document.querySelectorAll('[data-sa-injected], .sa-wall, .sa-nav, .sa-hero__kicker').forEach((node) => node.remove());
+      document.body.classList.remove('sa-hall');
+      document.body.style.removeProperty('--sa-nav-height');
+      document.body.style.removeProperty('--sa-subnav-height');
+      delete window.__saStills;
+      root.classList.remove('sa-hero', 'is-missing');
+    },
+  };
+}
+
+function buildFrame(stills, lang) {
+  const copy = UI[lang];
+  SECTION_ORDER.forEach((id, index) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    section.dataset.saSection = id;
+    section.dataset.saSide = SIDE[id] || 'left';
+    const heading = section.querySelector('h2');
+    if (heading) {
+      heading.dataset.saFolio = String(index + 1).padStart(2, '0');
+      heading.setAttribute('data-sa-folio', heading.dataset.saFolio);
+    }
+
+    if (index >= 0) {
+      const wall = document.createElement('div');
+      wall.className = `sa-wall sa-wall--${index % 4}`;
+      wall.dataset.saInjected = 'wall';
+      wall.setAttribute('aria-hidden', 'true');
+      section.before(wall);
+    }
+
+    const scene = STILL_FOR[id];
+    const frame = scene ? stills[scene] : null;
+    let vitrine = null;
+    if (id !== 'trailer') {
+      vitrine = document.createElement('div');
+      vitrine.className = 'sa-vitrine';
+      vitrine.dataset.saInjected = 'vitrine';
+
+      if (frame?.file) {
+        const image = document.createElement('img');
+        image.className = 'sa-vitrine__image';
+        image.src = new URL(frame.file, document.baseURI).href;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => {
+          section.classList.add('is-missing');
+          vitrine.classList.add('is-manual');
+          slot.hidden = false;
+          image.remove();
+        }, { once: true });
+        vitrine.append(image);
+      } else {
+        section.classList.add('is-missing');
+        vitrine.classList.add('is-manual');
+      }
+
+      const slot = document.createElement('span');
+      slot.className = 'sa-slot';
+      slot.dataset.saManual = 'slot';
+      slot.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
+      slot.hidden = Boolean(frame?.file);
+      vitrine.append(slot);
+      section.prepend(vitrine);
+    }
+
+    const plate = document.createElement('div');
+    plate.className = id === 'characters' ? 'sa-copy sa-copy--wide' : 'sa-copy';
+    plate.dataset.saInjected = 'plate';
+    [...section.children].forEach((child) => {
+      if (child === vitrine || child.dataset?.saInjected) return;
+      plate.append(child);
+    });
+    section.append(plate);
+
+    if (id === 'characters') {
+      const chars = document.getElementById('film-characters');
+      if (chars) chars.hidden = true;
+      const intro = document.createElement('p');
+      intro.className = 'sa-intro';
+      intro.dataset.saI18n = 'charactersIntro';
+      intro.textContent = copy.charactersIntro;
+      plate.append(intro);
+      const row = document.createElement('div');
+      row.className = 'sa-artifacts';
+      row.dataset.saInjected = 'artifacts';
+      ARTIFACTS.forEach((artifact) => {
+        const figure = document.createElement('figure');
+        figure.className = 'sa-artifact';
+        figure.dataset.saArtifact = artifact.id;
+        const image = document.createElement('img');
+        image.src = artifact.file;
+        image.alt = text(artifact.name, lang);
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        const caption = document.createElement('figcaption');
+        caption.dataset.saArtifactName = artifact.id;
+        caption.textContent = text(artifact.name, lang);
+        figure.append(image, caption);
+        row.append(figure);
+      });
+      plate.append(row);
+    }
+
+    if (id === 'trailer') {
+      const credit = document.createElement('span');
+      credit.className = 'sa-credit';
+      credit.dataset.saI18n = 'trailerCredit';
+      credit.textContent = copy.trailerCredit;
+      plate.append(credit);
+    } else if (frame) {
+      const credit = document.createElement('span');
+      credit.className = 'sa-credit';
+      credit.dataset.saCredit = scene;
+      credit.textContent = `${text(frame.caption, lang)} · ${copy.stillCredit}`;
+      plate.append(credit);
+    } else {
+      const credit = document.createElement('span');
+      credit.className = 'sa-credit sa-credit--manual';
+      credit.dataset.saCredit = scene || '';
+      credit.textContent = copy.slot.replace('{scene}', text(frame?.caption, lang) || 'manual drop');
+      plate.append(credit);
+    }
+
+    if (id === 'themes') {
+      const noface = document.createElement('figure');
+      noface.className = 'sa-artifact sa-noface';
+      noface.dataset.saInjected = 'noface';
+      const image = document.createElement('img');
+      image.src = 'img/scenes/portraits/spirited-away/no-face.png';
+      image.alt = copy.nofaceCaption;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      const caption = document.createElement('figcaption');
+      caption.dataset.saI18n = 'nofaceCaption';
+      caption.textContent = copy.nofaceCaption;
+      noface.append(image, caption);
+      section.append(noface);
+    }
+
+    if (id === 'trailer') {
+      const posterFrame = stills['trailer-poster'];
+      if (posterFrame?.file) {
+        const poster = document.createElement('figure');
+        poster.className = 'sa-poster';
+        poster.dataset.saInjected = 'poster';
+        const image = document.createElement('img');
+        image.src = new URL(posterFrame.file, document.baseURI).href;
+        image.alt = copy.posterCaption;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        const caption = document.createElement('figcaption');
+        caption.dataset.saI18n = 'posterCaption';
+        caption.textContent = copy.posterCaption;
+        poster.append(image, caption);
+        section.append(poster);
+      }
+    }
+  });
+}
+
+function updateCopy(lang) {
+  const copy = UI[lang] || UI.ru;
+  document.querySelectorAll('[data-sa-i18n]').forEach((node) => {
+    const key = node.dataset.saI18n;
+    if (copy[key]) node.textContent = copy[key];
+  });
+  document.querySelectorAll('[data-sa-manual]').forEach((node) => {
+    const section = node.closest('[data-sa-section]');
+    const scene = section ? STILL_FOR[section.dataset.saSection] : '';
+    const frame = scene ? window.__saStills?.[scene] : null;
+    node.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
+  });
+  document.querySelectorAll('[data-sa-credit]').forEach((node) => {
+    const scene = node.dataset.saCredit;
+    const frame = scene ? window.__saStills?.[scene] : null;
+    if (!frame) return;
+    node.textContent = frame.file
+      ? `${text(frame.caption, lang)} · ${copy.stillCredit}`
+      : copy.slot.replace('{scene}', text(frame.caption, lang));
+  });
+  document.querySelectorAll('[data-sa-artifact-name]').forEach((node) => {
+    const artifact = ARTIFACTS.find((item) => item.id === node.dataset.saArtifactName);
+    if (artifact) node.textContent = text(artifact.name, lang);
+  });
+}
+
+function buildCornerNav(scrollToSection, initialLang) {
+  const tabs = document.getElementById('film-subnav');
+  const root = document.createElement('div');
+  root.className = 'sa-nav';
+  root.dataset.saInjected = 'nav';
+  root.innerHTML = `
+    <button class="sa-nav__button" type="button" aria-expanded="false" aria-controls="sa-nav-panel">
+      <span class="sa-nav__stamp" aria-hidden="true">湯</span>
+      <span class="sa-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="sa-nav__count" data-sa-nav-count>01/09</span>
+    </button>
+    <div class="sa-nav__panel" id="sa-nav-panel" hidden>
+      <div class="sa-nav__head">
+        <div><span class="sa-nav__kicker" data-sa-nav-kicker></span><strong data-sa-nav-title></strong></div>
+        <button class="sa-nav__close" type="button" data-sa-nav-close aria-label="Закрыть">×</button>
+      </div>
+      <nav class="sa-nav__list" data-sa-nav-list aria-label="Этажи бани"></nav>
+    </div>`;
+  document.body.append(root);
+
+  const button = root.querySelector('.sa-nav__button');
+  const panel = root.querySelector('.sa-nav__panel');
+  const list = root.querySelector('[data-sa-nav-list]');
+  const count = root.querySelector('[data-sa-nav-count]');
+  const closeBtn = root.querySelector('[data-sa-nav-close]');
+  const title = root.querySelector('[data-sa-nav-title]');
+  const kicker = root.querySelector('[data-sa-nav-kicker]');
+  let entries = [];
+  let current = 0;
+  let language = 'ru';
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (open) (entries[current]?.link || list.querySelector('a'))?.focus({ preventScroll: true });
+  };
+  const setCurrent = (index) => {
+    current = clamp(index, 0, Math.max(0, entries.length - 1));
+    entries.forEach((entry, i) => {
+      entry.link.classList.toggle('is-current', i === current);
+      if (i === current) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+    count.textContent = `${String(current + 1).padStart(2, '0')}/${String(entries.length).padStart(2, '0')}`;
+  };
+  const render = (lang) => {
+    language = lang;
+    const copy = UI[lang] || UI.ru;
+    title.textContent = copy.navTitle;
+    kicker.textContent = copy.navKicker;
+    closeBtn.setAttribute('aria-label', copy.navClose);
+    button.setAttribute('aria-label', copy.navAria);
+    list.replaceChildren();
+    entries = [];
+    const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];
+    links.forEach((link, index) => {
+      const anchor = document.createElement('a');
+      anchor.href = link.getAttribute('href');
+      anchor.innerHTML = `<span class="sa-nav__no">${String(index + 1).padStart(2, '0')}</span><span class="sa-nav__name"></span>`;
+      anchor.querySelector('.sa-nav__name').textContent = link.textContent.trim();
+      anchor.addEventListener('click', (event) => {
+        event.preventDefault();
+        const id = anchor.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        setOpen(false);
+        setCurrent(index);
+        scrollToSection(target, id);
+      });
+      list.append(anchor);
+      entries.push({ link: anchor, id: link.getAttribute('href').slice(1) });
+    });
+    setCurrent(current);
+  };
+
+  button.addEventListener('click', () => setOpen(panel.hidden));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    button.focus({ preventScroll: true });
+  });
+  const onDoc = (event) => {
+    if (panel.hidden) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      setOpen(false);
+      button.focus({ preventScroll: true });
+      return;
+    }
+    if (event.type === 'pointerdown' && !root.contains(event.target)) setOpen(false);
+  };
+  document.addEventListener('keydown', onDoc);
+  document.addEventListener('pointerdown', onDoc);
+
+  let observer = null;
+  if (typeof IntersectionObserver === 'function') {
+    observer = new IntersectionObserver((items) => {
+      const visible = items.filter((item) => item.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const index = entries.findIndex((entry) => entry.id === visible.target.id);
+      if (index >= 0) setCurrent(index);
+    }, { rootMargin: '-22% 0px -58% 0px', threshold: [0, 0.15, 0.4] });
+    SECTION_ORDER.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
+
+  render(initialLang || 'ru');
+
+  return {
+    update(lang) { render(lang); },
+    destroy() {
+      observer?.disconnect();
+      document.removeEventListener('keydown', onDoc);
+      document.removeEventListener('pointerdown', onDoc);
+      root.remove();
     },
   };
 }
