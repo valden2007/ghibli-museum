@@ -734,3 +734,383 @@ body.film-page[data-film-world="totoro"] .tot-archive__seal::before { position: 
   body.film-page[data-film-world="totoro"] .tot-actor img { animation: none !important; }
   body.film-page[data-film-world="totoro"] .tot-bus { opacity: 0; }
 }
+
+/* ---------- Forest trail: in-hall chapter navigation ---------- */
+
+body.film-page[data-film-world="totoro"] .tot-trail {
+  position: fixed;
+  z-index: 120;
+  bottom: 18px;
+  left: 18px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__button {
+  display: flex;
+  min-height: 50px;
+  padding: 0 13px 0 10px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(222, 208, 173, 0.48);
+  border-radius: 3px;
+  color: var(--tot-cream);
+  background: linear-gradient(160deg, #6d5a41, #443625);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font: inherit;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__button:hover,
+body.film-page[data-film-world="totoro"] .tot-trail__button:focus-visible {
+  border-color: var(--tot-gold);
+  transform: translateY(-1px);
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--tot-paper);
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__label {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__badge {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgba(242, 236, 217, 0.5);
+  border-radius: 50%;
+  color: var(--tot-paper);
+  background: rgba(11, 21, 16, 0.35);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.62rem;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__panel {
+  position: fixed;
+  z-index: 140;
+  bottom: 80px;
+  left: 18px;
+  width: min(664px, calc(100vw - 36px));
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  border: 1px solid rgba(80, 64, 40, 0.6);
+  border-radius: 4px;
+  color: #34291b;
+  background:
+    radial-gradient(120% 80% at 8% 0%, rgba(255, 250, 234, 0.55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(109, 90, 65, 0.05) 0 1px, transparent 1px 4px),
+    #e9dcc0;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52);
+  transform-origin: 0 100%;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__panel[hidden] { display: none; }
+
+body.film-page[data-film-world="totoro"] .tot-trail__panel::before {
+  position: absolute;
+  inset: 6px;
+  content: "";
+  border: 1px dashed rgba(90, 72, 44, 0.34);
+  pointer-events: none;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__head {
+  position: relative;
+  padding: 18px 58px 8px 22px;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__kicker,
+body.film-page[data-film-world="totoro"] .tot-trail__now {
+  margin: 0;
+  color: #7a5c32;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__title {
+  margin: 5px 0 7px;
+  color: #2e2416;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__now {
+  overflow: hidden;
+  color: #5d492c;
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__now strong {
+  color: #382b1a;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(90, 72, 44, 0.5);
+  border-radius: 50%;
+  color: #4a3923;
+  background: rgba(255, 250, 234, 0.4);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__close:hover,
+body.film-page[data-film-world="totoro"] .tot-trail__close:focus-visible {
+  color: #2e2416;
+  background: rgba(255, 250, 234, 0.85);
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__map {
+  padding: 12px 20px 22px;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stops {
+  position: relative;
+  display: grid;
+  padding: 0 2px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__path {
+  position: absolute;
+  z-index: 0;
+  top: 35px;
+  right: 8px;
+  left: 8px;
+  height: 3px;
+  background-image: radial-gradient(circle, #7b6343 0 1.2px, transparent 1.5px);
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 11px 3px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 70px;
+  grid-template-rows: 20px 30px 20px;
+  justify-items: center;
+  color: #3a2e1e;
+  text-decoration: none;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__circle {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  grid-row: 2;
+  place-items: center;
+  border: 1px solid #6d5a41;
+  border-radius: 50%;
+  background: #f3e8d0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.64rem;
+  line-height: 1;
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__name {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 4px;
+  color: #4a3822;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop:nth-child(even) .tot-trail__name {
+  grid-row: 3;
+  padding: 4px 0 0;
+  align-self: start;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop:hover .tot-trail__name,
+body.film-page[data-film-world="totoro"] .tot-trail__stop:focus-visible .tot-trail__name {
+  color: #2e2416;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop:hover .tot-trail__circle,
+body.film-page[data-film-world="totoro"] .tot-trail__stop:focus-visible .tot-trail__circle {
+  border-color: var(--tot-wood);
+  background: #fff8e6;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop.is-current .tot-trail__circle {
+  border-color: #8a6a2f;
+  background: var(--tot-gold);
+  box-shadow: 0 0 0 3px rgba(201, 178, 115, 0.28);
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__stop.is-current .tot-trail__name {
+  color: #2e2416;
+  font-weight: 800;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__foot {
+  display: flex;
+  padding: 10px 22px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px dashed rgba(90, 72, 44, 0.35);
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__hint {
+  color: #7a5c32;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__top {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(90, 72, 44, 0.5);
+  border-radius: 2px;
+  color: #3a2e1e;
+  background: rgba(255, 250, 234, 0.45);
+  font: inherit;
+  font-size: 0.74rem;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail__top:hover,
+body.film-page[data-film-world="totoro"] .tot-trail__top:focus-visible {
+  background: #fff8e6;
+}
+
+body.film-page[data-film-world="totoro"] .tot-trail :focus-visible {
+  outline: 2px solid #8a6a2f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  body.film-page[data-film-world="totoro"] .tot-trail {
+    bottom: var(--hall-map-bottom, 12px);
+    left: 10px;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__button {
+    min-height: 48px;
+    padding: 0 10px;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__label { display: none; }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__panel {
+    right: 10px;
+    bottom: calc(var(--hall-map-bottom, 12px) + 60px);
+    left: 10px;
+    width: auto;
+    max-height: 60dvh;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__head { padding: 16px 52px 6px 18px; }
+  body.film-page[data-film-world="totoro"] .tot-trail__title { font-size: 1.32rem; }
+  body.film-page[data-film-world="totoro"] .tot-trail__map { padding: 10px 14px 16px; }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__stops {
+    display: flex;
+    padding-left: 4px;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__path {
+    top: 8px;
+    right: auto;
+    bottom: 8px;
+    left: 18px;
+    width: 3px;
+    height: auto;
+    background-image: radial-gradient(circle, #7b6343 0 1.2px, transparent 1.5px);
+    background-repeat: repeat-y;
+    background-position: center;
+    background-size: 3px 11px;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__stop,
+  body.film-page[data-film-world="totoro"] .tot-trail__stop:nth-child(even) {
+    display: grid;
+    min-height: 44px;
+    padding: 2px 0;
+    grid-template-rows: 1fr;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    justify-items: start;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__circle {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__name,
+  body.film-page[data-film-world="totoro"] .tot-trail__stop:nth-child(even) .tot-trail__name {
+    grid-row: 1;
+    grid-column: 2;
+    padding: 0;
+    align-self: center;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  body.film-page[data-film-world="totoro"] .tot-trail__foot { padding: 8px 18px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="totoro"] .tot-trail * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  body.film-page[data-film-world="totoro"] .tot-trail__button:hover { transform: none; }
+}

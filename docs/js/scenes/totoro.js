@@ -3,6 +3,7 @@
 // the YouTube player stay in their own modules.
 
 import { getLang } from '../i18n.js';
+import { mountTotoroTrail } from './totoro-trail.js';
 
 const TEASER_IDS = ['satsuki', 'mei', 'totoro', 'catbus'];
 
@@ -545,6 +546,7 @@ export async function mount(ctx) {
   radioObserver?.observe(cockpitSection);
 
   applyCopy(getLang());
+  const trail = mountTotoroTrail(route, { reduced });
   const heroCta = makeHeroCta(root, COPY[getLang()].cta, reduced);
 
   window.__totoroStats = () => ({
@@ -562,6 +564,9 @@ export async function mount(ctx) {
     catbusOnce: catbusSeen,
     trailerWidth: trailerResizer.width,
     trailerDragging: trailerResizer.dragging,
+    trailStops: trail.stats().stops,
+    trailCurrent: trail.stats().current,
+    trailOpen: trail.stats().open,
     navHeight: Math.ceil(nav?.getBoundingClientRect().height || 0),
     audioWidgets: document.querySelectorAll('film-audio-player').length,
     width: document.documentElement.scrollWidth,
@@ -571,6 +576,7 @@ export async function mount(ctx) {
     updateContent(nextFilm, lang = getLang()) {
       applyCopy(lang);
       renderTeaser(teaser, characters, lang);
+      trail.update(lang);
     },
     onEffects() {},
     resize() {
@@ -586,6 +592,7 @@ export async function mount(ctx) {
       document.body.classList.remove('tot-radio-away');
       returnButton?.removeEventListener('click', onReturn);
       heroCta?.remove();
+      trail.destroy();
       route.remove();
       restoreSections();
       document.documentElement.style.removeProperty('--tot-nav-height');
