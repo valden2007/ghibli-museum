@@ -199,9 +199,10 @@ body.film-page[data-film-world="mononoke"] .film-section {
   border: 0;
   border-block: 10px solid #0a120e;
   background:
-    radial-gradient(80% 60% at 18% 0%, rgba(48, 74, 53, 0.18), transparent 68%),
-    repeating-linear-gradient(90deg, rgba(219, 229, 213, 0.022) 0 1px, transparent 1px 26px),
-    #0b1510;
+    radial-gradient(120% 90% at 16% -10%, rgba(48, 74, 53, 0.26), transparent 62%),
+    radial-gradient(90% 80% at 88% 110%, rgba(22, 42, 31, 0.34), transparent 64%),
+    radial-gradient(40% 50% at 72% 32%, rgba(185, 138, 62, 0.04), transparent 72%),
+    linear-gradient(165deg, #0d1812, #0a130f 62%, #080f0b);
   scroll-margin-top: calc(var(--mon-nav-height, 63px) + 14px);
 }
 
