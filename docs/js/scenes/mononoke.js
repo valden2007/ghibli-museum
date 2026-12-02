@@ -1,6 +1,5 @@
-// Mononoke hall: tabbed editorial page on real stills. No canvas, no drawn
-// forest or spirits, no diorama conversion — the horizontal tabs stay tabs.
-// One real-still moment, one CSS kodama ambient, measured scroll offsets.
+// Mononoke hall: real full-bleed stills, glass reading plates, rounded cast
+// cards and a corner journal index. No canvas, no drawn forest, no diorama walls.
 
 import { getLang, onLangChange } from '../i18n.js';
 
@@ -13,47 +12,44 @@ const STILL_FOR = {
   crew: 'hero',
   facts: 'kodama',
   themes: 'boars',
-  trailer: 'hero',
 };
 
 const TEASER_IDS = ['san', 'ashitaka', 'eboshi', 'moro'];
-
 const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 
 const UI = {
   ru: {
     stillCredit: 'Studio Ghibli · кадр',
     slot: 'кадр: {scene} — manual drop',
-    heroNote: 'девять листов · десять официальных кадров · Studio Ghibli',
     teaserMore: 'Люди и боги →',
     teaserAria: 'Открыть хронику персонажей Мононоке',
     momentCaption: 'Сан · один вдох леса',
     momentAria: 'Коснуться кадра: один вдох леса и туман',
     momentStatus: 'Один вдох: туман поднялся и снова лёг.',
     momentKicker: 'один жест',
-    curseCaption: 'тень проклятия · кадр',
     trailerHint: 'Потяни угол, чтобы изменить размер · сохраняется',
-    trailerFull: 'На весь экран',
-    trailerExit: 'Свернуть',
     resize: 'Изменить размер трейлера',
     heroSlot: 'кадр: лес кодама — manual drop · img/scenes/mononoke/hero.webp',
+    navLabel: 'Листы', navAria: 'Открыть листы зала Мононоке', navTitle: 'Листы зала',
+    navHint: 'Девять листов', closeNav: 'Закрыть листы',
+    radioLabel: 'Радио Иронтауна', radioNote: 'Дзё Хисаиси · тридцать три трека. Один звук на страницу.',
   },
   en: {
     stillCredit: 'Studio Ghibli · still',
     slot: 'still: {scene} — manual drop',
-    heroNote: 'nine sheets · ten official stills · Studio Ghibli',
     teaserMore: 'People and gods →',
     teaserAria: 'Open the Mononoke character chronicle',
     momentCaption: 'San · one breath of the forest',
     momentAria: 'Touch the still: one breath of the forest and mist',
     momentStatus: 'One breath: the mist rose and settled again.',
     momentKicker: 'one gesture',
-    curseCaption: 'the shadow of the curse · still',
     trailerHint: 'Drag a corner to resize · remembered',
-    trailerFull: 'Full screen',
-    trailerExit: 'Collapse',
     resize: 'Resize trailer',
     heroSlot: 'still: the kodama forest — manual drop · img/scenes/mononoke/hero.webp',
+    navLabel: 'Sheets', navAria: 'Open the Mononoke hall sheets', navTitle: 'Hall sheets',
+    navHint: 'Nine sheets', closeNav: 'Close the sheets',
+    radioLabel: 'Irontown radio', radioNote: 'Joe Hisaishi · thirty-three tracks. One sound per page.',
   },
 };
 
@@ -107,26 +103,13 @@ export async function mount(ctx) {
   heroSlot.textContent = UI[langNow()].heroSlot;
   heroSlot.hidden = true;
   root.append(heroSlot);
-
-  const heroContent = root.querySelector('.film-hero-content') || root;
-  const heroNote = document.createElement('p');
-  heroNote.className = 'mon-hero__note';
-  const heroSeal = document.createElement('span');
-  heroSeal.className = 'mon-hero__seal';
-  heroSeal.setAttribute('aria-hidden', 'true');
-  heroSeal.textContent = 'M';
-  const heroNoteText = document.createElement('span');
-  heroNoteText.className = 'mon-hero__note-text';
-  heroNote.append(heroSeal, heroNoteText);
-  heroContent.append(heroNote);
-  const heroFrame = stills.hero;
-  if (heroFrame) {
+  if (stills.hero) {
     const probe = new Image();
     probe.addEventListener('error', () => {
       root.classList.add('is-missing');
       heroSlot.hidden = false;
     }, { once: true });
-    probe.src = heroFrame.file;
+    probe.src = stills.hero.file;
   } else {
     root.classList.add('is-missing');
     heroSlot.hidden = false;
@@ -134,41 +117,29 @@ export async function mount(ctx) {
 
   const measure = () => {
     const header = nav();
-    const tabs = subnav();
     if (header) document.body.style.setProperty('--mon-nav-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
-    if (tabs) document.body.style.setProperty('--mon-subnav-height', `${Math.ceil(tabs.getBoundingClientRect().height)}px`);
+    document.body.style.setProperty('--mon-subnav-height', '0px');
   };
   measure();
-  const layoutObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-  if (layoutObserver) {
-    if (nav()) layoutObserver.observe(nav());
-    if (subnav()) layoutObserver.observe(subnav());
-  }
+  const layoutObserver = typeof ResizeObserver === 'function' && nav() ? new ResizeObserver(measure) : null;
+  layoutObserver?.observe(nav());
 
   // Kodama ambient: outline silhouettes only, no faces, CSS keyframes.
-  root.querySelector('.mon-kodama')?.remove();
   const kodama = document.createElement('div');
   kodama.className = 'mon-kodama';
   kodama.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < 6; i += 1) kodama.append(document.createElement('span'));
   root.append(kodama);
-  let ambientPaused = false;
   const ambientObserver = typeof IntersectionObserver === 'function'
-    ? new IntersectionObserver(([entry]) => {
-      ambientPaused = !entry.isIntersecting;
-      kodama.classList.toggle('is-paused', ambientPaused);
-    }, { threshold: 0.01 })
+    ? new IntersectionObserver(([entry]) => kodama.classList.toggle('is-paused', !entry.isIntersecting), { threshold: 0.01 })
     : null;
   ambientObserver?.observe(root);
 
-  // Trailer wrapper is prepared before the player mounts, so no late reflow.
   const trailer = prepareTrailer(langNow());
 
   const scrollToSection = (target, id) => {
     const header = nav();
-    const tabs = subnav();
-    const offset = (header ? header.getBoundingClientRect().height : 0)
-      + (tabs ? tabs.getBoundingClientRect().height : 0) + 12;
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: reduced.matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
@@ -179,16 +150,7 @@ export async function mount(ctx) {
     }
   };
 
-  const onTabsClick = (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    const id = link.getAttribute('href').slice(1);
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    event.stopPropagation();
-    scrollToSection(target, id);
-  };
+  const cornerNav = buildCornerNav(scrollToSection, langNow());
 
   let teardown = null;
   let enhanceTimer = 0;
@@ -199,12 +161,11 @@ export async function mount(ctx) {
     teardown?.();
     const cleanups = [];
 
-    heroNoteText.textContent = copy.heroNote;
     SECTION_ORDER.forEach((id, index) => {
       const section = document.getElementById(id);
       if (!section) return;
       section.dataset.monSection = id;
-      section.dataset.monSide = index % 2 === 0 ? 'right' : 'left';
+      section.dataset.monSide = id === 'plot' ? 'right' : (index % 2 === 0 ? 'right' : 'left');
       section.dataset.monFolio = lang === 'en'
         ? `Sheet ${String(index + 1).padStart(2, '0')}`
         : `Лист ${String(index + 1).padStart(2, '0')}`;
@@ -212,70 +173,57 @@ export async function mount(ctx) {
     });
 
     document.querySelectorAll('[data-mon-injected]').forEach((node) => node.remove());
-    document.querySelectorAll('.film-section > .mon-copy').forEach((copy) => {
-      const section = copy.parentElement;
-      [...copy.children].forEach((child) => section.insertBefore(child, copy));
-      copy.remove();
+    document.querySelectorAll('.film-section > .mon-copy').forEach((node) => {
+      const section = node.parentElement;
+      [...node.children].forEach((child) => section.insertBefore(child, node));
+      node.remove();
     });
 
     Object.entries(STILL_FOR).forEach(([sectionId, scene]) => {
       const section = document.getElementById(sectionId);
       const frame = stills[scene];
       if (!section || !frame) return;
-      const figure = document.createElement('figure');
-      figure.className = `mon-still mon-still--${scene}`;
-      figure.dataset.monInjected = 'still';
-      const image = document.createElement('img');
-      image.src = frame.file;
-      image.alt = stillCaption(frame, lang);
-      image.loading = sectionId === 'trailer' ? 'eager' : 'lazy';
-      image.decoding = 'async';
-      image.width = 1280;
-      image.height = 720;
-      const caption = document.createElement('figcaption');
-      const label = document.createElement('span');
-      label.textContent = stillCaption(frame, lang);
-      const credit = document.createElement('span');
-      credit.className = 'mon-credit';
-      credit.textContent = copy.stillCredit;
-      caption.append(label, credit);
-      figure.append(image, caption);
-      const slot = document.createElement('div');
-      slot.className = 'mon-slot';
+      section.classList.add('mon-scene');
+      section.style.setProperty('--mon-scene', `url("${new URL(frame.file, document.baseURI).href}")`);
+      const slot = document.createElement('span');
+      slot.className = 'mon-scene-slot';
+      slot.dataset.monInjected = 'slot';
       slot.textContent = copy.slot.replace('{scene}', stillCaption(frame, lang));
       slot.hidden = true;
-      figure.append(slot);
-      const missing = () => {
-        figure.classList.add('is-missing');
+      section.append(slot);
+      const probe = new Image();
+      probe.addEventListener('error', () => {
+        section.classList.add('is-missing');
         slot.hidden = false;
-        image.remove();
-      };
-      if (image.complete) {
-        if (!image.naturalWidth) missing();
-      } else {
-        image.addEventListener('error', missing, { once: true });
-      }
-      const heading = section.querySelector('h2');
-      if (heading) heading.after(figure);
-      else section.prepend(figure);
+      }, { once: true });
+      probe.src = frame.file;
     });
 
-    // Editorial spreads: wrap the text column so it can sit beside the still.
+    // Glass reading plate: heading and copy stay together like the other halls.
     const copies = new Map();
-    ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes'].forEach((id) => {
+    ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'].forEach((id) => {
       const section = document.getElementById(id);
       if (!section) return;
-      const still = section.querySelector(':scope > .mon-still');
-      const copy = document.createElement('div');
-      copy.className = 'mon-copy';
+      const plate = document.createElement('div');
+      plate.className = id === 'characters' ? 'mon-copy mon-copy--wide' : 'mon-copy';
       [...section.children].forEach((child) => {
-        if (child !== still) copy.append(child);
+        if (child.dataset?.monInjected === 'credit' || child.dataset?.monInjected === 'slot') return;
+        plate.append(child);
       });
-      section.append(copy);
-      copies.set(id, copy);
+      section.append(plate);
+      copies.set(id, plate);
     });
 
-    // Characters: teaser of 4, full roster lives in the chronicle only.
+    copies.forEach((plate, id) => {
+      const frame = stills[STILL_FOR[id]];
+      if (!frame) return;
+      const credit = document.createElement('span');
+      credit.className = 'mon-scene-credit';
+      credit.dataset.monInjected = 'credit';
+      credit.textContent = `${stillCaption(frame, lang)} · ${copy.stillCredit}`;
+      plate.append(credit);
+    });
+
     const charsHost = document.getElementById('film-characters');
     const film = window.__monFilm;
     if (charsHost && film) {
@@ -308,10 +256,10 @@ export async function mount(ctx) {
         role.textContent = text(character.role, lang);
         const desc = document.createElement('p');
         desc.textContent = text(character.description, lang);
-        const cardBody = document.createElement('div');
-        cardBody.className = 'mon-card__body';
-        cardBody.append(name, role, desc);
-        card.append(cardBody);
+        const body = document.createElement('div');
+        body.className = 'mon-card__body';
+        body.append(name, role, desc);
+        card.append(body);
         charsHost.append(card);
       });
       const actions = document.createElement('div');
@@ -326,7 +274,7 @@ export async function mount(ctx) {
       charsHost.after(actions);
     }
 
-    // Signature moment: one real San still, one breath, replay instead of cascade.
+    // The one interactive moment: San's real still, one breath, replay.
     const plot = document.getElementById('plot');
     if (plot && stills.san) {
       const moment = document.createElement('figure');
@@ -357,8 +305,7 @@ export async function mount(ctx) {
       status.className = 'mon-moment__status';
       status.setAttribute('aria-live', 'polite');
       moment.append(button, caption, status);
-      const plotHost = copies.get('plot') || plot;
-      plotHost.append(moment);
+      plot.append(moment);
       let timer = 0;
       const fire = () => {
         window.clearTimeout(timer);
@@ -385,32 +332,42 @@ export async function mount(ctx) {
       };
       button.addEventListener('click', fire);
       button.addEventListener('keydown', onKey);
-      const cleanup = () => {
+      cleanups.push(() => {
         window.clearTimeout(timer);
         button.removeEventListener('click', fire);
         button.removeEventListener('keydown', onKey);
-      };
-      cleanups.push(cleanup);
+      });
     }
 
-    // Curse inset: small, dimmed real still; never a full background.
-    if (plot && stills.nago) {
-      const inset = document.createElement('figure');
-      inset.className = 'mon-inset';
-      inset.dataset.monInjected = 'inset';
-      const image = document.createElement('img');
-      image.src = stills.nago.file;
-      image.alt = stillCaption(stills.nago, lang);
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      const caption = document.createElement('figcaption');
-      caption.textContent = copy.curseCaption;
-      inset.append(image, caption);
-      const plotHost = copies.get('plot') || plot;
-      plotHost.append(inset);
+    // Irontown radio in the Music & makers tab (existing compact audio core).
+    const crew = copies.get('crew');
+    if (crew && !crew.querySelector('.mon-radio')) {
+      const radio = document.createElement('div');
+      radio.className = 'mon-radio';
+      radio.dataset.monInjected = 'radio';
+      const head = document.createElement('div');
+      head.className = 'mon-radio__head';
+      const dial = document.createElement('span');
+      dial.className = 'mon-radio__dial';
+      dial.setAttribute('aria-hidden', 'true');
+      const headText = document.createElement('div');
+      const label = document.createElement('p');
+      label.className = 'mon-radio__label';
+      label.textContent = copy.radioLabel;
+      const note = document.createElement('p');
+      note.className = 'mon-radio__note';
+      note.textContent = copy.radioNote;
+      headText.append(label, note);
+      head.append(dial, headText);
+      const player = document.createElement('film-audio-player');
+      player.setAttribute('compact', '');
+      player.setAttribute('film-id', 'mononoke');
+      radio.append(head, player);
+      crew.append(radio);
     }
 
     trailer.update(lang);
+    cornerNav.update(lang);
     teardown = () => cleanups.forEach((fn) => fn());
   };
 
@@ -419,27 +376,12 @@ export async function mount(ctx) {
     enhanceTimer = window.setTimeout(enhance, 0);
   };
 
-  // Let init() finish renderText(), then decorate the sections.
   enhanceTimer = window.setTimeout(enhance, 0);
   const offLang = onLangChange(onLang);
 
-  const tabs = subnav();
-  tabs?.addEventListener('click', onTabsClick, true);
-  tabs?.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    event.preventDefault();
-    link.click();
-  }, true);
-
   return {
-    updateContent() {
-      onLang();
-    },
-    onEffects(level) {
-      document.body.dataset.monEffects = level;
-    },
+    updateContent() { onLang(); },
+    onEffects(level) { document.body.dataset.monEffects = level; },
     resize() {
       measure();
       trailer.resize();
@@ -450,9 +392,8 @@ export async function mount(ctx) {
       offLang?.();
       ambientObserver?.disconnect();
       layoutObserver?.disconnect();
-      tabs?.removeEventListener('click', onTabsClick, true);
+      cornerNav.destroy();
       document.querySelectorAll('[data-mon-injected]').forEach((node) => node.remove());
-      heroNote.remove();
       document.querySelectorAll('.mon-hero__slot, .mon-kodama').forEach((node) => node.remove());
       trailer.destroy();
       document.body.classList.remove('mon-hall');
@@ -470,6 +411,128 @@ function monogram(character, lang) {
   holder.setAttribute('aria-hidden', 'true');
   holder.textContent = text(character.name, lang).trim().charAt(0).toUpperCase() || '?';
   return holder;
+}
+
+function buildCornerNav(scrollToSection, initialLang) {
+  const tabs = subnav();
+  const root = document.createElement('div');
+  root.className = 'mon-nav';
+  root.dataset.monNav = '';
+  root.innerHTML = `
+    <button class="mon-nav__button" type="button" aria-expanded="false" aria-controls="mon-nav-panel">
+      <span class="mon-nav__seal" aria-hidden="true">M</span>
+      <span class="mon-nav__count" data-mon-nav-count>01/09</span>
+    </button>
+    <div class="mon-nav__panel" id="mon-nav-panel" hidden>
+      <div class="mon-nav__head">
+        <div><span class="mon-nav__kicker" data-mon-nav-kicker></span><strong data-mon-nav-title></strong></div>
+        <button class="mon-nav__close" type="button" data-mon-nav-close>×</button>
+      </div>
+      <nav class="mon-nav__list" data-mon-nav-list></nav>
+    </div>`;
+  document.body.append(root);
+
+  const button = root.querySelector('.mon-nav__button');
+  const panel = root.querySelector('.mon-nav__panel');
+  const list = root.querySelector('[data-mon-nav-list]');
+  const count = root.querySelector('[data-mon-nav-count]');
+  const closeBtn = root.querySelector('[data-mon-nav-close]');
+  const title = root.querySelector('[data-mon-nav-title]');
+  const kicker = root.querySelector('[data-mon-nav-kicker]');
+  let entries = [];
+  let current = 0;
+  let language = 'ru';
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (open) list.querySelector('a')?.focus({ preventScroll: true });
+  };
+  const setCurrent = (index) => {
+    current = clamp(index, 0, Math.max(0, entries.length - 1));
+    entries.forEach((entry, i) => {
+      entry.link.classList.toggle('is-current', i === current);
+      if (i === current) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+    count.textContent = `${String(current + 1).padStart(2, '0')}/${String(entries.length).padStart(2, '0')}`;
+  };
+  const render = (lang) => {
+    language = lang;
+    const copy = UI[lang] || UI.ru;
+    title.textContent = copy.navTitle;
+    kicker.textContent = copy.navHint;
+    closeBtn.setAttribute('aria-label', copy.closeNav);
+    button.setAttribute('aria-label', copy.navAria);
+    button.title = copy.navLabel;
+    list.replaceChildren();
+    entries = [];
+    const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];
+    links.forEach((link, index) => {
+      const anchor = document.createElement('a');
+      anchor.href = link.getAttribute('href');
+      anchor.innerHTML = `<span class="mon-nav__no">${ROMAN[index] || index + 1}</span><span class="mon-nav__name"></span>`;
+      anchor.querySelector('.mon-nav__name').textContent = link.textContent.trim();
+      anchor.addEventListener('click', (event) => {
+        event.preventDefault();
+        const id = anchor.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        setOpen(false);
+        setCurrent(index);
+        scrollToSection(target, id);
+      });
+      list.append(anchor);
+      entries.push({ link: anchor, id: link.getAttribute('href').slice(1) });
+    });
+    setCurrent(current);
+  };
+
+  button.addEventListener('click', () => setOpen(panel.hidden));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    button.focus({ preventScroll: true });
+  });
+  const onDoc = (event) => {
+    if (panel.hidden) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      setOpen(false);
+      button.focus({ preventScroll: true });
+      return;
+    }
+    if (event.type === 'pointerdown' && !root.contains(event.target)) setOpen(false);
+  };
+  document.addEventListener('keydown', onDoc);
+  document.addEventListener('pointerdown', onDoc);
+
+  let observer = null;
+  if (typeof IntersectionObserver === 'function') {
+    observer = new IntersectionObserver((items) => {
+      const visible = items.filter((item) => item.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const index = entries.findIndex((entry) => entry.id === visible.target.id);
+      if (index >= 0) setCurrent(index);
+    }, { rootMargin: '-22% 0px -58% 0px', threshold: [0, 0.15, 0.4] });
+    SECTION_ORDER.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
+
+  render(initialLang || 'ru');
+
+  return {
+    update(lang) {
+      render(lang);
+    },
+    destroy() {
+      observer?.disconnect();
+      document.removeEventListener('keydown', onDoc);
+      document.removeEventListener('pointerdown', onDoc);
+      root.remove();
+    },
+  };
 }
 
 // Desktop-only drag resize for the existing player slot. Player logic is not touched.
