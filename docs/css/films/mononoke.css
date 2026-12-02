@@ -294,7 +294,15 @@ body.film-page[data-film-world="mononoke"] #plot .mon-copy { width: min(calc(100
 body.film-page[data-film-world="mononoke"] #world .mon-copy { width: min(calc(100% - 2 * var(--mon-plate-inset)), 520px); }
 body.film-page[data-film-world="mononoke"] #creation .mon-copy { width: min(calc(100% - 2 * var(--mon-plate-inset)), 400px); }
 body.film-page[data-film-world="mononoke"] #inspiration .mon-copy { width: min(calc(100% - 2 * var(--mon-plate-inset)), 400px); }
-body.film-page[data-film-world="mononoke"] #themes .mon-copy { width: min(calc(100% - 2 * var(--mon-plate-inset)), 380px); }
+body.film-page[data-film-world="mononoke"] #themes .mon-copy {
+  width: min(calc(100% - 2 * var(--mon-plate-inset)), 300px);
+  padding: clamp(18px, 2.3vw, 28px);
+}
+body.film-page[data-film-world="mononoke"] #themes .film-themes > * {
+  padding: 7px 0;
+  gap: 10px;
+  font-size: 1rem;
+}
 body.film-page[data-film-world="mononoke"] #facts { align-items: flex-start; }
 body.film-page[data-film-world="mononoke"] #characters { align-items: center; }
 body.film-page[data-film-world="mononoke"] #trailer {
