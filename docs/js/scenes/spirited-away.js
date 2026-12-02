@@ -52,6 +52,8 @@ const UI = {
     charactersMore: 'Все обитатели →',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
+    trailerHint: 'Потяни угол, чтобы изменить размер · сохраняется',
+    resize: 'Изменить размер трейлера',
     sootHint: 'сажа · разгони',
   },
   en: {
@@ -69,6 +71,8 @@ const UI = {
     charactersMore: 'All residents →',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
+    trailerHint: 'Drag a corner to resize · remembered',
+    resize: 'Resize trailer',
     sootHint: 'soot · scatter',
   },
 };
@@ -94,7 +98,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261202-sa8';
+  link.href = 'css/films/spirited-away.css?v=20261202-sa10';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -165,6 +169,7 @@ export async function mount(ctx) {
 
   const cornerNav = buildCornerNav(scrollToSection, langNow());
   buildFrame(stills, langNow());
+  const trailer = prepareTrailer(langNow());
   const heroKicker = document.createElement('p');
   heroKicker.className = 'sa-hero__kicker';
   heroKicker.dataset.saI18n = 'heroKicker';
@@ -176,6 +181,7 @@ export async function mount(ctx) {
     const lang = langNow();
     document.getElementById('film-characters')?.setAttribute('hidden', '');
     updateCopy(lang);
+    trailer.update(lang);
     cornerNav.update(lang);
   };
   enhanceTimer = window.setTimeout(enhance, 0);
@@ -187,12 +193,13 @@ export async function mount(ctx) {
   return {
     updateContent() { enhance(); },
     onEffects(level) { document.body.dataset.saEffects = level; },
-    resize() { measure(); },
+    resize() { measure(); trailer.resize(); },
     unmount() {
       window.clearTimeout(enhanceTimer);
       offLang?.();
       layoutObserver?.disconnect();
       cornerNav.destroy();
+      trailer.destroy();
       document.querySelectorAll('[data-sa-soot]').forEach((node) => window.clearTimeout(node.__saTimer));
       document.querySelectorAll('[data-sa-injected], .sa-wall, .sa-nav, .sa-hero__kicker').forEach((node) => node.remove());
       document.body.classList.remove('sa-hall');
@@ -433,7 +440,7 @@ function buildFrame(stills, lang) {
       plate.append(credit);
     }
 
-    if (id === 'trailer') {
+    if (id === 'world') {
       const posterFrame = stills['trailer-poster'];
       if (posterFrame?.file) {
         const poster = document.createElement('figure');
@@ -452,6 +459,141 @@ function buildFrame(stills, lang) {
       }
     }
   });
+}
+
+function prepareTrailer(lang) {
+  const slot = document.getElementById('film-player-slot');
+  if (!slot) return { update() {}, resize() {}, destroy() {} };
+  const host = slot.parentElement;
+  const frame = document.createElement('div');
+  frame.className = 'sa-trailer';
+  frame.innerHTML = `
+    <div class="sa-trailer__bay">
+      <div class="sa-trailer__resizer" data-sa-trailer-resizer>
+        <button class="sa-trailer__handle sa-trailer__handle--top-left" type="button" data-sa-trailer-handle="top-left" aria-label="Изменить размер трейлера"><span></span></button>
+        <button class="sa-trailer__handle sa-trailer__handle--top-right" type="button" data-sa-trailer-handle="top-right" aria-label="Изменить размер трейлера"><span></span></button>
+        <button class="sa-trailer__handle sa-trailer__handle--bottom-left" type="button" data-sa-trailer-handle="bottom-left" aria-label="Изменить размер трейлера"><span></span></button>
+        <button class="sa-trailer__handle sa-trailer__handle--bottom-right" type="button" data-sa-trailer-handle="bottom-right" aria-label="Изменить размер трейлера"><span></span></button>
+      </div>
+    </div>
+    <p class="sa-trailer__hint" data-sa-trailer-hint></p>`;
+  host.insertBefore(frame, slot);
+  frame.querySelector('.sa-trailer__resizer').append(slot);
+  slot.classList.add('sa-trailer__screen');
+
+  const bay = frame.querySelector('.sa-trailer__bay');
+  const resizer = frame.querySelector('.sa-trailer__resizer');
+  const handles = [...frame.querySelectorAll('[data-sa-trailer-handle]')];
+  const hint = frame.querySelector('[data-sa-trailer-hint]');
+  const key = 'spirited-away-trailer-width';
+  const desktop = window.matchMedia('(min-width: 1000px)');
+  let dragging = false;
+  let active = null;
+  let corner = 'bottom-right';
+  let startX = 0;
+  let startY = 0;
+  let startWidth = 0;
+
+  const limits = () => {
+    const max = Math.max(1, Math.floor(bay.getBoundingClientRect().width));
+    return { min: Math.min(480, max), max };
+  };
+  const apply = (value, persist = false) => {
+    const { min, max } = limits();
+    const width = Math.round(clamp(value, min, max));
+    resizer.style.width = `${width}px`;
+    resizer.dataset.width = String(width);
+    if (persist) {
+      try { localStorage.setItem(key, String(width)); } catch (error) { /* private */ }
+    }
+  };
+  const restore = () => {
+    if (!desktop.matches) {
+      resizer.style.removeProperty('width');
+      delete resizer.dataset.width;
+      return;
+    }
+    const { max } = limits();
+    if (max <= 1) return;
+    let stored = 0;
+    try { stored = Number(localStorage.getItem(key)); } catch (error) { /* private */ }
+    apply(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 760));
+  };
+  const detach = () => {
+    if (active) {
+      active.removeEventListener('pointermove', onMove);
+      active.removeEventListener('pointerup', onEnd);
+      active.removeEventListener('pointercancel', onEnd);
+    }
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onEnd, true);
+    window.removeEventListener('pointercancel', onEnd, true);
+    active = null;
+  };
+  const onMove = (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    const horizontal = corner.endsWith('left') ? startX - event.clientX : event.clientX - startX;
+    const vertical = corner.startsWith('top') ? startY - event.clientY : event.clientY - startY;
+    apply(startWidth + (Math.abs(horizontal) >= Math.abs(vertical * 16 / 9) ? horizontal : vertical * 16 / 9));
+  };
+  const onEnd = (event) => {
+    if (!dragging) return;
+    const handle = active;
+    dragging = false;
+    resizer.classList.remove('is-dragging');
+    detach();
+    try { handle?.releasePointerCapture(event.pointerId); } catch (error) { /* noop */ }
+    apply(resizer.getBoundingClientRect().width, true);
+  };
+  const onDown = (event) => {
+    if (!desktop.matches || event.button !== 0) return;
+    event.preventDefault();
+    active = event.currentTarget;
+    corner = active.dataset.saTrailerHandle;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    startWidth = resizer.getBoundingClientRect().width;
+    resizer.classList.add('is-dragging');
+    try { active.setPointerCapture(event.pointerId); } catch (error) {
+      dragging = false;
+      resizer.classList.remove('is-dragging');
+      active = null;
+      return;
+    }
+    active.addEventListener('pointermove', onMove, { passive: false });
+    active.addEventListener('pointerup', onEnd);
+    active.addEventListener('pointercancel', onEnd);
+    window.addEventListener('pointermove', onMove, { capture: true, passive: false });
+    window.addEventListener('pointerup', onEnd, true);
+    window.addEventListener('pointercancel', onEnd, true);
+  };
+  handles.forEach((handle) => handle.addEventListener('pointerdown', onDown));
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (!dragging) restore(); }) : null;
+  observer?.observe(bay);
+  desktop.addEventListener?.('change', restore);
+  restore();
+  hint.textContent = UI[lang]?.trailerHint || UI.ru.trailerHint;
+  handles.forEach((handle) => handle.setAttribute('aria-label', UI[lang]?.resize || UI.ru.resize));
+
+  return {
+    update(nextLang) {
+      hint.textContent = UI[nextLang]?.trailerHint || UI.ru.trailerHint;
+      const label = UI[nextLang]?.resize || UI.ru.resize;
+      handles.forEach((handle) => handle.setAttribute('aria-label', label));
+    },
+    resize: restore,
+    destroy() {
+      observer?.disconnect();
+      desktop.removeEventListener?.('change', restore);
+      handles.forEach((handle) => handle.removeEventListener('pointerdown', onDown));
+      detach();
+      slot.classList.remove('sa-trailer__screen');
+      host.insertBefore(slot, frame);
+      frame.remove();
+    },
+  };
 }
 
 function updateCopy(lang) {
