@@ -18,10 +18,13 @@ const STILL_FOR = {
 
 const TEASER_IDS = ['san', 'ashitaka', 'eboshi', 'moro'];
 
+const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
+
 const UI = {
   ru: {
     stillCredit: 'Studio Ghibli · кадр',
     slot: 'кадр: {scene} — manual drop',
+    heroNote: 'девять листов · десять официальных кадров · Studio Ghibli',
     teaserMore: 'Люди и боги →',
     teaserAria: 'Открыть хронику персонажей Мононоке',
     momentCaption: 'Сан · один вдох леса',
@@ -38,6 +41,7 @@ const UI = {
   en: {
     stillCredit: 'Studio Ghibli · still',
     slot: 'still: {scene} — manual drop',
+    heroNote: 'nine sheets · ten official stills · Studio Ghibli',
     teaserMore: 'People and gods →',
     teaserAria: 'Open the Mononoke character chronicle',
     momentCaption: 'San · one breath of the forest',
@@ -103,6 +107,18 @@ export async function mount(ctx) {
   heroSlot.textContent = UI[langNow()].heroSlot;
   heroSlot.hidden = true;
   root.append(heroSlot);
+
+  const heroContent = root.querySelector('.film-hero-content') || root;
+  const heroNote = document.createElement('p');
+  heroNote.className = 'mon-hero__note';
+  const heroSeal = document.createElement('span');
+  heroSeal.className = 'mon-hero__seal';
+  heroSeal.setAttribute('aria-hidden', 'true');
+  heroSeal.textContent = 'M';
+  const heroNoteText = document.createElement('span');
+  heroNoteText.className = 'mon-hero__note-text';
+  heroNote.append(heroSeal, heroNoteText);
+  heroContent.append(heroNote);
   const heroFrame = stills.hero;
   if (heroFrame) {
     const probe = new Image();
@@ -183,7 +199,24 @@ export async function mount(ctx) {
     teardown?.();
     const cleanups = [];
 
+    heroNoteText.textContent = copy.heroNote;
+    SECTION_ORDER.forEach((id, index) => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      section.dataset.monSection = id;
+      section.dataset.monSide = index % 2 === 0 ? 'right' : 'left';
+      section.dataset.monFolio = lang === 'en'
+        ? `Sheet ${String(index + 1).padStart(2, '0')}`
+        : `Лист ${String(index + 1).padStart(2, '0')}`;
+      section.querySelector('h2')?.setAttribute('data-mon-folio', section.dataset.monFolio);
+    });
+
     document.querySelectorAll('[data-mon-injected]').forEach((node) => node.remove());
+    document.querySelectorAll('.film-section > .mon-copy').forEach((copy) => {
+      const section = copy.parentElement;
+      [...copy.children].forEach((child) => section.insertBefore(child, copy));
+      copy.remove();
+    });
 
     Object.entries(STILL_FOR).forEach(([sectionId, scene]) => {
       const section = document.getElementById(sectionId);
@@ -227,6 +260,21 @@ export async function mount(ctx) {
       else section.prepend(figure);
     });
 
+    // Editorial spreads: wrap the text column so it can sit beside the still.
+    const copies = new Map();
+    ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes'].forEach((id) => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      const still = section.querySelector(':scope > .mon-still');
+      const copy = document.createElement('div');
+      copy.className = 'mon-copy';
+      [...section.children].forEach((child) => {
+        if (child !== still) copy.append(child);
+      });
+      section.append(copy);
+      copies.set(id, copy);
+    });
+
     // Characters: teaser of 4, full roster lives in the chronicle only.
     const charsHost = document.getElementById('film-characters');
     const film = window.__monFilm;
@@ -260,7 +308,10 @@ export async function mount(ctx) {
         role.textContent = text(character.role, lang);
         const desc = document.createElement('p');
         desc.textContent = text(character.description, lang);
-        card.append(name, role, desc);
+        const cardBody = document.createElement('div');
+        cardBody.className = 'mon-card__body';
+        cardBody.append(name, role, desc);
+        card.append(cardBody);
         charsHost.append(card);
       });
       const actions = document.createElement('div');
@@ -306,7 +357,8 @@ export async function mount(ctx) {
       status.className = 'mon-moment__status';
       status.setAttribute('aria-live', 'polite');
       moment.append(button, caption, status);
-      plot.append(moment);
+      const plotHost = copies.get('plot') || plot;
+      plotHost.append(moment);
       let timer = 0;
       const fire = () => {
         window.clearTimeout(timer);
@@ -354,7 +406,8 @@ export async function mount(ctx) {
       const caption = document.createElement('figcaption');
       caption.textContent = copy.curseCaption;
       inset.append(image, caption);
-      plot.append(inset);
+      const plotHost = copies.get('plot') || plot;
+      plotHost.append(inset);
     }
 
     trailer.update(lang);
@@ -399,6 +452,7 @@ export async function mount(ctx) {
       layoutObserver?.disconnect();
       tabs?.removeEventListener('click', onTabsClick, true);
       document.querySelectorAll('[data-mon-injected]').forEach((node) => node.remove());
+      heroNote.remove();
       document.querySelectorAll('.mon-hero__slot, .mon-kodama').forEach((node) => node.remove());
       trailer.destroy();
       document.body.classList.remove('mon-hall');
