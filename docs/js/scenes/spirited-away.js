@@ -98,7 +98,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261202-sa10';
+  link.href = 'css/films/spirited-away.css?v=20261202-sa11';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);

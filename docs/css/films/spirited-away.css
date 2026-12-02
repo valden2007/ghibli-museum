@@ -18,7 +18,7 @@ body.film-page[data-film-world="spirited-away"] {
   --sa-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
   --sa-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --sa-gutter: clamp(20px, 7vw, 92px);
-  --sa-plate-inset: clamp(24px, 3vw, 54px);
+  --sa-plate-inset: clamp(30px, 3.6vw, 66px);
   --sa-nav-height: 63px;
   --film-scene-accent: var(--sa-gold);
   --film-card-radius: 2px;
@@ -186,7 +186,7 @@ body.film-page[data-film-world="spirited-away"] .film-section {
   display: flex;
   min-height: min(calc(100svh - var(--sa-nav-height, 63px)), 860px);
   margin: 0;
-  padding: calc(var(--sa-nav-height, 63px) + 38px) var(--sa-gutter) 40px;
+  padding: calc(var(--sa-nav-height, 63px) + 56px) var(--sa-gutter) 64px;
   align-items: flex-end;
   border: 0;
   background:
@@ -676,7 +676,7 @@ body.film-page[data-film-world="spirited-away"] .sa-trailer__hint {
 body.film-page[data-film-world="spirited-away"] #world .sa-poster {
   position: absolute;
   z-index: 3;
-  top: calc(var(--sa-nav-height, 63px) + 34px);
+  top: calc(var(--sa-nav-height, 63px) + 46px);
   right: calc(var(--sa-gutter) + var(--sa-plate-inset));
   width: clamp(170px, 15vw, 210px);
   margin: 0;
@@ -900,7 +900,7 @@ body.film-page[data-film-world="spirited-away"] .sa-nav__panel :focus-visible { 
     inset: auto;
     width: 100%;
     aspect-ratio: 16 / 10;
-    margin: 0 0 18px;
+    margin: 0 0 24px;
     border-width: 8px;
   }
 
@@ -950,7 +950,7 @@ body.film-page[data-film-world="spirited-away"] .sa-nav__panel :focus-visible { 
   body.film-page[data-film-world="spirited-away"] .film-tagline { font-size: 1rem; }
   body.film-page[data-film-world="spirited-away"] .film-section h2 { font-size: clamp(1.6rem, 6.6vw, 2.05rem); }
   body.film-page[data-film-world="spirited-away"] .sa-vitrine { aspect-ratio: 4 / 3; margin-bottom: 14px; border-width: 6px; }
-  body.film-page[data-film-world="spirited-away"] .sa-copy { padding: 22px 24px 22px 22px; }
+  body.film-page[data-film-world="spirited-away"] .sa-copy { padding: 24px 26px 24px 24px; }
 
   body.film-page[data-film-world="spirited-away"] .sa-nav {
     bottom: calc(var(--hall-map-bottom, 12px) + 64px);
