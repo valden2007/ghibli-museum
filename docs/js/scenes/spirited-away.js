@@ -53,6 +53,7 @@ const UI = {
     nofaceCaption: 'Безликий · гость без лица',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
+    sootHint: 'сажа · разгони',
   },
   en: {
     heroKicker: 'night bathhouse · a ticket to the spirit world',
@@ -70,6 +71,7 @@ const UI = {
     nofaceCaption: 'No-Face · the guest without a face',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
+    sootHint: 'soot · scatter',
   },
 };
 
@@ -94,7 +96,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261202-sa4';
+  link.href = 'css/films/spirited-away.css?v=20261202-sa7';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -193,6 +195,7 @@ export async function mount(ctx) {
       offLang?.();
       layoutObserver?.disconnect();
       cornerNav.destroy();
+      document.querySelectorAll('[data-sa-soot]').forEach((node) => window.clearTimeout(node.__saTimer));
       document.querySelectorAll('[data-sa-injected], .sa-wall, .sa-nav, .sa-hero__kicker').forEach((node) => node.remove());
       document.body.classList.remove('sa-hall');
       document.body.style.removeProperty('--sa-nav-height');
@@ -201,6 +204,116 @@ export async function mount(ctx) {
       root.classList.remove('sa-hero', 'is-missing');
     },
   };
+}
+
+function createSoot(lang) {
+  const layer = document.createElement('div');
+  layer.className = 'sa-soot';
+  layer.dataset.saInjected = 'soot';
+  layer.dataset.saSoot = '';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.setAttribute('title', UI[lang].sootHint);
+  const spots = [
+    [12, 67, 11, 0.0], [22, 73, 14, 0.08], [32, 66, 10, 0.16],
+    [16, 82, 13, 0.24], [28, 85, 12, 0.32], [8, 77, 9, 0.4], [23, 93, 10, 0.48],
+  ];
+  const balls = spots.map(([x, y, radius, delay]) => {
+    const ball = document.createElement('span');
+    ball.className = 'sa-soot__ball';
+    ball.style.setProperty('--x', `${x}%`);
+    ball.style.setProperty('--y', `${y}%`);
+    ball.style.setProperty('--r', `${radius}px`);
+    ball.style.setProperty('--d', `${delay}s`);
+    layer.append(ball);
+    return { ball, x, y };
+  });
+  const hint = document.createElement('span');
+  hint.className = 'sa-soot__hint';
+  hint.dataset.saI18n = 'sootHint';
+  hint.textContent = UI[lang].sootHint;
+  layer.append(hint);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = 0;
+  let listening = false;
+
+  const reset = () => {
+    balls.forEach(({ ball }) => {
+      ball.style.setProperty('--dx', '0px');
+      ball.style.setProperty('--dy', '0px');
+      ball.style.setProperty('--sc', '1');
+    });
+  };
+
+  const push = (event) => {
+    if (reduced.matches) return;
+    const rect = layer.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    const reach = Math.max(58, rect.width * 0.72);
+    balls.forEach(({ ball, x, y }) => {
+      const cx = (x / 100) * rect.width;
+      const cy = (y / 100) * rect.height;
+      const dx = cx - px;
+      const dy = cy - py;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (dist < reach) {
+        const force = 1 - dist / reach;
+        const angle = Math.atan2(dy, dx);
+        const mag = 14 + force * 44;
+        ball.style.setProperty('--dx', `${Math.cos(angle) * mag}px`);
+        ball.style.setProperty('--dy', `${Math.sin(angle) * mag}px`);
+        ball.style.setProperty('--sc', `${1 + force * 0.16}`);
+      } else {
+        ball.style.setProperty('--dx', '0px');
+        ball.style.setProperty('--dy', '0px');
+        ball.style.setProperty('--sc', '1');
+      }
+    });
+  };
+
+  const puff = () => {
+    if (reduced.matches) return;
+    window.clearTimeout(timer);
+    balls.forEach(({ ball }, index) => {
+      const angle = (index / balls.length) * Math.PI * 2 + Math.random() * 0.55;
+      const mag = 24 + Math.random() * 34;
+      ball.style.setProperty('--dx', `${Math.cos(angle) * mag}px`);
+      ball.style.setProperty('--dy', `${Math.sin(angle) * mag}px`);
+      ball.style.setProperty('--sc', `${1.06 + Math.random() * 0.12}`);
+    });
+    timer = window.setTimeout(reset, 720);
+    layer.__saTimer = timer;
+  };
+
+  const onEnter = () => {
+    if (listening) return;
+    listening = true;
+    layer.addEventListener('pointermove', push);
+  };
+  const onLeave = () => {
+    if (listening) layer.removeEventListener('pointermove', push);
+    listening = false;
+    window.clearTimeout(timer);
+    reset();
+  };
+
+  layer.addEventListener('pointerenter', onEnter);
+  layer.addEventListener('pointerleave', onLeave);
+  layer.addEventListener('click', puff);
+
+  const setReduced = () => {
+    layer.classList.toggle('is-static', reduced.matches);
+    if (reduced.matches) {
+      window.clearTimeout(timer);
+      reset();
+    }
+  };
+  reduced.addEventListener?.('change', setReduced);
+  setReduced();
+
+  return layer;
 }
 
 function buildFrame(stills, lang) {
@@ -268,6 +381,10 @@ function buildFrame(stills, lang) {
       plate.append(child);
     });
     section.append(plate);
+
+    if (id === 'creation' && vitrine) {
+      vitrine.append(createSoot(lang));
+    }
 
     if (id === 'characters') {
       const chars = document.getElementById('film-characters');

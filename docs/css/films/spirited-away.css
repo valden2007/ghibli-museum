@@ -528,6 +528,71 @@ body.film-page[data-film-world="spirited-away"] .sa-noface {
 
 body.film-page[data-film-world="spirited-away"] .sa-noface img { aspect-ratio: 4 / 5; object-position: center top; }
 
+/* ---------- Soot sprites: one playful, user-driven scatter ---------- */
+
+body.film-page[data-film-world="spirited-away"] .sa-soot {
+  position: absolute;
+  z-index: 2;
+  bottom: 7%;
+  left: 5%;
+  width: 32%;
+  height: 36%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+body.film-page[data-film-world="spirited-away"] .sa-soot__ball {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #3a3a3d, #08080b 62%, #050507);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 3px 9px rgba(0, 0, 0, 0.55);
+  transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(var(--sc, 1));
+  transition: transform 430ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+body.film-page[data-film-world="spirited-away"] .sa-soot__ball::before,
+body.film-page[data-film-world="spirited-away"] .sa-soot__ball::after {
+  position: absolute;
+  top: 34%;
+  width: 24%;
+  height: 24%;
+  content: "";
+  border-radius: 50%;
+  background: #f1efe6;
+  box-shadow: 0 0 3px rgba(241, 239, 230, 0.5);
+}
+
+body.film-page[data-film-world="spirited-away"] .sa-soot__ball::before { left: 24%; }
+body.film-page[data-film-world="spirited-away"] .sa-soot__ball::after { right: 24%; }
+
+body.film-page[data-film-world="spirited-away"] .sa-soot__hint {
+  position: absolute;
+  top: -1.45rem;
+  left: 0;
+  padding: 3px 7px;
+  border: 1px solid rgba(216, 178, 90, 0.28);
+  border-radius: 999px;
+  color: var(--sa-gold-light);
+  background: rgba(7, 11, 22, 0.62);
+  font-family: var(--sa-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+body.film-page[data-film-world="spirited-away"] .sa-vitrine.is-manual .sa-soot { display: none; }
+
+body.film-page[data-film-world="spirited-away"] .sa-soot.is-static { pointer-events: none; cursor: default; }
+body.film-page[data-film-world="spirited-away"] .sa-soot.is-static .sa-soot__hint { display: none; }
+
 /* ---------- Trailer: real poster artifact + existing player ---------- */
 
 body.film-page[data-film-world="spirited-away"] #trailer {
@@ -884,4 +949,6 @@ body.film-page[data-film-world="spirited-away"] .sa-nav__panel :focus-visible { 
 
 @media (prefers-reduced-motion: reduce) {
   body.film-page[data-film-world="spirited-away"] .sa-nav__button:hover { transform: none; }
+  body.film-page[data-film-world="spirited-away"] .sa-soot { cursor: default; }
+  body.film-page[data-film-world="spirited-away"] .sa-soot__ball { transition: none; }
 }
