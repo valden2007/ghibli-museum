@@ -70,6 +70,16 @@ function slugLang(lang) {
   return lang === 'en' ? 'en' : 'ru';
 }
 
+const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
+
+function removeLegacySections() {
+  LEGACY_SECTIONS.forEach((id) => document.getElementById(id)?.remove());
+  document.getElementById('film-lightbox')?.remove();
+  LEGACY_SECTIONS.forEach((id) => {
+    document.querySelector(`#film-subnav a[href="#${id}"]`)?.remove();
+  });
+}
+
 export async function mount(ctx) {
   const { root } = ctx;
   if (!root) return { unmount() {} };
@@ -77,6 +87,11 @@ export async function mount(ctx) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.body.classList.add('mon-hall');
   root.classList.add('mon-hero');
+
+  // The old generic tab sections are not part of this hall. Remove them from
+  // the DOM instead of only hiding them: author display rules would otherwise
+  // resurrect empty "Музыка / Галерея / Мнение / Источники" spreads.
+  removeLegacySections();
 
   let stills = {};
   try {
@@ -184,19 +199,27 @@ export async function mount(ctx) {
       const frame = stills[scene];
       if (!section || !frame) return;
       section.classList.add('mon-scene');
-      section.style.setProperty('--mon-scene', `url("${new URL(frame.file, document.baseURI).href}")`);
+      const vitrine = document.createElement('div');
+      vitrine.className = 'mon-vitrine';
+      vitrine.dataset.monInjected = 'vitrine';
+      const image = document.createElement('img');
+      image.className = 'mon-vitrine__image';
+      image.src = new URL(frame.file, document.baseURI).href;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      vitrine.append(image);
+      section.prepend(vitrine);
       const slot = document.createElement('span');
       slot.className = 'mon-scene-slot';
       slot.dataset.monInjected = 'slot';
       slot.textContent = copy.slot.replace('{scene}', stillCaption(frame, lang));
       slot.hidden = true;
-      section.append(slot);
-      const probe = new Image();
-      probe.addEventListener('error', () => {
+      image.addEventListener('error', () => {
         section.classList.add('is-missing');
         slot.hidden = false;
       }, { once: true });
-      probe.src = frame.file;
+      section.append(slot);
     });
 
     // Glass reading plate: heading and copy stay together like the other halls.
@@ -207,7 +230,7 @@ export async function mount(ctx) {
       const plate = document.createElement('div');
       plate.className = id === 'characters' ? 'mon-copy mon-copy--wide' : 'mon-copy';
       [...section.children].forEach((child) => {
-        if (child.dataset?.monInjected === 'credit' || child.dataset?.monInjected === 'slot') return;
+        if (child.dataset?.monInjected) return;
         plate.append(child);
       });
       section.append(plate);

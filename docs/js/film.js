@@ -93,7 +93,7 @@ function loadFilmTheme(id) {
   if (sceneThemeLink) sceneThemeLink.remove();
   sceneThemeLink = document.createElement('link');
   sceneThemeLink.rel = 'stylesheet';
-  sceneThemeLink.href = `css/films/${id}.css`;
+  sceneThemeLink.href = `css/films/${id}.css${id === 'mononoke' ? '?v=20261202-hall3' : ''}`;
   sceneThemeLink.dataset.filmTheme = id;
   document.head.append(sceneThemeLink);
 }
