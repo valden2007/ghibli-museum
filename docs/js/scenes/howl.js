@@ -10,10 +10,10 @@ const STILL_FOR = {
   plot: 'city-street',
   characters: 'interior',
   creation: 'workshop',
-  inspiration: 'meadow',
+  inspiration: 'green-valley',
   crew: 'stove',
   facts: 'airships',
-  themes: 'sky-flight',
+  themes: 'sky-clouds',
 };
 const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
 const SIDE = {
@@ -103,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl12';
+  link.href = 'css/films/howl.css?v=20261203-howl13';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);

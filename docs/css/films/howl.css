@@ -61,7 +61,7 @@
 }
 
 :root[data-theme="war"] {
-  --howl-bg: url("../../img/scenes/howl/war-bg.webp");
+  --howl-bg: url("../../img/scenes/howl/war-street.webp");
   --howl-accent: #d9a071;
   --howl-accent-soft: rgba(217, 160, 113, 0.14);
   --howl-tint: rgba(148, 83, 54, 0.32);
