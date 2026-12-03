@@ -17,6 +17,14 @@
           ? requested
           : (['garden', 'city', 'war', 'void'].includes(stored) ? stored : 'garden');
         document.documentElement.dataset.room = room;
+        const arriving = sessionStorage.getItem('howl-arriving');
+        if (arriving) {
+          sessionStorage.removeItem('howl-arriving');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('howl-arriving');
+            window.setTimeout(() => document.documentElement.classList.remove('howl-arriving', 'howl-arrived'), 3000);
+          }
+        }
       } catch (error) {
         document.documentElement.dataset.room = 'garden';
       }
@@ -72,7 +80,7 @@
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl22" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl26" data-howl-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -261,6 +269,7 @@
   <main>
     <section class="film-hero" id="film-hero">
       <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="howl-hero__world" data-howl-hero-host aria-hidden="true"></div>
       <div class="container film-hero-content">
         <p class="film-meta" id="film-meta"></p>
         <h1 class="film-title" id="film-title" data-reveal><span>Загрузка…</span></h1>
@@ -276,6 +285,12 @@
         document.getElementById('film-title').querySelector('span').textContent = lang === 'ru' ? 'Ходячий замок' : "Howl's Moving Castle";
         document.getElementById('film-meta').textContent = lang === 'ru' ? '2004 · Хаяо Миядзаки' : '2004 · Hayao Miyazaki';
         document.getElementById('film-tagline').textContent = lang === 'ru' ? 'Волшебник, проклятие и война.' : 'A wizard, a curse and a war.';
+        const heroContent = document.querySelector('#film-hero .film-hero-content');
+        const kicker = document.createElement('p');
+        kicker.className = 'howl-hero__kicker';
+        kicker.textContent = lang === 'ru' ? 'дом, который ходит · четыре двери' : 'the house that walks · four doors';
+        heroContent?.prepend(kicker);
+        document.getElementById('film-title').removeAttribute('data-reveal');
       }
       if (document.body.dataset.filmWorld === 'laputa') {
         let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';

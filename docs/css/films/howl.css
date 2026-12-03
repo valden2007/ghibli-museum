@@ -130,6 +130,33 @@ html[data-room]::-webkit-scrollbar { width: 15px; }
 html[data-room]::-webkit-scrollbar-track { background: #070c11; }
 html[data-room]::-webkit-scrollbar-thumb { background: #3b4b43; border-radius: 8px; }
 
+html.howl-arriving::before {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  content: "";
+  background: #05080c;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+html.howl-arriving::after {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  content: "";
+  background: linear-gradient(180deg, transparent, var(--howl-accent), transparent);
+  box-shadow: 0 0 28px var(--howl-accent);
+  opacity: 0.75;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+html.howl-arriving.howl-arrived::before,
+html.howl-arriving.howl-arrived::after { opacity: 0; }
+
 body.film-page[data-film-world="howl"] {
   --howl-ink: #070c11;
   --howl-night: #0b1118;
@@ -1225,6 +1252,509 @@ body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current {
 }
 body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current .howl-wheel__no { color: var(--howl-cream); }
 
+/* ---------- Garden room etalon: light field journal ---------- */
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] {
+  background:
+    radial-gradient(70% 50% at 86% 0%, rgba(169, 199, 124, 0.18), transparent 62%),
+    linear-gradient(180deg, #f4f0e2, #e8e3d1);
+  color: #203025;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-hero {
+  display: block;
+  min-height: auto;
+  padding: calc(var(--howl-nav-height, 63px) + 28px) var(--howl-gutter) 48px;
+  background:
+    radial-gradient(70% 50% at 86% 0%, rgba(169, 199, 124, 0.2), transparent 64%),
+    linear-gradient(180deg, #f4f0e2, #e8e3d1) !important;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-hero__world {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: min(30vh, 360px);
+  margin: 0 0 28px;
+  overflow: hidden;
+  border: 8px solid #3c5a3e;
+  border-radius: 48% 48% 2px 2px / 14% 14% 2px 2px;
+  box-shadow: 0 24px 54px rgba(44, 58, 40, 0.22);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-hero__world::after {
+  background: linear-gradient(180deg, rgba(30, 40, 30, 0.06), transparent 46%, rgba(245, 240, 223, 0.16));
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-hero .film-hero-content {
+  width: min(100%, 760px);
+  min-height: 0;
+  margin: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(70, 96, 62, 0.32);
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, rgba(255, 252, 242, 0.96), rgba(242, 237, 220, 0.94));
+  box-shadow: 0 18px 46px rgba(44, 58, 40, 0.16);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-hero__kicker {
+  position: static;
+  margin: 0 0 1rem;
+  color: #4f7a4f;
+  left: auto;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-meta { color: #7a6a45; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-title {
+  max-width: 14ch;
+  border-bottom-color: #4f7a4f;
+  color: #1f2e22;
+  text-shadow: none;
+}
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-title span { color: #3f6b42; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-tagline {
+  color: #3b4a3d;
+  text-shadow: none;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-hero::after { opacity: 0; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section:not(#trailer) {
+  display: block;
+  min-height: auto;
+  padding: calc(var(--howl-nav-height, 63px) + 44px) var(--howl-gutter) 48px;
+  color: #203025;
+  background:
+    radial-gradient(62% 46% at 88% 0%, rgba(169, 199, 124, 0.14), transparent 64%),
+    linear-gradient(180deg, #f4f0e2, #e9e4d2);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section::before { background: none; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section::after { background: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section:not(#trailer) .howl-vitrine {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: min(46vh, 420px);
+  margin: 0 0 28px;
+  border: 8px solid #3c5a3e;
+  border-radius: 48% 48% 2px 2px / 14% 14% 2px 2px;
+  background: #3c5a3e;
+  box-shadow: 0 24px 54px rgba(44, 58, 40, 0.22);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #world .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #plot .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #characters .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #creation .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #inspiration .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #crew .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #facts .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #themes .howl-copy {
+  width: min(100%, 760px);
+  margin: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(70, 96, 62, 0.32);
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, rgba(255, 252, 242, 0.96), rgba(242, 237, 220, 0.94));
+  box-shadow: 0 18px 46px rgba(44, 58, 40, 0.16);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-copy::before { color: #4f7a4f; opacity: 0.14; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-copy::after { background: #4f7a4f; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section h2 { color: #1f2e22; border-bottom-color: #4f7a4f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section h2::before { color: #4f7a4f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section h2::after { background: #4f7a4f; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section p,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section li { color: #2d3b2f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-intro { color: #455546; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-credit { color: #5c6b5c; border-top-color: #4f7a4f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-credit--manual { color: #3f6b42; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #film-facts li,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-themes > * { border-bottom-color: rgba(58, 80, 50, 0.24); color: #1f2e22; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #film-facts li::before,
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-themes > *::before { color: #4f7a4f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-inspiration-item { border-top-color: rgba(58, 80, 50, 0.24); }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-inspiration-item::before { color: #4f7a4f; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-inspiration-item h3 { color: #3f6b42; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-inspiration-item p { color: #455546; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-artifact {
+  border-color: rgba(58, 80, 50, 0.35);
+  background: #fbf7ea;
+}
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-artifact figcaption { color: #3f6b42; }
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #world .howl-poster { display: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #trailer {
+  background:
+    radial-gradient(70% 50% at 86% 0%, rgba(169, 199, 124, 0.14), transparent 64%),
+    linear-gradient(180deg, #f4f0e2, #e9e4d2);
+}
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #trailer .howl-copy {
+  border-color: rgba(70, 96, 62, 0.32);
+  background: #f5f0df;
+  color: #203025;
+}
+body.film-page[data-film-world="howl"][data-howl-room="garden"] #trailer .howl-copy p { color: #2d3b2f; }
+
+@media (max-width: 980px) {
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-hero { padding: calc(var(--howl-nav-height, 72px) + 26px) var(--howl-gutter) 36px; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-hero__world { height: 24vh; margin-bottom: 22px; border-width: 6px; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-hero .film-hero-content { width: 100%; padding: 24px; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section:not(#trailer) { padding: calc(var(--howl-nav-height, 72px) + 30px) var(--howl-gutter) 36px; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .film-section:not(#trailer) .howl-vitrine { height: 40vh; margin-bottom: 22px; border-width: 6px; aspect-ratio: auto; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #world .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #plot .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #characters .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #creation .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #inspiration .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #crew .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #facts .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #themes .howl-copy { width: 100%; padding: 24px; }
+  body.film-page[data-film-world="howl"][data-howl-room="garden"] #characters .howl-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- War room etalon: field archive / broadsheet ---------- */
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] {
+  --howl-accent: #b06b4a;
+  --howl-accent-soft: rgba(176, 107, 74, 0.14);
+  --howl-plate: rgba(18, 17, 15, 0.78);
+  --howl-plate-edge: rgba(176, 107, 74, 0.5);
+  --howl-plate-text: #e6dfd2;
+  --howl-plate-muted: rgba(230, 223, 210, 0.66);
+  --howl-frame: #2a211b;
+  --howl-frame-edge: #8f5b43;
+  --howl-frame-glow: rgba(176, 107, 74, 0.2);
+  --howl-wall: #171614;
+  --howl-wall-deep: #0b0b0a;
+  --howl-light: rgba(176, 107, 74, 0.16);
+  background: #111210;
+  color: #e6dfd2;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-hero {
+  display: flex;
+  min-height: calc(100svh - var(--howl-nav-height, 63px));
+  padding: calc(var(--howl-nav-height, 63px) + 42px) var(--howl-gutter) 48px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #111210 !important;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-hero .film-hero-content {
+  width: min(100%, 900px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(26px, 3vw, 44px);
+  border-top: 1px solid rgba(176, 107, 74, 0.55);
+  border-bottom: 1px solid rgba(176, 107, 74, 0.55);
+  background: rgba(17, 18, 16, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-hero__kicker {
+  position: static;
+  margin: 0 0 1rem;
+  color: #b06b4a;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-meta { color: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-title {
+  max-width: 12ch;
+  margin-inline: auto;
+  border-bottom-color: #b06b4a;
+  color: #efe7d8;
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-title span { color: #d9a071; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-tagline { margin-inline: auto; color: #d8d0c2; }
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__image,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-hero__image {
+  filter: grayscale(0.3) sepia(0.18) saturate(0.55) contrast(1.06) brightness(0.78);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section:not(#trailer) {
+  display: block;
+  min-height: auto;
+  padding: calc(var(--howl-nav-height, 63px) + 44px) var(--howl-gutter) 48px;
+  background: #131210;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section::before {
+  background:
+    radial-gradient(70% 50% at 84% 0%, rgba(176, 107, 74, 0.08), transparent 64%),
+    linear-gradient(180deg, rgba(8, 8, 7, 0.6), rgba(8, 8, 7, 0.78));
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section::after { background: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section:not(#trailer) .howl-vitrine {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: min(42vh, 380px);
+  margin: 0 0 26px;
+  border: 2px solid #8f5b43;
+  border-radius: 2px;
+  background: #171614;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament {
+  background-image: none;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(176, 107, 74, 0.34);
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::before,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::after { display: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] #world .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #plot .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #characters .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #creation .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #inspiration .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #crew .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #facts .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #themes .howl-copy {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(176, 107, 74, 0.42);
+  border-radius: 2px;
+  background: rgba(18, 17, 15, 0.74);
+  column-count: 2;
+  column-gap: clamp(28px, 4vw, 48px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-copy::after { background: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-copy::before { color: #b06b4a; opacity: 0.12; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section h2,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-credit,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-artifacts,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-themes,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #film-facts,
+body.film-page[data-film-world="howl"][data-howl-room="war"] #film-inspiration {
+  column-span: all;
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section h2 { color: #efe7d8; border-bottom-color: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section h2::before {
+  color: #b06b4a;
+  content: "DISPATCH " attr(data-howl-folio);
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section h2::after { background: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section p,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section li { color: #ddd5c7; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-intro { color: #cfc6b7; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-credit { color: rgba(230, 223, 210, 0.62); border-top-color: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-credit--manual { color: #d9a071; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] #film-facts li,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-themes > * { border-bottom-color: rgba(176, 107, 74, 0.24); color: #e6dfd2; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] #film-facts li::before,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-themes > *::before { color: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-inspiration-item { border-top-color: rgba(176, 107, 74, 0.24); }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-inspiration-item::before { color: #b06b4a; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-inspiration-item h3 { color: #d9a071; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .film-inspiration-item p { color: #cfc6b7; }
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-artifact { border-color: rgba(176, 107, 74, 0.4); background: rgba(15, 15, 13, 0.8); }
+body.film-page[data-film-world="howl"][data-howl-room="war"] #world .howl-poster { display: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="war"] #trailer {
+  background:
+    radial-gradient(70% 50% at 84% 0%, rgba(176, 107, 74, 0.08), transparent 64%),
+    linear-gradient(180deg, #131210, #0c0c0b);
+}
+body.film-page[data-film-world="howl"][data-howl-room="war"] #trailer .howl-copy {
+  border-color: rgba(176, 107, 74, 0.42);
+  background: rgba(18, 17, 15, 0.78);
+}
+
+@media (max-width: 980px) {
+  body.film-page[data-film-world="howl"][data-howl-room="war"] .film-hero { padding: calc(var(--howl-nav-height, 72px) + 30px) var(--howl-gutter) 36px; }
+  body.film-page[data-film-world="howl"][data-howl-room="war"] .film-hero .film-hero-content { width: 100%; padding: 24px; }
+  body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section:not(#trailer) { padding: calc(var(--howl-nav-height, 72px) + 30px) var(--howl-gutter) 36px; }
+  body.film-page[data-film-world="howl"][data-howl-room="war"] .film-section:not(#trailer) .howl-vitrine { height: 34vh; margin-bottom: 22px; }
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #world .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #plot .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #characters .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #creation .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #inspiration .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #crew .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #facts .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #themes .howl-copy { width: 100%; column-count: 1; padding: 24px; }
+  body.film-page[data-film-world="howl"][data-howl-room="war"] #characters .howl-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Void room etalon: observatory / circular window ---------- */
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] {
+  background:
+    radial-gradient(70% 54% at 50% 0%, rgba(174, 187, 233, 0.12), transparent 66%),
+    linear-gradient(180deg, #070914, #05060d);
+  color: #e9ecfd;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-hero {
+  display: flex;
+  min-height: calc(100svh - var(--howl-nav-height, 63px));
+  padding: calc(var(--howl-nav-height, 63px) + 34px) var(--howl-gutter) 104px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(60% 56% at 50% 20%, rgba(174, 187, 233, 0.1), transparent 68%),
+    #070914 !important;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-hero__world {
+  position: relative;
+  inset: auto;
+  width: min(34vh, 300px);
+  height: min(34vh, 300px);
+  margin: 0 auto 26px;
+  border: 6px solid var(--howl-frame);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--howl-frame-edge), 0 0 60px var(--howl-frame-glow);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-hero__world::after {
+  background: radial-gradient(circle at 50% 50%, transparent 58%, rgba(4, 5, 12, 0.34));
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-hero .film-hero-content {
+  width: min(100%, 720px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-hero__kicker {
+  position: static;
+  margin: 0 0 1rem;
+  left: auto;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-title {
+  max-width: 12ch;
+  margin-inline: auto;
+  border-bottom-color: var(--howl-accent);
+  color: #f0f1ff;
+}
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-title span { color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-meta { color: #b9a879; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-tagline { margin-inline: auto; color: #d9dcf3; }
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section:not(#trailer) {
+  display: flex;
+  min-height: min(calc(100svh - var(--howl-nav-height, 63px)), 900px);
+  padding: calc(var(--howl-nav-height, 63px) + 42px) var(--howl-gutter) 44px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background: #070914;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section::before {
+  background:
+    radial-gradient(46% 42% at 50% 24%, rgba(174, 187, 233, 0.08), transparent 66%),
+    linear-gradient(180deg, rgba(5, 6, 13, 0.5), rgba(5, 6, 13, 0.82));
+}
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section::after { background: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section:not(#trailer) .howl-vitrine {
+  position: relative;
+  inset: auto;
+  width: min(42vw, 400px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto 26px;
+  border: 8px solid var(--howl-frame);
+  border-radius: 50%;
+  background: #0b0d1c;
+  box-shadow: 0 0 0 1px var(--howl-frame-edge), 0 0 54px var(--howl-frame-glow);
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-vitrine__ornament { border-radius: 50%; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-vitrine__ornament::before { border-radius: 50%; }
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] #world .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #plot .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #characters .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #creation .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #inspiration .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #crew .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #facts .howl-copy,
+body.film-page[data-film-world="howl"][data-howl-room="void"] #themes .howl-copy {
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--howl-plate-edge);
+  border-radius: 20px;
+  background: var(--howl-plate);
+  text-align: left;
+}
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section h2 { margin-inline: auto; text-align: center; border-bottom-color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section h2::before { color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section h2::after { background: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section p,
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section li { color: #dfe2f7; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-intro { color: #cbd0e8; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-credit { color: rgba(233, 236, 253, 0.64); border-top-color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] #film-facts li,
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-themes > * { border-bottom-color: rgba(174, 187, 233, 0.2); color: #e9ecfd; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] #film-facts li::before,
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-themes > *::before { color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-inspiration-item { border-top-color: rgba(174, 187, 233, 0.2); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-inspiration-item::before { color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-inspiration-item h3 { color: var(--howl-accent); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .film-inspiration-item p { color: #cbd0e8; }
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-artifact { border-color: rgba(174, 187, 233, 0.35); background: rgba(10, 12, 26, 0.72); }
+body.film-page[data-film-world="howl"][data-howl-room="void"] #world .howl-poster { display: none; }
+
+body.film-page[data-film-world="howl"][data-howl-room="void"] #trailer {
+  background:
+    radial-gradient(60% 56% at 50% 20%, rgba(174, 187, 233, 0.08), transparent 68%),
+    linear-gradient(180deg, #070914, #05060d);
+}
+body.film-page[data-film-world="howl"][data-howl-room="void"] #trailer .howl-copy {
+  margin-inline: auto;
+  border-radius: 20px;
+  background: var(--howl-plate);
+}
+
+@media (max-width: 980px) {
+  body.film-page[data-film-world="howl"][data-howl-room="void"] .film-hero { padding: calc(var(--howl-nav-height, 72px) + 28px) var(--howl-gutter) 96px; }
+  body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-hero__world { width: min(54vw, 280px); height: auto; aspect-ratio: 1; margin-bottom: 22px; }
+  body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section:not(#trailer) { min-height: auto; padding: calc(var(--howl-nav-height, 72px) + 30px) var(--howl-gutter) 36px; }
+  body.film-page[data-film-world="howl"][data-howl-room="void"] .film-section:not(#trailer) .howl-vitrine { width: min(66vw, 300px); margin-bottom: 22px; border-width: 6px; }
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #world .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #plot .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #characters .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #creation .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #inspiration .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #crew .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #facts .howl-copy,
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #themes .howl-copy { width: 100%; padding: 24px; }
+  body.film-page[data-film-world="howl"][data-howl-room="void"] #characters .howl-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- City room etalon: split letter + tower window ---------- */
 
 body.film-page[data-film-world="howl"][data-howl-room="city"] .film-hero {
@@ -1477,7 +2007,7 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-hero__world {
     position: relative;
     width: 100%;
-    height: 42vh;
+    height: 30vh;
     margin: 0 0 24px;
     border-width: 8px;
   }

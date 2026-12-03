@@ -103,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl22';
+  link.href = 'css/films/howl.css?v=20261203-howl26';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -238,10 +238,12 @@ export async function mount(ctx) {
   };
 
   // The hero is a window too: the walking castle stays the subject, the world
-  // around it is the real still for the current door theme.
-  const heroHost = document.createElement('div');
+  // around it is the real still for the current door theme. The host is
+  // already in the HTML so the room layout has a reserved slot before paint.
+  const heroHost = root.querySelector('[data-howl-hero-host]') || document.createElement('div');
   heroHost.className = 'howl-hero__world';
   heroHost.dataset.howlInjected = 'hero-world';
+  heroHost.setAttribute('aria-hidden', 'true');
   const heroStart = resolveHero(currentTheme);
   heroHost.dataset.howlScene = heroStart.key;
   if (heroStart.still?.file) {
@@ -252,7 +254,7 @@ export async function mount(ctx) {
     heroImage.decoding = 'async';
     heroHost.append(heroImage);
   }
-  root.prepend(heroHost);
+  if (!heroHost.parentElement) root.prepend(heroHost);
 
   const fadeStill = (host, resolved) => {
     if (!resolved.still?.file || host.dataset.howlScene === resolved.key) return;
@@ -291,34 +293,35 @@ export async function mount(ctx) {
     initialTheme: currentTheme,
     onPreload: preloadTheme,
     onTheme: (theme) => {
-      if (theme === currentTheme || document.body.classList.contains('is-howl-shifting')) return;
-      const anchor = captureAnchor();
+      if (theme === currentTheme) return;
+      const target = new URL(location.href);
+      target.searchParams.set('room', theme);
       preloadTheme(theme);
+      try { localStorage.setItem('howl-room', theme); } catch (error) { /* private */ }
       if (reduced.matches) {
-        applyTheme(theme, true);
-        restoreAnchor(anchor);
+        location.assign(target.href);
         return;
       }
+      try { sessionStorage.setItem('howl-arriving', theme); } catch (error) { /* private */ }
       document.body.classList.add('is-howl-shifting');
-      // The handle starts turning at once; the world rebuilds a beat later.
+      // The handle starts turning, then the next room page arrives under the curtain.
       document.documentElement.style.setProperty('--howl-turn', THEME_TURN[theme] || '0deg');
       window.clearTimeout(themeTimer);
       window.clearTimeout(settleTimer);
-      themeTimer = window.setTimeout(() => {
-        applyTheme(theme, true);
-        restoreAnchor(anchor);
+      themeTimer = window.setTimeout(() => location.assign(target.href), 420);
+      settleTimer = window.setTimeout(() => {
+        document.body.classList.remove('is-howl-shifting');
         document.documentElement.style.removeProperty('--howl-turn');
-        settleTimer = window.setTimeout(() => document.body.classList.remove('is-howl-shifting'), 1000);
-      }, 260);
+      }, 1600);
     },
     themeLabel,
   });
 
   buildFrame(frames, themeFrames, worlds, langNow(), currentTheme);
-  const heroKicker = document.createElement('p');
+  const heroKicker = document.querySelector('.film-hero-content .howl-hero__kicker') || document.createElement('p');
   heroKicker.className = 'howl-hero__kicker';
   heroKicker.dataset.howlI18n = 'heroKicker';
-  document.querySelector('.film-hero-content')?.prepend(heroKicker);
+  if (!heroKicker.parentElement) document.querySelector('.film-hero-content')?.prepend(heroKicker);
 
   const applyTheme = (theme, persist = false) => {
     currentTheme = normalizeTheme(theme);
@@ -351,6 +354,25 @@ export async function mount(ctx) {
   applyTheme(currentTheme);
   updateCopy(langNow());
   wheel.update(currentTheme, langNow());
+
+  // Arrive from the door curtain, and keep the same chapter after a room navigation.
+  if (document.documentElement.classList.contains('howl-arriving')) {
+    window.setTimeout(() => {
+      document.documentElement.classList.add('howl-arrived');
+      window.setTimeout(() => document.documentElement.classList.remove('howl-arriving', 'howl-arrived'), 420);
+    }, 80);
+  }
+  const restoreHash = () => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const header = nav();
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  };
+  window.setTimeout(restoreHash, 0);
 
   let enhanceTimer = 0;
   const enhance = () => {
