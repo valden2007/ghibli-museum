@@ -34,16 +34,6 @@
       "role": "plot"
     },
     {
-      "scene": "city-roofs",
-      "file": "img/scenes/howl/city-roofs.webp",
-      "caption": {
-        "ru": "крыши города",
-        "en": "the rooftops of town"
-      },
-      "source": "https://www.ghibli.jp/gallery/howl004.jpg",
-      "role": "world"
-    },
-    {
       "scene": "interior",
       "file": "img/scenes/howl/interior-bg.webp",
       "caption": {
@@ -134,16 +124,6 @@
       "role": "world"
     },
     {
-      "scene": "void-feathers",
-      "file": "img/scenes/howl/void-feathers.webp",
-      "caption": {
-        "ru": "тёмные крылья",
-        "en": "dark feathers"
-      },
-      "source": "https://www.ghibli.jp/gallery/howl040.jpg",
-      "role": "plot"
-    },
-    {
       "scene": "void-sky",
       "file": "img/scenes/howl/void-sky.webp",
       "caption": {
@@ -227,8 +207,8 @@
       "themes": "sky-clouds"
     },
     "city": {
-      "world": "city-roofs",
-      "plot": "city-street",
+      "world": "city-street",
+      "plot": "castle-hero",
       "inspiration": "green-valley",
       "facts": "airships",
       "themes": "cloud-sea"
@@ -242,10 +222,10 @@
     },
     "void": {
       "world": "void-stars",
-      "plot": "void-feathers",
-      "inspiration": "void-sky",
-      "facts": "world-castle",
-      "themes": "void-comet"
+      "plot": "void-sky",
+      "inspiration": "void-comet",
+      "facts": "airships",
+      "themes": "world-castle"
     }
   },
   "heroes": {
