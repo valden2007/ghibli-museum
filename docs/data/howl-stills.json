@@ -207,7 +207,7 @@
       "themes": "sky-clouds"
     },
     "city": {
-      "world": "city-street",
+      "world": "city",
       "plot": "castle-hero",
       "inspiration": "green-valley",
       "facts": "airships",

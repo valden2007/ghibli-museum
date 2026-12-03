@@ -103,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl21';
+  link.href = 'css/films/howl.css?v=20261203-howl22';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -201,6 +201,27 @@ export async function mount(ctx) {
     }
   };
 
+  // Keep the same chapter under the door curtain when the room grammar changes.
+  const captureAnchor = () => {
+    const navH = (nav()?.getBoundingClientRect().height || 0) + 24;
+    let best = null;
+    document.querySelectorAll('[data-howl-section]').forEach((section) => {
+      if (section.hidden) return;
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (top <= window.scrollY + navH) best = section;
+    });
+    if (!best) return null;
+    const top = best.getBoundingClientRect().top + window.scrollY;
+    return { id: best.id, offset: window.scrollY - top };
+  };
+  const restoreAnchor = (anchor) => {
+    if (!anchor) return;
+    const target = document.getElementById(anchor.id);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY + anchor.offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  };
+
   let themeTimer = 0;
   let settleTimer = 0;
   let currentTheme = normalizeTheme(document.documentElement.dataset.room);
@@ -271,9 +292,11 @@ export async function mount(ctx) {
     onPreload: preloadTheme,
     onTheme: (theme) => {
       if (theme === currentTheme || document.body.classList.contains('is-howl-shifting')) return;
+      const anchor = captureAnchor();
       preloadTheme(theme);
       if (reduced.matches) {
         applyTheme(theme, true);
+        restoreAnchor(anchor);
         return;
       }
       document.body.classList.add('is-howl-shifting');
@@ -283,6 +306,7 @@ export async function mount(ctx) {
       window.clearTimeout(settleTimer);
       themeTimer = window.setTimeout(() => {
         applyTheme(theme, true);
+        restoreAnchor(anchor);
         document.documentElement.style.removeProperty('--howl-turn');
         settleTimer = window.setTimeout(() => document.body.classList.remove('is-howl-shifting'), 1000);
       }, 260);
