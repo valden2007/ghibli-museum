@@ -1,0 +1,99 @@
+{
+  "film": "howl",
+  "note": "Real Studio Ghibli stills from the official Howl's Moving Castle gallery. Backgrounds are never drawn in code; a missing safe frame stays a manual-drop slot. Faces are used only as artifact insets, never as the room background.",
+  "source": "https://www.ghibli.jp/works/howl/",
+  "frames": [
+    {
+      "scene": "castle-hero",
+      "file": "img/scenes/howl/castle-hero.webp",
+      "caption": { "ru": "замок над облаками", "en": "the castle above the clouds" },
+      "source": "https://www.ghibli.jp/gallery/howl049.jpg",
+      "role": "hero"
+    },
+    {
+      "scene": "world-castle",
+      "file": "img/scenes/howl/world-castle-bg.webp",
+      "caption": { "ru": "замок над облаками", "en": "the castle above the clouds" },
+      "source": "https://www.ghibli.jp/gallery/howl049.jpg",
+      "role": "world"
+    },
+    {
+      "scene": "city-street",
+      "file": "img/scenes/howl/city-street-bg.webp",
+      "caption": { "ru": "город под мастерской", "en": "the town below the workshop" },
+      "source": "https://www.ghibli.jp/gallery/howl006.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "interior",
+      "file": "img/scenes/howl/interior-bg.webp",
+      "caption": { "ru": "комнаты замка", "en": "the rooms of the castle" },
+      "source": "https://www.ghibli.jp/gallery/howl020.jpg",
+      "role": "characters"
+    },
+    {
+      "scene": "workshop",
+      "file": "img/scenes/howl/workshop-bg.webp",
+      "caption": { "ru": "город и мастерская", "en": "the town and workshop" },
+      "source": "https://www.ghibli.jp/gallery/howl006.jpg",
+      "role": "creation"
+    },
+    {
+      "scene": "meadow",
+      "file": "img/scenes/howl/meadow-bg.webp",
+      "caption": { "ru": "цветочный луг", "en": "the flower meadow" },
+      "source": "https://www.ghibli.jp/gallery/howl032.jpg",
+      "role": "inspiration"
+    },
+    {
+      "scene": "stove",
+      "file": "img/scenes/howl/stove-bg.webp",
+      "caption": { "ru": "очаг и медные трубы", "en": "the hearth and copper pipes" },
+      "source": "https://www.ghibli.jp/gallery/howl016.jpg",
+      "role": "crew"
+    },
+    {
+      "scene": "airships",
+      "file": "img/scenes/howl/airships-bg.webp",
+      "caption": { "ru": "дирижабли в дыму", "en": "airships in smoke" },
+      "source": "https://www.ghibli.jp/gallery/howl011.jpg",
+      "role": "facts"
+    },
+    {
+      "scene": "sky-flight",
+      "file": "img/scenes/howl/sky-flight-bg.webp",
+      "caption": { "ru": "полёт над облаками", "en": "flight above the clouds" },
+      "source": "https://www.ghibli.jp/gallery/howl035.jpg",
+      "role": "themes"
+    },
+    {
+      "scene": "trailer-poster",
+      "file": "img/scenes/howl/trailer-poster.webp",
+      "caption": { "ru": "официальный постер", "en": "official poster" },
+      "source": "https://www.ghibli.jp/images/howl.jpg",
+      "role": "trailer"
+    }
+  ],
+  "themes": {
+    "garden": {
+      "file": "img/scenes/howl/garden-bg.webp",
+      "caption": { "ru": "зелёный сад", "en": "the green garden" },
+      "source": "https://www.ghibli.jp/gallery/howl032.jpg"
+    },
+    "city": {
+      "file": "img/scenes/howl/city-bg.webp",
+      "caption": { "ru": "синий город", "en": "the blue city" },
+      "source": "https://www.ghibli.jp/gallery/howl006.jpg"
+    },
+    "war": {
+      "file": "img/scenes/howl/war-bg.webp",
+      "caption": { "ru": "дымный горизонт", "en": "the smoky horizon" },
+      "source": "https://www.ghibli.jp/gallery/howl011.jpg"
+    },
+    "void": {
+      "file": "img/scenes/howl/void-bg.webp",
+      "caption": { "ru": "звёздная пустота", "en": "the starry void" },
+      "source": "https://www.ghibli.jp/gallery/howl043.jpg"
+    }
+  }
+}

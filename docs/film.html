@@ -8,6 +8,22 @@
   <link rel="icon" href="data:,">
   <script>
     (() => {
+      if (new URLSearchParams(location.search).get('id') !== 'howl') return;
+      try {
+        const params = new URLSearchParams(location.search);
+        const requested = params.get('theme');
+        const stored = localStorage.getItem('howl-theme');
+        const theme = ['garden', 'city', 'war', 'void'].includes(requested)
+          ? requested
+          : (['garden', 'city', 'war', 'void'].includes(stored) ? stored : 'garden');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'garden';
+      }
+    })();
+  </script>
+  <script>
+    (() => {
       if (new URLSearchParams(location.search).get('id') === 'laputa') {
         document.documentElement.dataset.laputaPreflight = 'true';
         document.write('<link rel="stylesheet" href="css/scene-laputa.css" data-laputa-style>');
@@ -51,6 +67,12 @@
       if (new URLSearchParams(location.search).get('id') === 'spirited-away') {
         document.documentElement.dataset.saPreflight = 'true';
         document.write('<link rel="stylesheet" href="css/films/spirited-away.css?v=20261202-sa11" data-sa-style>');
+        return;
+      }
+      if (new URLSearchParams(location.search).get('id') === 'howl') {
+        document.documentElement.dataset.howlPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl6" data-howl-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -212,6 +234,11 @@
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'spirited-away';
       delete document.documentElement.dataset.saPreflight;
+    }
+    if (document.documentElement.dataset.howlPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'howl';
+      delete document.documentElement.dataset.howlPreflight;
     }
   </script>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
