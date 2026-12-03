@@ -84,6 +84,7 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const text = (value, lang) => (value && (value[lang] || value.ru)) || '';
 const slugLang = (lang) => (lang === 'en' ? 'en' : 'ru');
 const themeLabel = (theme, lang) => UI[lang]?.[`theme${theme[0].toUpperCase()}${theme.slice(1)}`] || theme;
+const THEME_TURN = { garden: '0deg', city: '90deg', war: '180deg', void: '270deg' };
 
 const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
 
@@ -102,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl6';
+  link.href = 'css/films/howl.css?v=20261203-howl11';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -110,6 +111,15 @@ function ensureTheme() {
 
 function normalizeTheme(value) {
   return THEMES.includes(value) ? value : 'garden';
+}
+
+// A door theme changes the world seen through the castle windows. Interior
+// rooms (characters, creation, crew) keep their still; outdoors swaps to a
+// real frame of that world.
+function resolveScene(id, theme, frames, themeFrames, worlds) {
+  const key = (worlds && worlds[theme] && worlds[theme][id]) || STILL_FOR[id];
+  if (!key) return { key: '', still: null };
+  return { key, still: frames[key] || themeFrames[key] || null };
 }
 
 export async function mount(ctx) {
@@ -120,6 +130,11 @@ export async function mount(ctx) {
   document.body.classList.add('howl-hall');
   root.classList.add('howl-hero');
   ensureTheme();
+  const wash = document.createElement('div');
+  wash.className = 'howl-shift';
+  wash.dataset.howlInjected = 'shift';
+  wash.setAttribute('aria-hidden', 'true');
+  document.body.append(wash);
 
   let data = { frames: [], themes: {} };
   try {
@@ -130,7 +145,19 @@ export async function mount(ctx) {
   }
   const frames = Object.fromEntries((data.frames || []).map((frame) => [frame.scene, frame]));
   const themeFrames = data.themes || {};
-  window.__howlStills = { frames, themes: themeFrames };
+  const worlds = data.worlds || {};
+  const heroes = data.heroes || {};
+  const resolveHero = (theme) => {
+    const key = heroes[theme] || 'castle-hero';
+    return { key, still: frames[key] || themeFrames[key] || null };
+  };
+  window.__howlStills = {
+    frames,
+    themes: themeFrames,
+    worlds,
+    heroes,
+    theme: normalizeTheme(document.documentElement.dataset.theme),
+  };
 
   const heroSlot = document.createElement('div');
   heroSlot.className = 'howl-hero__slot';
@@ -174,35 +201,116 @@ export async function mount(ctx) {
     }
   };
 
+  let themeTimer = 0;
+  let settleTimer = 0;
   let currentTheme = normalizeTheme(document.documentElement.dataset.theme);
+
+  const preloadTheme = (theme) => {
+    const keys = new Set([heroes[theme], ...Object.values(worlds[theme] || {})].filter(Boolean));
+    keys.forEach((key) => {
+      const still = frames[key] || themeFrames[key];
+      if (!still?.file) return;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = new URL(still.file, document.baseURI).href;
+    });
+  };
+
+  // The hero is a window too: the walking castle stays the subject, the world
+  // around it is the real still for the current door theme.
+  const heroHost = document.createElement('div');
+  heroHost.className = 'howl-hero__world';
+  heroHost.dataset.howlInjected = 'hero-world';
+  const heroStart = resolveHero(currentTheme);
+  heroHost.dataset.howlScene = heroStart.key;
+  if (heroStart.still?.file) {
+    const heroImage = document.createElement('img');
+    heroImage.className = 'howl-vitrine__image howl-hero__image';
+    heroImage.src = new URL(heroStart.still.file, document.baseURI).href;
+    heroImage.alt = '';
+    heroImage.decoding = 'async';
+    heroHost.append(heroImage);
+  }
+  root.prepend(heroHost);
+
+  const fadeStill = (host, resolved) => {
+    if (!resolved.still?.file || host.dataset.howlScene === resolved.key) return;
+    const current = host.querySelector('.howl-vitrine__image');
+    if (!current) return;
+    host.dataset.howlScene = resolved.key;
+    const next = current.cloneNode(false);
+    next.classList.remove('is-visible');
+    next.classList.add('is-entering');
+    next.removeAttribute('loading');
+    next.dataset.howlScene = resolved.key;
+    const file = new URL(resolved.still.file, document.baseURI).href;
+    next.addEventListener('load', () => {
+      host.append(next);
+      void next.offsetWidth;
+      next.classList.add('is-visible');
+      window.setTimeout(() => {
+        current.remove();
+        next.classList.remove('is-entering', 'is-visible');
+      }, reduced.matches ? 0 : 950);
+    }, { once: true });
+    next.addEventListener('error', () => next.remove(), { once: true });
+    next.src = file;
+  };
+
+  const swapWorlds = (theme) => {
+    document.querySelectorAll('.howl-vitrine[data-howl-role]').forEach((vitrine) => {
+      fadeStill(vitrine, resolveScene(vitrine.dataset.howlRole, theme, frames, themeFrames, worlds));
+    });
+    fadeStill(heroHost, resolveHero(theme));
+  };
+
   const wheel = buildWheel({
     scrollToSection,
     initialLang: langNow(),
     initialTheme: currentTheme,
+    onPreload: preloadTheme,
     onTheme: (theme) => {
-      currentTheme = theme;
-      document.documentElement.dataset.theme = theme;
-      try { localStorage.setItem('howl-theme', theme); } catch (error) { /* private */ }
-      try {
-        const url = new URL(location.href);
-        url.searchParams.set('theme', theme);
-        history.replaceState(null, '', url);
-      } catch (error) { /* private */ }
-      updateThemeControls(theme);
+      if (theme === currentTheme || document.body.classList.contains('is-howl-shifting')) return;
+      preloadTheme(theme);
+      if (reduced.matches) {
+        applyTheme(theme, true);
+        return;
+      }
+      document.body.classList.add('is-howl-shifting');
+      // The handle starts turning at once; the world rebuilds a beat later.
+      document.documentElement.style.setProperty('--howl-turn', THEME_TURN[theme] || '0deg');
+      window.clearTimeout(themeTimer);
+      window.clearTimeout(settleTimer);
+      themeTimer = window.setTimeout(() => {
+        applyTheme(theme, true);
+        document.documentElement.style.removeProperty('--howl-turn');
+        settleTimer = window.setTimeout(() => document.body.classList.remove('is-howl-shifting'), 1000);
+      }, 260);
     },
     themeLabel,
   });
 
-  buildFrame(frames, themeFrames, langNow());
+  buildFrame(frames, themeFrames, worlds, langNow(), currentTheme);
   const heroKicker = document.createElement('p');
   heroKicker.className = 'howl-hero__kicker';
   heroKicker.dataset.howlI18n = 'heroKicker';
   document.querySelector('.film-hero-content')?.prepend(heroKicker);
 
-  const applyTheme = (theme) => {
+  const applyTheme = (theme, persist = false) => {
     currentTheme = normalizeTheme(theme);
     document.documentElement.dataset.theme = currentTheme;
+    if (window.__howlStills) window.__howlStills.theme = currentTheme;
+    swapWorlds(currentTheme);
+    if (persist) {
+      try { localStorage.setItem('howl-theme', currentTheme); } catch (error) { /* private */ }
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('theme', currentTheme);
+        history.replaceState(null, '', url);
+      } catch (error) { /* private */ }
+    }
     updateThemeControls(currentTheme);
+    updateCopy(langNow());
   };
 
   const updateThemeControls = (theme) => {
@@ -237,6 +345,10 @@ export async function mount(ctx) {
     resize() { measure(); },
     unmount() {
       window.clearTimeout(enhanceTimer);
+      window.clearTimeout(themeTimer);
+      window.clearTimeout(settleTimer);
+      document.body.classList.remove('is-howl-shifting');
+      document.documentElement.style.removeProperty('--howl-turn');
       offLang?.();
       layoutObserver?.disconnect();
       wheel.destroy();
@@ -250,7 +362,7 @@ export async function mount(ctx) {
   };
 }
 
-function buildFrame(frames, themeFrames, lang) {
+function buildFrame(frames, themeFrames, worlds, lang, theme) {
   const copy = UI[lang];
   SECTION_ORDER.forEach((id, index) => {
     const section = document.getElementById(id);
@@ -269,13 +381,16 @@ function buildFrame(frames, themeFrames, lang) {
     wall.append(motif);
     section.before(wall);
 
-    const scene = STILL_FOR[id];
-    const frame = scene ? frames[scene] : null;
+    const resolved = resolveScene(id, theme, frames, themeFrames, worlds);
+    const scene = resolved.key;
+    const frame = resolved.still;
     let vitrine = null;
     if (id !== 'trailer') {
       vitrine = document.createElement('div');
       vitrine.className = 'howl-vitrine';
       vitrine.dataset.howlInjected = 'vitrine';
+      vitrine.dataset.howlRole = id;
+      vitrine.dataset.howlScene = scene;
       if (frame?.file) {
         const image = document.createElement('img');
         image.className = 'howl-vitrine__image';
@@ -283,6 +398,7 @@ function buildFrame(frames, themeFrames, lang) {
         image.alt = '';
         image.loading = 'lazy';
         image.decoding = 'async';
+        image.dataset.howlScene = scene;
         image.addEventListener('error', () => {
           section.classList.add('is-missing');
           vitrine.classList.add('is-manual');
@@ -350,13 +466,13 @@ function buildFrame(frames, themeFrames, lang) {
     } else if (frame) {
       const credit = document.createElement('span');
       credit.className = 'howl-credit';
-      credit.dataset.howlCredit = scene;
+      credit.dataset.howlCredit = id;
       credit.textContent = `${text(frame.caption, lang)} · ${copy.stillCredit}`;
       plate.append(credit);
     } else {
       const credit = document.createElement('span');
       credit.className = 'howl-credit howl-credit--manual';
-      credit.dataset.howlCredit = scene || '';
+      credit.dataset.howlCredit = id;
       credit.textContent = copy.slot.replace('{scene}', text(frame?.caption, lang) || 'manual drop');
       plate.append(credit);
     }
@@ -384,23 +500,25 @@ function buildFrame(frames, themeFrames, lang) {
 
 function updateCopy(lang) {
   const copy = UI[lang] || UI.ru;
+  const store = window.__howlStills || {};
+  const theme = normalizeTheme(store.theme);
   document.querySelectorAll('[data-howl-i18n]').forEach((node) => {
     const key = node.dataset.howlI18n;
     if (copy[key]) node.textContent = copy[key];
   });
   document.querySelectorAll('[data-howl-manual]').forEach((node) => {
     const section = node.closest('[data-howl-section]');
-    const scene = section ? STILL_FOR[section.dataset.howlSection] : '';
-    const frame = scene ? window.__howlStills?.frames?.[scene] : null;
-    node.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
+    const id = section ? section.dataset.howlSection : '';
+    const resolved = resolveScene(id, theme, store.frames || {}, store.themes || {}, store.worlds || {});
+    node.textContent = copy.slot.replace('{scene}', resolved.still ? text(resolved.still.caption, lang) : 'manual drop');
   });
   document.querySelectorAll('[data-howl-credit]').forEach((node) => {
-    const scene = node.dataset.howlCredit;
-    const frame = scene ? window.__howlStills?.frames?.[scene] : null;
-    if (!frame) return;
-    node.textContent = frame.file
-      ? `${text(frame.caption, lang)} · ${copy.stillCredit}`
-      : copy.slot.replace('{scene}', text(frame.caption, lang));
+    const id = node.dataset.howlCredit;
+    const resolved = resolveScene(id, theme, store.frames || {}, store.themes || {}, store.worlds || {});
+    if (!resolved.still) return;
+    node.textContent = resolved.still.file
+      ? `${text(resolved.still.caption, lang)} · ${copy.stillCredit}`
+      : copy.slot.replace('{scene}', text(resolved.still.caption, lang));
   });
   document.querySelectorAll('[data-howl-artifact-name]').forEach((node) => {
     const artifact = ARTIFACTS.find((item) => item.id === node.dataset.howlArtifactName);
@@ -408,13 +526,14 @@ function updateCopy(lang) {
   });
 }
 
-function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, themeLabel }) {
+function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPreload, themeLabel }) {
   const tabs = document.getElementById('film-subnav');
   const root = document.createElement('div');
   root.className = 'howl-wheel';
   root.dataset.howlInjected = 'wheel';
   root.innerHTML = `
     <div class="howl-wheel__dial">
+      <span class="howl-wheel__rotor" aria-hidden="true"></span>
       <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-theme="garden" aria-pressed="false" aria-label="Сад"></button>
       <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-theme="city" aria-pressed="false" aria-label="Город"></button>
       <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-theme="war" aria-pressed="false" aria-label="Война"></button>
@@ -476,7 +595,12 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, theme
       button.innerHTML = `<span class="howl-theme__dot"></span><span class="howl-theme__name"></span>`;
       button.querySelector('.howl-theme__name').textContent = themeLabel(key, language);
       if (key === theme) button.classList.add('is-active');
-      button.addEventListener('click', () => onTheme(key));
+      button.addEventListener('click', () => {
+        onTheme(key);
+        if (!panel.hidden) setOpen(false);
+      });
+      button.addEventListener('pointerenter', () => onPreload?.(key), { passive: true });
+      button.addEventListener('focus', () => onPreload?.(key));
       themesHost.append(button);
     });
   };
@@ -518,7 +642,10 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, theme
   };
 
   root.querySelectorAll('.howl-wheel__sector').forEach((button) => {
-    button.addEventListener('click', () => onTheme(button.dataset.howlTheme));
+    const key = button.dataset.howlTheme;
+    button.addEventListener('click', () => onTheme(key));
+    button.addEventListener('pointerenter', () => onPreload?.(key), { passive: true });
+    button.addEventListener('focus', () => onPreload?.(key));
   });
   hub.addEventListener('click', () => setOpen(panel.hidden));
   closeBtn.addEventListener('click', () => {

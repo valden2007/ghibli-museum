@@ -95,5 +95,41 @@
       "caption": { "ru": "звёздная пустота", "en": "the starry void" },
       "source": "https://www.ghibli.jp/gallery/howl043.jpg"
     }
+  },
+  "worlds": {
+    "garden": {
+      "world": "garden",
+      "plot": "castle-hero",
+      "inspiration": "meadow",
+      "facts": "sky-flight",
+      "themes": "world-castle"
+    },
+    "city": {
+      "world": "world-castle",
+      "plot": "city-street",
+      "inspiration": "city",
+      "facts": "airships",
+      "themes": "city"
+    },
+    "war": {
+      "world": "airships",
+      "plot": "war",
+      "inspiration": "city-street",
+      "facts": "war",
+      "themes": "sky-flight"
+    },
+    "void": {
+      "world": "void",
+      "plot": "sky-flight",
+      "inspiration": "sky-flight",
+      "facts": "void",
+      "themes": "void"
+    }
+  },
+  "heroes": {
+    "garden": "castle-hero",
+    "city": "world-castle",
+    "war": "airships",
+    "void": "void"
   }
 }
