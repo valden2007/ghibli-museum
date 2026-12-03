@@ -103,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl11';
+  link.href = 'css/films/howl.css?v=20261203-howl12';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -299,6 +299,7 @@ export async function mount(ctx) {
   const applyTheme = (theme, persist = false) => {
     currentTheme = normalizeTheme(theme);
     document.documentElement.dataset.theme = currentTheme;
+    document.body.dataset.howlTheme = currentTheme;
     if (window.__howlStills) window.__howlStills.theme = currentTheme;
     swapWorlds(currentTheme);
     if (persist) {
@@ -354,6 +355,7 @@ export async function mount(ctx) {
       wheel.destroy();
       document.querySelectorAll('[data-howl-injected], .howl-wall, .howl-wheel, .howl-hero__kicker').forEach((node) => node.remove());
       document.body.classList.remove('howl-hall');
+      delete document.body.dataset.howlTheme;
       document.body.style.removeProperty('--howl-nav-height');
       document.body.style.removeProperty('--howl-subnav-height');
       delete window.__howlStills;
@@ -416,6 +418,10 @@ function buildFrame(frames, themeFrames, worlds, lang, theme) {
       slot.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
       slot.hidden = Boolean(frame?.file);
       vitrine.append(slot);
+      const ornament = document.createElement('span');
+      ornament.className = 'howl-vitrine__ornament';
+      ornament.setAttribute('aria-hidden', 'true');
+      vitrine.append(ornament);
       section.prepend(vitrine);
     }
 

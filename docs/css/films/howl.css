@@ -21,6 +21,14 @@
   --howl-frame: #2c4a31;
   --howl-frame-edge: #8db06b;
   --howl-frame-glow: rgba(169, 199, 124, 0.26);
+  --howl-wall-extra: repeating-linear-gradient(115deg, transparent 0 54px, rgba(169, 199, 124, 0.06) 54px 56px, transparent 56px 110px);
+  --howl-wall-extra-size: auto;
+  --howl-plate-band: linear-gradient(90deg, var(--howl-accent), rgba(169, 199, 124, 0.14) 64%, transparent);
+  --howl-plate-band-h: 3px;
+  --howl-frame-radius: 40% 40% 2px 2px / 12% 12% 2px 2px;
+  --howl-plate-radius: 14px 14px 3px 3px;
+  --howl-plate-border-style: solid;
+  --howl-hero-pos: 52% 42%;
 }
 
 :root[data-theme="city"] {
@@ -42,6 +50,14 @@
   --howl-frame: #1d3a58;
   --howl-frame-edge: #5f95c9;
   --howl-frame-glow: rgba(140, 182, 223, 0.24);
+  --howl-wall-extra: repeating-linear-gradient(90deg, transparent 0 119px, rgba(140, 182, 223, 0.06) 119px 120px);
+  --howl-wall-extra-size: auto;
+  --howl-plate-band: repeating-linear-gradient(90deg, var(--howl-accent) 0 9px, transparent 9px 17px);
+  --howl-plate-band-h: 3px;
+  --howl-frame-radius: 0;
+  --howl-plate-radius: 0;
+  --howl-plate-border-style: dashed;
+  --howl-hero-pos: 55% 45%;
 }
 
 :root[data-theme="war"] {
@@ -63,6 +79,14 @@
   --howl-frame: #4a2c1e;
   --howl-frame-edge: #b8744d;
   --howl-frame-glow: rgba(217, 160, 113, 0.24);
+  --howl-wall-extra: repeating-linear-gradient(45deg, transparent 0 16px, rgba(217, 160, 113, 0.07) 16px 18px);
+  --howl-wall-extra-size: auto;
+  --howl-plate-band: repeating-linear-gradient(135deg, rgba(217, 160, 113, 0.95) 0 7px, rgba(92, 54, 36, 0.9) 7px 14px);
+  --howl-plate-band-h: 5px;
+  --howl-frame-radius: 2px;
+  --howl-plate-radius: 3px;
+  --howl-plate-border-style: solid;
+  --howl-hero-pos: 62% 42%;
 }
 
 :root[data-theme="void"] {
@@ -84,6 +108,14 @@
   --howl-frame: #20264a;
   --howl-frame-edge: #7587d0;
   --howl-frame-glow: rgba(174, 187, 233, 0.26);
+  --howl-wall-extra: radial-gradient(circle, rgba(174, 187, 233, 0.55) 0 1px, transparent 1.6px);
+  --howl-wall-extra-size: 88px 88px;
+  --howl-plate-band: radial-gradient(circle, var(--howl-accent) 0 1.4px, transparent 2px) 0 0 / 14px 6px repeat-x;
+  --howl-plate-band-h: 6px;
+  --howl-frame-radius: 56px;
+  --howl-plate-radius: 24px;
+  --howl-plate-border-style: solid;
+  --howl-hero-pos: 20% 40%;
 }
 
 body.film-page[data-film-world="howl"] {
@@ -158,7 +190,7 @@ body.film-page[data-film-world="howl"] .howl-hero__world::after {
   pointer-events: none;
 }
 
-body.film-page[data-film-world="howl"] .howl-hero__world .howl-hero__image { object-position: 52% 42%; }
+body.film-page[data-film-world="howl"] .howl-hero__world .howl-hero__image { object-position: var(--howl-hero-pos, 52% 42%); }
 
 body.film-page[data-film-world="howl"] .film-hero::after {
   position: absolute;
@@ -336,11 +368,12 @@ body.film-page[data-film-world="howl"] .film-section {
   border: 0;
   background-color: var(--howl-wall);
   background-image:
+    var(--howl-wall-extra, none),
     radial-gradient(circle, var(--howl-rivet) 0 1.3px, transparent 1.9px),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 232px),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 132px),
     linear-gradient(158deg, rgba(255, 255, 255, 0.05), transparent 44%, rgba(0, 0, 0, 0.64));
-  background-size: 76px 76px, auto, auto, auto;
+  background-size: var(--howl-wall-extra-size, auto), 76px 76px, auto, auto, auto;
   transition: background-color 0.9s ease;
   scroll-margin-top: calc(var(--howl-nav-height, 63px) + 14px);
 }
@@ -393,11 +426,11 @@ body.film-page[data-film-world="howl"] .howl-vitrine {
   padding: 10px;
   overflow: hidden;
   border: 10px solid var(--howl-frame);
-  border-radius: 2px;
+  border-radius: var(--howl-frame-radius, 2px);
   outline: 1px solid var(--howl-accent);
   background: var(--howl-frame);
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58), 0 0 42px var(--howl-frame-glow), inset 0 0 0 1px var(--howl-frame-edge);
-  transition: border-color 0.9s ease, background-color 0.9s ease, box-shadow 0.9s ease, outline-color 0.9s ease;
+  transition: border-color 0.9s ease, background-color 0.9s ease, box-shadow 0.9s ease, outline-color 0.9s ease, border-radius 0.9s ease;
 }
 
 body.film-page[data-film-world="howl"] .howl-vitrine__image {
@@ -421,6 +454,107 @@ body.film-page[data-film-world="howl"] [data-howl-section="plot"] .howl-vitrine_
 body.film-page[data-film-world="howl"] [data-howl-section="inspiration"] .howl-vitrine__image { object-position: 42% 60%; }
 body.film-page[data-film-world="howl"] [data-howl-section="facts"] .howl-vitrine__image { object-position: 56% 38%; }
 body.film-page[data-film-world="howl"] [data-howl-section="themes"] .howl-vitrine__image { object-position: 50% 46%; }
+
+/* Each door is a different window: the iron wall stays, the casing changes. */
+
+body.film-page[data-film-world="howl"] .howl-vitrine__ornament {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: 2px;
+  pointer-events: none;
+  transition: border-radius 0.9s ease, box-shadow 0.9s ease;
+}
+
+body.film-page[data-film-world="howl"][data-howl-theme="garden"] .howl-vitrine__ornament {
+  border-radius: 46% 46% 2px 2px / 9% 9% 2px 2px;
+  box-shadow: inset 0 0 0 1px rgba(169, 199, 124, 0.34), inset 0 48px 64px -54px rgba(0, 0, 0, 0.85);
+}
+body.film-page[data-film-world="howl"][data-howl-theme="garden"] .howl-vitrine__ornament::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 0 10px;
+  color: var(--howl-accent);
+  background: rgba(10, 18, 11, 0.9);
+  content: "❧";
+  font-family: var(--howl-serif);
+  font-size: 15px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(140, 182, 223, 0.12) calc(25% - 1px) 25%),
+    repeating-linear-gradient(0deg, transparent 0 calc(50% - 1px), rgba(140, 182, 223, 0.1) calc(50% - 1px) 50%);
+  box-shadow: inset 0 0 0 1px rgba(140, 182, 223, 0.32);
+}
+body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::before,
+body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::after {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--howl-frame-edge);
+  content: "";
+}
+body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::before {
+  top: 8px;
+  left: 8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::after {
+  right: 8px;
+  bottom: 8px;
+  border-top: 0;
+  border-left: 0;
+}
+
+body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament {
+  box-shadow: inset 0 0 0 1px rgba(217, 160, 113, 0.32);
+}
+body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::before,
+body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::after {
+  position: absolute;
+  top: 10px;
+  width: 160px;
+  height: 30px;
+  border: 1px solid rgba(52, 30, 20, 0.35);
+  background: linear-gradient(180deg, rgba(217, 160, 113, 0.76), rgba(116, 70, 46, 0.62));
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  content: "";
+}
+body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::before {
+  left: -30px;
+  transform: rotate(-38deg);
+}
+body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::after {
+  right: -30px;
+  transform: rotate(38deg);
+}
+
+body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(174, 187, 233, 0.36), inset 0 0 90px rgba(5, 6, 15, 0.58);
+}
+body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(174, 187, 233, 0.16);
+  border-radius: 26px;
+  content: "";
+}
+body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament::after {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  color: var(--howl-accent);
+  content: "✧";
+  font-family: var(--howl-serif);
+  font-size: 18px;
+  opacity: 0.72;
+}
 
 body.film-page[data-film-world="howl"] .howl-vitrine::before {
   position: absolute;
@@ -484,14 +618,14 @@ body.film-page[data-film-world="howl"] .howl-copy {
   margin-left: var(--howl-plate-inset);
   padding: clamp(24px, 3.2vw, 38px);
   overflow: hidden;
-  border: 1px solid var(--howl-plate-edge);
-  border-radius: 3px;
+  border: 1px var(--howl-plate-border-style, solid) var(--howl-plate-edge);
+  border-radius: var(--howl-plate-radius, 3px);
   background-color: var(--howl-plate);
   background-image: linear-gradient(160deg, var(--howl-accent-soft), transparent 58%);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(10px) saturate(1.08);
   -webkit-backdrop-filter: blur(10px) saturate(1.08);
-  transition: background-color 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease;
+  transition: background-color 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease, border-radius 0.9s ease;
 }
 
 body.film-page[data-film-world="howl"] .howl-copy::before {
@@ -506,6 +640,18 @@ body.film-page[data-film-world="howl"] .howl-copy::before {
   opacity: 0.12;
   pointer-events: none;
   transition: color 0.9s ease;
+}
+
+body.film-page[data-film-world="howl"] .howl-copy::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--howl-plate-band-h, 3px);
+  background: var(--howl-plate-band);
+  content: "";
+  opacity: 0.92;
+  pointer-events: none;
 }
 
 body.film-page[data-film-world="howl"] .film-section[data-howl-side="right"] .howl-copy {
@@ -1092,7 +1238,7 @@ body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current .howl-whee
       linear-gradient(90deg, rgba(4, 8, 12, 0.92), rgba(4, 8, 12, 0.58) 74%, rgba(4, 8, 12, 0.4)),
       linear-gradient(0deg, rgba(4, 8, 12, 0.92), transparent 64%);
   }
-  body.film-page[data-film-world="howl"] .howl-hero__world .howl-hero__image { object-position: 58% center; }
+  body.film-page[data-film-world="howl"] .howl-hero__world .howl-hero__image { object-position: var(--howl-hero-pos, 58% center); }
   body.film-page[data-film-world="howl"] .film-title { font-size: clamp(2.35rem, 9.8vw, 3.6rem); min-height: 2.55em; }
   body.film-page[data-film-world="howl"] .film-tagline { font-size: 1rem; }
   body.film-page[data-film-world="howl"] .film-section h2 { font-size: clamp(1.6rem, 6.6vw, 2.05rem); }

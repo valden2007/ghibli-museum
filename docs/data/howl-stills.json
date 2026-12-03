@@ -25,6 +25,13 @@
       "role": "plot"
     },
     {
+      "scene": "city-roofs",
+      "file": "img/scenes/howl/city-roofs.webp",
+      "caption": { "ru": "крыши города", "en": "the rooftops of town" },
+      "source": "https://www.ghibli.jp/gallery/howl004.jpg",
+      "role": "world"
+    },
+    {
       "scene": "interior",
       "file": "img/scenes/howl/interior-bg.webp",
       "caption": { "ru": "комнаты замка", "en": "the rooms of the castle" },
@@ -58,6 +65,34 @@
       "caption": { "ru": "дирижабли в дыму", "en": "airships in smoke" },
       "source": "https://www.ghibli.jp/gallery/howl011.jpg",
       "role": "facts"
+    },
+    {
+      "scene": "war-street",
+      "file": "img/scenes/howl/war-street.webp",
+      "caption": { "ru": "улица в дыму", "en": "a street in smoke" },
+      "source": "https://www.ghibli.jp/gallery/howl038.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "void-stars",
+      "file": "img/scenes/howl/void-stars.webp",
+      "caption": { "ru": "звёздный взрыв", "en": "a burst of stars" },
+      "source": "https://www.ghibli.jp/gallery/howl044.jpg",
+      "role": "world"
+    },
+    {
+      "scene": "void-feathers",
+      "file": "img/scenes/howl/void-feathers.webp",
+      "caption": { "ru": "тёмные крылья", "en": "dark feathers" },
+      "source": "https://www.ghibli.jp/gallery/howl040.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "void-sky",
+      "file": "img/scenes/howl/void-sky.webp",
+      "caption": { "ru": "край неба", "en": "the edge of the sky" },
+      "source": "https://www.ghibli.jp/gallery/howl045.jpg",
+      "role": "inspiration"
     },
     {
       "scene": "sky-flight",
@@ -105,31 +140,31 @@
       "themes": "world-castle"
     },
     "city": {
-      "world": "world-castle",
+      "world": "city",
       "plot": "city-street",
-      "inspiration": "city",
+      "inspiration": "city-roofs",
       "facts": "airships",
       "themes": "city"
     },
     "war": {
       "world": "airships",
-      "plot": "war",
-      "inspiration": "city-street",
-      "facts": "war",
-      "themes": "sky-flight"
+      "plot": "war-street",
+      "inspiration": "war-street",
+      "facts": "airships",
+      "themes": "airships"
     },
     "void": {
-      "world": "void",
-      "plot": "sky-flight",
-      "inspiration": "sky-flight",
-      "facts": "void",
-      "themes": "void"
+      "world": "void-stars",
+      "plot": "void-feathers",
+      "inspiration": "void-sky",
+      "facts": "void-stars",
+      "themes": "void-feathers"
     }
   },
   "heroes": {
     "garden": "castle-hero",
-    "city": "world-castle",
-    "war": "airships",
+    "city": "city",
+    "war": "war-street",
     "void": "void"
   }
 }
