@@ -1,5 +1,6 @@
 // Howl's Moving Castle hall: one iron-wall template with four door atmospheres.
-// The door wheel is both the theme controller and the castle-room index.
+// The door wheel lives on the hero slide and only changes the location still;
+// chapter navigation stays in the separate #film-subnav bar.
 // No generated location art; a missing safe frame stays a manual-drop slot.
 
 import { getLang, onLangChange } from '../i18n.js';
@@ -41,11 +42,11 @@ const UI = {
     heroSlot: 'кадр: шагающий замок — manual drop · img/scenes/howl/castle-hero.webp',
     slot: 'кадр: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · кадр',
-    navTitle: 'Комнаты замка',
-    navKicker: 'колесо двери',
-    navAria: 'Открыть комнаты замка',
-    navClose: 'Закрыть комнаты замка',
-    navHint: 'девять комнат',
+    navTitle: 'Локации слайда',
+    navKicker: 'дверь замка',
+    navAria: 'Локации слайда',
+    navClose: 'Закрыть локации',
+    navHint: 'четыре двери',
     themeLabel: 'Локация',
     themeAria: 'Локация: {theme}',
     locationPrefix: 'локация',
@@ -54,6 +55,7 @@ const UI = {
     themeWar: 'Война',
     themeVoid: 'Пустота',
     charactersIntro: 'В замке живут четверо: девочка, которая стареет, чародей, огонь и мальчик-подмастерье. Полные истории — в хронике.',
+    charactersMore: 'Подробнее с персонажами →',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
   },
@@ -63,11 +65,11 @@ const UI = {
     heroSlot: 'still: the walking castle — manual drop · img/scenes/howl/castle-hero.webp',
     slot: 'still: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · still',
-    navTitle: 'Castle rooms',
-    navKicker: 'the door wheel',
-    navAria: 'Open the castle rooms',
-    navClose: 'Close the castle rooms',
-    navHint: 'nine rooms',
+    navTitle: 'Slide locations',
+    navKicker: 'the castle door',
+    navAria: 'Slide locations',
+    navClose: 'Close locations',
+    navHint: 'four doors',
     themeLabel: 'Location',
     themeAria: 'Location: {theme}',
     locationPrefix: 'location',
@@ -76,6 +78,7 @@ const UI = {
     themeWar: 'War',
     themeVoid: 'Void',
     charactersIntro: 'Four people live in the castle: a girl who grows old, a wizard, a fire and a boy apprentice. Full stories live in the chronicle.',
+    charactersMore: 'More about the characters →',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
   },
@@ -97,15 +100,12 @@ function removeLegacySections() {
 }
 
 function ensureTheme() {
-  const themed = document.querySelector('link[data-film-theme="howl"]');
   const ready = document.querySelector('link[data-howl-style]');
-  if (ready) {
-    themed?.remove();
-    return;
-  }
+  if (ready) return;
+  const themed = document.querySelector('link[data-film-theme="howl"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl27';
+  link.href = 'css/films/howl.css?v=20261204-howl28';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -113,15 +113,6 @@ function ensureTheme() {
 
 function normalizeTheme(value) {
   return THEMES.includes(value) ? value : 'garden';
-}
-
-// A door theme changes the world seen through the castle windows. Interior
-// rooms (characters, creation, crew) keep their still; outdoors swaps to a
-// real frame of that world.
-function resolveScene(id, theme, frames, themeFrames, worlds) {
-  const key = (worlds && worlds[theme] && worlds[theme][id]) || STILL_FOR[id];
-  if (!key) return { key: '', still: null };
-  return { key, still: frames[key] || themeFrames[key] || null };
 }
 
 export async function mount(ctx) {
@@ -179,20 +170,25 @@ export async function mount(ctx) {
     heroSlot.hidden = false;
   }
 
+  removeLegacySections();
+
   const measure = () => {
     const header = nav();
+    const subnav = document.getElementById('film-subnav');
     document.body.style.setProperty('--howl-nav-height', `${Math.ceil(header ? header.getBoundingClientRect().height : 63)}px`);
-    document.body.style.setProperty('--howl-subnav-height', '0px');
+    document.body.style.setProperty('--howl-subnav-height', `${Math.ceil(subnav ? subnav.getBoundingClientRect().height : 0)}px`);
   };
   measure();
   const layoutObserver = typeof ResizeObserver === 'function' && nav() ? new ResizeObserver(measure) : null;
   layoutObserver?.observe(nav());
-
-  removeLegacySections();
+  const subnav = document.getElementById('film-subnav');
+  const subnavObserver = typeof ResizeObserver === 'function' && subnav ? new ResizeObserver(measure) : null;
+  subnavObserver?.observe(subnav);
 
   const scrollToSection = (target, id) => {
     const header = nav();
-    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    const offset = (header ? header.getBoundingClientRect().height : 0)
+      + (subnav ? subnav.getBoundingClientRect().height : 0) + 14;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: reduced.matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
@@ -202,30 +198,19 @@ export async function mount(ctx) {
       heading.focus({ preventScroll: true });
     }
   };
-
-  // Keep the same chapter under the door curtain when the room grammar changes.
-  const captureAnchor = () => {
-    const navH = (nav()?.getBoundingClientRect().height || 0) + 24;
-    let best = null;
-    document.querySelectorAll('[data-howl-section]').forEach((section) => {
-      if (section.hidden) return;
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      if (top <= window.scrollY + navH) best = section;
-    });
-    if (!best) return null;
-    const top = best.getBoundingClientRect().top + window.scrollY;
-    return { id: best.id, offset: window.scrollY - top };
-  };
-  const restoreAnchor = (anchor) => {
-    if (!anchor) return;
-    const target = document.getElementById(anchor.id);
+  // nav.js also binds every in-page link with an old fixed offset. Capture the
+  // click on the subnav first so the chapter lands under header + subnav.
+  const onSubnavClick = (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !subnav?.contains(link)) return;
+    const target = document.getElementById(link.getAttribute('href').slice(1));
     if (!target) return;
-    const top = target.getBoundingClientRect().top + window.scrollY + anchor.offset;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    event.preventDefault();
+    event.stopPropagation();
+    scrollToSection(target, target.id);
   };
+  subnav?.addEventListener('click', onSubnavClick, true);
 
-  let themeTimer = 0;
-  let settleTimer = 0;
   let currentTheme = normalizeTheme(document.documentElement.dataset.location);
 
   const preloadTheme = (theme) => {
@@ -280,15 +265,8 @@ export async function mount(ctx) {
     next.src = file;
   };
 
-  const swapWorlds = (theme) => {
-    document.querySelectorAll('.howl-vitrine[data-howl-role]').forEach((vitrine) => {
-      fadeStill(vitrine, resolveScene(vitrine.dataset.howlRole, theme, frames, themeFrames, worlds));
-    });
-    fadeStill(heroHost, resolveHero(theme));
-  };
-
   const wheel = buildWheel({
-    scrollToSection,
+    host: root,
     initialLang: langNow(),
     initialTheme: currentTheme,
     onPreload: preloadTheme,
@@ -310,7 +288,6 @@ export async function mount(ctx) {
       } catch (error) { /* private */ }
       updateThemeControls(currentTheme);
       updateCopy(langNow());
-      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
     },
     themeLabel,
   });
@@ -356,7 +333,9 @@ export async function mount(ctx) {
     const target = document.getElementById(id);
     if (!target) return;
     const header = nav();
-    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    const subnav = document.getElementById('film-subnav');
+    const offset = (header ? header.getBoundingClientRect().height : 0)
+      + (subnav ? subnav.getBoundingClientRect().height : 0) + 14;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
   };
@@ -381,12 +360,12 @@ export async function mount(ctx) {
     resize() { measure(); },
     unmount() {
       window.clearTimeout(enhanceTimer);
-      window.clearTimeout(themeTimer);
-      window.clearTimeout(settleTimer);
       document.body.classList.remove('is-howl-shifting');
       document.documentElement.style.removeProperty('--howl-turn');
       offLang?.();
       layoutObserver?.disconnect();
+      subnavObserver?.disconnect();
+      subnav?.removeEventListener('click', onSubnavClick, true);
       wheel.destroy();
       document.querySelectorAll('[data-howl-injected], .howl-wall, .howl-wheel, .howl-hero__kicker').forEach((node) => node.remove());
       document.body.classList.remove('howl-hall');
@@ -487,6 +466,10 @@ function buildFrame(frames, themeFrames, lang) {
         const figure = document.createElement('figure');
         figure.className = 'howl-artifact';
         figure.dataset.howlArtifact = artifact.id;
+        const link = document.createElement('a');
+        link.className = 'howl-artifact__link';
+        link.href = `character.html?id=howl&character=${encodeURIComponent(artifact.id)}#${encodeURIComponent(artifact.id)}`;
+        link.setAttribute('aria-label', `${text(artifact.name, lang)} — ${copy.charactersMore}`);
         const image = document.createElement('img');
         image.src = artifact.file;
         image.alt = text(artifact.name, lang);
@@ -495,10 +478,17 @@ function buildFrame(frames, themeFrames, lang) {
         const caption = document.createElement('figcaption');
         caption.dataset.howlArtifactName = artifact.id;
         caption.textContent = text(artifact.name, lang);
-        figure.append(image, caption);
+        link.append(image);
+        figure.append(link, caption);
         row.append(figure);
       });
       plate.append(row);
+      const more = document.createElement('a');
+      more.className = 'howl-codex';
+      more.href = 'character.html?id=howl&character=sophie#sophie';
+      more.dataset.howlI18n = 'charactersMore';
+      more.textContent = copy.charactersMore;
+      plate.append(more);
     }
 
     if (id === 'trailer') {
@@ -576,119 +566,48 @@ function updateCopy(lang) {
   }
 }
 
-function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPreload, themeLabel }) {
-  const tabs = document.getElementById('film-subnav');
+function buildWheel({ host, initialLang, initialTheme, onTheme, onPreload, themeLabel }) {
   const root = document.createElement('div');
-  root.className = 'howl-wheel';
+  root.className = 'howl-wheel howl-wheel--slide';
   root.dataset.howlInjected = 'wheel';
+  root.setAttribute('role', 'group');
   root.innerHTML = `
     <div class="howl-wheel__dial">
-      <span class="howl-wheel__rotor" aria-hidden="true"></span>
-      <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-room="garden" aria-pressed="false" aria-label="Сад"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-room="city" aria-pressed="false" aria-label="Город"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-room="war" aria-pressed="false" aria-label="Война"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--void" type="button" data-howl-room="void" aria-pressed="false" aria-label="Пустота"></button>
-      <button class="howl-wheel__hub" type="button" data-howl-panel-toggle aria-expanded="false" aria-controls="howl-panel">
-        <span class="howl-wheel__motif" aria-hidden="true"></span>
-        <span class="howl-wheel__count" data-howl-count>01/09</span>
-      </button>
+      <span class="howl-wheel__ring" aria-hidden="true"></span>
+      <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-room="garden" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-room="city" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-room="war" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--void" type="button" data-howl-room="void" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <span class="howl-wheel__hub" aria-hidden="true"><span class="howl-wheel__motif"></span></span>
     </div>
-    <div class="howl-wheel__panel" id="howl-panel" hidden>
-      <div class="howl-wheel__head">
-        <div><span class="howl-wheel__kicker" data-howl-nav-kicker></span><strong data-howl-nav-title></strong></div>
-        <button class="howl-wheel__close" type="button" data-howl-close aria-label="Закрыть">×</button>
-      </div>
-      <div class="howl-wheel__rooms" data-howl-rooms role="group"></div>
-      <nav class="howl-wheel__list" data-howl-list aria-label="Комнаты замка"></nav>
-    </div>`;
-  document.body.append(root);
+    <p class="howl-wheel__caption" aria-live="polite">
+      <span class="howl-wheel__kicker" data-howl-wheel-kicker></span>
+      <strong data-howl-wheel-theme></strong>
+    </p>`;
+  (host || document.body).append(root);
 
-  const dial = root.querySelector('.howl-wheel__dial');
-  const panel = root.querySelector('.howl-wheel__panel');
-  const hub = root.querySelector('[data-howl-panel-toggle]');
-  const count = root.querySelector('[data-howl-count]');
-  const closeBtn = root.querySelector('[data-howl-close]');
-  const title = root.querySelector('[data-howl-nav-title]');
-  const kicker = root.querySelector('[data-howl-nav-kicker]');
-  const themesHost = root.querySelector('[data-howl-rooms]');
-  const list = root.querySelector('[data-howl-list]');
-  let entries = [];
-  let current = 0;
+  const kicker = root.querySelector('[data-howl-wheel-kicker]');
+  const caption = root.querySelector('[data-howl-wheel-theme]');
   let language = initialLang || 'ru';
-  let theme = initialTheme || 'garden';
+  let theme = normalizeTheme(initialTheme);
 
-  const setOpen = (open) => {
-    panel.hidden = !open;
-    root.classList.toggle('is-open', open);
-    hub.setAttribute('aria-expanded', String(open));
-    if (open) (panel.querySelector('[data-howl-room].is-active') || panel.querySelector('a'))?.focus({ preventScroll: true });
-  };
-  const setCurrent = (index) => {
-    current = clamp(index, 0, Math.max(0, entries.length - 1));
-    entries.forEach((entry, i) => {
-      entry.link.classList.toggle('is-current', i === current);
-      if (i === current) entry.link.setAttribute('aria-current', 'location');
-      else entry.link.removeAttribute('aria-current');
-    });
-    count.textContent = `${String(current + 1).padStart(2, '0')}/${String(entries.length).padStart(2, '0')}`;
-  };
-  const renderThemeButtons = () => {
-    const copy = UI[language] || UI.ru;
-    themesHost.innerHTML = '';
-    THEMES.forEach((key) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `howl-room howl-room--${key}`;
-      button.dataset.howlRoom = key;
-      button.setAttribute('aria-pressed', String(key === theme));
-      button.setAttribute('aria-label', copy.themeAria.replace('{theme}', themeLabel(key, language)));
-      button.innerHTML = `<span class="howl-room__dot"></span><span class="howl-room__name"></span>`;
-      button.querySelector('.howl-room__name').textContent = themeLabel(key, language);
-      if (key === theme) button.classList.add('is-active');
-      button.addEventListener('click', () => {
-        onTheme(key);
-        if (!panel.hidden) setOpen(false);
-      });
-      button.addEventListener('pointerenter', () => onPreload?.(key), { passive: true });
-      button.addEventListener('focus', () => onPreload?.(key));
-      themesHost.append(button);
-    });
-  };
   const render = (nextTheme, lang) => {
     theme = normalizeTheme(nextTheme);
-    language = lang;
-    const copy = UI[lang] || UI.ru;
-    title.textContent = copy.navTitle;
+    language = lang || language;
+    const copy = UI[language] || UI.ru;
     kicker.textContent = copy.navKicker;
-    closeBtn.setAttribute('aria-label', copy.navClose);
-    hub.setAttribute('aria-label', copy.navAria);
+    caption.textContent = themeLabel(theme, language);
+    root.setAttribute('aria-label', copy.navAria);
     root.querySelectorAll('.howl-wheel__sector').forEach((button) => {
       const key = button.dataset.howlRoom;
-      button.setAttribute('aria-label', themeLabel(key, language));
-      button.title = themeLabel(key, language);
+      const active = key === theme;
+      const label = themeLabel(key, language);
+      button.querySelector('[data-howl-wheel-name]').textContent = label;
+      button.setAttribute('aria-label', copy.themeAria.replace('{theme}', label));
+      button.title = label;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-    renderThemeButtons();
-    list.replaceChildren();
-    entries = [];
-    const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];
-    links.forEach((link, index) => {
-      const anchor = document.createElement('a');
-      anchor.href = link.getAttribute('href');
-      anchor.innerHTML = `<span class="howl-wheel__no">${String(index + 1).padStart(2, '0')}</span><span class="howl-wheel__name"></span>`;
-      anchor.querySelector('.howl-wheel__name').textContent = link.textContent.trim();
-      anchor.addEventListener('click', (event) => {
-        event.preventDefault();
-        const id = anchor.getAttribute('href').slice(1);
-        const target = document.getElementById(id);
-        if (!target) return;
-        setOpen(false);
-        setCurrent(index);
-        scrollToSection(target, id);
-      });
-      list.append(anchor);
-      entries.push({ link: anchor, id: link.getAttribute('href').slice(1) });
-    });
-    setCurrent(current);
   };
 
   root.querySelectorAll('.howl-wheel__sector').forEach((button) => {
@@ -697,72 +616,12 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
     button.addEventListener('pointerenter', () => onPreload?.(key), { passive: true });
     button.addEventListener('focus', () => onPreload?.(key));
   });
-  hub.addEventListener('click', () => setOpen(panel.hidden));
-  closeBtn.addEventListener('click', () => {
-    setOpen(false);
-    hub.focus({ preventScroll: true });
-  });
-  let listening = false;
-  const onDoc = (event) => {
-    if (panel.hidden) return;
-    if (event.type === 'keydown' && event.key === 'Escape') {
-      setOpen(false);
-      hub.focus({ preventScroll: true });
-      return;
-    }
-    if (event.type === 'pointerdown' && !root.contains(event.target)) setOpen(false);
-  };
-  const attachDoc = () => {
-    if (listening) return;
-    listening = true;
-    document.addEventListener('keydown', onDoc);
-    document.addEventListener('pointerdown', onDoc);
-  };
-  const detachDoc = () => {
-    if (!listening) return;
-    listening = false;
-    document.removeEventListener('keydown', onDoc);
-    document.removeEventListener('pointerdown', onDoc);
-  };
-  const observer = new MutationObserver(() => {
-    if (panel.hidden) detachDoc();
-    else attachDoc();
-  });
-  observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-
-  let io = null;
-  if (typeof IntersectionObserver === 'function') {
-    io = new IntersectionObserver((items) => {
-      const visible = items.filter((item) => item.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      const index = entries.findIndex((entry) => entry.id === visible.target.id);
-      if (index >= 0) setCurrent(index);
-    }, { rootMargin: '-22% 0px -58% 0px', threshold: [0, 0.15, 0.4] });
-    SECTION_ORDER.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section) io.observe(section);
-    });
-  }
 
   render(theme, language);
   return {
     update(nextTheme, lang) { render(nextTheme, lang); },
-    updateTheme(nextTheme, lang) {
-      theme = normalizeTheme(nextTheme);
-      language = lang;
-      root.querySelectorAll('button[data-howl-room]').forEach((button) => {
-        const active = button.dataset.howlRoom === theme;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      renderThemeButtons();
-    },
-    destroy() {
-      io?.disconnect();
-      observer.disconnect();
-      detachDoc();
-      root.remove();
-    },
+    updateTheme(nextTheme, lang) { render(nextTheme, lang); },
+    destroy() { root.remove(); },
   };
 }
 

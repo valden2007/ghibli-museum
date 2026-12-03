@@ -1,6 +1,9 @@
 {
   "film": "kiki",
-  "title": { "ru": "Люди и кот", "en": "People and the cat" },
+  "title": {
+    "ru": "Люди и кот",
+    "en": "People and the cat"
+  },
   "meta": {
     "ru": {
       "title": "Люди и кот",
@@ -22,9 +25,18 @@
   "characters": [
     {
       "id": "kiki",
-      "name": { "ru": "Кики", "en": "Kiki" },
-      "role": { "ru": "юная ведьма", "en": "young witch" },
-      "description": { "ru": "Тринадцать лет, метла и целый город, в котором её никто не ждёт.", "en": "Thirteen, a broom and a whole town that is not waiting for her." },
+      "name": {
+        "ru": "Кики",
+        "en": "Kiki"
+      },
+      "role": {
+        "ru": "юная ведьма",
+        "en": "young witch"
+      },
+      "description": {
+        "ru": "Тринадцать лет, метла и целый город, в котором её никто не ждёт.",
+        "en": "Thirteen, a broom and a whole town that is not waiting for her."
+      },
       "detail": {
         "ru": "Кики улетает из дома не потому, что ей скучно, а потому что так принято у ведьм. В Корико она учится не колдовать, а жить: искать работу, слышать чужие просьбы, ошибаться и всё равно возвращаться в небо. Её сила растёт не из заклинаний, а из доверия к себе.",
         "en": "Kiki leaves home not out of boredom but because that is what witches do. In Koriko she learns not spells but life: finding work, hearing other people's requests, making mistakes and still returning to the sky. Her strength grows from self-trust, not magic."
@@ -34,9 +46,18 @@
     },
     {
       "id": "jiji",
-      "name": { "ru": "Дзидзи", "en": "Jiji" },
-      "role": { "ru": "кот-компаньон", "en": "black cat companion" },
-      "description": { "ru": "Саркастичный кот, который говорит то, что Кики боится признать.", "en": "A sarcastic cat who says what Kiki is afraid to admit." },
+      "name": {
+        "ru": "Дзидзи",
+        "en": "Jiji"
+      },
+      "role": {
+        "ru": "кот-компаньон",
+        "en": "black cat companion"
+      },
+      "description": {
+        "ru": "Саркастичный кот, который говорит то, что Кики боится признать.",
+        "en": "A sarcastic cat who says what Kiki is afraid to admit."
+      },
       "detail": {
         "ru": "Дзидзи — не фамильяр-слуга, а второй голос Кики: насмешливый, практичный и иногда трусливый. Когда она теряет способность понимать кота, это не магия ломается, а детство заканчивается. Дзидзи остаётся рядом даже тогда, когда разговаривать уже не нужно.",
         "en": "Jiji is not a servant-familiar but Kiki's second voice: mocking, practical and sometimes cowardly. When she loses the ability to understand him, it is not magic that breaks but childhood that ends. Jiji stays close even when talking is no longer needed."
@@ -46,9 +67,18 @@
     },
     {
       "id": "tombo",
-      "name": { "ru": "Томбо", "en": "Tombo" },
-      "role": { "ru": "мечтатель с велосипедом", "en": "dreamer with a bicycle" },
-      "description": { "ru": "Мальчик, который хочет летать и не боится показаться смешным.", "en": "A boy who wants to fly and is not afraid to look silly." },
+      "name": {
+        "ru": "Томбо",
+        "en": "Tombo"
+      },
+      "role": {
+        "ru": "мечтатель с велосипедом",
+        "en": "dreamer with a bicycle"
+      },
+      "description": {
+        "ru": "Мальчик, который хочет летать и не боится показаться смешным.",
+        "en": "A boy who wants to fly and is not afraid to look silly."
+      },
       "detail": {
         "ru": "Томбо встречает Кики с восторгом, а не с подозрением. Он показывает ей город, дирижабль и свою мечту о полёте, и именно его дружба напоминает ей, что ведьма — это не только работа. Его энтузиазм иногда раздражает, но без него Корико остался бы чужим.",
         "en": "Tombo meets Kiki with delight rather than suspicion. He shows her the town, the airship and his dream of flight, and his friendship reminds her that being a witch is not only a job. His enthusiasm can be annoying, but without it Koriko would have stayed foreign."
@@ -58,9 +88,18 @@
     },
     {
       "id": "osono",
-      "name": { "ru": "Осоно", "en": "Osono" },
-      "role": { "ru": "хозяйка пекарни", "en": "bakery owner" },
-      "description": { "ru": "Женщина, которая даёт Кики не жалость, а работу.", "en": "The woman who gives Kiki work rather than pity." },
+      "name": {
+        "ru": "Осоно",
+        "en": "Osono"
+      },
+      "role": {
+        "ru": "хозяйка пекарни",
+        "en": "bakery owner"
+      },
+      "description": {
+        "ru": "Женщина, которая даёт Кики не жалость, а работу.",
+        "en": "The woman who gives Kiki work rather than pity."
+      },
       "detail": {
         "ru": "Осоно не произносит длинных речей о доброте — она просто оставляет девочку жить над пекарней и доверяет ей заказы. Её спокойная требовательность учит Кики ответственности лучше любых наставлений. В Корико именно пекарня становится первым домом ведьмы.",
         "en": "Osono does not make long speeches about kindness — she simply lets the girl live above the bakery and trusts her with deliveries. Her calm exactness teaches Kiki responsibility better than any sermon. In Koriko the bakery becomes the witch's first home."
@@ -70,9 +109,18 @@
     },
     {
       "id": "ursula",
-      "name": { "ru": "Урсула", "en": "Ursula" },
-      "role": { "ru": "художница", "en": "artist" },
-      "description": { "ru": "Взрослая, которая уже прошла через потерю вдохновения.", "en": "An adult who has already survived losing inspiration." },
+      "name": {
+        "ru": "Урсула",
+        "en": "Ursula"
+      },
+      "role": {
+        "ru": "художница",
+        "en": "artist"
+      },
+      "description": {
+        "ru": "Взрослая, которая уже прошла через потерю вдохновения.",
+        "en": "An adult who has already survived losing inspiration."
+      },
       "detail": {
         "ru": "Урсула живёт в лесу и пишет больших воронов, а Кики находит у неё то, чего не хватало: разговор без оценки. Она честно говорит, что вдохновение уходит и возвращается, и что это не конец. Её хижина становится местом, где ведьма снова слышит себя.",
         "en": "Ursula lives in the forest and paints large crows, and Kiki finds what she lacked: a conversation without judgement. She says honestly that inspiration leaves and returns, and that this is not the end. Her cabin becomes the place where the witch hears herself again."
@@ -82,58 +130,108 @@
     },
     {
       "id": "fukuo",
-      "name": { "ru": "Фукуо", "en": "Fukuo" },
-      "role": { "ru": "пекарь, муж Осоно", "en": "baker, Osono's husband" },
-      "description": { "ru": "Молчаливый пекарь, который принимает ведьму без лишних слов.", "en": "A quiet baker who accepts the witch without fuss." },
+      "name": {
+        "ru": "Фукуо",
+        "en": "Fukuo"
+      },
+      "role": {
+        "ru": "пекарь, муж Осоно",
+        "en": "baker, Osono's husband"
+      },
+      "description": {
+        "ru": "Молчаливый пекарь, который принимает ведьму без лишних слов.",
+        "en": "A quiet baker who accepts the witch without fuss."
+      },
       "detail": {
         "ru": "Фукуо почти не говорит: он месит тесто, ставит хлеб и уступает Кики дорогу. Его немногословность — часть гостеприимства пекарни: девочке не читают нотаций, ей просто дают место. В доме, где все заняты делом, она быстрее чувствует себя нужной.",
         "en": "Fukuo hardly speaks: he kneads dough, bakes bread and steps aside for Kiki. His few words are part of the bakery's hospitality: the girl is not lectured, she is simply given a place. In a house where everyone is busy, she feels needed sooner."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Fukuo"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Fukuo",
+      "image": "img/scenes/portraits/kiki/fukuo.png"
     },
     {
       "id": "madame",
-      "name": { "ru": "Мадам", "en": "Madame" },
-      "role": { "ru": "художница и заказчица", "en": "artist and client" },
-      "description": { "ru": "Хозяйка большого дома, которая ценит не скорость, а точность.", "en": "The mistress of a big house who values precision over speed." },
+      "name": {
+        "ru": "Мадам",
+        "en": "Madame"
+      },
+      "role": {
+        "ru": "художница и заказчица",
+        "en": "artist and client"
+      },
+      "description": {
+        "ru": "Хозяйка большого дома, которая ценит не скорость, а точность.",
+        "en": "The mistress of a big house who values precision over speed."
+      },
       "detail": {
         "ru": "Мадам заказывает доставку так, будто проверяет не ведьму, а мир вокруг: аккуратно, с достоинством и без снисхождения. Её дом полон вещей и воспоминаний, и Кики впервые видит, что взрослая жизнь бывает одинокой. Благодарность Мадам — не награда, а признание работы.",
         "en": "Madame orders a delivery as if testing the world around her rather than the witch: carefully, with dignity and without condescension. Her house is full of things and memories, and Kiki sees for the first time that adult life can be lonely. Madame's thanks are not a reward but an acknowledgement of work."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Madame"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Madame",
+      "image": "img/scenes/portraits/kiki/madame.png"
     },
     {
       "id": "kokiri",
-      "name": { "ru": "Кокири", "en": "Kokiri" },
-      "role": { "ru": "мать Кики", "en": "Kiki's mother" },
-      "description": { "ru": "Ведьма, которая отпускает дочь, хотя могла бы удержать.", "en": "A witch who lets her daughter go though she could hold her back." },
+      "name": {
+        "ru": "Кокири",
+        "en": "Kokiri"
+      },
+      "role": {
+        "ru": "мать Кики",
+        "en": "Kiki's mother"
+      },
+      "description": {
+        "ru": "Ведьма, которая отпускает дочь, хотя могла бы удержать.",
+        "en": "A witch who lets her daughter go though she could hold her back."
+      },
       "detail": {
         "ru": "Кокири варит зелья и знает цену деревенской жизни, но не запрещает Кики улетать. Её наставления коротки и практичны: не забывай улыбаться, береги метлу. В этой сдержанности больше любви, чем в любом прощании со слезами.",
         "en": "Kokiri brews potions and knows the price of village life, but she does not forbid Kiki to leave. Her advice is short and practical: keep smiling, take care of the broom. There is more love in that restraint than in any tearful goodbye."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Kokiri"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kokiri",
+      "image": "img/scenes/portraits/kiki/kokiri.png"
     },
     {
       "id": "okino",
-      "name": { "ru": "Окино", "en": "Okino" },
-      "role": { "ru": "отец Кики", "en": "Kiki's father" },
-      "description": { "ru": "Отец, который гордится дочерью и боится за неё одновременно.", "en": "A father proud of his daughter and afraid for her at once." },
+      "name": {
+        "ru": "Окино",
+        "en": "Okino"
+      },
+      "role": {
+        "ru": "отец Кики",
+        "en": "Kiki's father"
+      },
+      "description": {
+        "ru": "Отец, который гордится дочерью и боится за неё одновременно.",
+        "en": "A father proud of his daughter and afraid for her at once."
+      },
       "detail": {
         "ru": "Окино не ведьма и не до конца понимает мир, в который уходит дочь, но не спорит с традицией. Он помогает собраться, смотрит вслед и остаётся тем самым домом, куда можно вернуться. Его тревога — не запрет, а забота.",
         "en": "Okino is no witch and does not fully understand the world his daughter enters, but he does not argue with tradition. He helps her pack, watches her go and remains the home she can return to. His worry is not a prohibition but care."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Okino"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Okino",
+      "image": "img/scenes/portraits/kiki/okino.png"
     },
     {
       "id": "jeff",
-      "name": { "ru": "Джефф", "en": "Jeff" },
-      "role": { "ru": "пёс пекарни", "en": "bakery dog" },
-      "description": { "ru": "Большой сонный пёс, который принимает Кики как свою.", "en": "A big sleepy dog who accepts Kiki as one of his own." },
+      "name": {
+        "ru": "Джефф",
+        "en": "Jeff"
+      },
+      "role": {
+        "ru": "пёс пекарни",
+        "en": "bakery dog"
+      },
+      "description": {
+        "ru": "Большой сонный пёс, который принимает Кики как свою.",
+        "en": "A big sleepy dog who accepts Kiki as one of his own."
+      },
       "detail": {
         "ru": "Джефф почти всё время спит у пекарни, но именно он первым встречает Кики без вопросов. Его спокойствие — часть тепла этого дома: пока пёс спит на своём месте, мир в порядке. Маленькая деталь, которая делает Корико обжитым.",
         "en": "Jeff sleeps by the bakery most of the time, yet he is the first to greet Kiki without questions. His calm is part of the house's warmth: while the dog sleeps in his place, the world is fine. A small detail that makes Koriko livable."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Jeff"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Jeff",
+      "image": "img/scenes/portraits/kiki/jeff.png"
     }
   ]
 }

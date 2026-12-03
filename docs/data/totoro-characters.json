@@ -1,6 +1,9 @@
 {
   "film": "totoro",
-  "title": { "ru": "Люди и духи Тоторо", "en": "People and spirits of Totoro" },
+  "title": {
+    "ru": "Люди и духи Тоторо",
+    "en": "People and spirits of Totoro"
+  },
   "meta": {
     "ru": {
       "title": "Люди и духи Тоторо",
@@ -22,9 +25,18 @@
   "characters": [
     {
       "id": "satsuki",
-      "name": { "ru": "Сацуки", "en": "Satsuki" },
-      "role": { "ru": "старшая сестра", "en": "older sister" },
-      "description": { "ru": "Девочка, которая держит дом, пока взрослые держат себя в руках.", "en": "The girl who keeps the house while the adults hold themselves together." },
+      "name": {
+        "ru": "Сацуки",
+        "en": "Satsuki"
+      },
+      "role": {
+        "ru": "старшая сестра",
+        "en": "older sister"
+      },
+      "description": {
+        "ru": "Девочка, которая держит дом, пока взрослые держат себя в руках.",
+        "en": "The girl who keeps the house while the adults hold themselves together."
+      },
       "detail": {
         "ru": "Сацуки переехала в деревню с отцом и Мэй и сразу взяла на себя взрослую работу: сумки, обед, дорога в школу, присмотр за сестрой. Она не жалуется, но именно по ней видно, как много в этой семье держится на детских плечах. Встреча с Тоторо даёт ей то, чего не даёт расписание, — разрешение снова быть ребёнком.",
         "en": "Satsuki moved to the countryside with her father and Mei and immediately took on grown-up work: bags, lunch, the walk to school, watching her sister. She does not complain, but she is the one who shows how much of this family rests on a child's shoulders. Meeting Totoro gives her what no schedule can — permission to be a child again."
@@ -34,9 +46,18 @@
     },
     {
       "id": "mei",
-      "name": { "ru": "Мэй", "en": "Mei" },
-      "role": { "ru": "младшая сестра", "en": "younger sister" },
-      "description": { "ru": "Четыре года, полное отсутствие страха и очень громкий интерес к миру.", "en": "Four years old, no fear at all and a very loud interest in the world." },
+      "name": {
+        "ru": "Мэй",
+        "en": "Mei"
+      },
+      "role": {
+        "ru": "младшая сестра",
+        "en": "younger sister"
+      },
+      "description": {
+        "ru": "Четыре года, полное отсутствие страха и очень громкий интерес к миру.",
+        "en": "Four years old, no fear at all and a very loud interest in the world."
+      },
       "detail": {
         "ru": "Мэй не спрашивает разрешения у взрослых, чтобы поверить в чудо. Она просто идёт за существом в лес и оказывается в норе Тоторо, потому что для неё лес — продолжение дома. Её смелость не героическая, а детская: она не знает, что так нельзя, и поэтому мир открывается ей первым.",
         "en": "Mei does not ask adults for permission to believe in wonder. She simply follows a creature into the forest and ends up in Totoro's burrow, because for her the forest is an extension of home. Her courage is not heroic but childlike: she does not know it is not allowed, and so the world opens to her first."
@@ -46,9 +67,18 @@
     },
     {
       "id": "totoro",
-      "name": { "ru": "Тоторо", "en": "Totoro" },
-      "role": { "ru": "лесной дух", "en": "forest spirit" },
-      "description": { "ru": "Большой, мягкий и совершенно не спешащий хозяин леса.", "en": "A big, soft and entirely unhurried master of the forest." },
+      "name": {
+        "ru": "Тоторо",
+        "en": "Totoro"
+      },
+      "role": {
+        "ru": "лесной дух",
+        "en": "forest spirit"
+      },
+      "description": {
+        "ru": "Большой, мягкий и совершенно не спешащий хозяин леса.",
+        "en": "A big, soft and entirely unhurried master of the forest."
+      },
       "detail": {
         "ru": "Тоторо не объясняет себя и почти не говорит. Он появляется там, где детям нужен кто-то больше них, и отвечает делом: укрывает от дождя, даёт желуди, везёт на ветке к небу. Его сила не в угрозе, а в спокойствии, которое он приносит с собой, и в том, что он принимает детей такими, какие они есть.",
         "en": "Totoro does not explain himself and hardly speaks. He appears where children need someone bigger than them and answers with deeds: shelters them from the rain, gives acorns, carries them on a branch into the sky. His power is not menace but the calm he brings, and the way he accepts children exactly as they are."
@@ -58,9 +88,18 @@
     },
     {
       "id": "catbus",
-      "name": { "ru": "Котобус", "en": "Catbus" },
-      "role": { "ru": "дух-транспорт", "en": "spirit transport" },
-      "description": { "ru": "Многоногий кот с окнами вместо боков и фонарями вместо глаз.", "en": "A many-legged cat with windows for sides and lamps for eyes." },
+      "name": {
+        "ru": "Котобус",
+        "en": "Catbus"
+      },
+      "role": {
+        "ru": "дух-транспорт",
+        "en": "spirit transport"
+      },
+      "description": {
+        "ru": "Многоногий кот с окнами вместо боков и фонарями вместо глаз.",
+        "en": "A many-legged cat with windows for sides and lamps for eyes."
+      },
       "detail": {
         "ru": "Котобус приезжает не по расписанию, а по необходимости. Он мчит по полям, проводам и лесным тропам, и его появление превращает дорогу в приключение. Внутри него тепло и тесно, как в старом автобусе, — и именно это делает его самым уютным чудом фильма.",
         "en": "Catbus does not run on a timetable but on need. He races across fields, wires and forest paths, and his arrival turns a journey into an adventure. Inside it is warm and cramped like an old bus — and that is exactly what makes him the cosiest wonder in the film."
@@ -70,9 +109,18 @@
     },
     {
       "id": "father",
-      "name": { "ru": "Отец", "en": "Father" },
-      "role": { "ru": "отец сестёр", "en": "father of the sisters" },
-      "description": { "ru": "Взрослый, который не спорит с детским воображением.", "en": "The adult who does not argue with a child's imagination." },
+      "name": {
+        "ru": "Отец",
+        "en": "Father"
+      },
+      "role": {
+        "ru": "отец сестёр",
+        "en": "father of the sisters"
+      },
+      "description": {
+        "ru": "Взрослый, который не спорит с детским воображением.",
+        "en": "The adult who does not argue with a child's imagination."
+      },
       "detail": {
         "ru": "Отец возит девочек в деревню, работает допоздна и держится бодро, хотя вся семья ждёт вестей из больницы. Он не высмеивает рассказ Мэй о Тоторо и не требует доказательств — просто идёт с дочерьми к дереву и кланяется. Это тихий, но важный жест доверия.",
         "en": "Father brings the girls to the countryside, works late and keeps cheerful even though the whole family is waiting for news from the hospital. He does not mock Mei's story about Totoro and does not demand proof — he simply walks with his daughters to the tree and bows. It is a quiet but important gesture of trust."
@@ -82,80 +130,150 @@
     },
     {
       "id": "mother",
-      "name": { "ru": "Мать", "en": "Mother" },
-      "role": { "ru": "мама в больнице", "en": "mother in hospital" },
-      "description": { "ru": "Голос в письмах и причина, по которой все держатся.", "en": "A voice in letters and the reason everyone holds on." },
+      "name": {
+        "ru": "Мать",
+        "en": "Mother"
+      },
+      "role": {
+        "ru": "мама в больнице",
+        "en": "mother in hospital"
+      },
+      "description": {
+        "ru": "Голос в письмах и причина, по которой все держатся.",
+        "en": "A voice in letters and the reason everyone holds on."
+      },
       "detail": {
         "ru": "Мать почти всё время за кадром: её присутствие — в письмах, в разговорах, в том, как девочки считают дни. Болезнь не превращена в драму, но именно она делает каждый тихий день семьи ценным. Её возвращение домой — не спасение мира, а спасение обычного утра.",
         "en": "Mother is almost always off-screen: her presence lives in letters, in conversations and in the way the girls count the days. Her illness is not turned into drama, but it is what makes every quiet family day precious. Her return home is not the saving of the world, but the saving of an ordinary morning."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Yasuko_Kusakabe"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yasuko_Kusakabe",
+      "image": "img/scenes/portraits/totoro/mother.png"
     },
     {
       "id": "granny",
-      "name": { "ru": "Бабушка", "en": "Granny" },
-      "role": { "ru": "хранительница дома", "en": "keeper of the house" },
-      "description": { "ru": "Соседка, которая знает про дом и лес больше, чем говорит.", "en": "The neighbour who knows more about the house and the forest than she says." },
+      "name": {
+        "ru": "Бабушка",
+        "en": "Granny"
+      },
+      "role": {
+        "ru": "хранительница дома",
+        "en": "keeper of the house"
+      },
+      "description": {
+        "ru": "Соседка, которая знает про дом и лес больше, чем говорит.",
+        "en": "The neighbour who knows more about the house and the forest than she says."
+      },
       "detail": {
         "ru": "Бабушка присматривает за девочками, пока отец на работе, и первая произносит слово «Тоторо» без удивления. Для неё духи леса — часть нормальной деревенской жизни, а не сказка. Её спокойствие становится опорой для сестёр в дни ожидания.",
         "en": "Granny looks after the girls while their father works and is the first to say the word “Totoro” without surprise. For her the forest spirits are part of ordinary village life, not a fairy tale. Her calm becomes a support for the sisters in the days of waiting."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Granny"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Granny",
+      "image": "img/scenes/portraits/totoro/granny.png"
     },
     {
       "id": "kanta",
-      "name": { "ru": "Канта", "en": "Kanta" },
-      "role": { "ru": "сосед-мальчик", "en": "the boy next door" },
-      "description": { "ru": "Мальчик, который стесняется, но всё равно помогает.", "en": "A boy who is shy but helps anyway." },
+      "name": {
+        "ru": "Канта",
+        "en": "Kanta"
+      },
+      "role": {
+        "ru": "сосед-мальчик",
+        "en": "the boy next door"
+      },
+      "description": {
+        "ru": "Мальчик, который стесняется, но всё равно помогает.",
+        "en": "A boy who is shy but helps anyway."
+      },
       "detail": {
         "ru": "Канта встречает новых соседей неловким молчанием и грубоватыми шутками, но именно он бежит за помощью, когда Мэй теряется. Его смущение — не холодность, а неумение говорить о важном; под ним прячется обычная деревенская надёжность.",
         "en": "Kanta greets the new neighbours with awkward silence and rough jokes, but he is the one who runs for help when Mei goes missing. His shyness is not coldness but a lack of words for what matters; beneath it sits an ordinary village reliability."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Kanta"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kanta",
+      "image": "img/scenes/portraits/totoro/kanta.png"
     },
     {
       "id": "chibi-totoro",
-      "name": { "ru": "Малый Тоторо", "en": "Chibi-Totoro" },
-      "role": { "ru": "маленький дух", "en": "the small spirit" },
-      "description": { "ru": "Белый дух размером с ладонь, который водит Мэй по норе.", "en": "A palm-sized white spirit who leads Mei through the burrow." },
+      "name": {
+        "ru": "Малый Тоторо",
+        "en": "Chibi-Totoro"
+      },
+      "role": {
+        "ru": "маленький дух",
+        "en": "the small spirit"
+      },
+      "description": {
+        "ru": "Белый дух размером с ладонь, который водит Мэй по норе.",
+        "en": "A palm-sized white spirit who leads Mei through the burrow."
+      },
       "detail": {
         "ru": "Малый Тоторо появляется первым и всё время убегает вперёд, заманивая Мэй глубже в лес. Он почти игрушечный, но именно он делает встречу с чудом возможной: большой Тоторо появится только после того, как маленький дух приведёт к нему.",
         "en": "Chibi-Totoro appears first and keeps running ahead, luring Mei deeper into the forest. He is almost a toy, yet he is the one who makes the encounter possible: the big Totoro appears only after the small spirit leads the way."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Chibi-Totoro"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Chibi-Totoro",
+      "image": "img/scenes/portraits/totoro/chibi-totoro.png"
     },
     {
       "id": "chu-totoro",
-      "name": { "ru": "Средний Тоторо", "en": "Chū-Totoro" },
-      "role": { "ru": "дух побольше", "en": "the middle spirit" },
-      "description": { "ru": "Синий дух между маленьким и большим.", "en": "The blue spirit between the small one and the big one." },
+      "name": {
+        "ru": "Средний Тоторо",
+        "en": "Chū-Totoro"
+      },
+      "role": {
+        "ru": "дух побольше",
+        "en": "the middle spirit"
+      },
+      "description": {
+        "ru": "Синий дух между маленьким и большим.",
+        "en": "The blue spirit between the small one and the big one."
+      },
       "detail": {
         "ru": "Средний Тоторо держится рядом с Малым и первым отзывается на зов большого. В его повадках уже угадывается будущая тяжеловесная мягкость Тоторо, но он ещё достаточно мал, чтобы прятаться в траве и таскать желуди.",
         "en": "Chū-Totoro stays close to the small one and is the first to answer the big Totoro's call. His habits already hint at the future heavy gentleness of Totoro, but he is still small enough to hide in the grass and carry acorns."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Ch%C5%AB-Totoro"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ch%C5%AB-Totoro",
+      "image": "img/scenes/portraits/totoro/chu-totoro.png"
     },
     {
       "id": "susuwatari",
-      "name": { "ru": "Сусуватари", "en": "Susuwatari" },
-      "role": { "ru": "духи сажи", "en": "soot sprites" },
-      "description": { "ru": "Чёрные пушистые шарики, которые заводятся в пустых домах.", "en": "Tiny black fuzzballs that gather in empty houses." },
+      "name": {
+        "ru": "Сусуватари",
+        "en": "Susuwatari"
+      },
+      "role": {
+        "ru": "духи сажи",
+        "en": "soot sprites"
+      },
+      "description": {
+        "ru": "Чёрные пушистые шарики, которые заводятся в пустых домах.",
+        "en": "Tiny black fuzzballs that gather in empty houses."
+      },
       "detail": {
         "ru": "Сусуватари живут в тёмных углах старого дома и разбегаются, когда зажигают свет. Они не страшные и не злые — просто любопытные соседи, которые первыми встречают сестёр в новом месте и делают пустой дом живым.",
         "en": "Susuwatari live in the dark corners of the old house and scatter when the light comes on. They are neither scary nor wicked — just curious neighbours who greet the sisters first and make an empty house feel alive."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Susuwatari"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Susuwatari",
+      "image": "img/scenes/portraits/totoro/susuwatari.png"
     },
     {
       "id": "camphor-tree",
-      "name": { "ru": "Камфорное дерево", "en": "Camphor tree" },
-      "role": { "ru": "древний дух места", "en": "ancient spirit of the place" },
-      "description": { "ru": "Дерево на холме, которое помнит деревню до деревни.", "en": "The tree on the hill that remembers the village before the village." },
+      "name": {
+        "ru": "Камфорное дерево",
+        "en": "Camphor tree"
+      },
+      "role": {
+        "ru": "древний дух места",
+        "en": "ancient spirit of the place"
+      },
+      "description": {
+        "ru": "Дерево на холме, которое помнит деревню до деревни.",
+        "en": "The tree on the hill that remembers the village before the village."
+      },
       "detail": {
         "ru": "Камфорное дерево — не декорация, а полноправный персонаж: его корни держат холм, дупло служит домом, а крона прячет Тоторо от взрослых. Оно старше дома, старше семьи и старше самой истории, и именно рядом с ним дети впервые понимают, что мир больше, чем кажется.",
         "en": "The camphor tree is no decoration but a full character: its roots hold the hill, its hollow is a home and its crown hides Totoro from adults. It is older than the house, older than the family and older than the story itself, and beside it the children first understand that the world is larger than it seems."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Camphor_tree"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Camphor_tree",
+      "image": "img/scenes/portraits/totoro/camphor-tree.png"
     }
   ]
 }

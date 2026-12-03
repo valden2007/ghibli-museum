@@ -1,0 +1,91 @@
+{
+  "film": "spirited-away",
+  "title": { "ru": "Обитатели купален", "en": "Residents of the bathhouse" },
+  "meta": {
+    "ru": {
+      "title": "Обитатели купален",
+      "kicker": "Унесённые призраками · 2001",
+      "intro": "Девочка из мира людей, речной дух, хозяйка купален и гости, которым лучше не задавать лишних вопросов.",
+      "back": "Вернуться в зал «Унесённых призраками»",
+      "hall": "К экспозиции",
+      "footer": "Унесённые призраками · 2001 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "Residents of the bathhouse",
+      "kicker": "Spirited Away · 2001",
+      "intro": "A girl from the human world, a river spirit, the bathhouse owner and guests one should not question too closely.",
+      "back": "Back to the Spirited Away hall",
+      "hall": "To the exhibition",
+      "footer": "Spirited Away · 2001 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "chihiro",
+      "name": { "ru": "Тихиро", "en": "Chihiro" },
+      "role": { "ru": "девочка", "en": "girl" },
+      "description": { "ru": "Ребёнок, которому приходится повзрослеть за одну смену в купальнях.", "en": "A child who has to grow up during one shift at the bathhouse." },
+      "detail": {
+        "ru": "Тихиро начинает путь испуганной девочкой, которая держится за родителей и не умеет просить о помощи. Работа в купальнях отнимает у неё имя, но возвращает умение видеть людей и духов рядом. Она не становится героиней в броне: её сила — в упорстве, вежливости и способности не отворачиваться от тех, кому плохо.",
+        "en": "Chihiro begins as a frightened girl who clings to her parents and does not know how to ask for help. Work at the bathhouse takes her name but gives back her ability to see the people and spirits around her. She does not become a hero in armour: her strength lies in persistence, courtesy and the refusal to look away from someone in trouble."
+      },
+      "image": "img/scenes/portraits/spirited-away/chihiro.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Chihiro_Ogino",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/8/8e/Chihiro_Ogino.jpg/revision/latest?cb=20210214130251",
+      "featured": true
+    },
+    {
+      "id": "haku",
+      "name": { "ru": "Хаку", "en": "Haku" },
+      "role": { "ru": "дух-помощник", "en": "spirit helper" },
+      "description": { "ru": "Загадочный юноша, который знает купальни лучше, чем хочет показать.", "en": "A mysterious boy who knows the bathhouse better than he wants to admit." },
+      "detail": {
+        "ru": "Хаку появляется как проводник и почти сразу становится тем, кому Тихиро доверяет больше всех. Он строг, осторожен и явно что-то скрывает: его связь с Юбабой и собственная потерянная река — часть большой тайны. Его история напоминает, что даже те, кто кажется сильным, могут нуждаться в спасении.",
+        "en": "Haku appears as a guide and almost at once becomes the person Chihiro trusts most. He is strict, careful and clearly hiding something: his bond with Yubaba and his own lost river are part of a larger secret. His story reminds us that even those who seem strong may need to be saved."
+      },
+      "image": "img/scenes/portraits/spirited-away/haku.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Haku",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/8/89/Haku-2.png/revision/latest?cb=20201008131345",
+      "featured": true
+    },
+    {
+      "id": "yubaba",
+      "name": { "ru": "Юбаба", "en": "Yubaba" },
+      "role": { "ru": "хозяйка бани", "en": "bathhouse owner" },
+      "description": { "ru": "Властная ведьма, которая управляет купальнями железной рукой и очень выгодным договором.", "en": "A powerful witch who runs the bathhouse with an iron hand and a very profitable contract." },
+      "detail": {
+        "ru": "Юбаба держит купальни, духов и собственных слуг в строгом порядке. Она забирает имена, торгуется за золото и не любит, когда кто-то нарушает правила, но её власть не равна злу: она защищает свой мир так, как умеет. В её доме всё имеет цену, и Тихиро приходится учиться играть по этим правилам, не теряя себя.",
+        "en": "Yubaba keeps the bathhouse, the spirits and her own servants in strict order. She takes names, bargains for gold and dislikes anyone breaking the rules, but her power is not the same as evil: she protects her world the only way she knows. In her house everything has a price, and Chihiro has to learn to play by those rules without losing herself."
+      },
+      "image": "img/scenes/portraits/spirited-away/yubaba.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yubaba",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f8/Yubaba-0.jpg/revision/latest?cb=20200710021834"
+    },
+    {
+      "id": "no-face",
+      "name": { "ru": "Безликий", "en": "No-Face" },
+      "role": { "ru": "странное существо", "en": "strange being" },
+      "description": { "ru": "Одинокий гость, который принимает внимание за дружбу и золото за любовь.", "en": "A lonely guest who mistakes attention for friendship and gold for love." },
+      "detail": {
+        "ru": "Безликий входит в купальни тихо и почти незаметно, но очень быстро становится центром всеобщего внимания. Он не умеет говорить о своих желаниях и берёт то, что ему предлагают: еду, золото, чужие голоса. Его история — о голоде, который нельзя утолить, и о том, как легко принять чужую жадность за собственную сущность.",
+        "en": "No-Face enters the bathhouse quietly and almost unnoticed, but very soon becomes the centre of everyone's attention. He cannot speak about his wishes and takes what is offered: food, gold, other people's voices. His story is about a hunger that cannot be satisfied, and about how easily someone else's greed can be mistaken for one's own nature."
+      },
+      "image": "img/scenes/portraits/spirited-away/no-face.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/No-Face",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/9/9d/No-Face_infobox.png/revision/latest?cb=20200908135515"
+    },
+    {
+      "id": "zeniba",
+      "name": { "ru": "Дзениба", "en": "Zeniba" },
+      "role": { "ru": "сестра Юбабы", "en": "Yubaba's sister" },
+      "description": { "ru": "Ведьма из маленького дома, которая оказывается совсем не такой, как её сестра.", "en": "The witch from the little house who turns out to be nothing like her sister." },
+      "detail": {
+        "ru": "Дзениба живёт далеко от купален, в тихом доме, где вещи делают руками и не спешат. Сначала она кажется ещё одной угрозой, но встреча с ней даёт Тихиро передышку и важный урок: родство не определяет характер. Её печенье, пряжа и спокойная строгость становятся одной из самых тёплых сцен фильма.",
+        "en": "Zeniba lives far from the bathhouse, in a quiet house where things are made by hand and nobody hurries. At first she seems like another threat, but meeting her gives Chihiro a pause and an important lesson: kinship does not determine character. Her cookies, yarn and calm severity become one of the film's warmest scenes."
+      },
+      "image": "img/scenes/portraits/spirited-away/zeniba.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Zeniba",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d8/Zeniba.png/revision/latest?cb=20180917115708"
+    }
+  ]
+}

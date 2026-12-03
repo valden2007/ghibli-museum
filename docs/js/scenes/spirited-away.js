@@ -49,7 +49,7 @@ const UI = {
     navClose: 'Закрыть этажи бани',
     navNote: 'девять этажей',
     charactersIntro: 'В зале бани каждый занят своим делом: девочка, речной дух, хозяйка и молчаливый гость. Полные истории — в хронике.',
-    charactersMore: 'Все обитатели →',
+    charactersMore: 'Подробнее с персонажами →',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
     trailerHint: 'Потяни угол, чтобы изменить размер · сохраняется',
@@ -68,7 +68,7 @@ const UI = {
     navClose: 'Close the bathhouse floors',
     navNote: 'nine floors',
     charactersIntro: 'Everyone in the bathhouse is busy with their own work: a girl, a river spirit, the owner and a silent guest. Full stories live in the chronicle.',
-    charactersMore: 'All residents →',
+    charactersMore: 'More about the characters →',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
     trailerHint: 'Drag a corner to resize · remembered',
@@ -90,15 +90,12 @@ function removeLegacySections() {
 }
 
 function ensureTheme() {
-  const themed = document.querySelector('link[data-film-theme="spirited-away"]');
   const ready = document.querySelector('link[data-sa-style]');
-  if (ready) {
-    themed?.remove();
-    return;
-  }
+  if (ready) return;
+  const themed = document.querySelector('link[data-film-theme="spirited-away"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261202-sa11';
+  link.href = 'css/films/spirited-away.css?v=20261204-sa12';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -406,6 +403,10 @@ function buildFrame(stills, lang) {
         const figure = document.createElement('figure');
         figure.className = 'sa-artifact';
         figure.dataset.saArtifact = artifact.id;
+        const link = document.createElement('a');
+        link.className = 'sa-artifact__link';
+        link.href = `character.html?id=spirited-away&character=${encodeURIComponent(artifact.id)}#${encodeURIComponent(artifact.id)}`;
+        link.setAttribute('aria-label', `${text(artifact.name, lang)} — ${copy.charactersMore}`);
         const image = document.createElement('img');
         image.src = artifact.file;
         image.alt = text(artifact.name, lang);
@@ -414,10 +415,17 @@ function buildFrame(stills, lang) {
         const caption = document.createElement('figcaption');
         caption.dataset.saArtifactName = artifact.id;
         caption.textContent = text(artifact.name, lang);
-        figure.append(image, caption);
+        link.append(image);
+        figure.append(link, caption);
         row.append(figure);
       });
       plate.append(row);
+      const more = document.createElement('a');
+      more.className = 'sa-codex';
+      more.href = 'character.html?id=spirited-away&character=chihiro#chihiro';
+      more.dataset.saI18n = 'charactersMore';
+      more.textContent = copy.charactersMore;
+      plate.append(more);
     }
 
     if (id === 'trailer') {

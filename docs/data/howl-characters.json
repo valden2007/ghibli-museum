@@ -1,0 +1,91 @@
+{
+  "film": "howl",
+  "title": { "ru": "Люди ходячего замка", "en": "People of the moving castle" },
+  "meta": {
+    "ru": {
+      "title": "Люди ходячего замка",
+      "kicker": "Ходячий замок · 2004",
+      "intro": "Шляпница, волшебник, огонь и мальчик-ученик делят один дом, который не стоит на месте.",
+      "back": "Вернуться в зал Ходячего замка",
+      "hall": "К экспозиции",
+      "footer": "Ходячий замок · 2004 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People of the moving castle",
+      "kicker": "Howl's Moving Castle · 2004",
+      "intro": "A hatter, a wizard, a fire and a boy apprentice share one house that refuses to stay put.",
+      "back": "Back to the Howl hall",
+      "hall": "To the exhibition",
+      "footer": "Howl's Moving Castle · 2004 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "sophie",
+      "name": { "ru": "Софи", "en": "Sophie" },
+      "role": { "ru": "шляпница", "en": "hatter" },
+      "description": { "ru": "Тихая мастерица, которая сначала теряет лицо, а потом находит голос.", "en": "A quiet hatmaker who loses her face first and finds her voice later." },
+      "detail": {
+        "ru": "Софи живёт при шляпной мастерской и привыкла быть незаметной: работа, сестра, чужие заказы. Проклятие ведьмы превращает её в старуху, но именно в этом теле она впервые позволяет себе говорить прямо, спорить и действовать. Её сила не в волшебстве, а в упрямом желании защитить дом и людей, которые стали ей близки.",
+        "en": "Sophie lives above a hat shop and has learned to stay unnoticed: work, her sister, other people's orders. The witch's curse turns her into an old woman, and in that body she finally allows herself to speak plainly, argue and act. Her power is not magic but a stubborn wish to protect the house and the people who have become close to her."
+      },
+      "image": "img/scenes/portraits/howl/sophie.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sophie_Hatter",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/f4/Sophie_short_hair.jpg/revision/latest?cb=20210708010401",
+      "featured": true
+    },
+    {
+      "id": "howl",
+      "name": { "ru": "Хаул", "en": "Howl" },
+      "role": { "ru": "волшебник", "en": "wizard" },
+      "description": { "ru": "Блестящий чародей, который боится не войны, а того, кем может стать.", "en": "A brilliant wizard who fears not the war but what he might become." },
+      "detail": {
+        "ru": "Хаул умеет быть очаровательным, тщеславным и совершенно невыносимым — и всё это в один день. Его замок держится на договоре с Кальцифером, а его собственное сердце давно расколото между магией и страхом. Война делает его трусость и храбрость почти одним и тем же: он хочет остаться собой и не знает, как это сделать.",
+        "en": "Howl can be charming, vain and completely impossible, sometimes all on the same day. His castle rests on a bargain with Calcifer, and his own heart has long been split between magic and fear. The war makes his cowardice and his courage almost the same thing: he wants to remain himself and does not know how."
+      },
+      "image": "img/scenes/portraits/howl/howl.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Howl_Jenkins_Pendragon",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/f/fe/Howl_Jenkins_Pendragon.jpg/revision/latest?cb=20200423183516",
+      "featured": true
+    },
+    {
+      "id": "calcifer",
+      "name": { "ru": "Кальцифер", "en": "Calcifer" },
+      "role": { "ru": "огненный демон", "en": "fire demon" },
+      "description": { "ru": "Огонь в очаге, который двигает дом и торгуется за собственную свободу.", "en": "The fire in the hearth who moves the house and bargains for his freedom." },
+      "detail": {
+        "ru": "Кальцифер ворчит, подслушивает и постоянно напоминает о своём договоре, но именно он держит замок в движении. Он знает о Хауле больше, чем говорит, и его собственная судьба связана с сердцем волшебника. Внешне комичный, внутри он один из самых уязвимых персонажей фильма.",
+        "en": "Calcifer grumbles, eavesdrops and never stops reminding everyone about his bargain, yet he is the one who keeps the castle moving. He knows more about Howl than he admits, and his own fate is tied to the wizard's heart. Comic on the surface, he is one of the film's most vulnerable characters."
+      },
+      "image": "img/scenes/portraits/howl/calcifer.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Calcifer",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/2/2a/Calcifer.png/revision/latest?cb=20110705204516"
+    },
+    {
+      "id": "markl",
+      "name": { "ru": "Маркл", "en": "Markl" },
+      "role": { "ru": "ученик", "en": "apprentice" },
+      "description": { "ru": "Мальчик-помощник, который больше всех хочет, чтобы дом остался домом.", "en": "The boy assistant who wants the house to stay a home more than anyone." },
+      "detail": {
+        "ru": "Маркл носит слишком большой плащ, варит зелья и встречает гостей так, будто ему уже приходилось это делать. Он рано остался без обычного детства и поэтому держится за Хаула, Софи и сам замок как за семью. Его храбрость проявляется не в сражениях, а в маленьких обязанностях, которые он не бросает.",
+        "en": "Markl wears a cloak that is too big, brews potions and greets guests as if he has done it before. He lost an ordinary childhood early, so he clings to Howl, Sophie and the castle itself as family. His courage shows not in battles but in the small duties he refuses to abandon."
+      },
+      "image": "img/scenes/portraits/howl/markl.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Markl",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/5d/Markl.jpg/revision/latest?cb=20210707005535"
+    },
+    {
+      "id": "turnip",
+      "name": { "ru": "Репка", "en": "Turnip" },
+      "role": { "ru": "пугало", "en": "scarecrow" },
+      "description": { "ru": "Молчаливый спутник, который появляется в самый нужный момент.", "en": "A silent companion who appears exactly when he is needed." },
+      "detail": {
+        "ru": "Репка почти не говорит, но неизменно оказывается рядом: держит падающий дом, указывает дорогу, спасает Софи. Его странная верность кажется сказочной, пока не выясняется, что за пугалом стоит человек с собственной историей. Он напоминает, что доброта в этом фильме часто приходит без слов.",
+        "en": "Turnip barely speaks but is always there: holding a falling house, pointing the way, saving Sophie. His strange loyalty seems like a fairy-tale device until it turns out that a person with his own history stands behind the scarecrow. He reminds us that kindness in this film often arrives without words."
+      },
+      "image": "img/scenes/portraits/howl/turnip.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Turnip_Head",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e7/Turnip-Head-In-Howls-Moving-Castle.jpg/revision/latest?cb=20210707050624"
+    }
+  ]
+}

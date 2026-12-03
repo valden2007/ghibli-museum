@@ -25,8 +25,14 @@
   "characters": [
     {
       "id": "san",
-      "name": { "ru": "Сан (Мононоке)", "en": "San (Mononoke)" },
-      "role": { "ru": "девушка, выросшая среди волков", "en": "girl raised by wolves" },
+      "name": {
+        "ru": "Сан (Мононоке)",
+        "en": "San (Mononoke)"
+      },
+      "role": {
+        "ru": "девушка, выросшая среди волков",
+        "en": "girl raised by wolves"
+      },
       "description": {
         "ru": "Ненавидит людей, но не может от них отвернуться.",
         "en": "Hates humans but cannot turn away from them."
@@ -40,8 +46,14 @@
     },
     {
       "id": "ashitaka",
-      "name": { "ru": "Аситака", "en": "Ashitaka" },
-      "role": { "ru": "проклятый принц", "en": "cursed prince" },
+      "name": {
+        "ru": "Аситака",
+        "en": "Ashitaka"
+      },
+      "role": {
+        "ru": "проклятый принц",
+        "en": "cursed prince"
+      },
       "description": {
         "ru": "Ищет исцеление и мир.",
         "en": "Seeks healing and peace."
@@ -55,8 +67,14 @@
     },
     {
       "id": "eboshi",
-      "name": { "ru": "Эбоси", "en": "Eboshi" },
-      "role": { "ru": "лидер поселения", "en": "leader of the settlement" },
+      "name": {
+        "ru": "Эбоси",
+        "en": "Eboshi"
+      },
+      "role": {
+        "ru": "лидер поселения",
+        "en": "leader of the settlement"
+      },
       "description": {
         "ru": "Строит город, вырубая лес.",
         "en": "Builds a town by cutting the forest."
@@ -70,8 +88,14 @@
     },
     {
       "id": "moro",
-      "name": { "ru": "Моро", "en": "Moro" },
-      "role": { "ru": "волчица", "en": "wolf" },
+      "name": {
+        "ru": "Моро",
+        "en": "Moro"
+      },
+      "role": {
+        "ru": "волчица",
+        "en": "wolf"
+      },
       "description": {
         "ru": "Приёмная мать Сан.",
         "en": "San's adoptive mother."
@@ -85,8 +109,14 @@
     },
     {
       "id": "shishigami",
-      "name": { "ru": "Шисигами", "en": "Shishigami" },
-      "role": { "ru": "дух леса", "en": "forest spirit" },
+      "name": {
+        "ru": "Шисигами",
+        "en": "Shishigami"
+      },
+      "role": {
+        "ru": "дух леса",
+        "en": "forest spirit"
+      },
       "description": {
         "ru": "Хранитель леса, дарующий жизнь и смерть.",
         "en": "Guardian of the forest, giver of life and death."
@@ -100,8 +130,14 @@
     },
     {
       "id": "jigo",
-      "name": { "ru": "Дзиго", "en": "Jigo" },
-      "role": { "ru": "монах-наёмник", "en": "mercenary monk" },
+      "name": {
+        "ru": "Дзиго",
+        "en": "Jigo"
+      },
+      "role": {
+        "ru": "монах-наёмник",
+        "en": "mercenary monk"
+      },
       "description": {
         "ru": "Ищет голову духа леса.",
         "en": "Seeks the head of the forest spirit."
@@ -110,12 +146,19 @@
         "ru": "Дзиго появляется как насмешливый проводник и остаётся человеком, который всегда знает, кому выгоден следующий шаг. Он не воюет мечом: его оружие — обещание, слух и чужая жадность. Голова Шисигами для него не святыня, а товар, за который платят императорские заказчики.",
         "en": "Jigo arrives as a mocking guide and remains a man who always knows who benefits from the next step. He does not fight with a sword: his weapons are a promise, a rumour and someone else's greed. To him the head of Shishigami is not a relic but goods paid for by imperial patrons."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Jigo"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Jigo",
+      "image": "img/scenes/portraits/mononoke/jigo.png"
     },
     {
       "id": "nago",
-      "name": { "ru": "Наго", "en": "Nago" },
-      "role": { "ru": "проклятый кабан-бог", "en": "cursed boar god" },
+      "name": {
+        "ru": "Наго",
+        "en": "Nago"
+      },
+      "role": {
+        "ru": "проклятый кабан-бог",
+        "en": "cursed boar god"
+      },
       "description": {
         "ru": "Его гнев приносит проклятие в деревню Аситаки.",
         "en": "His fury brings the curse to Ashitaka's village."
@@ -124,7 +167,8 @@
         "ru": "Наго приходит из леса раненым и ослеплённым яростью; его тело уже не принадлежит ему. Именно эта встреча оставляет на руке Аситаки проклятие и отправляет его в путь. Наго не злодей, а первая жертва войны, у которой ещё нет названия.",
         "en": "Nago comes out of the forest wounded and blinded by fury; his body no longer belongs to him. This encounter leaves the curse on Ashitaka's arm and sends him on his journey. Nago is not a villain but the first victim of a war that has not yet been named."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Nago"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Nago",
+      "image": "img/scenes/portraits/mononoke/nago.png"
     }
   ]
 }

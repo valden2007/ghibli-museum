@@ -125,7 +125,8 @@
         "ru": "Пикколо ворчит, торгуется и делает вид, что всё решает сам, но именно он даёт Фио настоящую работу и место в мастерской. Его гордость за внучку видна в каждом споре. Мастерская Пикколо — место, где самолёт снова становится возможным.",
         "en": "Piccolo grumbles, haggles and pretends to decide everything himself, yet he is the one who gives Fio real work and a place in the workshop. His pride in his granddaughter shows in every argument. Piccolo's workshop is where the plane becomes possible again."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Piccolo"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Piccolo",
+      "image": "img/scenes/portraits/porco-rosso/piccolo.png"
     },
     {
       "id": "pirates",
@@ -145,7 +146,8 @@
         "ru": "Пираты должны быть злодеями, но фильм быстро делает их смешными и почти домашними: они спорят, делят добычу и смущаются при виде Фио. В финале именно они помогают и болеют за Порко. Их грубая простота — часть адриатического мира, где враг не всегда враг.",
         "en": "The pirates should be villains, but the film quickly makes them funny and almost domestic: they argue, split loot and get shy around Fio. In the end they are the ones who help and cheer for Porco. Their rough simplicity is part of an Adriatic world where an enemy is not always an enemy."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Mamma_Aiuto_Gang"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mamma_Aiuto_Gang",
+      "image": "img/scenes/portraits/porco-rosso/pirates.png"
     },
     {
       "id": "ferrarin",
@@ -165,7 +167,8 @@
         "ru": "Феррарин появляется в гонке и в разговорах о рекордах: он олицетворяет азарт эпохи, когда самолёт был ещё и спортивным снарядом. Для Порко он не враг, а часть мира, из которого тот ушёл в тень.",
         "en": "Ferrarin appears in the race and in talk of records: he embodies the era’s appetite, when a plane was also a sports machine. For Porco he is not an enemy but part of the world Porco left for the shadows."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Ferrarin"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ferrarin",
+      "image": "img/scenes/portraits/porco-rosso/ferrarin.png"
     },
     {
       "id": "capo",
@@ -185,12 +188,19 @@
         "ru": "Капо держит пиратов вместе: договаривается с наёмниками, делит добычу и пытается сохранить лицо перед своими. Под грубостью — обычная усталость человека, который живёт чужой работой и боится потерять авторитет.",
         "en": "Capo holds the pirates together: he bargains with mercenaries, splits the loot and tries to keep face before his own. Under the roughness is the ordinary weariness of a man living off other people’s work and afraid of losing authority."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Capo"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Capo",
+      "image": "img/scenes/portraits/porco-rosso/capo.png"
     },
     {
       "id": "bellini",
-      "name": { "ru": "Беллини", "en": "Bellini" },
-      "role": { "ru": "друг Марко и лётчик", "en": "Marco's friend and fellow pilot" },
+      "name": {
+        "ru": "Беллини",
+        "en": "Bellini"
+      },
+      "role": {
+        "ru": "друг Марко и лётчик",
+        "en": "Marco's friend and fellow pilot"
+      },
       "description": {
         "ru": "Пилот из прошлого, чья гибель осталась с Порко и Джиной.",
         "en": "A pilot from the past whose death stayed with Porco and Gina."
@@ -199,12 +209,19 @@
         "ru": "Беллини не появляется в настоящем времени, но его имя связывает юность Джины, старую компанию пилотов и цену рекордов. Память о нём напоминает: за романтикой скорости всегда есть риск.",
         "en": "Bellini is absent from the present, yet his name links Gina's youth, the old flying club and the cost of records. His memory reminds us that speed's romance always carries a risk."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Bellini"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Bellini",
+      "image": "img/scenes/portraits/porco-rosso/bellini.png"
     },
     {
       "id": "giliora",
-      "name": { "ru": "Джильора", "en": "Giliora" },
-      "role": { "ru": "работница мастерской Пикколо", "en": "worker at Piccolo's workshop" },
+      "name": {
+        "ru": "Джильора",
+        "en": "Giliora"
+      },
+      "role": {
+        "ru": "работница мастерской Пикколо",
+        "en": "worker at Piccolo's workshop"
+      },
       "description": {
         "ru": "Участница команды, которая возвращает самолёт Порко в небо.",
         "en": "Part of the crew that gets Porco's plane back in the air."
@@ -213,12 +230,19 @@
         "ru": "Джильора работает вместе с Фио и другими женщинами мастерской. Их совместная сборка гидросамолёта показывает, что за полётом героя стоит команда мастеров, а не один пилот.",
         "en": "Giliora works alongside Fio and the other women at the shop. Their seaplane rebuild shows that behind the hero's flight stands a crew of craftspeople, not one pilot."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Giliora"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Giliora",
+      "image": "img/scenes/portraits/porco-rosso/giliora.png"
     },
     {
       "id": "marietta",
-      "name": { "ru": "Мариетта", "en": "Marietta" },
-      "role": { "ru": "работница мастерской Пикколо", "en": "worker at Piccolo's workshop" },
+      "name": {
+        "ru": "Мариетта",
+        "en": "Marietta"
+      },
+      "role": {
+        "ru": "работница мастерской Пикколо",
+        "en": "worker at Piccolo's workshop"
+      },
       "description": {
         "ru": "Помогает команде собрать и подготовить самолёт.",
         "en": "Helps the crew rebuild and prepare the plane."
@@ -227,12 +251,19 @@
         "ru": "Мариетта входит в команду мастерской, собравшуюся вокруг Фио. Сцена ремонта превращает мастерство и взаимное доверие в главную силу за полётом Порко.",
         "en": "Marietta is part of the workshop crew gathered around Fio. The repair sequence makes craft and mutual trust the real force behind Porco's flight."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Marietta"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Marietta",
+      "image": "img/scenes/portraits/porco-rosso/marietta.png"
     },
     {
       "id": "sandra",
-      "name": { "ru": "Сандра", "en": "Sandra" },
-      "role": { "ru": "работница мастерской Пикколо", "en": "worker at Piccolo's workshop" },
+      "name": {
+        "ru": "Сандра",
+        "en": "Sandra"
+      },
+      "role": {
+        "ru": "работница мастерской Пикколо",
+        "en": "worker at Piccolo's workshop"
+      },
       "description": {
         "ru": "Участница команды, которая чинит гидросамолёт.",
         "en": "A member of the crew repairing the seaplane."
@@ -241,12 +272,19 @@
         "ru": "Сандра работает с Фио и другими мастерицами. Их общий труд меняет привычный образ героя-одиночки: самолёт готовит целая команда.",
         "en": "Sandra works with Fio and the other craftspeople. Their shared work changes the familiar image of a lone hero: a whole crew prepares the plane."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Sandra"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sandra",
+      "image": "img/scenes/portraits/porco-rosso/sandra.png"
     },
     {
       "id": "sophia",
-      "name": { "ru": "София", "en": "Sophia" },
-      "role": { "ru": "работница мастерской Пикколо", "en": "worker at Piccolo's workshop" },
+      "name": {
+        "ru": "София",
+        "en": "Sophia"
+      },
+      "role": {
+        "ru": "работница мастерской Пикколо",
+        "en": "worker at Piccolo's workshop"
+      },
       "description": {
         "ru": "Работает рядом с Фио, пока самолёт снова обретает крылья.",
         "en": "Works alongside Fio as the plane gets its wings back."
@@ -255,12 +293,19 @@
         "ru": "София — одна из мастериц, участвующих в ремонте самолёта. В мастерской смелость выглядит не как бой, а как точный инструмент и умелые руки.",
         "en": "Sophia is one of the craftspeople involved in the plane's repair. In the workshop, courage looks less like combat and more like a precise tool in capable hands."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Sophia"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sophia",
+      "image": "img/scenes/portraits/porco-rosso/sophia.png"
     },
     {
       "id": "kidnapped-girls",
-      "name": { "ru": "Похищенные девочки", "en": "Kidnapped girls" },
-      "role": { "ru": "пассажирки парома", "en": "ferry passengers" },
+      "name": {
+        "ru": "Похищенные девочки",
+        "en": "Kidnapped girls"
+      },
+      "role": {
+        "ru": "пассажирки парома",
+        "en": "ferry passengers"
+      },
       "description": {
         "ru": "Дети, которых Порко спасает от воздушных пиратов.",
         "en": "The children Porco rescues from the air pirates."
@@ -269,7 +314,8 @@
         "ru": "История начинается с похищения девочек: Порко получает работу, а пираты — повод назначить цену за его голову. Их освобождение показывает, кому герой на самом деле служит.",
         "en": "The story begins with the girls' kidnapping: Porco gets a job and the pirates put a price on his head. Their rescue shows whom the hero really serves."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Kidnapped_Girls"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kidnapped_Girls",
+      "image": "img/scenes/portraits/porco-rosso/kidnapped-girls.png"
     }
   ]
 }

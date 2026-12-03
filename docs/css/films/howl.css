@@ -221,7 +221,55 @@ body.film-page[data-film-world="howl"] {
 body.film-page[data-film-world="howl"] ::selection { color: #070c11; background: var(--howl-accent); }
 body.film-page[data-film-world="howl"] :focus-visible { outline: 2px solid var(--howl-accent); outline-offset: 4px; }
 
-body.film-page[data-film-world="howl"] #film-subnav { display: none !important; }
+/* Chapter navigation is separate from the door wheel on the hero slide. */
+body.film-page[data-film-world="howl"] #film-subnav {
+  position: sticky;
+  z-index: 60;
+  top: var(--howl-nav-height, 63px);
+  display: flex;
+  padding: 0 var(--howl-gutter);
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  border-top: 1px solid rgba(201, 167, 106, 0.16);
+  border-bottom: 1px solid rgba(201, 167, 106, 0.34);
+  background: rgba(7, 12, 17, 0.94);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  scrollbar-width: thin;
+}
+body.film-page[data-film-world="howl"] #film-subnav::-webkit-scrollbar { height: 3px; }
+body.film-page[data-film-world="howl"] #film-subnav::-webkit-scrollbar-thumb { background: var(--howl-accent); }
+body.film-page[data-film-world="howl"] #film-subnav a {
+  display: inline-flex;
+  min-height: 46px;
+  margin: 0 clamp(14px, 2.6vw, 30px) 0 0;
+  padding: 2px 0 0;
+  align-items: center;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(233, 229, 216, 0.68);
+  font-family: var(--howl-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+body.film-page[data-film-world="howl"] #film-subnav a:hover,
+body.film-page[data-film-world="howl"] #film-subnav a:focus-visible {
+  border-color: rgba(201, 167, 106, 0.5);
+  color: var(--howl-cream);
+  transform: none;
+}
+body.film-page[data-film-world="howl"] #film-subnav a.is-active {
+  border-color: var(--howl-accent);
+  background: transparent;
+  box-shadow: none;
+  color: var(--howl-cream);
+}
 
 body.film-page[data-film-world="howl"] .site-header {
   position: sticky;
@@ -469,7 +517,7 @@ body.film-page[data-film-world="howl"] .film-section {
     linear-gradient(158deg, rgba(255, 255, 255, 0.05), transparent 44%, rgba(0, 0, 0, 0.64));
   background-size: var(--howl-wall-extra-size, auto), 76px 76px, auto, auto, auto;
   transition: background-color 0.9s ease;
-  scroll-margin-top: calc(var(--howl-nav-height, 63px) + 14px);
+  scroll-margin-top: calc(var(--howl-nav-height, 63px) + var(--howl-subnav-height, 0px) + 14px);
 }
 
 body.film-page[data-film-world="howl"] .film-section::before {
@@ -991,6 +1039,37 @@ body.film-page[data-film-world="howl"] .howl-artifact figcaption {
   text-align: center;
   text-transform: uppercase;
 }
+body.film-page[data-film-world="howl"] .howl-artifact__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+body.film-page[data-film-world="howl"] .howl-artifact__link:focus-visible {
+  outline: 2px solid var(--howl-accent);
+  outline-offset: 3px;
+}
+body.film-page[data-film-world="howl"] .howl-codex {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 16px;
+  align-items: center;
+  border: 1px solid var(--howl-plate-edge);
+  border-radius: 2px;
+  color: var(--howl-accent);
+  font-family: var(--howl-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body.film-page[data-film-world="howl"] .howl-codex:hover,
+body.film-page[data-film-world="howl"] .howl-codex:focus-visible {
+  background: var(--howl-accent-soft);
+  color: var(--howl-cream);
+}
 
 /* ---------- Trailer: existing player, no resize in step 1 ---------- */
 
@@ -1039,261 +1118,233 @@ body.film-page[data-film-world="howl"] .howl-poster figcaption {
   text-transform: uppercase;
 }
 
-/* ---------- Door wheel: theme controller + room index ---------- */
+/* ---------- Door wheel on the hero slide ---------- */
 
 body.film-page[data-film-world="howl"] .howl-wheel {
-  position: fixed;
-  z-index: 120;
-  bottom: 18px;
-  left: 18px;
+  position: absolute;
+  z-index: 5;
+  right: var(--howl-gutter);
+  bottom: clamp(132px, 17vh, 190px);
+  display: grid;
+  width: clamp(164px, 14vw, 196px);
+  justify-items: center;
+  gap: 12px;
+  color: var(--howl-cream);
 }
 
-body.film-page[data-film-world="howl"] .howl-wheel.is-open { z-index: 140; }
+body.film-page[data-film-world="howl"] .howl-wheel::before {
+  position: absolute;
+  z-index: -1;
+  inset: -34px -26px -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(4, 8, 12, 0.74), rgba(4, 8, 12, 0.34) 48%, transparent 72%);
+  content: "";
+  pointer-events: none;
+}
 
 body.film-page[data-film-world="howl"] .howl-wheel__dial {
   position: relative;
-  width: 112px;
-  height: 112px;
-  border: 1px solid var(--howl-accent);
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(201, 167, 106, 0.78);
   border-radius: 50%;
-  background: var(--howl-iron-deep);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52), inset 0 0 0 6px var(--howl-iron-deep);
-  transition: border-color 0.9s ease;
+  background: #0a0f13;
+  box-shadow:
+    0 24px 46px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 5px #0a0f13,
+    inset 0 0 0 7px rgba(201, 167, 106, 0.34);
+  transition: border-color 0.9s ease, box-shadow 0.9s ease;
 }
 
-body.film-page[data-film-world="howl"] .howl-wheel__rotor {
+body.film-page[data-film-world="howl"] .howl-wheel__ring {
   position: absolute;
-  z-index: 1;
-  inset: 6px;
+  z-index: 4;
+  inset: 9px;
+  border: 1px solid rgba(233, 229, 216, 0.22);
   border-radius: 50%;
-  background: conic-gradient(#7fae6a 0 25%, #6f9cc9 25% 50%, #c47a52 50% 75%, #8d9bd8 75% 100%);
-  transform: rotate(var(--howl-turn, 0deg));
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-body.film-page[data-film-world="howl"] .howl-wheel__dial::after {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-top-color: var(--howl-accent);
-  content: "";
-  transform: translateX(-50%);
-  transition: border-top-color 0.9s ease;
+  background: repeating-conic-gradient(from -2deg, rgba(233, 229, 216, 0.36) 0 1deg, transparent 1deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 88%, #000 88.5% 100%);
+  mask: radial-gradient(circle, transparent 0 88%, #000 88.5% 100%);
+  opacity: 0.62;
   pointer-events: none;
 }
 
 body.film-page[data-film-world="howl"] .howl-wheel__sector {
   position: absolute;
   z-index: 2;
-  width: 30px;
-  height: 30px;
+  inset: 0;
   padding: 0;
-  border: 1px solid rgba(233, 229, 216, 0.55);
-  border-radius: 50%;
-  background: rgba(7, 12, 17, 0.72);
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45);
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  border: 0;
+  color: #071014;
+  background: color-mix(in srgb, var(--sector) 76%, #0a0f13);
+  cursor: pointer;
+  transition: background-color 0.2s ease, filter 0.2s ease;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden { top: 5px; left: 50%; transform: translateX(-50%); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city { top: 50%; right: 5px; transform: translateY(-50%); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war { bottom: 5px; left: 50%; transform: translateX(-50%); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void { top: 50%; left: 5px; transform: translateY(-50%); }
+body.film-page[data-film-world="howl"] .howl-wheel__sector--garden {
+  --sector: #9fbd7c;
+  clip-path: polygon(50% 50%, 0 0, 100% 0);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--city {
+  --sector: #8fb9df;
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--war {
+  --sector: #d89a72;
+  clip-path: polygon(50% 50%, 100% 100%, 0 100%);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--void {
+  --sector: #a9b7e8;
+  clip-path: polygon(50% 50%, 0 100%, 0 0);
+}
 
-body.film-page[data-film-world="howl"] .howl-wheel__sector::before {
+body.film-page[data-film-world="howl"] .howl-wheel__sector-name {
+  position: absolute;
   display: block;
-  width: 8px;
-  height: 8px;
-  margin: auto;
-  content: "";
-  border-radius: 50%;
-  background: currentColor;
+  max-width: 5.2em;
+  color: inherit;
+  font-family: var(--howl-mono);
+  font-size: clamp(0.48rem, 0.9vw, 0.56rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  opacity: 0.64;
+  transition: opacity 0.2s ease;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden { color: #a9c77c; }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city { color: #8cb6df; }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war { color: #d9a071; }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void { color: #aebbe9; }
+body.film-page[data-film-world="howl"] .howl-wheel__sector--garden .howl-wheel__sector-name {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--city .howl-wheel__sector-name {
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--war .howl-wheel__sector-name {
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector--void .howl-wheel__sector-name {
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+}
 
 body.film-page[data-film-world="howl"] .howl-wheel__sector:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__sector:focus-visible { border-color: #fff; transform: translateY(-1px); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden:focus-visible { transform: translate(-50%, -1px); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city:focus-visible,
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void:focus-visible { transform: translateY(-50%) scale(1.06); }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war:focus-visible { transform: translate(-50%, 1px); }
-
+body.film-page[data-film-world="howl"] .howl-wheel__sector:focus-visible {
+  outline: 0;
+  filter: brightness(1.13) saturate(1.08);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector:hover .howl-wheel__sector-name,
+body.film-page[data-film-world="howl"] .howl-wheel__sector:focus-visible .howl-wheel__sector-name,
+body.film-page[data-film-world="howl"] .howl-wheel__sector.is-active .howl-wheel__sector-name {
+  opacity: 1;
+}
 body.film-page[data-film-world="howl"] .howl-wheel__sector.is-active {
-  border-color: var(--howl-accent);
-  box-shadow: 0 0 0 2px var(--howl-accent), 0 3px 10px rgba(0, 0, 0, 0.5);
+  filter: brightness(1.2) saturate(1.08);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__sector.is-active::after {
+  position: absolute;
+  inset: 13%;
+  border: 2px solid rgba(255, 252, 239, 0.84);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
 }
 
 body.film-page[data-film-world="howl"] .howl-wheel__hub {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
   top: 50%;
   left: 50%;
   display: grid;
-  width: 46px;
-  height: 46px;
-  padding: 0;
+  width: 38%;
+  aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--howl-accent);
+  border: 1px solid #e1c78d;
   border-radius: 50%;
-  color: var(--howl-accent);
-  background: var(--howl-iron-deep);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.56);
-  transform: translate(-50%, -50%);
-  transition: border-color 0.9s ease, color 0.9s ease;
-}
-
-body.film-page[data-film-world="howl"] .howl-wheel__motif { font-family: var(--howl-serif); font-size: 1.1rem; line-height: 1; }
-body.film-page[data-film-world="howl"] .howl-wheel__motif::before { content: var(--howl-motif); }
-body.film-page[data-film-world="howl"] .howl-wheel__count {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  padding: 1px 4px;
-  border: 1px solid var(--howl-accent);
-  border-radius: 999px;
-  color: var(--howl-accent);
-  background: var(--howl-iron-deep);
-  font-family: var(--howl-mono);
-  font-size: 0.46rem;
-  letter-spacing: 0.03em;
-}
-
-body.film-page[data-film-world="howl"] .howl-wheel__panel {
-  position: fixed;
-  z-index: 140;
-  bottom: 148px;
-  left: 18px;
-  width: min(350px, calc(100vw - 36px));
-  max-height: min(74dvh, 640px);
-  overflow: auto;
-  padding: 15px;
-  border: 1px solid var(--howl-accent);
-  border-radius: 4px;
+  color: #1a1106;
   background:
-    radial-gradient(120% 70% at 14% 0%, var(--howl-accent-soft), transparent 64%),
-    linear-gradient(160deg, #171e22, #0a0f13 74%);
-  box-shadow: 0 28px 62px rgba(0, 0, 0, 0.62);
+    radial-gradient(circle at 34% 28%, #f0dfb4, #c6a063 42%, #7b5b31 72%, #3b2a16);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.66),
+    inset 0 0 0 3px rgba(36, 23, 10, 0.28),
+    inset 0 2px 4px rgba(255, 247, 219, 0.55);
+  transform: translate(-50%, -50%);
 }
-body.film-page[data-film-world="howl"] .howl-wheel__panel[hidden] { display: none; }
 
-body.film-page[data-film-world="howl"] .howl-wheel__head {
-  display: flex;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--howl-accent);
+body.film-page[data-film-world="howl"] .howl-wheel__motif {
+  font-family: var(--howl-serif);
+  font-size: clamp(0.92rem, 1.7vw, 1.2rem);
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.5);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__motif::before { content: var(--howl-motif); }
+
+body.film-page[data-film-world="howl"] .howl-wheel__caption {
+  margin: 0;
+  padding: 5px 11px 6px;
+  border: 1px solid rgba(201, 167, 106, 0.42);
+  border-radius: 999px;
+  background: rgba(7, 12, 17, 0.72);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.42);
+  text-align: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 body.film-page[data-film-world="howl"] .howl-wheel__kicker {
   display: block;
   color: var(--howl-accent);
   font-family: var(--howl-mono);
-  font-size: 0.55rem;
+  font-size: 0.46rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__head strong {
+body.film-page[data-film-world="howl"] .howl-wheel__caption strong {
   display: block;
-  margin-top: 4px;
+  margin-top: 1px;
   color: var(--howl-cream);
   font-family: var(--howl-serif);
-  font-size: 1.22rem;
+  font-size: 0.86rem;
   font-weight: 600;
-}
-body.film-page[data-film-world="howl"] .howl-wheel__close {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid var(--howl-accent);
-  border-radius: 50%;
-  color: var(--howl-cream);
-  background: transparent;
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1;
-}
-
-body.film-page[data-film-world="howl"] .howl-wheel__rooms {
-  display: grid;
-  margin-bottom: 12px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-body.film-page[data-film-world="howl"] .howl-room {
-  display: grid;
-  min-height: 48px;
-  padding: 6px 4px;
-  place-items: center;
-  border: 1px solid rgba(201, 167, 106, 0.32);
-  border-radius: 3px;
-  color: var(--howl-muted);
-  background: rgba(7, 12, 17, 0.52);
-  font: inherit;
-  font-size: 0.62rem;
   line-height: 1.2;
 }
-body.film-page[data-film-world="howl"] .howl-room__dot {
-  display: block;
-  width: 9px;
-  height: 9px;
-  margin-bottom: 3px;
-  border-radius: 50%;
-  background: currentColor;
-}
-body.film-page[data-film-world="howl"] .howl-room--garden { color: #a9c77c; }
-body.film-page[data-film-world="howl"] .howl-room--city { color: #8cb6df; }
-body.film-page[data-film-world="howl"] .howl-room--war { color: #d9a071; }
-body.film-page[data-film-world="howl"] .howl-room--void { color: #aebbe9; }
-body.film-page[data-film-world="howl"] .howl-room.is-active {
-  border-color: var(--howl-accent);
-  color: var(--howl-cream);
-  background: var(--howl-accent-soft);
-  box-shadow: inset 0 -2px 0 var(--howl-accent);
+
+@media (max-width: 1100px) {
+  body.film-page[data-film-world="howl"] .howl-wheel {
+    width: clamp(150px, 16vw, 174px);
+  }
 }
 
-body.film-page[data-film-world="howl"] .howl-wheel__list { display: grid; }
-body.film-page[data-film-world="howl"] .howl-wheel__list a {
-  display: grid;
-  min-height: 42px;
-  padding: 7px 6px 7px 0;
-  align-items: center;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 8px;
-  border-bottom: 1px solid rgba(201, 167, 106, 0.14);
-  color: #d5d9dc;
-  font-family: var(--howl-serif);
-  font-size: 0.92rem;
-  text-decoration: none;
+@media (max-width: 768px) {
+  body.film-page[data-film-world="howl"] .howl-wheel {
+    top: calc(var(--howl-nav-height, 72px) + 12px);
+    right: 14px;
+    bottom: auto;
+    left: auto;
+    width: clamp(124px, 35vw, 146px);
+    transform: none;
+  }
+  body.film-page[data-film-world="howl"] .howl-wheel::before {
+    inset: -16px;
+  }
+  body.film-page[data-film-world="howl"] .howl-wheel__sector-name {
+    font-size: 0.46rem;
+    letter-spacing: 0.05em;
+  }
+  body.film-page[data-film-world="howl"] .howl-wheel__caption {
+    padding: 4px 8px 5px;
+  }
+  body.film-page[data-film-world="howl"] .howl-wheel__caption strong {
+    font-size: 0.76rem;
+  }
 }
-body.film-page[data-film-world="howl"] .howl-wheel__list a:last-child { border-bottom: 0; }
-body.film-page[data-film-world="howl"] .howl-wheel__list a:hover,
-body.film-page[data-film-world="howl"] .howl-wheel__list a:focus-visible { color: var(--howl-accent); }
-body.film-page[data-film-world="howl"] .howl-wheel__no {
-  color: var(--howl-accent);
-  font-family: var(--howl-mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current {
-  color: var(--howl-cream);
-  background: linear-gradient(90deg, var(--howl-accent-soft), transparent 82%);
-  box-shadow: inset 2px 0 0 var(--howl-accent);
-}
-body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current .howl-wheel__no { color: var(--howl-cream); }
 
 /* ---------- Garden room etalon: light field journal ---------- */
 
@@ -2002,27 +2053,6 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   body.film-page[data-film-world="howl"] .howl-vitrine { aspect-ratio: 4 / 3; margin-bottom: 24px; border-width: 6px; }
   body.film-page[data-film-world="howl"] .howl-copy { padding: 24px 26px 24px 24px; }
   body.film-page[data-film-world="howl"] .howl-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
-
-  body.film-page[data-film-world="howl"] .howl-wheel {
-    top: calc(var(--howl-nav-height, 72px) + 10px);
-    right: 12px;
-    bottom: auto;
-    left: auto;
-  }
-  body.film-page[data-film-world="howl"] .howl-wheel__dial { width: 54px; height: 54px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 0 4px var(--howl-iron-deep); }
-  body.film-page[data-film-world="howl"] .howl-wheel__sector { display: none; }
-  body.film-page[data-film-world="howl"] .howl-wheel__hub { width: 100%; height: 100%; border: 1px solid var(--howl-accent); background: var(--howl-iron-deep); }
-  body.film-page[data-film-world="howl"] .howl-wheel__motif { font-size: 1.1rem; }
-  body.film-page[data-film-world="howl"] .howl-wheel__count { right: -4px; bottom: -4px; }
-  body.film-page[data-film-world="howl"] .howl-wheel__panel {
-    inset: 0;
-    width: auto;
-    max-height: none;
-    padding: 18px;
-    overflow: auto;
-    border: 0;
-    border-radius: 0;
-  }
 }
 
 @media (max-width: 430px) {

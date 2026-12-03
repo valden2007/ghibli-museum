@@ -514,6 +514,37 @@ body.film-page[data-film-world="spirited-away"] .sa-artifact figcaption {
   text-align: center;
   text-transform: uppercase;
 }
+body.film-page[data-film-world="spirited-away"] .sa-artifact__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+body.film-page[data-film-world="spirited-away"] .sa-artifact__link:focus-visible {
+  outline: 2px solid var(--sa-gold-light);
+  outline-offset: 3px;
+}
+body.film-page[data-film-world="spirited-away"] .sa-codex {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 16px;
+  align-items: center;
+  border: 1px solid rgba(216, 178, 90, 0.5);
+  border-radius: 2px;
+  color: var(--sa-gold-light);
+  font-family: var(--sa-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body.film-page[data-film-world="spirited-away"] .sa-codex:hover,
+body.film-page[data-film-world="spirited-away"] .sa-codex:focus-visible {
+  background: rgba(216, 178, 90, 0.14);
+  color: var(--sa-steam);
+}
 
 body.film-page[data-film-world="spirited-away"] .sa-artifact[data-sa-artifact="yubaba"] img {
   object-position: center 30%;

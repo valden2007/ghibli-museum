@@ -91,9 +91,17 @@ document.addEventListener('keydown', (event) => {
 
 function loadFilmTheme(id) {
   if (sceneThemeLink) sceneThemeLink.remove();
+  const href = `css/films/${id}.css`;
+  const preloaded = [...document.querySelectorAll('link[rel="stylesheet"]')]
+    .find((link) => (link.getAttribute('href') || '').split('?')[0] === href);
+  if (preloaded) {
+    sceneThemeLink = preloaded;
+    sceneThemeLink.dataset.filmTheme = id;
+    return;
+  }
   sceneThemeLink = document.createElement('link');
   sceneThemeLink.rel = 'stylesheet';
-  sceneThemeLink.href = `css/films/${id}.css${id === 'mononoke' ? '?v=20261202-hall9' : ''}`;
+  sceneThemeLink.href = `${href}${id === 'mononoke' ? '?v=20261202-hall9' : ''}`;
   sceneThemeLink.dataset.filmTheme = id;
   document.head.append(sceneThemeLink);
 }
