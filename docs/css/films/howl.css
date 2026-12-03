@@ -121,14 +121,19 @@
   --howl-hero-pos: 20% 40%;
 }
 
-html[data-room] {
+html[data-location] {
   background-color: #070c11;
   scrollbar-gutter: stable;
   scrollbar-color: #3b4b43 #0b1118;
 }
-html[data-room]::-webkit-scrollbar { width: 15px; }
-html[data-room]::-webkit-scrollbar-track { background: #070c11; }
-html[data-room]::-webkit-scrollbar-thumb { background: #3b4b43; border-radius: 8px; }
+html[data-location]::-webkit-scrollbar { width: 15px; }
+html[data-location]::-webkit-scrollbar-track { background: #070c11; }
+html[data-location]::-webkit-scrollbar-thumb { background: #3b4b43; border-radius: 8px; }
+
+:root[data-location="garden"] { --howl-turn: 0deg; }
+:root[data-location="city"] { --howl-turn: 90deg; }
+:root[data-location="war"] { --howl-turn: 180deg; }
+:root[data-location="void"] { --howl-turn: 270deg; }
 
 html.howl-arriving::before {
   position: fixed;
@@ -171,6 +176,32 @@ body.film-page[data-film-world="howl"] {
   --howl-gutter: clamp(20px, 7vw, 92px);
   --howl-plate-inset: clamp(28px, 3.4vw, 64px);
   --howl-nav-height: 63px;
+  --howl-accent: #c9a76a;
+  --howl-accent-soft: rgba(201, 167, 106, 0.14);
+  --howl-tint: rgba(20, 30, 40, 0.34);
+  --howl-motif: "✦";
+  --howl-turn: 0deg;
+  --howl-image-filter: saturate(0.96) brightness(0.92) contrast(1.04);
+  --howl-plate: rgba(8, 12, 17, 0.68);
+  --howl-plate-edge: rgba(201, 167, 106, 0.58);
+  --howl-plate-text: #e9e5d8;
+  --howl-plate-muted: rgba(233, 229, 216, 0.66);
+  --howl-wall: #101820;
+  --howl-wall-deep: #070b0e;
+  --howl-rivet: rgba(201, 167, 106, 0.45);
+  --howl-light: rgba(201, 167, 106, 0.16);
+  --howl-frame: #1a2228;
+  --howl-frame-edge: #b77a4e;
+  --howl-frame-glow: rgba(201, 167, 106, 0.2);
+  --howl-frame-radius: 2px;
+  --howl-plate-radius: 3px;
+  --howl-plate-border-style: solid;
+  --howl-hero-pos: 54% 44%;
+  --howl-plate-band: linear-gradient(90deg, var(--howl-accent), transparent);
+  --howl-plate-band-h: 3px;
+  --howl-wall-extra: none;
+  --howl-wall-extra-size: auto;
+  --howl-door: rgba(201, 167, 106, 0.26);
   --film-scene-accent: var(--howl-accent);
   --film-card-radius: 2px;
   --film-rule: linear-gradient(90deg, var(--howl-copper), var(--howl-accent) 46%, transparent 92%);
@@ -278,6 +309,18 @@ body.film-page[data-film-world="howl"] .howl-hero__kicker {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   transition: color 0.9s ease;
+}
+
+body.film-page[data-film-world="howl"] .howl-hero__location {
+  min-height: 1.2em;
+  margin: 0 0 0.8rem;
+  color: var(--howl-accent);
+  font-family: var(--howl-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
 }
 
 body.film-page[data-film-world="howl"] .film-meta {

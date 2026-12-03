@@ -11,22 +11,14 @@
       if (new URLSearchParams(location.search).get('id') !== 'howl') return;
       try {
         const params = new URLSearchParams(location.search);
-        const requested = params.get('room');
-        const stored = localStorage.getItem('howl-room');
-        const room = ['garden', 'city', 'war', 'void'].includes(requested)
+        const requested = params.get('location') || params.get('room');
+        const stored = localStorage.getItem('howl-location') || localStorage.getItem('howl-room');
+        const place = ['garden', 'city', 'war', 'void'].includes(requested)
           ? requested
           : (['garden', 'city', 'war', 'void'].includes(stored) ? stored : 'garden');
-        document.documentElement.dataset.room = room;
-        const arriving = sessionStorage.getItem('howl-arriving');
-        if (arriving) {
-          sessionStorage.removeItem('howl-arriving');
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('howl-arriving');
-            window.setTimeout(() => document.documentElement.classList.remove('howl-arriving', 'howl-arrived'), 3000);
-          }
-        }
+        document.documentElement.dataset.location = place;
       } catch (error) {
-        document.documentElement.dataset.room = 'garden';
+        document.documentElement.dataset.location = 'garden';
       }
     })();
   </script>
@@ -80,7 +72,7 @@
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl26" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl27" data-howl-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -246,7 +238,7 @@
     if (document.documentElement.dataset.howlPreflight === 'true') {
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'howl';
-      document.body.dataset.howlRoom = document.documentElement.dataset.room || 'garden';
+      document.body.dataset.howlLocation = document.documentElement.dataset.location || 'garden';
       delete document.documentElement.dataset.howlPreflight;
     }
   </script>
@@ -290,6 +282,16 @@
         kicker.className = 'howl-hero__kicker';
         kicker.textContent = lang === 'ru' ? 'дом, который ходит · четыре двери' : 'the house that walks · four doors';
         heroContent?.prepend(kicker);
+        const place = document.documentElement.dataset.location || 'garden';
+        const placeNames = {
+          ru: { garden: 'сад', city: 'город', war: 'война', void: 'пустота' },
+          en: { garden: 'garden', city: 'city', war: 'war', void: 'void' },
+        };
+        const placeLabel = document.createElement('p');
+        placeLabel.className = 'howl-hero__location';
+        placeLabel.dataset.howlLocationLabel = '';
+        placeLabel.textContent = `${lang === 'ru' ? 'локация' : 'location'} · ${placeNames[lang][place] || place}`;
+        heroContent?.insertBefore(placeLabel, heroContent.querySelector('.film-meta'));
         document.getElementById('film-title').removeAttribute('data-reveal');
       }
       if (document.body.dataset.filmWorld === 'laputa') {
