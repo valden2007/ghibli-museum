@@ -46,8 +46,8 @@ const UI = {
     navAria: 'Открыть комнаты замка',
     navClose: 'Закрыть комнаты замка',
     navHint: 'девять комнат',
-    themeLabel: 'Атмосфера',
-    themeAria: 'Атмосфера: {theme}',
+    themeLabel: 'Комната',
+    themeAria: 'Комната: {theme}',
     themeGarden: 'Сад',
     themeCity: 'Город',
     themeWar: 'Война',
@@ -67,8 +67,8 @@ const UI = {
     navAria: 'Open the castle rooms',
     navClose: 'Close the castle rooms',
     navHint: 'nine rooms',
-    themeLabel: 'Atmosphere',
-    themeAria: 'Atmosphere: {theme}',
+    themeLabel: 'Room',
+    themeAria: 'Room: {theme}',
     themeGarden: 'Garden',
     themeCity: 'City',
     themeWar: 'War',
@@ -103,7 +103,7 @@ function ensureTheme() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261203-howl13';
+  link.href = 'css/films/howl.css?v=20261203-howl21';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -156,7 +156,7 @@ export async function mount(ctx) {
     themes: themeFrames,
     worlds,
     heroes,
-    theme: normalizeTheme(document.documentElement.dataset.theme),
+    theme: normalizeTheme(document.documentElement.dataset.room),
   };
 
   const heroSlot = document.createElement('div');
@@ -203,7 +203,7 @@ export async function mount(ctx) {
 
   let themeTimer = 0;
   let settleTimer = 0;
-  let currentTheme = normalizeTheme(document.documentElement.dataset.theme);
+  let currentTheme = normalizeTheme(document.documentElement.dataset.room);
 
   const preloadTheme = (theme) => {
     const keys = new Set([heroes[theme], ...Object.values(worlds[theme] || {})].filter(Boolean));
@@ -298,15 +298,16 @@ export async function mount(ctx) {
 
   const applyTheme = (theme, persist = false) => {
     currentTheme = normalizeTheme(theme);
-    document.documentElement.dataset.theme = currentTheme;
-    document.body.dataset.howlTheme = currentTheme;
+    document.documentElement.dataset.room = currentTheme;
+    document.body.dataset.howlRoom = currentTheme;
     if (window.__howlStills) window.__howlStills.theme = currentTheme;
     swapWorlds(currentTheme);
     if (persist) {
-      try { localStorage.setItem('howl-theme', currentTheme); } catch (error) { /* private */ }
+      try { localStorage.setItem('howl-room', currentTheme); } catch (error) { /* private */ }
       try {
         const url = new URL(location.href);
-        url.searchParams.set('theme', currentTheme);
+        url.searchParams.set('room', currentTheme);
+        url.searchParams.delete('theme');
         history.replaceState(null, '', url);
       } catch (error) { /* private */ }
     }
@@ -315,8 +316,8 @@ export async function mount(ctx) {
   };
 
   const updateThemeControls = (theme) => {
-    document.querySelectorAll('[data-howl-theme]').forEach((button) => {
-      const active = button.dataset.howlTheme === theme;
+    document.querySelectorAll('button[data-howl-room]').forEach((button) => {
+      const active = button.dataset.howlRoom === theme;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
@@ -355,7 +356,7 @@ export async function mount(ctx) {
       wheel.destroy();
       document.querySelectorAll('[data-howl-injected], .howl-wall, .howl-wheel, .howl-hero__kicker').forEach((node) => node.remove());
       document.body.classList.remove('howl-hall');
-      delete document.body.dataset.howlTheme;
+      delete document.body.dataset.howlRoom;
       document.body.style.removeProperty('--howl-nav-height');
       document.body.style.removeProperty('--howl-subnav-height');
       delete window.__howlStills;
@@ -422,6 +423,10 @@ function buildFrame(frames, themeFrames, worlds, lang, theme) {
       ornament.className = 'howl-vitrine__ornament';
       ornament.setAttribute('aria-hidden', 'true');
       vitrine.append(ornament);
+      const doorlight = document.createElement('span');
+      doorlight.className = 'howl-vitrine__doorlight';
+      doorlight.setAttribute('aria-hidden', 'true');
+      vitrine.append(doorlight);
       section.prepend(vitrine);
     }
 
@@ -540,10 +545,10 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
   root.innerHTML = `
     <div class="howl-wheel__dial">
       <span class="howl-wheel__rotor" aria-hidden="true"></span>
-      <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-theme="garden" aria-pressed="false" aria-label="Сад"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-theme="city" aria-pressed="false" aria-label="Город"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-theme="war" aria-pressed="false" aria-label="Война"></button>
-      <button class="howl-wheel__sector howl-wheel__sector--void" type="button" data-howl-theme="void" aria-pressed="false" aria-label="Пустота"></button>
+      <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-room="garden" aria-pressed="false" aria-label="Сад"></button>
+      <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-room="city" aria-pressed="false" aria-label="Город"></button>
+      <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-room="war" aria-pressed="false" aria-label="Война"></button>
+      <button class="howl-wheel__sector howl-wheel__sector--void" type="button" data-howl-room="void" aria-pressed="false" aria-label="Пустота"></button>
       <button class="howl-wheel__hub" type="button" data-howl-panel-toggle aria-expanded="false" aria-controls="howl-panel">
         <span class="howl-wheel__motif" aria-hidden="true"></span>
         <span class="howl-wheel__count" data-howl-count>01/09</span>
@@ -554,7 +559,7 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
         <div><span class="howl-wheel__kicker" data-howl-nav-kicker></span><strong data-howl-nav-title></strong></div>
         <button class="howl-wheel__close" type="button" data-howl-close aria-label="Закрыть">×</button>
       </div>
-      <div class="howl-wheel__themes" data-howl-themes role="group"></div>
+      <div class="howl-wheel__rooms" data-howl-rooms role="group"></div>
       <nav class="howl-wheel__list" data-howl-list aria-label="Комнаты замка"></nav>
     </div>`;
   document.body.append(root);
@@ -566,7 +571,7 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
   const closeBtn = root.querySelector('[data-howl-close]');
   const title = root.querySelector('[data-howl-nav-title]');
   const kicker = root.querySelector('[data-howl-nav-kicker]');
-  const themesHost = root.querySelector('[data-howl-themes]');
+  const themesHost = root.querySelector('[data-howl-rooms]');
   const list = root.querySelector('[data-howl-list]');
   let entries = [];
   let current = 0;
@@ -577,7 +582,7 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
     panel.hidden = !open;
     root.classList.toggle('is-open', open);
     hub.setAttribute('aria-expanded', String(open));
-    if (open) (panel.querySelector('[data-howl-theme].is-active') || panel.querySelector('a'))?.focus({ preventScroll: true });
+    if (open) (panel.querySelector('[data-howl-room].is-active') || panel.querySelector('a'))?.focus({ preventScroll: true });
   };
   const setCurrent = (index) => {
     current = clamp(index, 0, Math.max(0, entries.length - 1));
@@ -594,12 +599,12 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
     THEMES.forEach((key) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = `howl-theme howl-theme--${key}`;
-      button.dataset.howlTheme = key;
+      button.className = `howl-room howl-room--${key}`;
+      button.dataset.howlRoom = key;
       button.setAttribute('aria-pressed', String(key === theme));
       button.setAttribute('aria-label', copy.themeAria.replace('{theme}', themeLabel(key, language)));
-      button.innerHTML = `<span class="howl-theme__dot"></span><span class="howl-theme__name"></span>`;
-      button.querySelector('.howl-theme__name').textContent = themeLabel(key, language);
+      button.innerHTML = `<span class="howl-room__dot"></span><span class="howl-room__name"></span>`;
+      button.querySelector('.howl-room__name').textContent = themeLabel(key, language);
       if (key === theme) button.classList.add('is-active');
       button.addEventListener('click', () => {
         onTheme(key);
@@ -619,7 +624,7 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
     closeBtn.setAttribute('aria-label', copy.navClose);
     hub.setAttribute('aria-label', copy.navAria);
     root.querySelectorAll('.howl-wheel__sector').forEach((button) => {
-      const key = button.dataset.howlTheme;
+      const key = button.dataset.howlRoom;
       button.setAttribute('aria-label', themeLabel(key, language));
       button.title = themeLabel(key, language);
     });
@@ -648,7 +653,7 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
   };
 
   root.querySelectorAll('.howl-wheel__sector').forEach((button) => {
-    const key = button.dataset.howlTheme;
+    const key = button.dataset.howlRoom;
     button.addEventListener('click', () => onTheme(key));
     button.addEventListener('pointerenter', () => onPreload?.(key), { passive: true });
     button.addEventListener('focus', () => onPreload?.(key));
@@ -706,8 +711,8 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
     updateTheme(nextTheme, lang) {
       theme = normalizeTheme(nextTheme);
       language = lang;
-      root.querySelectorAll('[data-howl-theme]').forEach((button) => {
-        const active = button.dataset.howlTheme === theme;
+      root.querySelectorAll('button[data-howl-room]').forEach((button) => {
+        const active = button.dataset.howlRoom === theme;
         button.classList.toggle('is-active', active);
         button.setAttribute('aria-pressed', String(active));
       });
@@ -723,8 +728,8 @@ function buildWheel({ scrollToSection, initialLang, initialTheme, onTheme, onPre
 }
 
 function updateThemeControls(theme) {
-  document.querySelectorAll('[data-howl-theme]').forEach((button) => {
-    const active = button.dataset.howlTheme === theme;
+  document.querySelectorAll('button[data-howl-room]').forEach((button) => {
+    const active = button.dataset.howlRoom === theme;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });

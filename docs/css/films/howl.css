@@ -1,8 +1,7 @@
 /* Howl's Moving Castle — iron house, copper pipes, lace letters, one door wheel.
-   Four atmospheres live in CSS variables on :root[data-theme]; the DOM never
-   forks into four pages. */
+   Four rooms live in CSS variables on :root[data-room]; the DOM never forks. */
 
-:root[data-theme="garden"] {
+:root[data-room="garden"] {
   --howl-bg: url("../../img/scenes/howl/garden-bg.webp");
   --howl-accent: #a9c77c;
   --howl-accent-soft: rgba(169, 199, 124, 0.14);
@@ -18,6 +17,7 @@
   --howl-wall-deep: #080f0a;
   --howl-rivet: rgba(201, 167, 106, 0.55);
   --howl-light: rgba(169, 199, 124, 0.24);
+  --howl-door: rgba(169, 199, 124, 0.34);
   --howl-frame: #2c4a31;
   --howl-frame-edge: #8db06b;
   --howl-frame-glow: rgba(169, 199, 124, 0.26);
@@ -31,7 +31,7 @@
   --howl-hero-pos: 52% 42%;
 }
 
-:root[data-theme="city"] {
+:root[data-room="city"] {
   --howl-bg: url("../../img/scenes/howl/city-bg.webp");
   --howl-accent: #8cb6df;
   --howl-accent-soft: rgba(140, 182, 223, 0.14);
@@ -47,6 +47,7 @@
   --howl-wall-deep: #060d16;
   --howl-rivet: rgba(140, 182, 223, 0.5);
   --howl-light: rgba(140, 182, 223, 0.22);
+  --howl-door: rgba(140, 182, 223, 0.34);
   --howl-frame: #1d3a58;
   --howl-frame-edge: #5f95c9;
   --howl-frame-glow: rgba(140, 182, 223, 0.24);
@@ -60,7 +61,7 @@
   --howl-hero-pos: 55% 45%;
 }
 
-:root[data-theme="war"] {
+:root[data-room="war"] {
   --howl-bg: url("../../img/scenes/howl/war-street.webp");
   --howl-accent: #d9a071;
   --howl-accent-soft: rgba(217, 160, 113, 0.14);
@@ -76,6 +77,7 @@
   --howl-wall-deep: #120a06;
   --howl-rivet: rgba(217, 160, 113, 0.52);
   --howl-light: rgba(217, 160, 113, 0.26);
+  --howl-door: rgba(217, 160, 113, 0.3);
   --howl-frame: #4a2c1e;
   --howl-frame-edge: #b8744d;
   --howl-frame-glow: rgba(217, 160, 113, 0.24);
@@ -89,7 +91,7 @@
   --howl-hero-pos: 62% 42%;
 }
 
-:root[data-theme="void"] {
+:root[data-room="void"] {
   --howl-bg: url("../../img/scenes/howl/void-bg.webp");
   --howl-accent: #aebbe9;
   --howl-accent-soft: rgba(174, 187, 233, 0.14);
@@ -105,6 +107,7 @@
   --howl-wall-deep: #05060f;
   --howl-rivet: rgba(174, 187, 233, 0.5);
   --howl-light: rgba(174, 187, 233, 0.28);
+  --howl-door: rgba(174, 187, 233, 0.38);
   --howl-frame: #20264a;
   --howl-frame-edge: #7587d0;
   --howl-frame-glow: rgba(174, 187, 233, 0.26);
@@ -117,6 +120,15 @@
   --howl-plate-border-style: solid;
   --howl-hero-pos: 20% 40%;
 }
+
+html[data-room] {
+  background-color: #070c11;
+  scrollbar-gutter: stable;
+  scrollbar-color: #3b4b43 #0b1118;
+}
+html[data-room]::-webkit-scrollbar { width: 15px; }
+html[data-room]::-webkit-scrollbar-track { background: #070c11; }
+html[data-room]::-webkit-scrollbar-thumb { background: #3b4b43; border-radius: 8px; }
 
 body.film-page[data-film-world="howl"] {
   --howl-ink: #070c11;
@@ -160,6 +172,18 @@ body.film-page[data-film-world="howl"] .site-header {
 }
 body.film-page[data-film-world="howl"] .site-header .logo { margin-right: clamp(20px, 3vw, 44px); }
 body.film-page[data-film-world="howl"] .site-header #main-nav { margin-right: auto; }
+
+/* Reserve the audio artifact's footprint so its data-load does not count as CLS. */
+body.film-page[data-film-world="howl"] film-audio-player:not([compact]) .fap-widget {
+  width: min(381px, calc(100vw - 32px));
+  min-height: 98px;
+}
+body.film-page[data-film-world="howl"] film-audio-player:not([compact]) .fap-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ---------- Hero: the walking castle ---------- */
 
@@ -425,6 +449,9 @@ body.film-page[data-film-world="howl"] .howl-vitrine {
   inset: calc(var(--howl-nav-height, 63px) + 20px) var(--howl-gutter) 20px;
   padding: 10px;
   overflow: hidden;
+  /* Fixed room slot: desktop inset, mobile aspect-ratio. Room swaps happen
+     inside this box, so the nav and the next section never move. */
+  contain: layout paint;
   border: 10px solid var(--howl-frame);
   border-radius: var(--howl-frame-radius, 2px);
   outline: 1px solid var(--howl-accent);
@@ -466,11 +493,14 @@ body.film-page[data-film-world="howl"] .howl-vitrine__ornament {
   transition: border-radius 0.9s ease, box-shadow 0.9s ease;
 }
 
-body.film-page[data-film-world="howl"][data-howl-theme="garden"] .howl-vitrine__ornament {
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-vitrine__ornament {
   border-radius: 46% 46% 2px 2px / 9% 9% 2px 2px;
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(169, 199, 124, 0.34) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(0deg, transparent calc(50% - 1px), rgba(169, 199, 124, 0.28) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
   box-shadow: inset 0 0 0 1px rgba(169, 199, 124, 0.34), inset 0 48px 64px -54px rgba(0, 0, 0, 0.85);
 }
-body.film-page[data-film-world="howl"][data-howl-theme="garden"] .howl-vitrine__ornament::before {
+body.film-page[data-film-world="howl"][data-howl-room="garden"] .howl-vitrine__ornament::before {
   position: absolute;
   top: 0;
   left: 50%;
@@ -484,38 +514,39 @@ body.film-page[data-film-world="howl"][data-howl-theme="garden"] .howl-vitrine__
   transform: translateX(-50%);
 }
 
-body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament {
+body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-vitrine__ornament {
   background-image:
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(140, 182, 223, 0.12) calc(25% - 1px) 25%),
-    repeating-linear-gradient(0deg, transparent 0 calc(50% - 1px), rgba(140, 182, 223, 0.1) calc(50% - 1px) 50%);
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(140, 182, 223, 0.34) calc(25% - 2px) 25%),
+    repeating-linear-gradient(0deg, transparent 0 calc(50% - 2px), rgba(140, 182, 223, 0.26) calc(50% - 2px) 50%);
   box-shadow: inset 0 0 0 1px rgba(140, 182, 223, 0.32);
 }
-body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::before,
-body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::after {
+body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-vitrine__ornament::before,
+body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-vitrine__ornament::after {
   position: absolute;
   width: 38px;
   height: 38px;
   border: 1px solid var(--howl-frame-edge);
   content: "";
 }
-body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::before {
+body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-vitrine__ornament::before {
   top: 8px;
   left: 8px;
   border-right: 0;
   border-bottom: 0;
 }
-body.film-page[data-film-world="howl"][data-howl-theme="city"] .howl-vitrine__ornament::after {
+body.film-page[data-film-world="howl"][data-howl-room="city"] .howl-vitrine__ornament::after {
   right: 8px;
   bottom: 8px;
   border-top: 0;
   border-left: 0;
 }
 
-body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament {
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament {
+  background-image: repeating-linear-gradient(0deg, transparent 0 calc(33.33% - 2px), rgba(217, 160, 113, 0.26) calc(33.33% - 2px) 33.33%);
   box-shadow: inset 0 0 0 1px rgba(217, 160, 113, 0.32);
 }
-body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::before,
-body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::after {
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::before,
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::after {
   position: absolute;
   top: 10px;
   width: 160px;
@@ -525,27 +556,27 @@ body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__orn
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
   content: "";
 }
-body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::before {
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::before {
   left: -30px;
   transform: rotate(-38deg);
 }
-body.film-page[data-film-world="howl"][data-howl-theme="war"] .howl-vitrine__ornament::after {
+body.film-page[data-film-world="howl"][data-howl-room="war"] .howl-vitrine__ornament::after {
   right: -30px;
   transform: rotate(38deg);
 }
 
-body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament {
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-vitrine__ornament {
   border-radius: 18px;
   box-shadow: inset 0 0 0 1px rgba(174, 187, 233, 0.36), inset 0 0 90px rgba(5, 6, 15, 0.58);
 }
-body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament::before {
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-vitrine__ornament::before {
   position: absolute;
   inset: 9px;
   border: 1px solid rgba(174, 187, 233, 0.16);
   border-radius: 26px;
   content: "";
 }
-body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__ornament::after {
+body.film-page[data-film-world="howl"][data-howl-room="void"] .howl-vitrine__ornament::after {
   position: absolute;
   top: 10px;
   right: 14px;
@@ -554,6 +585,21 @@ body.film-page[data-film-world="howl"][data-howl-theme="void"] .howl-vitrine__or
   font-family: var(--howl-serif);
   font-size: 18px;
   opacity: 0.72;
+}
+
+/* The door aperture breathes the room's light into the frame. */
+
+body.film-page[data-film-world="howl"] .howl-vitrine__doorlight {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background-color: var(--howl-door);
+  -webkit-mask-image: radial-gradient(58% 84% at 0% 52%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(58% 84% at 0% 52%, #000 0%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  transition: background-color 0.9s ease;
+  pointer-events: none;
 }
 
 body.film-page[data-film-world="howl"] .howl-vitrine::before {
@@ -730,12 +776,14 @@ body.film-page[data-film-world="howl"] .howl-intro {
 
 body.film-page[data-film-world="howl"] .howl-credit {
   display: block;
+  min-height: 3em;
   margin-top: 14px;
   padding-top: 8px;
   border-top: 1px dashed var(--howl-accent);
   color: var(--howl-plate-muted);
   font-family: var(--howl-mono);
   font-size: 0.56rem;
+  line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: border-color 0.9s ease, color 0.9s ease;
@@ -768,7 +816,7 @@ body.film-page[data-film-world="howl"] .film-themes {
   display: grid;
   margin-top: 2px;
   gap: 0;
-  counter-reset: howl-theme;
+  counter-reset: howl-topic;
 }
 body.film-page[data-film-world="howl"] .film-themes > * {
   display: flex;
@@ -783,11 +831,11 @@ body.film-page[data-film-world="howl"] .film-themes > * {
   font-family: var(--howl-serif);
   font-size: 1.04rem;
   font-weight: 500;
-  counter-increment: howl-theme;
+  counter-increment: howl-topic;
 }
 body.film-page[data-film-world="howl"] .film-themes > *::before {
   color: var(--howl-accent);
-  content: "0" counter(howl-theme);
+  content: "0" counter(howl-topic);
   font-family: var(--howl-mono);
   font-size: 0.58rem;
   font-weight: 700;
@@ -930,6 +978,8 @@ body.film-page[data-film-world="howl"] .howl-wheel {
   left: 18px;
 }
 
+body.film-page[data-film-world="howl"] .howl-wheel.is-open { z-index: 140; }
+
 body.film-page[data-film-world="howl"] .howl-wheel__dial {
   position: relative;
   width: 112px;
@@ -1049,7 +1099,7 @@ body.film-page[data-film-world="howl"] .howl-wheel__count {
 
 body.film-page[data-film-world="howl"] .howl-wheel__panel {
   position: fixed;
-  z-index: 121;
+  z-index: 140;
   bottom: 148px;
   left: 18px;
   width: min(350px, calc(100vw - 36px));
@@ -1106,13 +1156,13 @@ body.film-page[data-film-world="howl"] .howl-wheel__close {
   line-height: 1;
 }
 
-body.film-page[data-film-world="howl"] .howl-wheel__themes {
+body.film-page[data-film-world="howl"] .howl-wheel__rooms {
   display: grid;
   margin-bottom: 12px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
-body.film-page[data-film-world="howl"] .howl-theme {
+body.film-page[data-film-world="howl"] .howl-room {
   display: grid;
   min-height: 48px;
   padding: 6px 4px;
@@ -1125,7 +1175,7 @@ body.film-page[data-film-world="howl"] .howl-theme {
   font-size: 0.62rem;
   line-height: 1.2;
 }
-body.film-page[data-film-world="howl"] .howl-theme__dot {
+body.film-page[data-film-world="howl"] .howl-room__dot {
   display: block;
   width: 9px;
   height: 9px;
@@ -1133,11 +1183,11 @@ body.film-page[data-film-world="howl"] .howl-theme__dot {
   border-radius: 50%;
   background: currentColor;
 }
-body.film-page[data-film-world="howl"] .howl-theme--garden { color: #a9c77c; }
-body.film-page[data-film-world="howl"] .howl-theme--city { color: #8cb6df; }
-body.film-page[data-film-world="howl"] .howl-theme--war { color: #d9a071; }
-body.film-page[data-film-world="howl"] .howl-theme--void { color: #aebbe9; }
-body.film-page[data-film-world="howl"] .howl-theme.is-active {
+body.film-page[data-film-world="howl"] .howl-room--garden { color: #a9c77c; }
+body.film-page[data-film-world="howl"] .howl-room--city { color: #8cb6df; }
+body.film-page[data-film-world="howl"] .howl-room--war { color: #d9a071; }
+body.film-page[data-film-world="howl"] .howl-room--void { color: #aebbe9; }
+body.film-page[data-film-world="howl"] .howl-room.is-active {
   border-color: var(--howl-accent);
   color: var(--howl-cream);
   background: var(--howl-accent-soft);
@@ -1228,7 +1278,7 @@ body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current .howl-whee
 
 @media (max-width: 768px) {
   body.film-page[data-film-world="howl"] { --howl-gutter: 22px; }
-  body.film-page[data-film-world="howl"] .film-hero-content { min-height: 220px; padding-left: 0; }
+  body.film-page[data-film-world="howl"] .film-hero-content { min-height: 240px; padding-left: 0; }
   body.film-page[data-film-world="howl"] .film-hero {
     min-height: calc(100svh - var(--howl-nav-height, 72px));
     background: #070c11;
@@ -1258,16 +1308,18 @@ body.film-page[data-film-world="howl"] .howl-wheel__list a.is-current .howl-whee
   body.film-page[data-film-world="howl"] .howl-wheel__motif { font-size: 1.1rem; }
   body.film-page[data-film-world="howl"] .howl-wheel__count { right: -4px; bottom: -4px; }
   body.film-page[data-film-world="howl"] .howl-wheel__panel {
-    top: calc(var(--howl-nav-height, 72px) + 74px);
-    right: 12px;
-    bottom: auto;
-    left: 12px;
+    inset: 0;
     width: auto;
-    max-height: calc(100dvh - var(--howl-nav-height, 72px) - 90px);
+    max-height: none;
+    padding: 18px;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
   }
 }
 
 @media (max-width: 430px) {
+  body.film-page[data-film-world="howl"] { --howl-nav-height: 72px; }
   body.film-page[data-film-world="howl"] .site-header {
     min-height: 72px;
     padding-inline: 10px;

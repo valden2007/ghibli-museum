@@ -11,14 +11,14 @@
       if (new URLSearchParams(location.search).get('id') !== 'howl') return;
       try {
         const params = new URLSearchParams(location.search);
-        const requested = params.get('theme');
-        const stored = localStorage.getItem('howl-theme');
-        const theme = ['garden', 'city', 'war', 'void'].includes(requested)
+        const requested = params.get('room');
+        const stored = localStorage.getItem('howl-room');
+        const room = ['garden', 'city', 'war', 'void'].includes(requested)
           ? requested
           : (['garden', 'city', 'war', 'void'].includes(stored) ? stored : 'garden');
-        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.room = room;
       } catch (error) {
-        document.documentElement.dataset.theme = 'garden';
+        document.documentElement.dataset.room = 'garden';
       }
     })();
   </script>
@@ -72,7 +72,7 @@
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl13" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261203-howl21" data-howl-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -238,7 +238,7 @@
     if (document.documentElement.dataset.howlPreflight === 'true') {
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'howl';
-      document.body.dataset.howlTheme = document.documentElement.dataset.theme || 'garden';
+      document.body.dataset.howlRoom = document.documentElement.dataset.room || 'garden';
       delete document.documentElement.dataset.howlPreflight;
     }
   </script>
@@ -268,6 +268,15 @@
       </div>
     </section>
     <script>
+      if (document.body.dataset.filmWorld === 'howl') {
+        // Reserve the hero copy before the scene fetch so the first paint and
+        // the room boot-gate do not shift the title or tagline.
+        let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+        try { const stored = localStorage.getItem('ghibli-lang'); if (stored === 'ru' || stored === 'en') lang = stored; } catch { /* storage optional */ }
+        document.getElementById('film-title').querySelector('span').textContent = lang === 'ru' ? 'Ходячий замок' : "Howl's Moving Castle";
+        document.getElementById('film-meta').textContent = lang === 'ru' ? '2004 · Хаяо Миядзаки' : '2004 · Hayao Miyazaki';
+        document.getElementById('film-tagline').textContent = lang === 'ru' ? 'Волшебник, проклятие и война.' : 'A wizard, a curse and a war.';
+      }
       if (document.body.dataset.filmWorld === 'laputa') {
         let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
         try { const stored = localStorage.getItem('ghibli-lang'); if (stored === 'ru' || stored === 'en') lang = stored; } catch { /* storage optional */ }
