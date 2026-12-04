@@ -14,7 +14,7 @@ import { createMotionController } from './motion.js';
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261210-tot3';
+const SCENE_VERSION = '20261210-howl8';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
@@ -232,7 +232,7 @@ async function mountFilmScene(film) {
     heroBg.classList.add('film-scene-root');
     if (heroBg.parentElement !== document.body) document.body.prepend(heroBg);
   }
-  if (film.id !== 'nausicaa' && heroBg) {
+  if (film.id !== 'nausicaa' && film.id !== 'howl' && heroBg) {
     heroBg.style.background = `linear-gradient(155deg, ${(film.palette || []).join(', ')})`;
   }
   loadFilmTheme(film.id);
@@ -302,7 +302,7 @@ function applyPalette(film) {
   (film.palette || []).forEach((c, i) => {
     document.documentElement.style.setProperty(`--c${i + 1}`, c);
   });
-  if (heroEl && film.id !== 'nausicaa') heroEl.style.background = `linear-gradient(135deg, ${(film.palette || []).join(', ')})`;
+  if (heroEl && film.id !== 'nausicaa' && film.id !== 'howl') heroEl.style.background = `linear-gradient(135deg, ${(film.palette || []).join(', ')})`;
 }
 
 function showSection(id) {
