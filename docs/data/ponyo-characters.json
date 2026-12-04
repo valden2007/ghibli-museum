@@ -1,0 +1,91 @@
+{
+  "film": "ponyo",
+  "title": { "ru": "Обитатели моря", "en": "People of the sea" },
+  "meta": {
+    "ru": {
+      "title": "Обитатели моря",
+      "kicker": "Рыбка Поньо · 2008",
+      "intro": "Девочка-рыбка, мальчик с ведёрком, мама у моря и волшебник под водой — все, кто хочет, чтобы Поньо стала человеком.",
+      "back": "Вернуться в зал Поньо",
+      "hall": "К экспозиции",
+      "footer": "Рыбка Поньо · 2008 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People of the sea",
+      "kicker": "Ponyo · 2008",
+      "intro": "A fish-girl, a boy with a bucket, a mother by the sea and a wizard under the water — everyone who wants Ponyo to become human.",
+      "back": "Back to the Ponyo hall",
+      "hall": "To the exhibition",
+      "footer": "Ponyo · 2008 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "ponyo",
+      "name": { "ru": "Поньо", "en": "Ponyo" },
+      "role": { "ru": "золотая рыбка", "en": "goldfish" },
+      "description": { "ru": "Рыбка, которая хочет стать девочкой и не боится ни глубины, ни людей.", "en": "A fish who wants to become a girl and is afraid of neither the deep nor people." },
+      "detail": {
+        "ru": "Поньо — дочь морского волшебника и богини моря, но её любопытство сильнее любых правил. Встреча с Сосукэ превращает желание «стать человеком» в настоящее путешествие: она учится ходить, есть, дружить и отвечать за то, что натворила. Её сила — не магия, а открытость и упрямая радость.",
+        "en": "Ponyo is the daughter of a sea wizard and a sea goddess, but her curiosity is stronger than any rule. Meeting Sosuke turns her wish to become human into a real journey: she learns to walk, eat, make friends and take responsibility for what she has done. Her power is not magic but openness and stubborn joy."
+      },
+      "image": "img/scenes/portraits/ponyo/ponyo.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ponyo_(character)",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/4/4f/Ponyo.jpg/revision/latest?cb=20210214130112",
+      "featured": true
+    },
+    {
+      "id": "sosuke",
+      "name": { "ru": "Сосукэ", "en": "Sosuke" },
+      "role": { "ru": "мальчик", "en": "boy" },
+      "description": { "ru": "Пятилетний мальчик, который сначала спасает рыбку, а потом — целый мир.", "en": "A five-year-old boy who saves a fish first and a whole world later." },
+      "detail": {
+        "ru": "Сосукэ живёт с мамой на скале и уже умеет быть взрослым: носит воду, ходит в садик и заботится о доме, пока отец в море. Поньо он встречает без страха и без вопросов, потому что для него доброта — обычная работа. Его спокойствие становится опорой для всей истории.",
+        "en": "Sosuke lives with his mother on the cliff and already knows how to be grown-up: carrying water, going to nursery and looking after the house while his father is at sea. He meets Ponyo without fear or questions, because for him kindness is ordinary work. His calm becomes the support of the whole story."
+      },
+      "image": "img/scenes/portraits/ponyo/sosuke.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/S%C5%8Dsuke",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/8/8e/Sosuke.jpg/revision/latest?cb=20210214125841",
+      "featured": true
+    },
+    {
+      "id": "lisa",
+      "name": { "ru": "Лиза", "en": "Lisa" },
+      "role": { "ru": "мать Сосукэ", "en": "Sosuke's mother" },
+      "description": { "ru": "Мама, которая умеет держать дом, море и собственный характер.", "en": "A mother who can hold a house, the sea and her own temper." },
+      "detail": {
+        "ru": "Лиза работает в доме престарелых, водит машину, готовит и не собирается ждать, пока море само успокоится. Она вспыльчива, но честна; её раздражение быстро сменяется заботой. В мире, где взрослые часто отсутствуют, Лиза остаётся человеком, который приходит, когда нужен.",
+        "en": "Lisa works at a care home, drives a car, cooks and does not plan to wait for the sea to calm down by itself. She is quick-tempered but honest; her irritation quickly turns into care. In a world where adults are often absent, Lisa is the person who arrives when she is needed."
+      },
+      "image": "img/scenes/portraits/ponyo/lisa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Lisa",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/6d/Lisa.jpg/revision/latest?cb=20210214125732"
+    },
+    {
+      "id": "fujimoto",
+      "name": { "ru": "Фудзимото", "en": "Fujimoto" },
+      "role": { "ru": "морской волшебник", "en": "sea wizard" },
+      "description": { "ru": "Отец Поньо, который любит море и не доверяет людям.", "en": "Ponyo's father, who loves the sea and does not trust people." },
+      "detail": {
+        "ru": "Фудзимото живёт в подводной мастерской, разводит морскую жизнь и считает, что люди только портят воду. Он суров, но не злой: его запреты — это страх потерять дочь и веру в чистый мир. Когда Поньо выбирает землю, ему приходится признать, что любовь не удерживают сетью.",
+        "en": "Fujimoto lives in an underwater workshop, tends sea life and believes people only spoil the water. He is stern but not evil: his rules are fear of losing his daughter and faith in a clean world. When Ponyo chooses the land, he has to admit that love cannot be kept in a net."
+      },
+      "image": "img/scenes/portraits/ponyo/fujimoto.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Fujimoto",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/1f/Fujimoto.jpg/revision/latest?cb=20210214125608"
+    },
+    {
+      "id": "granmamare",
+      "name": { "ru": "Гранмамаре", "en": "Granmamare" },
+      "role": { "ru": "морская богиня", "en": "sea goddess" },
+      "description": { "ru": "Мать Поньо и сама глубина: спокойная, огромная и нечеловечески добрая.", "en": "Ponyo's mother and the deep itself: calm, vast and inhumanly kind." },
+      "detail": {
+        "ru": "Гранмамаре появляется из моря как сила, которую невозможно измерить, но говорит с детьми просто и тепло. Она не наказывает Поньо за побег и не отменяет её выбор; она проверяет, готовы ли люди принять её дочь. В её сцене море впервые становится не угрозой, а домом.",
+        "en": "Granmamare rises from the sea as a force that cannot be measured, yet speaks to children simply and warmly. She does not punish Ponyo for running away or cancel her choice; she tests whether people are ready to accept her daughter. In her scene the sea becomes a home rather than a threat for the first time."
+      },
+      "image": "img/scenes/portraits/ponyo/granmamare.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Granmamare",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/4/4f/Granmamare.png/revision/latest?cb=20210214125914"
+    }
+  ]
+}

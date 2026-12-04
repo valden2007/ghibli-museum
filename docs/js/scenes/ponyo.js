@@ -1,189 +1,635 @@
-// Ponyo scene: bright sea at the cliff, hand-drawn wave crests, underwater
-// god rays, a water level that rises with scroll, bubbles, jellyfish, and
-// wave-fish racing along the lower edge.
-import { createCanvasLayer, createLoop, createPointerTracker, clamp, drawHills, addSvgFilter } from './kit.js';
+// Ponyo hall: a bright seaside room built from real Ghibli stills, paper-white
+// frames and sea-glass plates. The small paper boat is the only event; the
+// chapter index is always close at hand. No generated location art.
 
-const rand = (a, b) => a + Math.random() * (b - a);
+import { getLang, onLangChange } from '../i18n.js';
+
+const STILL_FOR = {
+  hero: 'hero',
+  world: 'world',
+  plot: 'plot',
+  characters: 'characters',
+  creation: 'creation',
+  inspiration: 'inspiration',
+  crew: 'crew',
+  facts: 'facts',
+  themes: 'themes',
+};
+
+const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
+const SIDE = {
+  world: 'left',
+  plot: 'right',
+  characters: 'right',
+  creation: 'left',
+  inspiration: 'right',
+  crew: 'left',
+  facts: 'right',
+  themes: 'right',
+  trailer: 'center',
+};
+const SHAPE = {
+  world: 'arch',
+  plot: 'wide',
+  characters: 'wide',
+  creation: 'round',
+  inspiration: 'wide',
+  crew: 'wide',
+  facts: 'round',
+  themes: 'wide',
+};
+
+const ARTIFACTS = [
+  { id: 'ponyo', file: 'img/scenes/portraits/ponyo/ponyo.png', name: { ru: 'Поньо', en: 'Ponyo' } },
+  { id: 'sosuke', file: 'img/scenes/portraits/ponyo/sosuke.png', name: { ru: 'Сосукэ', en: 'Sosuke' } },
+  { id: 'lisa', file: 'img/scenes/portraits/ponyo/lisa.png', name: { ru: 'Лиза', en: 'Lisa' } },
+  { id: 'fujimoto', file: 'img/scenes/portraits/ponyo/fujimoto.png', name: { ru: 'Фудзимото', en: 'Fujimoto' } },
+];
+
+const UI = {
+  ru: {
+    heroKicker: 'море · скала · детство',
+    heroNote: '2008 · Хаяо Миядзаки',
+    slot: 'кадр: {scene} — manual drop',
+    stillCredit: 'Studio Ghibli · кадр',
+    rideLabel: 'Пустить кораблик',
+    rideAria: 'Пустить бумажный кораблик: волна и пузыри',
+    chapterLabel: 'Главы',
+    chapterAria: 'Открыть главы зала Поньо',
+    chapterTitle: 'Главы зала',
+    chapterHint: 'девять глав',
+    chapterClose: 'Закрыть главы',
+    charactersIntro: 'На скале — Сосукэ и Лиза, в море — Поньо, Фудзимото и Гранмамаре. Полные истории — в хронике.',
+    charactersMore: 'Обитатели моря →',
+    radioLabel: 'Радио у моря',
+    radioNote: 'Дзё Хисаиси · музыка прилива.',
+    posterCaption: 'Официальный постер',
+    trailerCredit: 'YouTube · официальный трейлер',
+  },
+  en: {
+    heroKicker: 'sea · cliff · childhood',
+    heroNote: '2008 · Hayao Miyazaki',
+    slot: 'still: {scene} — manual drop',
+    stillCredit: 'Studio Ghibli · still',
+    rideLabel: 'Launch the paper boat',
+    rideAria: 'Launch a paper boat: a wave and bubbles',
+    chapterLabel: 'Chapters',
+    chapterAria: 'Open the Ponyo hall chapters',
+    chapterTitle: 'Hall chapters',
+    chapterHint: 'nine chapters',
+    chapterClose: 'Close chapters',
+    charactersIntro: 'Sosuke and Lisa on the cliff, Ponyo, Fujimoto and Granmamare in the sea. Full stories live in the chronicle.',
+    charactersMore: 'People of the sea →',
+    radioLabel: 'Radio by the sea',
+    radioNote: 'Joe Hisaishi · the tide score.',
+    posterCaption: 'Official poster',
+    trailerCredit: 'YouTube · official trailer',
+  },
+};
+
+const nav = () => document.querySelector('.site-header');
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const text = (value, lang) => (value && (value[lang] || value.ru)) || '';
+const slugLang = (lang) => (lang === 'en' ? 'en' : 'ru');
+const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
+
+function removeLegacySections() {
+  LEGACY_SECTIONS.forEach((id) => document.getElementById(id)?.remove());
+  LEGACY_SECTIONS.forEach((id) => document.querySelector(`#film-subnav a[href="#${id}"]`)?.remove());
+  document.getElementById('film-lightbox')?.remove();
+}
+
+function ensureTheme() {
+  const ready = document.querySelector('link[data-ponyo-style]');
+  if (ready) return;
+  const themed = document.querySelector('link[data-film-theme="ponyo"]');
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'css/films/ponyo.css?v=20261205-ponyo1';
+  link.dataset.ponyoStyle = '';
+  themed?.remove();
+  document.head.append(link);
+}
 
 export async function mount(ctx) {
-  const { root, audio, kit, settings } = ctx;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let level = reduced ? 'off' : settings.get().effects;
-  const canvasLayer = createCanvasLayer(root, 'scene-canvas');
-  addSvgFilter(root);
-  const pointer = createPointerTracker(root, level);
-  const c = canvasLayer.ctx;
+  const { root } = ctx;
+  if (!root) return { unmount() {} };
+  const langNow = () => slugLang(getLang());
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.body.classList.add('ponyo-hall');
+  root.classList.add('ponyo-hero');
+  ensureTheme();
 
-  const bubbles = Array.from({ length: 28 }, () => ({ x: rand(0.05, 0.95), y: rand(0.55, 0.95), size: rand(2, 6), speed: rand(0.0008, 0.0022), phase: rand(0, 6.28) }));
-  const jellyfish = Array.from({ length: 6 }, () => ({ x: rand(0.1, 0.9), y: rand(0.55, 0.9), size: rand(8, 16), phase: rand(0, 6.28), speed: rand(0.0002, 0.0006) }));
-  const waveFish = Array.from({ length: 5 }, () => ({ x: rand(0, 1), speed: rand(0.0004, 0.001), phase: rand(0, 6.28), size: rand(6, 12) }));
-  const foam = Array.from({ length: 18 }, () => ({ x: Math.random(), phase: rand(0, 6.28) }));
-  let nextBubblePop = performance.now() + rand(3000, 6000);
-  let nextMusicBox = performance.now() + rand(12000, 20000);
-  let nextWave = performance.now() + rand(7000, 12000);
-
-  const soundOn = () => !reduced && level !== 'off' && settings.get().sound;
-
-  function ensureBubbles() {
-    const target = level === 'off' ? 0 : level === 'lite' ? 10 : 28;
-    while (bubbles.length < target) bubbles.push({ x: rand(0.05, 0.95), y: rand(0.55, 0.95), size: rand(2, 6), speed: rand(0.0008, 0.0022), phase: rand(0, 6.28) });
-    while (bubbles.length > target) bubbles.pop();
+  let data = { frames: [] };
+  try {
+    const response = await fetch('data/ponyo-stills.json');
+    if (response.ok) data = await response.json();
+  } catch (error) {
+    console.warn('Ponyo stills unavailable', error);
   }
-  ensureBubbles();
+  const frames = Object.fromEntries((data.frames || []).map((frame) => [frame.scene, frame]));
+  window.__ponyoFrames = frames;
 
-  function draw(now, single) {
-    const w = canvasLayer.width, h = canvasLayer.height;
-    const p = pointer.get();
-    const progress = clamp((window.scrollY - h * 0.2) / (h * 1.4));
-    const waterY = h * (0.7 - progress * 0.28);
-
-    if (!single) {
-      if (now >= nextBubblePop) { nextBubblePop = now + rand(2500, 5000); if (soundOn()) audio.scene('water', { volume: 0.022, frequency: 900 }); }
-      if (now >= nextMusicBox) { nextMusicBox = now + rand(12000, 20000); if (soundOn()) audio.scene('musicbox', { frequency: 880, duration: 1.4, volume: 0.025 }); }
-      if (now >= nextWave) { nextWave = now + rand(7000, 12000); if (soundOn()) audio.scene('water', { volume: 0.03, duration: 1.8 }); }
-    }
-
-    // bright sky
-    const sky = c.createLinearGradient(0, 0, 0, waterY);
-    sky.addColorStop(0, '#5fb8e8');
-    sky.addColorStop(0.6, '#8ad0d0');
-    sky.addColorStop(1, '#4aa8a8');
-    c.fillStyle = sky;
-    c.fillRect(0, 0, w, waterY);
-
-    // distant cliffs / horizon
-    c.fillStyle = '#2a5a6a';
-    c.beginPath();
-    c.moveTo(0, waterY);
-    for (let i = 0; i <= 6; i++) {
-      const x = (i / 6) * w;
-      const yy = waterY - 18 - Math.sin(i * 1.4) * 12;
-      if (i === 0) c.lineTo(x, yy); else c.quadraticCurveTo(x - w / 12, yy + 8, x, yy);
-    }
-    c.lineTo(w, waterY);
-    c.closePath();
-    c.fill();
-
-    // underwater god rays
-    c.save();
-    c.globalAlpha = 0.14;
-    c.fillStyle = '#fff6d8';
-    const sway = single ? 0 : Math.sin(now * 0.0003) * 0.08;
-    for (let i = 0; i < 5; i++) {
-      c.save();
-      c.translate(w * (0.12 + i * 0.19), waterY);
-      c.rotate(0.15 + i * 0.05 + sway);
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.lineTo(-18, h - waterY + 40);
-      c.lineTo(18, h - waterY + 40);
-      c.closePath();
-      c.fill();
-      c.restore();
-    }
-    c.restore();
-
-    // water body
-    const water = c.createLinearGradient(0, waterY, 0, h);
-    water.addColorStop(0, '#4aa8a8');
-    water.addColorStop(0.5, '#2a6a7a');
-    water.addColorStop(1, '#1a3a4a');
-    c.fillStyle = water;
-    c.fillRect(0, waterY, w, h - waterY);
-
-    // wave crests (wavy surface line)
-    c.strokeStyle = 'rgba(255,255,255,0.7)';
-    c.lineWidth = 2;
-    c.beginPath();
-    for (let x = 0; x <= w; x += 8) {
-      const wave = single ? 0 : Math.sin(x * 0.03 + now * 0.002) * 4 + Math.sin(x * 0.07 + now * 0.003) * 2;
-      if (x === 0) c.moveTo(x, waterY + wave); else c.lineTo(x, waterY + wave);
-    }
-    c.stroke();
-    // foam dots
-    c.fillStyle = 'rgba(255,255,255,0.55)';
-    for (const f of foam) {
-      const fx = f.x * w;
-      const fy = waterY + Math.sin(fx * 0.03 + now * 0.002 + f.phase) * 4;
-      c.beginPath();
-      c.arc(fx, fy, 2, 0, Math.PI * 2);
-      c.fill();
-    }
-
-    // bubbles
-    c.fillStyle = 'rgba(220,240,250,0.55)';
-    for (const b of bubbles) {
-      if (!single) { b.y -= b.speed; if (b.y < 0.45) { b.y = 0.95; b.x = rand(0.05, 0.95); } }
-      const bx = b.x * w + Math.sin(now * 0.001 + b.phase) * 4;
-      const by = b.y * h;
-      c.beginPath();
-      c.arc(bx, by, b.size, 0, Math.PI * 2);
-      c.stroke();
-      c.beginPath();
-      c.arc(bx - b.size * 0.3, by - b.size * 0.3, b.size * 0.25, 0, Math.PI * 2);
-      c.fill();
-    }
-
-    // jellyfish
-    for (const j of jellyfish) {
-      if (!single) { j.x += Math.sin(now * 0.0004 + j.phase) * 0.0003; j.y += Math.sin(now * 0.0006 + j.phase) * 0.0002; }
-      const jx = j.x * w, jy = j.y * h;
-      const pulse = 0.85 + Math.sin(now * 0.003 + j.phase) * 0.15;
-      c.save();
-      c.globalAlpha = 0.5;
-      c.fillStyle = '#c94a3a';
-      c.beginPath();
-      c.ellipse(jx, jy, j.size * pulse, j.size * 0.6 * pulse, 0, Math.PI, 0);
-      c.fill();
-      c.strokeStyle = 'rgba(201,74,58,0.4)';
-      c.lineWidth = 1;
-      for (let i = 0; i < 4; i++) {
-        const tx = jx + (i - 1.5) * j.size * 0.4;
-        c.beginPath();
-        c.moveTo(tx, jy);
-        c.quadraticCurveTo(tx + Math.sin(now * 0.002 + i) * 4, jy + j.size * 0.8, tx, jy + j.size * 1.4);
-        c.stroke();
-      }
-      c.restore();
-    }
-
-    // wave-fish running along the lower edge
-    c.fillStyle = '#1a3a4a';
-    for (const f of waveFish) {
-      if (!single) { f.x += f.speed; if (f.x > 1.1) { f.x = -0.1; } }
-      const fx = f.x * w, fy = waterY + 12 + Math.sin(fx * 0.04 + now * 0.003 + f.phase) * 6;
-      c.save();
-      c.translate(fx, fy);
-      c.scale(f.size, f.size);
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.quadraticCurveTo(4, -2, 8, 0);
-      c.quadraticCurveTo(4, 2, 0, 0);
-      c.fill();
-      c.restore();
-    }
-
-    // chalky noise texture
-    c.globalAlpha = 0.06;
-    c.fillStyle = '#ffffff';
-    for (let i = 0; i < 60; i++) {
-      c.fillRect(Math.random() * w, Math.random() * h, 1, 1);
-    }
-    c.globalAlpha = 1;
+  const heroSlot = document.createElement('div');
+  heroSlot.className = 'ponyo-hero__slot';
+  heroSlot.dataset.ponyoInjected = 'hero-slot';
+  heroSlot.textContent = UI[langNow()].slot.replace('{scene}', 'дом на скале');
+  heroSlot.hidden = true;
+  root.append(heroSlot);
+  if (!frames.hero?.file) {
+    root.classList.add('is-missing');
+    heroSlot.hidden = false;
   }
 
-  const loop = createLoop(draw, root, { fps: 60, effects: level });
-  draw(performance.now(), level === 'off');
-  loop.start();
+  removeLegacySections();
+
+  const measure = () => {
+    const header = nav();
+    const subnav = document.getElementById('film-subnav');
+    document.body.style.setProperty('--ponyo-nav-height', `${Math.ceil(header ? header.getBoundingClientRect().height : 63)}px`);
+    document.body.style.setProperty('--ponyo-subnav-height', `${Math.ceil(subnav ? subnav.getBoundingClientRect().height : 0)}px`);
+  };
+  measure();
+  const layoutObserver = typeof ResizeObserver === 'function' && nav() ? new ResizeObserver(measure) : null;
+  layoutObserver?.observe(nav());
+  const subnav = document.getElementById('film-subnav');
+  const subnavObserver = typeof ResizeObserver === 'function' && subnav ? new ResizeObserver(measure) : null;
+  subnavObserver?.observe(subnav);
+
+  const scrollToSection = (target, id) => {
+    const header = nav();
+    const offset = (header ? header.getBoundingClientRect().height : 0)
+      + (subnav ? subnav.getBoundingClientRect().height : 0) + 14;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduced.matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
+    const heading = target.querySelector('h2');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+  };
+  const onSubnavClick = (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !subnav?.contains(link)) return;
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    chapterNav.lock?.();
+    chapterNav.setById?.(target.id);
+    scrollToSection(target, target.id);
+  };
+  subnav?.addEventListener('click', onSubnavClick, true);
+
+  // The hero is a postcard from the cliff house: one real still, a paper boat
+  // and a small CSS wake. It is the only playful event in the hall.
+  const heroHost = document.createElement('div');
+  heroHost.className = 'ponyo-hero__bg';
+  heroHost.dataset.ponyoInjected = 'hero-bg';
+  heroHost.setAttribute('aria-hidden', 'true');
+  if (frames.hero?.file) {
+    const image = document.createElement('img');
+    image.className = 'ponyo-hero__image';
+    image.src = new URL(frames.hero.file, document.baseURI).href;
+    image.alt = '';
+    image.decoding = 'async';
+    heroHost.append(image);
+  }
+  root.prepend(heroHost);
+
+  const wake = document.createElement('div');
+  wake.className = 'ponyo-hero__wake';
+  wake.dataset.ponyoInjected = 'wake';
+  wake.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 9; i += 1) {
+    const bubble = document.createElement('span');
+    bubble.style.setProperty('--i', i);
+    wake.append(bubble);
+  }
+  root.append(wake);
+
+  const heroKicker = document.querySelector('.film-hero-content .ponyo-hero__kicker') || document.createElement('p');
+  heroKicker.className = 'ponyo-hero__kicker';
+  heroKicker.dataset.ponyoI18n = 'heroKicker';
+  if (!heroKicker.parentElement) document.querySelector('.film-hero-content')?.prepend(heroKicker);
+
+  const heroContent = document.querySelector('#film-hero .film-hero-content');
+  let ride = document.querySelector('.ponyo-ride');
+  if (!ride) {
+    ride = document.createElement('button');
+    ride.type = 'button';
+    ride.className = 'ponyo-ride';
+    ride.innerHTML = `
+      <span class="ponyo-ride__boat" aria-hidden="true">
+        <svg viewBox="0 0 34 26"><path d="M3 15.5 31 15.5 25 23H9L3 15.5Z"/><path d="M17 14V3l9 11H17Z"/><path d="M8 15.5c2.7 1.8 5.4 1.8 8.1 0 2.7-1.8 5.4-1.8 8.1 0"/></svg>
+      </span>
+      <span data-ponyo-i18n="rideLabel"></span>`;
+    heroContent?.append(ride);
+  }
+  ride.setAttribute('aria-label', UI[langNow()].rideAria);
+
+  let rideTimer = 0;
+  const launch = () => {
+    window.clearTimeout(rideTimer);
+    root.classList.remove('is-wavy');
+    void root.offsetWidth;
+    root.classList.add('is-wavy');
+    rideTimer = window.setTimeout(() => root.classList.remove('is-wavy'), 2400);
+  };
+  ride.addEventListener('click', launch);
+
+  buildFrame(frames, langNow());
+  const chapterNav = buildChapterNav({ scrollToSection, initialLang: langNow() });
+
+  const restoreHash = () => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const header = nav();
+    const top = target.getBoundingClientRect().top + window.scrollY
+      - (header ? header.getBoundingClientRect().height : 0)
+      - (subnav ? subnav.getBoundingClientRect().height : 0) - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  };
+  window.setTimeout(restoreHash, 0);
+
+  let enhanceTimer = 0;
+  const enhance = () => {
+    const lang = langNow();
+    document.getElementById('film-characters')?.setAttribute('hidden', '');
+    updateCopy(lang);
+    chapterNav.update(lang);
+  };
+  enhanceTimer = window.setTimeout(enhance, 0);
+  const offLang = onLangChange(() => {
+    window.clearTimeout(enhanceTimer);
+    enhanceTimer = window.setTimeout(enhance, 0);
+  });
 
   return {
-    unmount() { loop.destroy(); pointer.destroy(); canvasLayer.destroy(); },
-    resize() { canvasLayer.resize(); },
-    onEffects(next) {
-      level = reduced ? 'off' : next;
-      loop.setEffects(level);
-      pointer.setEffects(level);
-      ensureBubbles();
+    updateContent() { enhance(); },
+    onEffects(level) { document.body.dataset.ponyoEffects = level; },
+    resize() { measure(); },
+    unmount() {
+      window.clearTimeout(enhanceTimer);
+      window.clearTimeout(rideTimer);
+      offLang?.();
+      layoutObserver?.disconnect();
+      subnavObserver?.disconnect();
+      subnav?.removeEventListener('click', onSubnavClick, true);
+      chapterNav.destroy();
+      root.classList.remove('is-wavy');
+      document.querySelectorAll('[data-ponyo-injected], .ponyo-wall, .ponyo-hero__kicker, .ponyo-ride').forEach((node) => node.remove());
+      document.body.classList.remove('ponyo-hall');
+      document.body.style.removeProperty('--ponyo-nav-height');
+      document.body.style.removeProperty('--ponyo-subnav-height');
+      delete window.__ponyoFrames;
+      delete document.body.dataset.ponyoEffects;
+      root.classList.remove('ponyo-hero', 'is-missing');
+    },
+  };
+}
+
+function buildFrame(frames, lang) {
+  const copy = UI[lang] || UI.ru;
+  SECTION_ORDER.forEach((id, index) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    section.dataset.ponyoSection = id;
+    section.dataset.ponyoSide = SIDE[id] || 'left';
+    const heading = section.querySelector('h2');
+    if (heading) heading.dataset.ponyoFolio = String(index + 1).padStart(2, '0');
+
+    const wall = document.createElement('div');
+    wall.className = `ponyo-wall ponyo-wall--${index % 4}`;
+    wall.dataset.ponyoInjected = 'wall';
+    wall.setAttribute('aria-hidden', 'true');
+    const motif = document.createElement('span');
+    motif.className = 'ponyo-wall__motif';
+    wall.append(motif);
+    section.before(wall);
+
+    const scene = STILL_FOR[id];
+    const frame = frames[scene];
+    let vitrine = null;
+    if (id !== 'trailer') {
+      vitrine = document.createElement('div');
+      vitrine.className = 'ponyo-vitrine';
+      vitrine.dataset.ponyoInjected = 'vitrine';
+      vitrine.dataset.ponyoRole = id;
+      vitrine.dataset.ponyoShape = SHAPE[id] || 'wide';
+      if (frame?.file) {
+        const image = document.createElement('img');
+        image.className = 'ponyo-vitrine__image';
+        image.src = new URL(frame.file, document.baseURI).href;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => {
+          section.classList.add('is-missing');
+          vitrine.classList.add('is-manual');
+          slot.hidden = false;
+          image.remove();
+        }, { once: true });
+        vitrine.append(image);
+      } else {
+        section.classList.add('is-missing');
+        vitrine.classList.add('is-manual');
+      }
+      const slot = document.createElement('span');
+      slot.className = 'ponyo-slot';
+      slot.dataset.ponyoManual = 'slot';
+      slot.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
+      slot.hidden = Boolean(frame?.file);
+      vitrine.append(slot);
+      const ornament = document.createElement('span');
+      ornament.className = 'ponyo-vitrine__ornament';
+      ornament.setAttribute('aria-hidden', 'true');
+      vitrine.append(ornament);
+      section.append(vitrine);
+    }
+
+    const plate = document.createElement('div');
+    plate.className = id === 'characters' ? 'ponyo-copy ponyo-copy--wide' : 'ponyo-copy';
+    plate.dataset.ponyoInjected = 'plate';
+    [...section.children].forEach((child) => {
+      if (child === vitrine || child.dataset?.ponyoInjected) return;
+      plate.append(child);
+    });
+    section.append(plate);
+
+    if (id === 'characters') {
+      const chars = document.getElementById('film-characters');
+      if (chars) chars.hidden = true;
+      const intro = document.createElement('p');
+      intro.className = 'ponyo-intro';
+      intro.dataset.ponyoI18n = 'charactersIntro';
+      intro.textContent = copy.charactersIntro;
+      plate.append(intro);
+      const row = document.createElement('div');
+      row.className = 'ponyo-artifacts';
+      row.dataset.ponyoInjected = 'artifacts';
+      ARTIFACTS.forEach((artifact) => {
+        const figure = document.createElement('figure');
+        figure.className = 'ponyo-artifact';
+        figure.dataset.ponyoArtifact = artifact.id;
+        const link = document.createElement('a');
+        link.className = 'ponyo-artifact__link';
+        link.href = `character.html?id=ponyo&character=${encodeURIComponent(artifact.id)}#${encodeURIComponent(artifact.id)}`;
+        link.setAttribute('aria-label', `${text(artifact.name, lang)} — ${copy.charactersMore}`);
+        const image = document.createElement('img');
+        image.src = artifact.file;
+        image.alt = text(artifact.name, lang);
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        link.append(image);
+        const caption = document.createElement('figcaption');
+        caption.dataset.ponyoArtifactName = artifact.id;
+        caption.textContent = text(artifact.name, lang);
+        figure.append(link, caption);
+        row.append(figure);
+      });
+      plate.append(row);
+      const more = document.createElement('a');
+      more.className = 'ponyo-codex';
+      more.href = 'character.html?id=ponyo&character=ponyo#ponyo';
+      more.dataset.ponyoI18n = 'charactersMore';
+      more.textContent = copy.charactersMore;
+      plate.append(more);
+    }
+
+    if (id === 'crew') {
+      const radio = document.createElement('div');
+      radio.className = 'ponyo-radio';
+      radio.dataset.ponyoInjected = 'radio';
+      const head = document.createElement('div');
+      head.className = 'ponyo-radio__head';
+      const dial = document.createElement('span');
+      dial.className = 'ponyo-radio__dial';
+      dial.setAttribute('aria-hidden', 'true');
+      const headText = document.createElement('div');
+      const label = document.createElement('p');
+      label.className = 'ponyo-radio__label';
+      label.dataset.ponyoI18n = 'radioLabel';
+      label.textContent = copy.radioLabel;
+      const note = document.createElement('p');
+      note.className = 'ponyo-radio__note';
+      note.dataset.ponyoI18n = 'radioNote';
+      note.textContent = copy.radioNote;
+      headText.append(label, note);
+      head.append(dial, headText);
+      const player = document.createElement('film-audio-player');
+      player.setAttribute('compact', '');
+      player.setAttribute('film-id', 'ponyo');
+      radio.append(head, player);
+      plate.append(radio);
+    }
+
+    if (id === 'trailer') {
+      const credit = document.createElement('span');
+      credit.className = 'ponyo-credit';
+      credit.dataset.ponyoI18n = 'trailerCredit';
+      credit.textContent = copy.trailerCredit;
+      plate.append(credit);
+    } else if (frame) {
+      const credit = document.createElement('span');
+      credit.className = 'ponyo-credit';
+      credit.dataset.ponyoCredit = id;
+      credit.textContent = `${text(frame.caption, lang)} · ${copy.stillCredit}`;
+      plate.append(credit);
+    } else {
+      const credit = document.createElement('span');
+      credit.className = 'ponyo-credit ponyo-credit--manual';
+      credit.dataset.ponyoCredit = id;
+      credit.textContent = copy.slot.replace('{scene}', text(frame?.caption, lang) || 'manual drop');
+      plate.append(credit);
+    }
+  });
+}
+
+function updateCopy(lang) {
+  const copy = UI[lang] || UI.ru;
+  const frames = window.__ponyoFrames || {};
+  const frameFor = (id) => frames[STILL_FOR[id]] || null;
+  document.querySelectorAll('[data-ponyo-i18n]').forEach((node) => {
+    const key = node.dataset.ponyoI18n;
+    if (copy[key]) node.textContent = copy[key];
+  });
+  document.querySelectorAll('[data-ponyo-manual]').forEach((node) => {
+    const section = node.closest('[data-ponyo-section]');
+    const frame = section ? frameFor(section.dataset.ponyoSection) : null;
+    node.textContent = copy.slot.replace('{scene}', frame ? text(frame.caption, lang) : 'manual drop');
+  });
+  document.querySelectorAll('[data-ponyo-credit]').forEach((node) => {
+    const frame = frameFor(node.dataset.ponyoCredit);
+    if (!frame) return;
+    node.textContent = frame.file
+      ? `${text(frame.caption, lang)} · ${copy.stillCredit}`
+      : copy.slot.replace('{scene}', text(frame.caption, lang));
+  });
+  document.querySelectorAll('[data-ponyo-artifact-name]').forEach((node) => {
+    const artifact = ARTIFACTS.find((item) => item.id === node.dataset.ponyoArtifactName);
+    if (artifact) node.textContent = text(artifact.name, lang);
+  });
+  document.querySelectorAll('.ponyo-ride').forEach((button) => {
+    button.setAttribute('aria-label', copy.rideAria);
+  });
+}
+
+function buildChapterNav({ scrollToSection, initialLang }) {
+  const tabs = document.getElementById('film-subnav');
+  const root = document.createElement('div');
+  root.className = 'ponyo-nav';
+  root.dataset.ponyoInjected = 'nav';
+  root.innerHTML = `
+    <button class="ponyo-nav__button" type="button" aria-expanded="false" aria-controls="ponyo-nav-panel">
+      <span class="ponyo-nav__shell" aria-hidden="true">
+        <svg viewBox="0 0 34 34"><path d="M17 4c7.6 0 13 5.8 13 13 0 6.5-5.4 12-13 13C9.4 29 4 23.5 4 17 4 9.8 9.4 4 17 4Z"/><path d="M17 7v20M12 8l3 18M22 8l-3 18M7 12l7 14M27 12l-7 14"/></svg>
+      </span>
+      <span class="ponyo-nav__count" data-ponyo-nav-count>01/09</span>
+    </button>
+    <div class="ponyo-nav__panel" id="ponyo-nav-panel" hidden>
+      <div class="ponyo-nav__head">
+        <div><span class="ponyo-nav__kicker" data-ponyo-nav-kicker></span><strong data-ponyo-nav-title></strong></div>
+        <button class="ponyo-nav__close" type="button" data-ponyo-nav-close aria-label="Закрыть">×</button>
+      </div>
+      <nav class="ponyo-nav__list" data-ponyo-nav-list></nav>
+    </div>`;
+  document.body.append(root);
+
+  const button = root.querySelector('.ponyo-nav__button');
+  const panel = root.querySelector('.ponyo-nav__panel');
+  const list = root.querySelector('[data-ponyo-nav-list]');
+  const count = root.querySelector('[data-ponyo-nav-count]');
+  const closeBtn = root.querySelector('[data-ponyo-nav-close]');
+  const title = root.querySelector('[data-ponyo-nav-title]');
+  const kicker = root.querySelector('[data-ponyo-nav-kicker]');
+  let entries = [];
+  let current = 0;
+  let language = initialLang || 'ru';
+  let observer = null;
+  let heroObserver = null;
+  let listening = false;
+  let lockUntil = 0;
+
+  const setCurrent = (index) => {
+    current = clamp(index, 0, Math.max(0, entries.length - 1));
+    entries.forEach((entry, i) => {
+      entry.link.classList.toggle('is-current', i === current);
+      if (i === current) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+    count.textContent = `${String(current + 1).padStart(2, '0')}/${String(entries.length).padStart(2, '0')}`;
+  };
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      (list.querySelector('.is-current') || list.querySelector('a'))?.focus({ preventScroll: true });
+      if (!listening) {
+        listening = true;
+        document.addEventListener('keydown', onDoc);
+        document.addEventListener('pointerdown', onDoc);
+      }
+    } else if (listening) {
+      listening = false;
+      document.removeEventListener('keydown', onDoc);
+      document.removeEventListener('pointerdown', onDoc);
+    }
+  };
+
+  const onDoc = (event) => {
+    if (panel.hidden) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      setOpen(false);
+      button.focus({ preventScroll: true });
+      return;
+    }
+    if (event.type === 'pointerdown' && !root.contains(event.target)) setOpen(false);
+  };
+
+  const ensureObserver = () => {
+    if (observer || typeof IntersectionObserver !== 'function') return;
+    observer = new IntersectionObserver((items) => {
+      if (performance.now() < lockUntil) return;
+      const visible = items.filter((item) => item.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const index = entries.findIndex((entry) => entry.id === visible.target.id);
+      if (index >= 0) setCurrent(index);
+    }, { rootMargin: '-24% 0px -62% 0px', threshold: [0, 0.12, 0.4] });
+    entries.forEach((entry) => {
+      const section = document.getElementById(entry.id);
+      if (section) observer.observe(section);
+    });
+    const hero = document.getElementById('film-hero');
+    if (hero) {
+      heroObserver = new IntersectionObserver(([entry]) => {
+        if (performance.now() >= lockUntil && entry?.isIntersecting) setCurrent(0);
+      }, { threshold: 0.08 });
+      heroObserver.observe(hero);
+    }
+  };
+
+  const render = (lang) => {
+    language = lang || language;
+    const copy = UI[language] || UI.ru;
+    title.textContent = copy.chapterTitle;
+    kicker.textContent = copy.chapterHint;
+    closeBtn.setAttribute('aria-label', copy.chapterClose);
+    button.setAttribute('aria-label', copy.chapterAria);
+    button.title = copy.chapterLabel;
+    list.replaceChildren();
+    entries = [];
+    const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];
+    links.forEach((link, index) => {
+      const id = link.getAttribute('href').slice(1);
+      const anchor = document.createElement('a');
+      anchor.href = link.getAttribute('href');
+      anchor.innerHTML = `<span class="ponyo-nav__no">${String(index + 1).padStart(2, '0')}</span><span class="ponyo-nav__name"></span>`;
+      anchor.querySelector('.ponyo-nav__name').textContent = link.textContent.trim();
+      anchor.addEventListener('click', (event) => {
+        event.preventDefault();
+        const target = document.getElementById(id);
+        if (!target) return;
+        lockUntil = performance.now() + 1500;
+        setOpen(false);
+        setCurrent(index);
+        scrollToSection(target, id);
+      });
+      list.append(anchor);
+      entries.push({ link: anchor, id });
+    });
+    setCurrent(current);
+    ensureObserver();
+  };
+
+  button.addEventListener('click', () => setOpen(panel.hidden));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    button.focus({ preventScroll: true });
+  });
+
+  render(language);
+  return {
+    update(lang) { render(lang); },
+    lock(ms = 1500) { lockUntil = performance.now() + ms; },
+    setById(id) {
+      const index = entries.findIndex((entry) => entry.id === id);
+      if (index >= 0) setCurrent(index);
+    },
+    destroy() {
+      observer?.disconnect();
+      heroObserver?.disconnect();
+      if (listening) {
+        document.removeEventListener('keydown', onDoc);
+        document.removeEventListener('pointerdown', onDoc);
+      }
+      root.remove();
     },
   };
 }

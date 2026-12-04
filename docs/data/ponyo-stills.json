@@ -1,0 +1,70 @@
+{
+  "film": "ponyo",
+  "note": "Real Studio Ghibli stills from the official Ponyo gallery. No location is painted in code; a missing safe frame stays a manual-drop slot.",
+  "source": "https://www.ghibli.jp/works/ponyo/",
+  "frames": [
+    {
+      "scene": "hero",
+      "file": "img/scenes/ponyo/hero.webp",
+      "caption": { "ru": "Поньо и дом на скале", "en": "Ponyo and the house on the cliff" },
+      "source": "https://www.ghibli.jp/gallery/ponyo041.jpg",
+      "role": "hero"
+    },
+    {
+      "scene": "world",
+      "file": "img/scenes/ponyo/world.webp",
+      "caption": { "ru": "дом над морем", "en": "the house above the sea" },
+      "source": "https://www.ghibli.jp/gallery/ponyo006.jpg",
+      "role": "world"
+    },
+    {
+      "scene": "plot",
+      "file": "img/scenes/ponyo/plot.webp",
+      "caption": { "ru": "шторм у дороги", "en": "the storm by the road" },
+      "source": "https://www.ghibli.jp/gallery/ponyo031.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "characters",
+      "file": "img/scenes/ponyo/characters.webp",
+      "caption": { "ru": "Поньо и Сосукэ", "en": "Ponyo and Sosuke" },
+      "source": "https://www.ghibli.jp/gallery/ponyo036.jpg",
+      "role": "characters"
+    },
+    {
+      "scene": "creation",
+      "file": "img/scenes/ponyo/creation.webp",
+      "caption": { "ru": "подводная мастерская", "en": "the underwater workshop" },
+      "source": "https://www.ghibli.jp/gallery/ponyo007.jpg",
+      "role": "creation"
+    },
+    {
+      "scene": "inspiration",
+      "file": "img/scenes/ponyo/inspiration.webp",
+      "caption": { "ru": "Поньо у острова", "en": "Ponyo by the island" },
+      "source": "https://www.ghibli.jp/gallery/ponyo005.jpg",
+      "role": "inspiration"
+    },
+    {
+      "scene": "crew",
+      "file": "img/scenes/ponyo/crew.webp",
+      "caption": { "ru": "дом за общим столом", "en": "the house around one table" },
+      "source": "https://www.ghibli.jp/gallery/ponyo015.jpg",
+      "role": "crew"
+    },
+    {
+      "scene": "facts",
+      "file": "img/scenes/ponyo/facts.webp",
+      "caption": { "ru": "корабли в глубине", "en": "ships in the deep" },
+      "source": "https://www.ghibli.jp/gallery/ponyo023.jpg",
+      "role": "facts"
+    },
+    {
+      "scene": "themes",
+      "file": "img/scenes/ponyo/themes.webp",
+      "caption": { "ru": "полёт над морем", "en": "flying over the sea" },
+      "source": "https://www.ghibli.jp/gallery/ponyo049.jpg",
+      "role": "themes"
+    }
+  ]
+}

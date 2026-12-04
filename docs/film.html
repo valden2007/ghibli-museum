@@ -76,6 +76,14 @@
         document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261204-howl30" data-howl-style>');
         return;
       }
+      if (new URLSearchParams(location.search).get('id') === 'ponyo') {
+        document.documentElement.dataset.ponyoPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="preload" as="image" href="img/scenes/ponyo/hero.webp">');
+        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo1" data-ponyo-style>');
+        return;
+      }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
       document.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
       const fontSheet = document.createElement('link');
@@ -242,6 +250,11 @@
       document.body.dataset.howlLocation = document.documentElement.dataset.location || 'garden';
       delete document.documentElement.dataset.howlPreflight;
     }
+    if (document.documentElement.dataset.ponyoPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'ponyo';
+      delete document.documentElement.dataset.ponyoPreflight;
+    }
   </script>
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
@@ -293,6 +306,30 @@
         placeLabel.dataset.howlLocationLabel = '';
         placeLabel.textContent = `${lang === 'ru' ? 'локация' : 'location'} · ${placeNames[lang][place] || place}`;
         heroContent?.insertBefore(placeLabel, heroContent.querySelector('.film-meta'));
+        document.getElementById('film-title').removeAttribute('data-reveal');
+      }
+      if (document.body.dataset.filmWorld === 'ponyo') {
+        let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+        try { const stored = localStorage.getItem('ghibli-lang'); if (stored === 'ru' || stored === 'en') lang = stored; } catch { /* storage optional */ }
+        document.getElementById('film-title').querySelector('span').textContent = lang === 'ru' ? 'Рыбка Поньо на утёсе' : 'Ponyo';
+        document.getElementById('film-meta').textContent = lang === 'ru' ? '2008 · Хаяо Миядзаки' : '2008 · Hayao Miyazaki';
+        document.getElementById('film-tagline').textContent = lang === 'ru' ? 'Рыбка мечтает стать человеком.' : 'A fish dreams of becoming human.';
+        const heroContent = document.querySelector('#film-hero .film-hero-content');
+        const kicker = document.createElement('p');
+        kicker.className = 'ponyo-hero__kicker';
+        kicker.textContent = lang === 'ru' ? 'море · скала · детство' : 'sea · cliff · childhood';
+        heroContent?.prepend(kicker);
+        const ride = document.createElement('button');
+        ride.type = 'button';
+        ride.className = 'ponyo-ride';
+        ride.dataset.ponyoRide = '';
+        ride.setAttribute('aria-label', lang === 'ru' ? 'Пустить бумажный кораблик: волна и пузыри' : 'Launch a paper boat: a wave and bubbles');
+        ride.innerHTML = `
+          <span class="ponyo-ride__boat" aria-hidden="true">
+            <svg viewBox="0 0 34 26"><path d="M3 15.5 31 15.5 25 23H9L3 15.5Z"/><path d="M17 14V3l9 11H17Z"/><path d="M8 15.5c2.7 1.8 5.4 1.8 8.1 0 2.7-1.8 5.4-1.8 8.1 0"/></svg>
+          </span>
+          <span data-ponyo-i18n="rideLabel">${lang === 'ru' ? 'Пустить кораблик' : 'Launch the paper boat'}</span>`;
+        heroContent?.append(ride);
         document.getElementById('film-title').removeAttribute('data-reveal');
       }
       if (document.body.dataset.filmWorld === 'laputa') {
