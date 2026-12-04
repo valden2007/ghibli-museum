@@ -1284,6 +1284,78 @@
       "width": 400,
       "height": 560,
       "bytes": 109298
+    },
+    {
+      "film": "wind-rises",
+      "character": "honjo",
+      "file": "img/scenes/portraits/wind-rises/honjo.png",
+      "alt": "Kiro Honjo",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kiro_Honjo",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/6c/Kiro_Honjo.jpg/revision/latest?cb=20210220142714",
+      "originalPageTitle": "Kiro Honjo",
+      "width": 320,
+      "height": 448,
+      "bytes": 54582
+    },
+    {
+      "film": "wind-rises",
+      "character": "hattori",
+      "file": "img/scenes/portraits/wind-rises/hattori.png",
+      "alt": "Hattori",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Hattori",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/ec/Hattori.jpg/revision/latest?cb=20210214131413",
+      "originalPageTitle": "Hattori",
+      "width": 320,
+      "height": 448,
+      "bytes": 57751
+    },
+    {
+      "film": "wind-rises",
+      "character": "satomi",
+      "file": "img/scenes/portraits/wind-rises/satomi.png",
+      "alt": "Mr. Satomi",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mr._Satomi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/51/Naoko%27s_Father.jpg/revision/latest?cb=20210220142528",
+      "originalPageTitle": "Mr. Satomi",
+      "width": 320,
+      "height": 448,
+      "bytes": 58714
+    },
+    {
+      "film": "wind-rises",
+      "character": "kayo",
+      "file": "img/scenes/portraits/wind-rises/kayo.png",
+      "alt": "Kayo Horikoshi",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kayo_Horikoshi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/9/91/Kayo_Horikoshi.jpg/revision/latest?cb=20210214131318",
+      "originalPageTitle": "Kayo Horikoshi",
+      "width": 320,
+      "height": 448,
+      "bytes": 73167
+    },
+    {
+      "film": "wind-rises",
+      "character": "castorp",
+      "file": "img/scenes/portraits/wind-rises/castorp.png",
+      "alt": "Castorp",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Castorp",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/b4/Castorp.jpg/revision/latest?cb=20210214131228",
+      "originalPageTitle": "Castorp",
+      "width": 320,
+      "height": 448,
+      "bytes": 55440
+    },
+    {
+      "film": "wind-rises",
+      "character": "kinu",
+      "file": "img/scenes/portraits/wind-rises/kinu.png",
+      "alt": "Kinu",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kinu",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/7b/Kinu.jpg/revision/latest?cb=20210606112939",
+      "originalPageTitle": "Kinu",
+      "width": 320,
+      "height": 448,
+      "bytes": 71997
     }
   ]
 }

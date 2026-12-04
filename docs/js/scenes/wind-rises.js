@@ -50,7 +50,7 @@ const UI = {
     chapterTitle: 'Главы полёта',
     chapterHint: 'девять глав',
     chapterClose: 'Закрыть главы',
-    charactersIntro: 'Дзиро, Наоко, Капрони и Курокава — четыре человека, между которыми проходит вся история. Полные биографии — в хронике.',
+    charactersIntro: 'Дзиро, Наоко, Капрони и Курокава — четверо главных. В хронике — ещё Хондзё, Хаттори, Сатоми, Каё, Касторп и Кину.',
     charactersMore: 'Люди и небо →',
     radioLabel: 'Радио у аэродрома',
     radioNote: 'Дзё Хисаиси · музыка ветра.',
@@ -69,7 +69,7 @@ const UI = {
     chapterTitle: 'Flight chapters',
     chapterHint: 'nine chapters',
     chapterClose: 'Close chapters',
-    charactersIntro: 'Jiro, Nahoko, Caproni and Kurokawa — four people who carry the whole story. Full lives live in the chronicle.',
+    charactersIntro: 'Jiro, Nahoko, Caproni and Kurokawa are the four at the centre. The chronicle also holds Honjo, Hattori, Satomi, Kayo, Castorp and Kinu.',
     charactersMore: 'People and sky →',
     radioLabel: 'Radio by the airfield',
     radioNote: 'Joe Hisaishi · music of the wind.',
@@ -95,7 +95,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="wind-rises"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/wind-rises.css?v=20261206-wind1';
+  link.href = 'css/films/wind-rises.css?v=20261206-wind2';
   link.dataset.windStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -200,12 +200,6 @@ export async function mount(ctx) {
       <path class="wind-glider__fold" d="M42 34 92 8 54 34l-2 22-10-22Z"/>
       <path class="wind-glider__crease" d="M4 30 92 8"/>
     </svg>`;
-  for (let i = 0; i < 5; i += 1) {
-    const speck = document.createElement('i');
-    speck.className = 'wind-glider__speck';
-    speck.style.setProperty('--i', i);
-    glider.append(speck);
-  }
   flight.append(glider);
   root.append(flight);
 
@@ -238,12 +232,115 @@ export async function mount(ctx) {
   }
 
   let flightTimer = 0;
+  let flightAnimation = null;
   const sendGlider = () => {
     window.clearTimeout(flightTimer);
-    root.classList.remove('is-gliding');
-    void root.offsetWidth;
+    flightAnimation?.cancel();
+    const heroRect = root.getBoundingClientRect();
+    const plate = heroContent?.getBoundingClientRect();
+    if (!plate || !heroRect.width) return;
+    const w = heroRect.width;
+    const h = heroRect.height;
+    const left = plate.left - heroRect.left;
+    const top = plate.top - heroRect.top;
+    const bottom = plate.bottom - heroRect.top;
+    const pw = plate.width;
+    let p0;
+    let p1;
+    let p2;
+    let p3;
+    if (w >= 900) {
+      p0 = { x: Math.max(40, left - 230), y: Math.max(46, top - 10) };
+      p1 = { x: Math.max(24, left - 80), y: top + 160 };
+      p2 = { x: Math.max(24, left - 60), y: bottom + 70 };
+      p3 = { x: Math.min(w - 450, left + pw * 0.72), y: bottom + 43 };
+    } else if (w <= 430) {
+      const y0 = Math.min(h - 120, bottom + 18);
+      const endX = w <= 360 ? 170 : w - 170;
+      p0 = { x: 34, y: y0 };
+      p1 = { x: w * 0.34, y: y0 + 2 };
+      p2 = { x: w * 0.6, y: y0 + 18 };
+      p3 = { x: endX, y: y0 + 12 };
+    } else {
+      const y0 = Math.min(h - 170, bottom + 42);
+      p0 = { x: 40, y: y0 };
+      p1 = { x: w * 0.3, y: y0 + 10 };
+      p2 = { x: w * 0.62, y: y0 + 24 };
+      p3 = { x: w - 260, y: y0 + 8 };
+    }
+
+    if (reduced.matches) {
+      glider.style.opacity = '1';
+      glider.style.transform = `translate3d(${Math.max(40, left - 150)}px, ${top + 150}px, 0) rotate(-4deg)`;
+      root.classList.add('is-gliding');
+      flightTimer = window.setTimeout(() => {
+        glider.style.opacity = '0';
+        root.classList.remove('is-gliding');
+      }, 2600);
+      return;
+    }
+
+    const cubic = (a, b, c, d, t) => {
+      const u = 1 - t;
+      return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
+    };
+    const points = [];
+    if (w >= 900) {
+      const start = { x: Math.max(40, left - 230), y: Math.max(46, top - 10) };
+      const elbow = { x: Math.max(24, left - 70), y: bottom + 58 };
+      const end = { x: Math.min(w - 450, left + pw * 0.72), y: bottom + 43 };
+      const downA = { x: start.x, y: start.y + 230 };
+      const downB = { x: elbow.x - 30, y: elbow.y - 100 };
+      for (let i = 0; i <= 8; i += 1) {
+        const t = i / 8;
+        points.push({
+          x: cubic(start.x, downA.x, downB.x, elbow.x, t),
+          y: cubic(start.y, downA.y, downB.y, elbow.y, t),
+        });
+      }
+      const acrossA = { x: elbow.x + 90, y: elbow.y + 24 };
+      const acrossB = { x: end.x - 90, y: end.y + 14 };
+      for (let i = 1; i <= 6; i += 1) {
+        const t = i / 6;
+        points.push({
+          x: cubic(elbow.x, acrossA.x, acrossB.x, end.x, t),
+          y: cubic(elbow.y, acrossA.y, acrossB.y, end.y, t),
+        });
+      }
+    } else {
+      for (let i = 0; i < 14; i += 1) {
+        const t = i / 13;
+        points.push({
+          x: cubic(p0.x, p1.x, p2.x, p3.x, t),
+          y: cubic(p0.y, p1.y, p2.y, p3.y, t),
+        });
+      }
+    }
+    points.forEach((point, index) => {
+      point.t = index / (points.length - 1);
+    });
+    const gw = glider.offsetWidth || 100;
+    const gh = glider.offsetHeight || 68;
+    const frames = points.map((point, index) => {
+      const prev = points[Math.max(0, index - 1)];
+      const next = points[Math.min(points.length - 1, index + 1)];
+      const angle = Math.atan2(next.y - prev.y, next.x - prev.x) * (180 / Math.PI);
+      const bank = 1 - 0.09 * Math.sin(Math.PI * point.t);
+      return {
+        offset: point.t,
+        opacity: point.t === 0 || point.t === 1 ? 0 : 1,
+        transform: `translate3d(${point.x - gw / 2}px, ${point.y - gh / 2}px, 0) rotate(${angle}deg) scaleY(${bank})`,
+      };
+    });
+    glider.style.opacity = '';
+    glider.style.transform = '';
     root.classList.add('is-gliding');
-    flightTimer = window.setTimeout(() => root.classList.remove('is-gliding'), 3600);
+    flightAnimation = glider.animate(frames, {
+      duration: 3600,
+      easing: 'linear',
+      fill: 'both',
+    });
+    flightAnimation.onfinish = () => root.classList.remove('is-gliding');
   };
   launch.addEventListener('click', sendGlider);
 
@@ -283,6 +380,7 @@ export async function mount(ctx) {
     unmount() {
       window.clearTimeout(enhanceTimer);
       window.clearTimeout(flightTimer);
+      flightAnimation?.cancel();
       offLang?.();
       layoutObserver?.disconnect();
       subnavObserver?.disconnect();
@@ -486,7 +584,6 @@ function updateCopy(lang) {
 }
 
 function buildChapterNav({ scrollToSection, initialLang }) {
-  const tabs = document.getElementById('film-subnav');
   const root = document.createElement('div');
   root.className = 'wind-nav';
   root.dataset.windInjected = 'nav';
@@ -592,13 +689,15 @@ function buildChapterNav({ scrollToSection, initialLang }) {
     button.title = copy.chapterLabel;
     list.replaceChildren();
     entries = [];
-    const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];
-    links.forEach((link, index) => {
-      const id = link.getAttribute('href').slice(1);
+    SECTION_ORDER.forEach((id, index) => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      const heading = section.querySelector('h2');
+      const label = (heading?.textContent || id).trim();
       const anchor = document.createElement('a');
-      anchor.href = link.getAttribute('href');
+      anchor.href = `#${id}`;
       anchor.innerHTML = `<span class="wind-nav__no">${String(index + 1).padStart(2, '0')}</span><span class="wind-nav__name"></span>`;
-      anchor.querySelector('.wind-nav__name').textContent = link.textContent.trim();
+      anchor.querySelector('.wind-nav__name').textContent = label;
       anchor.addEventListener('click', (event) => {
         event.preventDefault();
         const target = document.getElementById(id);

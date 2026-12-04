@@ -1,11 +1,14 @@
 {
   "film": "wind-rises",
-  "title": { "ru": "Люди и небо", "en": "People and sky" },
+  "title": {
+    "ru": "Люди и небо",
+    "en": "People and sky"
+  },
   "meta": {
     "ru": {
       "title": "Люди и небо",
       "kicker": "Ветер крепчает · 2013",
-      "intro": "Конструктор, художница, итальянский мечтатель и верный коллега — четыре человека, между которыми проходит вся история.",
+      "intro": "Конструктор, художница, итальянский мечтатель, коллеги, семья и случайные попутчики — все, кто окружает Дзиро и делает его небо обитаемым.",
       "back": "Вернуться в зал «Ветер крепчает»",
       "hall": "К экспозиции",
       "footer": "Ветер крепчает · 2013 · Хаяо Миядзаки"
@@ -13,7 +16,7 @@
     "en": {
       "title": "People and sky",
       "kicker": "The Wind Rises · 2013",
-      "intro": "A designer, a painter, an Italian dreamer and a loyal colleague — four people who carry the whole story.",
+      "intro": "A designer, a painter, an Italian dreamer, colleagues, family and passing companions — everyone around Jiro who makes his sky inhabited.",
       "back": "Back to The Wind Rises hall",
       "hall": "To the exhibition",
       "footer": "The Wind Rises · 2013 · Hayao Miyazaki"
@@ -22,9 +25,18 @@
   "characters": [
     {
       "id": "jiro",
-      "name": { "ru": "Дзиро", "en": "Jiro" },
-      "role": { "ru": "авиаконструктор", "en": "aircraft designer" },
-      "description": { "ru": "Мечтает о красивых самолётах.", "en": "Dreams of beautiful airplanes." },
+      "name": {
+        "ru": "Дзиро",
+        "en": "Jiro"
+      },
+      "role": {
+        "ru": "авиаконструктор",
+        "en": "aircraft designer"
+      },
+      "description": {
+        "ru": "Мечтает о красивых самолётах.",
+        "en": "Dreams of beautiful airplanes."
+      },
       "detail": {
         "ru": "Дзиро смотрит на небо так, будто там уже нарисован готовый самолёт. Он живёт чертежами, испытаниями и чужими ошибками, которые принимает близко к сердцу. Его дар — видеть красоту крыла, но именно эта красота однажды столкнётся с тем, для чего самолёты строят.",
         "en": "Jiro looks at the sky as if a finished airplane were already drawn there. He lives through blueprints, tests and other people's mistakes, which he takes to heart. His gift is seeing the beauty of a wing, and that beauty will one day meet the purpose airplanes are built for."
@@ -36,9 +48,18 @@
     },
     {
       "id": "nahoko",
-      "name": { "ru": "Наоко", "en": "Nahoko" },
-      "role": { "ru": "художница, жена Дзиро", "en": "painter, Jiro's wife" },
-      "description": { "ru": "Умеет ждать и отпускать.", "en": "Knows how to wait and how to let go." },
+      "name": {
+        "ru": "Наоко",
+        "en": "Nahoko"
+      },
+      "role": {
+        "ru": "художница, жена Дзиро",
+        "en": "painter, Jiro's wife"
+      },
+      "description": {
+        "ru": "Умеет ждать и отпускать.",
+        "en": "Knows how to wait and how to let go."
+      },
       "detail": {
         "ru": "Наоко появляется в жизни Дзиро как тихая ясность: она рисует, смеётся над его рассеянностью и не требует, чтобы он перестал смотреть на небо. Её любовь не громкая, но именно она держит дом, пока самолёты забирают его время. В её сценах ветер становится не силой, а прикосновением.",
         "en": "Nahoko enters Jiro's life as a quiet clarity: she paints, laughs at his distraction and never asks him to stop looking at the sky. Her love is not loud, but it holds the house together while airplanes take his time. In her scenes the wind becomes a touch rather than a force."
@@ -50,9 +71,18 @@
     },
     {
       "id": "caproni",
-      "name": { "ru": "Капрони", "en": "Caproni" },
-      "role": { "ru": "итальянский авиаконструктор", "en": "Italian aircraft designer" },
-      "description": { "ru": "Приходит во снах, чтобы напомнить о мечте.", "en": "Arrives in dreams to remind Jiro of the dream." },
+      "name": {
+        "ru": "Капрони",
+        "en": "Caproni"
+      },
+      "role": {
+        "ru": "итальянский авиаконструктор",
+        "en": "Italian aircraft designer"
+      },
+      "description": {
+        "ru": "Приходит во снах, чтобы напомнить о мечте.",
+        "en": "Arrives in dreams to remind Jiro of the dream."
+      },
       "detail": {
         "ru": "Капрони — не соперник и не начальник, а старший товарищ по мечте. Он встречает Дзиро в облаках, показывает свои огромные машины и говорит о красоте так, как инженеры обычно не говорят. Его восторг заразителен, но в нём есть и предупреждение: творение живёт своей жизнью и не всегда служит тому, кто его придумал.",
         "en": "Caproni is neither rival nor boss but an older companion in a shared dream. He meets Jiro among the clouds, shows him his enormous machines and speaks of beauty the way engineers usually do not. His delight is contagious, but it carries a warning: a creation has a life of its own and does not always serve the one who imagined it."
@@ -64,9 +94,18 @@
     },
     {
       "id": "kurokawa",
-      "name": { "ru": "Курокава", "en": "Kurokawa" },
-      "role": { "ru": "коллега и друг", "en": "colleague and friend" },
-      "description": { "ru": "Возвращает мечту на землю.", "en": "Brings the dream back down to earth." },
+      "name": {
+        "ru": "Курокава",
+        "en": "Kurokawa"
+      },
+      "role": {
+        "ru": "коллега и друг",
+        "en": "colleague and friend"
+      },
+      "description": {
+        "ru": "Возвращает мечту на землю.",
+        "en": "Brings the dream back down to earth."
+      },
       "detail": {
         "ru": "Курокава рядом, когда нужно не мечтать, а считать, спорить с начальством и переделывать чертёж. Он ворчит, подшучивает и всё же идёт вместе с Дзиро до конца. В их разговорах мечта становится работой: долгой, упрямой и совсем не романтической — и от этого только честнее.",
         "en": "Kurokawa is there when it is time not to dream but to calculate, argue with the management and redraw the plan. He grumbles, teases and still walks the whole road with Jiro. In their conversations the dream becomes work: long, stubborn and not romantic at all — which only makes it more honest."
@@ -74,6 +113,138 @@
       "image": "img/scenes/portraits/wind-rises/kurokawa.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Kurokawa",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/bd/Kurokawa.jpg/revision/latest/scale-to-width-down/228?cb=20210220142414"
+    },
+    {
+      "id": "honjo",
+      "name": {
+        "ru": "Хондзё",
+        "en": "Honjo"
+      },
+      "role": {
+        "ru": "инженер, друг Дзиро",
+        "en": "engineer, Jiro's friend"
+      },
+      "description": {
+        "ru": "Тот, с кем легче пережить любую катастрофу.",
+        "en": "The one who makes any catastrophe easier to survive."
+      },
+      "detail": {
+        "ru": "Хондзё появляется рядом с Дзиро ещё в университете, когда город рушится от землетрясения. Он ворчит, спорит и курит одну сигарету за другой, но именно он остаётся рядом, когда мечта требует слишком многого. Их дружба держится не на словах, а на совместной работе.",
+        "en": "Honjo appears beside Jiro at university, when the city is falling apart in the earthquake. He grumbles, argues and smokes one cigarette after another, yet he is the one who stays when the dream asks too much. Their friendship is built on shared work rather than speeches."
+      },
+      "image": "img/scenes/portraits/wind-rises/honjo.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kiro_Honjo",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/6c/Kiro_Honjo.jpg/revision/latest?cb=20210220142714"
+    },
+    {
+      "id": "hattori",
+      "name": {
+        "ru": "Хаттори",
+        "en": "Hattori"
+      },
+      "role": {
+        "ru": "главный конструктор Mitsubishi",
+        "en": "Mitsubishi design chief"
+      },
+      "description": {
+        "ru": "Начальник, который проверяет мечту расчётом.",
+        "en": "The chief who tests the dream with calculations."
+      },
+      "detail": {
+        "ru": "Хаттори смотрит на чертежи Дзиро как на обещание, которое нужно доказать. Он не мешает мечте, но требует, чтобы она выдержала вес, скорость и военный заказ. В его кабинете красота самолёта впервые становится вопросом ответственности.",
+        "en": "Hattori looks at Jiro's drawings as a promise that must be proven. He does not block the dream, but demands that it withstand weight, speed and a military order. In his office the beauty of an airplane becomes a question of responsibility for the first time."
+      },
+      "image": "img/scenes/portraits/wind-rises/hattori.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Hattori",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/ec/Hattori.jpg/revision/latest?cb=20210214131413"
+    },
+    {
+      "id": "satomi",
+      "name": {
+        "ru": "Господин Сатоми",
+        "en": "Mr. Satomi"
+      },
+      "role": {
+        "ru": "отец Наоко",
+        "en": "Nahoko's father"
+      },
+      "description": {
+        "ru": "Отец, который доверяет дочь Дзиро.",
+        "en": "A father who entrusts his daughter to Jiro."
+      },
+      "detail": {
+        "ru": "Сатоми принимает Дзиро в дом без лишних вопросов и видит в нём не только жениха, но и человека, которому можно доверять. Его спокойствие становится опорой для Наоко в самый хрупкий период. Он не пытается удержать дочь, а помогает ей выбрать.",
+        "en": "Satomi welcomes Jiro into his home without unnecessary questions and sees in him not only a future son-in-law but a person who can be trusted. His calm becomes Nahoko's support in the most fragile period. He does not try to hold his daughter back; he helps her choose."
+      },
+      "image": "img/scenes/portraits/wind-rises/satomi.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mr._Satomi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/51/Naoko%27s_Father.jpg/revision/latest?cb=20210220142528"
+    },
+    {
+      "id": "kayo",
+      "name": {
+        "ru": "Каё",
+        "en": "Kayo"
+      },
+      "role": {
+        "ru": "сестра Дзиро",
+        "en": "Jiro's sister"
+      },
+      "description": {
+        "ru": "Младшая сестра, которая говорит правду в лицо.",
+        "en": "The younger sister who tells the truth to his face."
+      },
+      "detail": {
+        "ru": "Каё сначала кажется ребёнком, которого нужно опекать, но быстро становится голосом семьи. Она подшучивает над братом, злится, когда он пропадает в мастерской, и всё равно приходит первой. В её сценах дом Дзиро звучит по-настоящему живым.",
+        "en": "Kayo first seems like a child to be looked after, but quickly becomes the voice of the family. She teases her brother, gets angry when he disappears into the workshop, and still arrives first. In her scenes Jiro's house sounds truly alive."
+      },
+      "image": "img/scenes/portraits/wind-rises/kayo.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kayo_Horikoshi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/9/91/Kayo_Horikoshi.jpg/revision/latest?cb=20210214131318"
+    },
+    {
+      "id": "castorp",
+      "name": {
+        "ru": "Касторп",
+        "en": "Castorp"
+      },
+      "role": {
+        "ru": "немецкий знакомый",
+        "en": "German acquaintance"
+      },
+      "description": {
+        "ru": "Собеседник, который видит будущее тревожно.",
+        "en": "A conversationalist who sees the future with unease."
+      },
+      "detail": {
+        "ru": "Касторп встречается Дзиро в горах под Каруидзавой, играет на пианино и говорит о Европе так, будто уже слышит приближение бури. Он обаятелен и печален одновременно; его взгляд напоминает, что красивые машины существуют не в пустоте.",
+        "en": "Castorp meets Jiro in the mountains near Karuizawa, plays the piano and speaks of Europe as if he already hears the coming storm. He is charming and sad at once; his view reminds us that beautiful machines do not exist in a void."
+      },
+      "image": "img/scenes/portraits/wind-rises/castorp.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Castorp",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/b4/Castorp.jpg/revision/latest?cb=20210214131228"
+    },
+    {
+      "id": "kinu",
+      "name": {
+        "ru": "Кину",
+        "en": "Kinu"
+      },
+      "role": {
+        "ru": "подруга Наоко",
+        "en": "Naoko's companion"
+      },
+      "description": {
+        "ru": "Та, кого Дзиро встретил в день землетрясения.",
+        "en": "The one Jiro met on the day of the earthquake."
+      },
+      "detail": {
+        "ru": "Кину едет с Наоко через разрушенный Токио и становится свидетельницей их первой встречи. Она моложе и тише, но именно её присутствие делает ту сцену не катастрофой, а началом. Позже она остаётся рядом с Наоко, когда Дзиро снова уходит в работу.",
+        "en": "Kinu travels with Nahoko through ruined Tokyo and witnesses their first meeting. She is younger and quieter, but her presence turns that scene from a catastrophe into a beginning. Later she stays beside Nahoko when Jiro disappears into work again."
+      },
+      "image": "img/scenes/portraits/wind-rises/kinu.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kinu",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/7/7b/Kinu.jpg/revision/latest?cb=20210606112939"
     }
   ]
 }

@@ -100,6 +100,9 @@ body.film-page[data-film-world="wind-rises"] #film-subnav a.is-active {
   color: var(--wind-blue-deep);
 }
 
+/* The compass index is the only chapter navigation in this hall. */
+body.film-page[data-film-world="wind-rises"] #film-subnav { display: none !important; }
+
 /* ---------- Hero: Jiro, the sky and a technical plate ---------- */
 
 body.film-page[data-film-world="wind-rises"] .film-hero {
@@ -257,23 +260,32 @@ body.film-page[data-film-world="wind-rises"] .wind-launch-hint {
 /* ---------- The paper glider ---------- */
 
 body.film-page[data-film-world="wind-rises"] .wind-hero__flight {
-  --wind-sail: clamp(250px, 58vw, 860px);
   position: absolute;
   z-index: 2;
-  inset: auto 0 0 0;
-  height: 38%;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 body.film-page[data-film-world="wind-rises"] .wind-glider {
   position: absolute;
-  right: 9%;
-  bottom: 44%;
+  top: 0;
+  left: 0;
   width: clamp(72px, 7.5vw, 112px);
   opacity: 0;
   filter: drop-shadow(0 8px 12px rgba(10, 31, 43, 0.24));
   transform-origin: 50% 50%;
+  will-change: transform, opacity;
 }
+body.film-page[data-film-world="wind-rises"] .wind-glider::after {
+  position: absolute;
+  top: 54%;
+  right: 100%;
+  width: 64px;
+  border-top: 1px dashed rgba(255, 253, 242, 0.78);
+  content: "";
+  opacity: 0;
+}
+body.film-page[data-film-world="wind-rises"].is-gliding .wind-glider::after { opacity: 0.8; }
 body.film-page[data-film-world="wind-rises"] .wind-glider > svg { display: block; width: 100%; height: auto; overflow: visible; }
 body.film-page[data-film-world="wind-rises"] .wind-glider__wing {
   fill: #fffaf0;
@@ -292,43 +304,6 @@ body.film-page[data-film-world="wind-rises"] .wind-glider__crease {
   stroke: var(--wind-blue);
   stroke-width: 1.6;
   stroke-linecap: round;
-}
-body.film-page[data-film-world="wind-rises"] .wind-glider__speck {
-  position: absolute;
-  top: 30%;
-  right: -8%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255, 253, 242, 0.86);
-  opacity: 0;
-}
-body.film-page[data-film-world="wind-rises"] .wind-glider__speck:nth-of-type(2) { top: 44%; right: -16%; width: 3px; height: 3px; }
-body.film-page[data-film-world="wind-rises"] .wind-glider__speck:nth-of-type(3) { top: 56%; right: -24%; width: 4px; height: 4px; }
-body.film-page[data-film-world="wind-rises"] .wind-glider__speck:nth-of-type(4) { top: 68%; right: -32%; width: 3px; height: 3px; }
-body.film-page[data-film-world="wind-rises"] .wind-glider__speck:nth-of-type(5) { top: 76%; right: -40%; width: 5px; height: 5px; }
-body.film-page[data-film-world="wind-rises"].is-gliding .wind-glider,
-body.film-page[data-film-world="wind-rises"] .wind-hero.is-gliding .wind-glider {
-  animation: wind-glide 3.3s cubic-bezier(0.36, 0.05, 0.3, 1) both;
-}
-body.film-page[data-film-world="wind-rises"].is-gliding .wind-glider__speck,
-body.film-page[data-film-world="wind-rises"] .wind-hero.is-gliding .wind-glider__speck {
-  animation: wind-speck 1.5s ease-out both;
-  animation-delay: calc(0.45s + (var(--i) * 0.14s));
-}
-@keyframes wind-glide {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.72) rotate(-8deg); }
-  10% { opacity: 1; }
-  30% { transform: translate3d(calc(var(--wind-sail) * -0.3), -6px, 0) scale(1) rotate(3deg); }
-  55% { transform: translate3d(calc(var(--wind-sail) * -0.55), 2px, 0) scale(1) rotate(-2deg); }
-  80% { transform: translate3d(calc(var(--wind-sail) * -0.8), -4px, 0) scale(1.02) rotate(2deg); }
-  92% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(calc(var(--wind-sail) * -1), 8px, 0) scale(0.94) rotate(-3deg); }
-}
-@keyframes wind-speck {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
-  22% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate3d(calc(20px + (var(--i) * 6px)), -16px, 0) scale(1.2); }
 }
 
 body.film-page[data-film-world="wind-rises"] .wind-hero__slot {
@@ -897,7 +872,7 @@ body.film-page[data-film-world="wind-rises"] .wind-nav__panel :focus-visible { o
   body.film-page[data-film-world="wind-rises"] .wind-copy { padding: 22px 20px; }
   body.film-page[data-film-world="wind-rises"] .wind-vitrine { border-width: 9px; }
   body.film-page[data-film-world="wind-rises"] .wind-launch-hint { font-size: 0.52rem; }
-  body.film-page[data-film-world="wind-rises"] .wind-glider { right: 12%; bottom: 48%; width: 58px; }
+  body.film-page[data-film-world="wind-rises"] .wind-glider { width: 58px; }
 }
 
 @media (max-width: 430px) {
@@ -905,7 +880,7 @@ body.film-page[data-film-world="wind-rises"] .wind-nav__panel :focus-visible { o
   body.film-page[data-film-world="wind-rises"] .wind-hero__kicker { font-size: 0.56rem; }
   body.film-page[data-film-world="wind-rises"] .film-hero-content { padding: 19px; }
   body.film-page[data-film-world="wind-rises"] .wind-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.film-page[data-film-world="wind-rises"] .wind-glider { bottom: 62%; right: 12%; width: 52px; }
+  body.film-page[data-film-world="wind-rises"] .wind-glider { width: 52px; }
 }
 
 @media (min-width: 1700px) {
@@ -921,11 +896,5 @@ body.film-page[data-film-world="wind-rises"] .wind-nav__panel :focus-visible { o
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
-  }
-  body.film-page[data-film-world="wind-rises"] .wind-glider__speck { display: none; }
-  body.film-page[data-film-world="wind-rises"].is-gliding .wind-glider,
-  body.film-page[data-film-world="wind-rises"] .wind-hero.is-gliding .wind-glider {
-    opacity: 1;
-    transform: translate3d(calc(var(--wind-sail) * -0.38), 0, 0);
   }
 }
