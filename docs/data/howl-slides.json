@@ -1,8 +1,116 @@
 {
   "film": "howl",
-  "note": "Themed hero slideshow stills from the official Howl's Moving Castle gallery. One theme is shown at a time; the next frame is preloaded only when needed.",
+  "note": "Canon door locations: blue Port Haven, red Kingsbury, green Chipping valley, black void. One location is shown at a time; the next frame is preloaded only when needed.",
   "themes": {
-    "garden": [
+    "port": [
+      {
+        "file": "img/scenes/howl/slides/port-01.webp",
+        "caption": {
+          "ru": "рыбный рынок Портхэвена",
+          "en": "the fish market of Port Haven"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl021.jpg"
+      }
+    ],
+    "kingsbury": [
+      {
+        "file": "img/scenes/howl/slides/city-05.webp",
+        "caption": {
+          "ru": "город с высоты",
+          "en": "the town from above"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl030.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-02.webp",
+        "caption": {
+          "ru": "рыночная площадь",
+          "en": "the market square"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl006.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-04.webp",
+        "caption": {
+          "ru": "улица под часами",
+          "en": "the street by the clock"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-01.webp",
+        "caption": {
+          "ru": "крыши и черепица",
+          "en": "roofs and tiles"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl004.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-03.webp",
+        "caption": {
+          "ru": "дверь шляпной мастерской",
+          "en": "the hat-shop door"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl008.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-06.webp",
+        "caption": {
+          "ru": "шляпная мастерская",
+          "en": "the hat workshop"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl036.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-01.webp",
+        "caption": {
+          "ru": "улица в огне",
+          "en": "a street on fire"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl038.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-02.webp",
+        "caption": {
+          "ru": "военный парад",
+          "en": "the military parade"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Military_Parade.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-03.webp",
+        "caption": {
+          "ru": "эскадра в небе",
+          "en": "the air fleet"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Magical_Bombers.png"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-04.webp",
+        "caption": {
+          "ru": "линкор у берега",
+          "en": "the battleship offshore"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Battleship_Howl.png"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-05.webp",
+        "caption": {
+          "ru": "дирижабль над лугом",
+          "en": "the airship over the meadow"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Howl_Airship.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-06.webp",
+        "caption": {
+          "ru": "солдаты на лестнице",
+          "en": "soldiers on the stairs"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
+      }
+    ],
+    "chipping": [
       {
         "file": "img/scenes/howl/slides/valley-01.webp",
         "caption": {
@@ -58,106 +166,6 @@
           "en": "the castle in the clouds"
         },
         "source": "https://www.ghibli.jp/gallery/howl011.jpg"
-      }
-    ],
-    "city": [
-      {
-        "file": "img/scenes/howl/slides/city-05.webp",
-        "caption": {
-          "ru": "город с высоты",
-          "en": "the town from above"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl030.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/city-02.webp",
-        "caption": {
-          "ru": "рыночная площадь",
-          "en": "the market square"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl006.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/city-04.webp",
-        "caption": {
-          "ru": "улица под часами",
-          "en": "the street by the clock"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/city-01.webp",
-        "caption": {
-          "ru": "крыши и черепица",
-          "en": "roofs and tiles"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl004.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/city-03.webp",
-        "caption": {
-          "ru": "дверь шляпной мастерской",
-          "en": "the hat-shop door"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl008.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/city-06.webp",
-        "caption": {
-          "ru": "шляпная мастерская",
-          "en": "the hat workshop"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl036.jpg"
-      }
-    ],
-    "war": [
-      {
-        "file": "img/scenes/howl/slides/war-01.webp",
-        "caption": {
-          "ru": "улица в огне",
-          "en": "a street on fire"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl038.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/war-02.webp",
-        "caption": {
-          "ru": "военный парад",
-          "en": "the military parade"
-        },
-        "source": "https://ghibli.fandom.com/wiki/File:Military_Parade.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/war-03.webp",
-        "caption": {
-          "ru": "эскадра в небе",
-          "en": "the air fleet"
-        },
-        "source": "https://ghibli.fandom.com/wiki/File:Magical_Bombers.png"
-      },
-      {
-        "file": "img/scenes/howl/slides/war-04.webp",
-        "caption": {
-          "ru": "линкор у берега",
-          "en": "the battleship offshore"
-        },
-        "source": "https://ghibli.fandom.com/wiki/File:Battleship_Howl.png"
-      },
-      {
-        "file": "img/scenes/howl/slides/war-05.webp",
-        "caption": {
-          "ru": "дирижабль над лугом",
-          "en": "the airship over the meadow"
-        },
-        "source": "https://ghibli.fandom.com/wiki/File:Howl_Airship.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/war-06.webp",
-        "caption": {
-          "ru": "солдаты на лестнице",
-          "en": "soldiers on the stairs"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
       }
     ],
     "void": [

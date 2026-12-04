@@ -202,18 +202,28 @@
       },
       "source": "https://www.ghibli.jp/gallery/howl044.jpg",
       "role": "themes"
+    },
+    {
+      "scene": "port",
+      "file": "img/scenes/howl/slides/port-01.webp",
+      "caption": {
+        "ru": "рыбный рынок Портхэвена",
+        "en": "the fish market of Port Haven"
+      },
+      "source": "https://www.ghibli.jp/gallery/howl021.jpg",
+      "role": "hero"
     }
   ],
   "themes": {
-    "garden": {
-      "file": "img/scenes/howl/garden-bg.webp",
+    "port": {
+      "file": "img/scenes/howl/slides/port-01.webp",
       "caption": {
-        "ru": "зелёный сад",
-        "en": "the green garden"
+        "ru": "рыбный рынок Портхэвена",
+        "en": "the fish market of Port Haven"
       },
-      "source": "https://www.ghibli.jp/gallery/howl032.jpg"
+      "source": "https://www.ghibli.jp/gallery/howl021.jpg"
     },
-    "city": {
+    "kingsbury": {
       "file": "img/scenes/howl/city-bg.webp",
       "caption": {
         "ru": "синий город",
@@ -221,13 +231,13 @@
       },
       "source": "https://www.ghibli.jp/gallery/howl006.jpg"
     },
-    "war": {
-      "file": "img/scenes/howl/war-street.webp",
+    "chipping": {
+      "file": "img/scenes/howl/garden-bg.webp",
       "caption": {
-        "ru": "улица в дыму",
-        "en": "a street in smoke"
+        "ru": "зелёный сад",
+        "en": "the green garden"
       },
-      "source": "https://www.ghibli.jp/gallery/howl038.jpg"
+      "source": "https://www.ghibli.jp/gallery/howl032.jpg"
     },
     "void": {
       "file": "img/scenes/howl/void-bg.webp",
@@ -269,9 +279,9 @@
     }
   },
   "heroes": {
-    "garden": "castle-hero",
-    "city": "city",
-    "war": "war-street",
-    "void": "void"
+    "port": "port",
+    "kingsbury": "city-street",
+    "chipping": "green-valley",
+    "void": "void-stars"
   }
 }

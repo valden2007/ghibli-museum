@@ -11,14 +11,15 @@
       if (new URLSearchParams(location.search).get('id') !== 'howl') return;
       try {
         const params = new URLSearchParams(location.search);
-        const requested = params.get('location') || params.get('room');
-        const stored = localStorage.getItem('howl-location') || localStorage.getItem('howl-room');
-        const place = ['garden', 'city', 'war', 'void'].includes(requested)
+        const canonical = (value) => ({ garden: 'chipping', city: 'kingsbury', war: 'kingsbury', sky: 'void' }[value] || value);
+        const requested = canonical(params.get('location') || params.get('room'));
+        const stored = canonical(localStorage.getItem('howl-location') || localStorage.getItem('howl-room'));
+        const place = ['port', 'kingsbury', 'chipping', 'void'].includes(requested)
           ? requested
-          : (['garden', 'city', 'war', 'void'].includes(stored) ? stored : 'garden');
+          : (['port', 'kingsbury', 'chipping', 'void'].includes(stored) ? stored : 'chipping');
         document.documentElement.dataset.location = place;
       } catch (error) {
-        document.documentElement.dataset.location = 'garden';
+        document.documentElement.dataset.location = 'chipping';
       }
     })();
   </script>
@@ -72,8 +73,8 @@
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
-        document.write('<link rel="preload" as="fetch" href="data/howl-slides.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261204-howl30" data-howl-style>');
+        document.write('<link rel="preload" as="fetch" href="data/howl-slides.json?v=20261207-howl1" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261207-howl1" data-howl-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
@@ -255,7 +256,7 @@
     if (document.documentElement.dataset.howlPreflight === 'true') {
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'howl';
-      document.body.dataset.howlLocation = document.documentElement.dataset.location || 'garden';
+      document.body.dataset.howlLocation = document.documentElement.dataset.location || 'chipping';
       delete document.documentElement.dataset.howlPreflight;
     }
     if (document.documentElement.dataset.ponyoPreflight === 'true') {
@@ -309,15 +310,15 @@
         kicker.className = 'howl-hero__kicker';
         kicker.textContent = lang === 'ru' ? 'дом, который ходит · четыре двери' : 'the house that walks · four doors';
         heroContent?.prepend(kicker);
-        const place = document.documentElement.dataset.location || 'garden';
+        const place = document.documentElement.dataset.location || 'chipping';
         const placeNames = {
-          ru: { garden: 'долина', city: 'город', war: 'война', void: 'небо' },
-          en: { garden: 'valley', city: 'city', war: 'war', void: 'sky' },
+          ru: { port: 'Портхэвен', kingsbury: 'Кингсбери', chipping: 'Чиппинг', void: 'пустота' },
+          en: { port: 'Port Haven', kingsbury: 'Kingsbury', chipping: 'Chipping', void: 'the void' },
         };
         const placeLabel = document.createElement('p');
         placeLabel.className = 'howl-hero__location';
         placeLabel.dataset.howlLocationLabel = '';
-        placeLabel.textContent = `${lang === 'ru' ? 'локация' : 'location'} · ${placeNames[lang][place] || place}`;
+        placeLabel.textContent = `${lang === 'ru' ? 'дверь' : 'door'} · ${placeNames[lang][place] || place}`;
         heroContent?.insertBefore(placeLabel, heroContent.querySelector('.film-meta'));
         document.getElementById('film-title').removeAttribute('data-reveal');
       }
@@ -1482,7 +1483,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261206-wind3"></script>
+  <script type="module" src="js/film.js?v=20261207-howl1"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>

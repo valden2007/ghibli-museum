@@ -5,7 +5,7 @@
 
 import { getLang, onLangChange } from '../i18n.js';
 
-const THEMES = ['garden', 'city', 'war', 'void'];
+const THEMES = ['port', 'kingsbury', 'chipping', 'void'];
 const STILL_FOR = {
   world: 'world-castle',
   plot: 'city-street',
@@ -42,11 +42,11 @@ const UI = {
     heroSlot: 'кадр: шагающий замок — manual drop · img/scenes/howl/castle-hero.webp',
     slot: 'кадр: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · кадр',
-    navTitle: 'Локации слайда',
-    navKicker: 'дверь замка',
-    navAria: 'Локации слайда',
-    navClose: 'Закрыть локации',
-    navHint: 'четыре двери',
+    navTitle: 'Двери замка',
+    navKicker: 'циферблат у двери',
+    navAria: 'Двери замка',
+    navClose: 'Закрыть двери',
+    navHint: 'четыре цвета',
     chaptersLabel: 'Главы',
     chaptersAria: 'Открыть главы зала',
     chaptersTitle: 'Главы зала',
@@ -54,11 +54,11 @@ const UI = {
     chaptersClose: 'Закрыть главы',
     themeLabel: 'Локация',
     themeAria: 'Локация: {theme}',
-    locationPrefix: 'локация',
-    themeGarden: 'Долина',
-    themeCity: 'Город',
-    themeWar: 'Война',
-    themeVoid: 'Небо',
+    locationPrefix: 'дверь',
+    themePort: 'Портхэвен',
+    themeKingsbury: 'Кингсбери',
+    themeChipping: 'Чиппинг',
+    themeVoid: 'Пустота',
     frame: 'кадр {n} / {total}',
     charactersIntro: 'В замке живут четверо: девочка, чародей, огонь и ученик. А вокруг — ведьма, королевский двор и война. Полные истории — в хронике.',
     charactersMore: 'Люди ходячего замка →',
@@ -73,11 +73,11 @@ const UI = {
     heroSlot: 'still: the walking castle — manual drop · img/scenes/howl/castle-hero.webp',
     slot: 'still: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · still',
-    navTitle: 'Slide locations',
-    navKicker: 'the castle door',
-    navAria: 'Slide locations',
-    navClose: 'Close locations',
-    navHint: 'four doors',
+    navTitle: 'Castle doors',
+    navKicker: 'the dial by the door',
+    navAria: 'Castle doors',
+    navClose: 'Close doors',
+    navHint: 'four colours',
     chaptersLabel: 'Chapters',
     chaptersAria: 'Open the hall chapters',
     chaptersTitle: 'Hall chapters',
@@ -85,11 +85,11 @@ const UI = {
     chaptersClose: 'Close chapters',
     themeLabel: 'Location',
     themeAria: 'Location: {theme}',
-    locationPrefix: 'location',
-    themeGarden: 'Valley',
-    themeCity: 'City',
-    themeWar: 'War',
-    themeVoid: 'Sky',
+    locationPrefix: 'door',
+    themePort: 'Port Haven',
+    themeKingsbury: 'Kingsbury',
+    themeChipping: 'Chipping',
+    themeVoid: 'The void',
     frame: 'frame {n} / {total}',
     charactersIntro: 'Four people live in the castle: a girl, a wizard, a fire and an apprentice. Around them are a witch, the royal court and a war. Full stories live in the chronicle.',
     charactersMore: 'People of the moving castle →',
@@ -105,7 +105,8 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const text = (value, lang) => (value && (value[lang] || value.ru)) || '';
 const slugLang = (lang) => (lang === 'en' ? 'en' : 'ru');
 const themeLabel = (theme, lang) => UI[lang]?.[`theme${theme[0].toUpperCase()}${theme.slice(1)}`] || theme;
-const THEME_TURN = { garden: '0deg', city: '90deg', war: '180deg', void: '270deg' };
+const THEME_ALIASES = { garden: 'chipping', city: 'kingsbury', war: 'kingsbury', sky: 'void' };
+const THEME_TURN = { port: '0deg', kingsbury: '180deg', chipping: '270deg', void: '90deg' };
 
 const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
 
@@ -121,14 +122,15 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="howl"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261204-howl30';
+  link.href = 'css/films/howl.css?v=20261207-howl1';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
 }
 
 function normalizeTheme(value) {
-  return THEMES.includes(value) ? value : 'garden';
+  const normalized = THEME_ALIASES[value] || value;
+  return THEMES.includes(normalized) ? normalized : 'chipping';
 }
 
 export async function mount(ctx) {
@@ -148,8 +150,8 @@ export async function mount(ctx) {
   let data = { frames: [], themes: {} };
   let slidesData = { themes: {} };
   const [stillsResponse, slidesResponse] = await Promise.all([
-    fetch('data/howl-stills.json').catch(() => null),
-    fetch('data/howl-slides.json').catch(() => null),
+    fetch('data/howl-stills.json?v=20261207-howl1').catch(() => null),
+    fetch('data/howl-slides.json?v=20261207-howl1').catch(() => null),
   ]);
   try {
     if (stillsResponse?.ok) data = await stillsResponse.json();
@@ -725,10 +727,10 @@ function buildWheel({ host, initialLang, initialTheme, onTheme, onPreload, theme
   root.innerHTML = `
     <div class="howl-wheel__dial">
       <span class="howl-wheel__ring" aria-hidden="true"></span>
-      <button class="howl-wheel__sector howl-wheel__sector--garden" type="button" data-howl-room="garden" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
-      <button class="howl-wheel__sector howl-wheel__sector--city" type="button" data-howl-room="city" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
-      <button class="howl-wheel__sector howl-wheel__sector--war" type="button" data-howl-room="war" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--port" type="button" data-howl-room="port" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
       <button class="howl-wheel__sector howl-wheel__sector--void" type="button" data-howl-room="void" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--kingsbury" type="button" data-howl-room="kingsbury" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
+      <button class="howl-wheel__sector howl-wheel__sector--chipping" type="button" data-howl-room="chipping" aria-pressed="false"><span class="howl-wheel__sector-name" data-howl-wheel-name></span></button>
       <span class="howl-wheel__hub" aria-hidden="true"><span class="howl-wheel__motif"></span></span>
     </div>
     <p class="howl-wheel__caption" aria-live="polite">

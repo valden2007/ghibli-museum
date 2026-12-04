@@ -130,10 +130,10 @@ html[data-location]::-webkit-scrollbar { width: 15px; }
 html[data-location]::-webkit-scrollbar-track { background: #070c11; }
 html[data-location]::-webkit-scrollbar-thumb { background: #3b4b43; border-radius: 8px; }
 
-:root[data-location="garden"] { --howl-turn: 0deg; }
-:root[data-location="city"] { --howl-turn: 90deg; }
-:root[data-location="war"] { --howl-turn: 180deg; }
-:root[data-location="void"] { --howl-turn: 270deg; }
+:root[data-location="port"] { --howl-turn: 0deg; }
+:root[data-location="kingsbury"] { --howl-turn: 180deg; }
+:root[data-location="chipping"] { --howl-turn: 270deg; }
+:root[data-location="void"] { --howl-turn: 90deg; }
 
 html.howl-arriving::before {
   position: fixed;
@@ -1239,20 +1239,21 @@ body.film-page[data-film-world="howl"] .howl-wheel__sector {
   cursor: pointer;
   transition: background-color 0.2s ease, filter 0.2s ease;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden {
-  --sector: #9fbd7c;
+body.film-page[data-film-world="howl"] .howl-wheel__sector--port {
+  --sector: #3f7fc1;
   clip-path: polygon(50% 50%, 0 0, 100% 0);
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city {
-  --sector: #8fb9df;
+body.film-page[data-film-world="howl"] .howl-wheel__sector--void {
+  --sector: #0d1117;
   clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+  color: #f2eee0;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war {
-  --sector: #d89a72;
+body.film-page[data-film-world="howl"] .howl-wheel__sector--kingsbury {
+  --sector: #c14b46;
   clip-path: polygon(50% 50%, 100% 100%, 0 100%);
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void {
-  --sector: #a9b7e8;
+body.film-page[data-film-world="howl"] .howl-wheel__sector--chipping {
+  --sector: #7da35b;
   clip-path: polygon(50% 50%, 0 100%, 0 0);
 }
 
@@ -1270,23 +1271,23 @@ body.film-page[data-film-world="howl"] .howl-wheel__sector-name {
   opacity: 0.64;
   transition: opacity 0.2s ease;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--garden .howl-wheel__sector-name {
+body.film-page[data-film-world="howl"] .howl-wheel__sector--port .howl-wheel__sector-name {
   top: 18%;
   left: 50%;
   transform: translateX(-50%);
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--city .howl-wheel__sector-name {
+body.film-page[data-film-world="howl"] .howl-wheel__sector--void .howl-wheel__sector-name {
   top: 50%;
   right: 8%;
   transform: translateY(-50%);
   text-align: right;
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--war .howl-wheel__sector-name {
+body.film-page[data-film-world="howl"] .howl-wheel__sector--kingsbury .howl-wheel__sector-name {
   bottom: 18%;
   left: 50%;
   transform: translateX(-50%);
 }
-body.film-page[data-film-world="howl"] .howl-wheel__sector--void .howl-wheel__sector-name {
+body.film-page[data-film-world="howl"] .howl-wheel__sector--chipping .howl-wheel__sector-name {
   top: 50%;
   left: 8%;
   transform: translateY(-50%);
