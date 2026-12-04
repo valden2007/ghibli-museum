@@ -11,6 +11,11 @@ import * as sceneKit from './scenes/kit.js';
 import { sceneModules } from './scenes/manifest.js';
 import { createMotionController } from './motion.js';
 
+// Scene modules are imported dynamically, so a stale browser cache would keep
+// an old hall alive under new page markup. Bump this when a scene changes; the
+// entry script in film.html carries the same query so the whole chain refreshes.
+const SCENE_VERSION = '20261205-ponyo2';
+
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
 const taglineEl = document.querySelector('#film-tagline');
@@ -236,7 +241,7 @@ async function mountFilmScene(film) {
   const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.effects;
   if (sceneModules[film.id]) {
     try {
-      const module = await import(sceneModules[film.id]);
+      const module = await import(`${sceneModules[film.id]}?v=${SCENE_VERSION}`);
       activeSceneModule = module.default || module;
       const ctx = { root: heroEl, palette: film.palette, settings: { get: getSettings, subscribe: subscribeSettings }, audio: sceneAudio, kit: sceneKit };
       const result = await activeSceneModule.mount(ctx);
