@@ -50,6 +50,14 @@
           "en": "wind over the valley"
         },
         "source": "https://www.ghibli.jp/gallery/howl034.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-07.webp",
+        "caption": {
+          "ru": "замок в облаках",
+          "en": "the castle in the clouds"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl011.jpg"
       }
     ],
     "city": [
@@ -104,7 +112,7 @@
     ],
     "war": [
       {
-        "file": "img/scenes/howl/slides/war-03.webp",
+        "file": "img/scenes/howl/slides/war-01.webp",
         "caption": {
           "ru": "улица в огне",
           "en": "a street on fire"
@@ -112,54 +120,54 @@
         "source": "https://www.ghibli.jp/gallery/howl038.jpg"
       },
       {
-        "file": "img/scenes/howl/slides/war-01.webp",
-        "caption": {
-          "ru": "тревожный закат",
-          "en": "an uneasy sunset"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl010.jpg"
-      },
-      {
         "file": "img/scenes/howl/slides/war-02.webp",
         "caption": {
-          "ru": "дирижабли над лугом",
-          "en": "airships over the meadow"
+          "ru": "военный парад",
+          "en": "the military parade"
         },
-        "source": "https://www.ghibli.jp/gallery/howl032.jpg"
+        "source": "https://ghibli.fandom.com/wiki/File:Military_Parade.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-03.webp",
+        "caption": {
+          "ru": "эскадра в небе",
+          "en": "the air fleet"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Magical_Bombers.png"
       },
       {
         "file": "img/scenes/howl/slides/war-04.webp",
         "caption": {
-          "ru": "тень над Софи",
-          "en": "a shadow over Sophie"
+          "ru": "линкор у берега",
+          "en": "the battleship offshore"
         },
-        "source": "https://www.ghibli.jp/gallery/howl039.jpg"
+        "source": "https://ghibli.fandom.com/wiki/File:Battleship_Howl.png"
       },
       {
         "file": "img/scenes/howl/slides/war-05.webp",
         "caption": {
-          "ru": "птица уносит Софи",
-          "en": "the bird carries Sophie"
+          "ru": "дирижабль над лугом",
+          "en": "the airship over the meadow"
         },
-        "source": "https://www.ghibli.jp/gallery/howl040.jpg"
+        "source": "https://ghibli.fandom.com/wiki/File:Howl_Airship.jpg"
       },
       {
         "file": "img/scenes/howl/slides/war-06.webp",
         "caption": {
-          "ru": "дом после налёта",
-          "en": "the house after the raid"
+          "ru": "солдаты на лестнице",
+          "en": "soldiers on the stairs"
         },
-        "source": "https://www.ghibli.jp/gallery/howl041.jpg"
+        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
       }
     ],
     "void": [
       {
-        "file": "img/scenes/howl/slides/sky-01.webp",
+        "file": "img/scenes/howl/slides/sky-04.webp",
         "caption": {
-          "ru": "замок в облаках",
-          "en": "the castle in the clouds"
+          "ru": "падение сквозь свет",
+          "en": "falling through light"
         },
-        "source": "https://www.ghibli.jp/gallery/howl011.jpg"
+        "source": "https://www.ghibli.jp/gallery/howl045.jpg"
       },
       {
         "file": "img/scenes/howl/slides/sky-02.webp",
@@ -176,14 +184,6 @@
           "en": "a spark in the void"
         },
         "source": "https://www.ghibli.jp/gallery/howl044.jpg"
-      },
-      {
-        "file": "img/scenes/howl/slides/sky-04.webp",
-        "caption": {
-          "ru": "падение сквозь свет",
-          "en": "falling through light"
-        },
-        "source": "https://www.ghibli.jp/gallery/howl045.jpg"
       },
       {
         "file": "img/scenes/howl/slides/sky-05.webp",

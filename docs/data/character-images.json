@@ -1164,6 +1164,78 @@
       "width": 220,
       "height": 122,
       "bytes": 51046
+    },
+    {
+      "film": "howl",
+      "character": "witch-of-the-waste",
+      "file": "img/scenes/portraits/howl/witch-of-the-waste.png",
+      "alt": "Witch of the Waste",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Witch_of_the_Waste",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/3/3f/The_Witch.jpg/revision/latest?cb=20170829232306",
+      "originalPageTitle": "Witch of the Waste",
+      "width": 193,
+      "height": 300,
+      "bytes": 88171
+    },
+    {
+      "film": "howl",
+      "character": "suliman",
+      "file": "img/scenes/portraits/howl/suliman.png",
+      "alt": "Madame Suliman",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Suliman",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/64/Madame_Suliman.png/revision/latest?cb=20181015234604",
+      "originalPageTitle": "Suliman",
+      "width": 220,
+      "height": 203,
+      "bytes": 70897
+    },
+    {
+      "film": "howl",
+      "character": "heen",
+      "file": "img/scenes/portraits/howl/heen.png",
+      "alt": "Heen",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Heen",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/a/a7/Heen.png/revision/latest?cb=20110704002033",
+      "originalPageTitle": "Heen",
+      "width": 220,
+      "height": 204,
+      "bytes": 60141
+    },
+    {
+      "film": "howl",
+      "character": "lettie",
+      "file": "img/scenes/portraits/howl/lettie.png",
+      "alt": "Lettie",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Lettie_Hatter",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/1c/Lettie_Hatter.png/revision/latest?cb=20110702031304",
+      "originalPageTitle": "Lettie Hatter",
+      "width": 220,
+      "height": 195,
+      "bytes": 72763
+    },
+    {
+      "film": "howl",
+      "character": "honey",
+      "file": "img/scenes/portraits/howl/honey.png",
+      "alt": "Honey",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Honey",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/c6/Honey.png/revision/latest?cb=20110702032654",
+      "originalPageTitle": "Honey",
+      "width": 220,
+      "height": 222,
+      "bytes": 66258
+    },
+    {
+      "film": "howl",
+      "character": "king-of-ingary",
+      "file": "img/scenes/portraits/howl/king-of-ingary.png",
+      "alt": "King of Ingary",
+      "sourcePage": "https://ghibli.fandom.com/wiki/King_of_Ingary",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/59/King_of_Ingary.jpg/revision/latest?cb=20181015235214",
+      "originalPageTitle": "King of Ingary",
+      "width": 200,
+      "height": 260,
+      "bytes": 72143
     }
   ]
 }

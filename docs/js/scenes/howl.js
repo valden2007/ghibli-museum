@@ -9,12 +9,12 @@ const THEMES = ['garden', 'city', 'war', 'void'];
 const STILL_FOR = {
   world: 'world-castle',
   plot: 'city-street',
-  characters: 'interior',
-  creation: 'workshop',
-  inspiration: 'green-valley',
+  characters: 'characters-group',
+  creation: 'creation-shop',
+  inspiration: 'inspiration-castle',
   crew: 'stove',
   facts: 'airships',
-  themes: 'sky-clouds',
+  themes: 'themes-spark',
 };
 const SECTION_ORDER = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'trailer'];
 const SIDE = {
@@ -60,8 +60,10 @@ const UI = {
     themeWar: 'Война',
     themeVoid: 'Небо',
     frame: 'кадр {n} / {total}',
-    charactersIntro: 'В замке живут четверо: девочка, которая стареет, чародей, огонь и мальчик-подмастерье. Полные истории — в хронике.',
+    charactersIntro: 'В замке живут четверо: девочка, чародей, огонь и ученик. А вокруг — ведьма, королевский двор и война. Полные истории — в хронике.',
     charactersMore: 'Люди ходячего замка →',
+    radioLabel: 'Радио у камина',
+    radioNote: 'Дзё Хисаиси · музыка замка.',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
   },
@@ -89,8 +91,10 @@ const UI = {
     themeWar: 'War',
     themeVoid: 'Sky',
     frame: 'frame {n} / {total}',
-    charactersIntro: 'Four people live in the castle: a girl who grows old, a wizard, a fire and a boy apprentice. Full stories live in the chronicle.',
+    charactersIntro: 'Four people live in the castle: a girl, a wizard, a fire and an apprentice. Around them are a witch, the royal court and a war. Full stories live in the chronicle.',
     charactersMore: 'People of the moving castle →',
+    radioLabel: 'The hearth radio',
+    radioNote: 'Joe Hisaishi · the castle score.',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
   },
@@ -117,7 +121,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="howl"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261204-howl29';
+  link.href = 'css/films/howl.css?v=20261204-howl30';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -611,6 +615,33 @@ function buildFrame(frames, themeFrames, lang) {
       plate.append(more);
     }
 
+    if (id === 'crew') {
+      const radio = document.createElement('div');
+      radio.className = 'howl-radio';
+      radio.dataset.howlInjected = 'radio';
+      const head = document.createElement('div');
+      head.className = 'howl-radio__head';
+      const dial = document.createElement('span');
+      dial.className = 'howl-radio__dial';
+      dial.setAttribute('aria-hidden', 'true');
+      const headText = document.createElement('div');
+      const label = document.createElement('p');
+      label.className = 'howl-radio__label';
+      label.dataset.howlI18n = 'radioLabel';
+      label.textContent = copy.radioLabel;
+      const note = document.createElement('p');
+      note.className = 'howl-radio__note';
+      note.dataset.howlI18n = 'radioNote';
+      note.textContent = copy.radioNote;
+      headText.append(label, note);
+      head.append(dial, headText);
+      const player = document.createElement('film-audio-player');
+      player.setAttribute('compact', '');
+      player.setAttribute('film-id', 'howl');
+      radio.append(head, player);
+      plate.append(radio);
+    }
+
     if (id === 'trailer') {
       const credit = document.createElement('span');
       credit.className = 'howl-credit';
@@ -754,7 +785,7 @@ function buildCornerNav({ scrollToSection, initialLang }) {
   root.dataset.howlInjected = 'nav';
   root.innerHTML = `
     <button class="howl-nav__button" type="button" aria-expanded="false" aria-controls="howl-nav-panel">
-      <span class="howl-nav__seal" data-howl-nav-seal aria-hidden="true">Г</span>
+      <span class="howl-nav__seal" aria-hidden="true"><span class="howl-nav__seal-wheel"></span></span>
       <span class="howl-nav__count" data-howl-nav-count>01/09</span>
     </button>
     <div class="howl-nav__panel" id="howl-nav-panel" hidden>
@@ -773,7 +804,6 @@ function buildCornerNav({ scrollToSection, initialLang }) {
   const closeBtn = root.querySelector('[data-howl-nav-close]');
   const title = root.querySelector('[data-howl-nav-title]');
   const kicker = root.querySelector('[data-howl-nav-kicker]');
-  const seal = root.querySelector('[data-howl-nav-seal]');
   let entries = [];
   let current = 0;
   let language = initialLang || 'ru';
@@ -849,7 +879,6 @@ function buildCornerNav({ scrollToSection, initialLang }) {
     closeBtn.setAttribute('aria-label', copy.chaptersClose);
     button.setAttribute('aria-label', copy.chaptersAria);
     button.title = copy.chaptersLabel;
-    seal.textContent = language === 'en' ? 'C' : 'Г';
     list.replaceChildren();
     entries = [];
     const links = tabs ? [...tabs.querySelectorAll('a[href^="#"]:not([hidden])')] : [];

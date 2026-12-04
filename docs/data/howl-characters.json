@@ -1,11 +1,14 @@
 {
   "film": "howl",
-  "title": { "ru": "Люди ходячего замка", "en": "People of the moving castle" },
+  "title": {
+    "ru": "Люди ходячего замка",
+    "en": "People of the moving castle"
+  },
   "meta": {
     "ru": {
       "title": "Люди ходячего замка",
       "kicker": "Ходячий замок · 2004",
-      "intro": "Шляпница, волшебник, огонь и мальчик-ученик делят один дом, который не стоит на месте.",
+      "intro": "Шляпница, волшебник, огонь, ученик, ведьма, королевский двор и все, кого война втягивает в чужую игру.",
       "back": "Вернуться в зал Ходячего замка",
       "hall": "К экспозиции",
       "footer": "Ходячий замок · 2004 · Хаяо Миядзаки"
@@ -13,7 +16,7 @@
     "en": {
       "title": "People of the moving castle",
       "kicker": "Howl's Moving Castle · 2004",
-      "intro": "A hatter, a wizard, a fire and a boy apprentice share one house that refuses to stay put.",
+      "intro": "A hatter, a wizard, a fire, an apprentice, a witch, the royal court and everyone the war pulls into someone else's game.",
       "back": "Back to the Howl hall",
       "hall": "To the exhibition",
       "footer": "Howl's Moving Castle · 2004 · Hayao Miyazaki"
@@ -22,9 +25,18 @@
   "characters": [
     {
       "id": "sophie",
-      "name": { "ru": "Софи", "en": "Sophie" },
-      "role": { "ru": "шляпница", "en": "hatter" },
-      "description": { "ru": "Тихая мастерица, которая сначала теряет лицо, а потом находит голос.", "en": "A quiet hatmaker who loses her face first and finds her voice later." },
+      "name": {
+        "ru": "Софи",
+        "en": "Sophie"
+      },
+      "role": {
+        "ru": "шляпница",
+        "en": "hatter"
+      },
+      "description": {
+        "ru": "Тихая мастерица, которая сначала теряет лицо, а потом находит голос.",
+        "en": "A quiet hatmaker who loses her face first and finds her voice later."
+      },
       "detail": {
         "ru": "Софи живёт при шляпной мастерской и привыкла быть незаметной: работа, сестра, чужие заказы. Проклятие ведьмы превращает её в старуху, но именно в этом теле она впервые позволяет себе говорить прямо, спорить и действовать. Её сила не в волшебстве, а в упрямом желании защитить дом и людей, которые стали ей близки.",
         "en": "Sophie lives above a hat shop and has learned to stay unnoticed: work, her sister, other people's orders. The witch's curse turns her into an old woman, and in that body she finally allows herself to speak plainly, argue and act. Her power is not magic but a stubborn wish to protect the house and the people who have become close to her."
@@ -36,9 +48,18 @@
     },
     {
       "id": "howl",
-      "name": { "ru": "Хаул", "en": "Howl" },
-      "role": { "ru": "волшебник", "en": "wizard" },
-      "description": { "ru": "Блестящий чародей, который боится не войны, а того, кем может стать.", "en": "A brilliant wizard who fears not the war but what he might become." },
+      "name": {
+        "ru": "Хаул",
+        "en": "Howl"
+      },
+      "role": {
+        "ru": "волшебник",
+        "en": "wizard"
+      },
+      "description": {
+        "ru": "Блестящий чародей, который боится не войны, а того, кем может стать.",
+        "en": "A brilliant wizard who fears not the war but what he might become."
+      },
       "detail": {
         "ru": "Хаул умеет быть очаровательным, тщеславным и совершенно невыносимым — и всё это в один день. Его замок держится на договоре с Кальцифером, а его собственное сердце давно расколото между магией и страхом. Война делает его трусость и храбрость почти одним и тем же: он хочет остаться собой и не знает, как это сделать.",
         "en": "Howl can be charming, vain and completely impossible, sometimes all on the same day. His castle rests on a bargain with Calcifer, and his own heart has long been split between magic and fear. The war makes his cowardice and his courage almost the same thing: he wants to remain himself and does not know how."
@@ -50,9 +71,18 @@
     },
     {
       "id": "calcifer",
-      "name": { "ru": "Кальцифер", "en": "Calcifer" },
-      "role": { "ru": "огненный демон", "en": "fire demon" },
-      "description": { "ru": "Огонь в очаге, который двигает дом и торгуется за собственную свободу.", "en": "The fire in the hearth who moves the house and bargains for his freedom." },
+      "name": {
+        "ru": "Кальцифер",
+        "en": "Calcifer"
+      },
+      "role": {
+        "ru": "огненный демон",
+        "en": "fire demon"
+      },
+      "description": {
+        "ru": "Огонь в очаге, который двигает дом и торгуется за собственную свободу.",
+        "en": "The fire in the hearth who moves the house and bargains for his freedom."
+      },
       "detail": {
         "ru": "Кальцифер ворчит, подслушивает и постоянно напоминает о своём договоре, но именно он держит замок в движении. Он знает о Хауле больше, чем говорит, и его собственная судьба связана с сердцем волшебника. Внешне комичный, внутри он один из самых уязвимых персонажей фильма.",
         "en": "Calcifer grumbles, eavesdrops and never stops reminding everyone about his bargain, yet he is the one who keeps the castle moving. He knows more about Howl than he admits, and his own fate is tied to the wizard's heart. Comic on the surface, he is one of the film's most vulnerable characters."
@@ -63,9 +93,18 @@
     },
     {
       "id": "markl",
-      "name": { "ru": "Маркл", "en": "Markl" },
-      "role": { "ru": "ученик", "en": "apprentice" },
-      "description": { "ru": "Мальчик-помощник, который больше всех хочет, чтобы дом остался домом.", "en": "The boy assistant who wants the house to stay a home more than anyone." },
+      "name": {
+        "ru": "Маркл",
+        "en": "Markl"
+      },
+      "role": {
+        "ru": "ученик",
+        "en": "apprentice"
+      },
+      "description": {
+        "ru": "Мальчик-помощник, который больше всех хочет, чтобы дом остался домом.",
+        "en": "The boy assistant who wants the house to stay a home more than anyone."
+      },
       "detail": {
         "ru": "Маркл носит слишком большой плащ, варит зелья и встречает гостей так, будто ему уже приходилось это делать. Он рано остался без обычного детства и поэтому держится за Хаула, Софи и сам замок как за семью. Его храбрость проявляется не в сражениях, а в маленьких обязанностях, которые он не бросает.",
         "en": "Markl wears a cloak that is too big, brews potions and greets guests as if he has done it before. He lost an ordinary childhood early, so he clings to Howl, Sophie and the castle itself as family. His courage shows not in battles but in the small duties he refuses to abandon."
@@ -76,16 +115,157 @@
     },
     {
       "id": "turnip",
-      "name": { "ru": "Репка", "en": "Turnip" },
-      "role": { "ru": "пугало", "en": "scarecrow" },
-      "description": { "ru": "Молчаливый спутник, который появляется в самый нужный момент.", "en": "A silent companion who appears exactly when he is needed." },
+      "name": {
+        "ru": "Репка",
+        "en": "Turnip"
+      },
+      "role": {
+        "ru": "пугало",
+        "en": "scarecrow"
+      },
+      "description": {
+        "ru": "Молчаливый спутник, который появляется в самый нужный момент.",
+        "en": "A silent companion who appears exactly when he is needed."
+      },
       "detail": {
-        "ru": "Репка почти не говорит, но неизменно оказывается рядом: держит падающий дом, указывает дорогу, спасает Софи. Его странная верность кажется сказочной, пока не выясняется, что за пугалом стоит человек с собственной историей. Он напоминает, что доброта в этом фильме часто приходит без слов.",
-        "en": "Turnip barely speaks but is always there: holding a falling house, pointing the way, saving Sophie. His strange loyalty seems like a fairy-tale device until it turns out that a person with his own history stands behind the scarecrow. He reminds us that kindness in this film often arrives without words."
+        "ru": "Репка почти не говорит, но неизменно оказывается рядом: держит падающий дом, указывает дорогу, спасает Софи. За пугалом скрывается принц Джастин, пропавший наследник Ингэри, и его возвращение связывает сказку с большой политикой. Он напоминает, что доброта в этом фильме часто приходит без слов.",
+        "en": "Turnip barely speaks but is always there: holding a falling house, pointing the way, saving Sophie. Behind the scarecrow is Prince Justin, the missing heir of Ingary, and his return ties the fairy tale to the larger politics. He reminds us that kindness in this film often arrives without words."
       },
       "image": "img/scenes/portraits/howl/turnip.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Turnip_Head",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e7/Turnip-Head-In-Howls-Moving-Castle.jpg/revision/latest?cb=20210707050624"
+    },
+    {
+      "id": "witch-of-the-waste",
+      "name": {
+        "ru": "Ведьма Пустоши",
+        "en": "Witch of the Waste"
+      },
+      "role": {
+        "ru": "ведьма",
+        "en": "witch"
+      },
+      "description": {
+        "ru": "Проклятие, которое меняет Софи, и старая обида, которая не стареет.",
+        "en": "The curse that changes Sophie and an old grudge that never ages."
+      },
+      "detail": {
+        "ru": "Когда-то Ведьма Пустоши была великой волшебницей, но власть и обида сделали её опасной. Она проклинает Софи, чтобы добраться до Хаула, и её колдовство запускает главную перемену в истории. В финале она теряет силу, и её судьба оказывается в руках той, кого она хотела сломать.",
+        "en": "The Witch of the Waste was once a great sorceress, but power and resentment made her dangerous. She curses Sophie to reach Howl, and her magic sets the story's central change in motion. By the end she loses her power, and her fate rests with the person she tried to break."
+      },
+      "image": "img/scenes/portraits/howl/witch-of-the-waste.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Witch_of_the_Waste",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/3/3f/The_Witch.jpg/revision/latest?cb=20170829232306"
+    },
+    {
+      "id": "suliman",
+      "name": {
+        "ru": "Мадам Сулиман",
+        "en": "Madame Suliman"
+      },
+      "role": {
+        "ru": "придворная волшебница",
+        "en": "court sorceress"
+      },
+      "description": {
+        "ru": "Улыбчивая хозяйка королевского дворца и очень опасная политическая сила.",
+        "en": "The smiling mistress of the royal palace and a very dangerous political force."
+      },
+      "detail": {
+        "ru": "Сулиман встречает Софи в роскошном дворце, где каждая любезность похожа на приказ. Она держит короля, придворных и войну в аккуратных руках и хочет вернуть Хаула под свою власть. Её спокойствие страшнее открытой угрозы: она всегда на шаг впереди и никогда не проигрывает полностью.",
+        "en": "Suliman receives Sophie in a luxurious palace where every courtesy feels like an order. She holds the king, the court and the war in careful hands, and she wants Howl back under her control. Her calm is scarier than an open threat: she is always one step ahead and never loses completely."
+      },
+      "image": "img/scenes/portraits/howl/suliman.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Suliman",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/64/Madame_Suliman.png/revision/latest?cb=20181015234604"
+    },
+    {
+      "id": "heen",
+      "name": {
+        "ru": "Хин",
+        "en": "Heen"
+      },
+      "role": {
+        "ru": "собака-посыльный",
+        "en": "errand dog"
+      },
+      "description": {
+        "ru": "Старый пёс Сулиман, который шпионит, пыхтит и неожиданно становится своим.",
+        "en": "Suliman's old dog, who spies, wheezes and unexpectedly becomes family."
+      },
+      "detail": {
+        "ru": "Хин появляется как молчаливый провожатый и соглядатай Сулиман, но быстро превращается в комического и очень живого персонажа. Он устаёт, путается под ногами и выражает всё лицом и одышкой. В доме Хаула этот пёс становится ещё одним доказательством того, что доверие растёт из совместных дней, а не из приказов.",
+        "en": "Heen arrives as Suliman's silent escort and spy, but quickly becomes a comic and very alive character. He gets tired, trips people up and says everything with his face and his wheezing. In Howl's house the dog becomes one more proof that trust grows from shared days, not from orders."
+      },
+      "image": "img/scenes/portraits/howl/heen.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Heen",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/a/a7/Heen.png/revision/latest?cb=20110704002033"
+    },
+    {
+      "id": "lettie",
+      "name": {
+        "ru": "Летти",
+        "en": "Lettie"
+      },
+      "role": {
+        "ru": "младшая сестра Софи",
+        "en": "Sophie's younger sister"
+      },
+      "description": {
+        "ru": "Бойкая сестра, которая умеет жить в мире, где Софи всегда оставалась в тени.",
+        "en": "The spirited sister who knows how to live in a world where Sophie always stayed in the background."
+      },
+      "detail": {
+        "ru": "Летти работает в кондитерской и наслаждается вниманием, которого у Софи никогда не было. Она любит сестру, но не понимает её тишины и не сразу замечает, что старая женщина перед ней — та самая Софи. Их встреча возвращает героине память о доме и о том, кем она была до проклятия.",
+        "en": "Lettie works at a café and enjoys the attention Sophie never had. She loves her sister but does not understand her quietness, and she does not immediately see that the old woman in front of her is Sophie. Their meeting brings back the memory of home and of who Sophie was before the curse."
+      },
+      "image": "img/scenes/portraits/howl/lettie.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Lettie_Hatter",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/1/1c/Lettie_Hatter.png/revision/latest?cb=20110702031304"
+    },
+    {
+      "id": "honey",
+      "name": {
+        "ru": "Хани",
+        "en": "Honey"
+      },
+      "role": {
+        "ru": "мачеха Софи",
+        "en": "Sophie's stepmother"
+      },
+      "description": {
+        "ru": "Хозяйка шляпной мастерской, в которой забота и тщеславие идут рука об руку.",
+        "en": "The owner of the hat shop, where care and vanity go hand in hand."
+      },
+      "detail": {
+        "ru": "Хани держит мастерскую, где Софи проводит дни за чужими заказами, и мечтает устроить судьбу падчерицы по-своему. Она не злая, но привыкла мерить любовь пользой и положением. Когда Софи исчезает, именно растерянность Хани показывает, насколько дом держался на тихой работе старшей дочери.",
+        "en": "Honey runs the workshop where Sophie spends her days on other people's orders, and she dreams of arranging her stepdaughter's future her own way. She is not cruel, but she measures love by usefulness and status. When Sophie disappears, Honey's confusion shows how much the house rested on the eldest daughter's quiet work."
+      },
+      "image": "img/scenes/portraits/howl/honey.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Honey",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/c6/Honey.png/revision/latest?cb=20110702032654"
+    },
+    {
+      "id": "king-of-ingary",
+      "name": {
+        "ru": "Король Ингэри",
+        "en": "King of Ingary"
+      },
+      "role": {
+        "ru": "король Ингэри",
+        "en": "King of Ingary"
+      },
+      "description": {
+        "ru": "Правитель, который отправляет Хаула на войну и сам не замечает, кто ведёт его руку.",
+        "en": "The ruler who sends Howl to war without noticing who guides his hand."
+      },
+      "detail": {
+        "ru": "Король Ингэри появляется в парадном мундире, с орденами и полной уверенностью, что управляет страной. На деле его дворец и армия давно устроены Сулиман, а Хаул для него — удобный инструмент в войне. Его официальная улыбка и парады становятся фоном, на котором особенно ясно видно, чего стоит личная свобода.",
+        "en": "The King of Ingary appears in full uniform, with medals and the complete confidence that he runs the country. In fact, his palace and army have long been arranged by Suliman, and Howl is a convenient instrument of war. His official smile and parades become the backdrop against which personal freedom is measured."
+      },
+      "image": "img/scenes/portraits/howl/king-of-ingary.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/King_of_Ingary",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/5/59/King_of_Ingary.jpg/revision/latest?cb=20181015235214"
     }
   ]
 }

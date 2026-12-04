@@ -162,6 +162,46 @@
       },
       "source": "https://www.ghibli.jp/images/howl.jpg",
       "role": "trailer"
+    },
+    {
+      "scene": "characters-group",
+      "file": "img/scenes/howl/slides/city-01.webp",
+      "caption": {
+        "ru": "Софи и Хаул на крышах",
+        "en": "Sophie and Howl on the roofs"
+      },
+      "source": "https://www.ghibli.jp/gallery/howl004.jpg",
+      "role": "characters"
+    },
+    {
+      "scene": "creation-shop",
+      "file": "img/scenes/howl/slides/city-06.webp",
+      "caption": {
+        "ru": "шляпная мастерская",
+        "en": "the hat workshop"
+      },
+      "source": "https://www.ghibli.jp/gallery/howl036.jpg",
+      "role": "creation"
+    },
+    {
+      "scene": "inspiration-castle",
+      "file": "img/scenes/howl/slides/sky-05.webp",
+      "caption": {
+        "ru": "замок над облаками",
+        "en": "the castle above the clouds"
+      },
+      "source": "https://www.ghibli.jp/gallery/howl049.jpg",
+      "role": "inspiration"
+    },
+    {
+      "scene": "themes-spark",
+      "file": "img/scenes/howl/slides/sky-03.webp",
+      "caption": {
+        "ru": "искра в пустоте",
+        "en": "a spark in the void"
+      },
+      "source": "https://www.ghibli.jp/gallery/howl044.jpg",
+      "role": "themes"
     }
   ],
   "themes": {

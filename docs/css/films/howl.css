@@ -1071,6 +1071,64 @@ body.film-page[data-film-world="howl"] .howl-codex:focus-visible {
   color: var(--howl-cream);
 }
 
+body.film-page[data-film-world="howl"] .howl-radio {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid rgba(201, 167, 106, 0.34);
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 90% at 12% 0%, var(--howl-accent-soft), transparent 62%),
+    rgba(7, 12, 17, 0.44);
+}
+body.film-page[data-film-world="howl"] .howl-radio__head {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: center;
+  gap: 12px;
+}
+body.film-page[data-film-world="howl"] .howl-radio__dial {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid var(--howl-accent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(240, 223, 180, 0.35), transparent 37%),
+    conic-gradient(#9fbd7c 0 25%, #8fb9df 25% 50%, #d89a72 50% 75%, #a9b7e8 75% 100%);
+  box-shadow: inset 0 0 0 5px var(--howl-iron-deep), 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+body.film-page[data-film-world="howl"] .howl-radio__dial::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #e1c78d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0dfb4, #b98e4f 65%, #5d411f);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+body.film-page[data-film-world="howl"] .howl-radio__label {
+  margin: 0;
+  color: var(--howl-cream);
+  font-family: var(--howl-serif);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+body.film-page[data-film-world="howl"] .howl-radio__note {
+  margin: 2px 0 0;
+  color: var(--howl-plate-muted);
+  font-family: var(--howl-mono);
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+body.film-page[data-film-world="howl"] .howl-radio film-audio-player {
+  display: block;
+  width: 100%;
+}
+
 /* ---------- Trailer: existing player, no resize in step 1 ---------- */
 
 body.film-page[data-film-world="howl"] #trailer {
@@ -1374,16 +1432,43 @@ body.film-page[data-film-world="howl"] .howl-nav__button:focus-visible {
 
 body.film-page[data-film-world="howl"] .howl-nav__seal {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   place-items: center;
-  border: 1px solid var(--howl-copper);
+  border: 0;
   border-radius: 50%;
-  color: var(--howl-accent);
+  background: transparent;
+}
+
+body.film-page[data-film-world="howl"] .howl-nav__seal-wheel {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: conic-gradient(#9fbd7c 0 25%, #8fb9df 25% 50%, #d89a72 50% 75%, #a9b7e8 75% 100%);
+  box-shadow:
+    inset 0 0 0 3px var(--howl-iron-deep),
+    0 0 0 1px rgba(201, 167, 106, 0.72);
+}
+
+body.film-page[data-film-world="howl"] .howl-nav__seal-wheel::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 11px;
+  height: 11px;
+  place-items: center;
+  border: 1px solid #e1c78d;
+  border-radius: 50%;
+  color: #1a1106;
+  background: radial-gradient(circle at 35% 30%, #f0dfb4, #b98e4f 65%, #5d411f);
+  content: var(--howl-motif);
   font-family: var(--howl-serif);
-  font-size: 1rem;
+  font-size: 0.48rem;
   line-height: 1;
-  transform: rotate(-4deg);
+  transform: translate(-50%, -50%);
 }
 
 body.film-page[data-film-world="howl"] .howl-nav__count {
@@ -1531,7 +1616,7 @@ body.film-page[data-film-world="howl"] .howl-nav__panel :focus-visible {
     display: none;
   }
   body.film-page[data-film-world="howl"] .howl-nav {
-    top: calc(var(--howl-nav-height, 72px) + 12px);
+    top: calc(var(--howl-nav-height, 72px) + var(--howl-subnav-height, 0px) + 12px);
     right: auto;
     bottom: auto;
     left: 12px;
@@ -1544,9 +1629,17 @@ body.film-page[data-film-world="howl"] .howl-nav__panel :focus-visible {
   body.film-page[data-film-world="howl"] .howl-nav__button:hover,
   body.film-page[data-film-world="howl"] .howl-nav__button:focus-visible { transform: none; }
   body.film-page[data-film-world="howl"] .howl-nav__seal {
-    width: 22px;
-    height: 22px;
-    font-size: 0.72rem;
+    width: 26px;
+    height: 26px;
+  }
+  body.film-page[data-film-world="howl"] .howl-nav__seal-wheel {
+    width: 26px;
+    height: 26px;
+  }
+  body.film-page[data-film-world="howl"] .howl-nav__seal-wheel::after {
+    width: 9px;
+    height: 9px;
+    font-size: 0.42rem;
   }
   body.film-page[data-film-world="howl"] .howl-nav__count {
     right: -4px;
@@ -1556,7 +1649,7 @@ body.film-page[data-film-world="howl"] .howl-nav__panel :focus-visible {
     font-size: 0.46rem;
   }
   body.film-page[data-film-world="howl"] .howl-nav__panel {
-    top: calc(var(--howl-nav-height, 72px) + 66px);
+    top: calc(var(--howl-nav-height, 72px) + var(--howl-subnav-height, 0px) + 66px);
     right: 10px;
     bottom: auto;
     left: 10px;
