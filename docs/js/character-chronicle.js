@@ -11,7 +11,15 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261206-wind3';
+const DATA_VERSION = '20261208-nav1';
+const CHARACTER_ANCHORS = {
+  nausicaa: 'nau-people',
+  totoro: 'tot-people',
+  kiki: 'kik-people',
+  'porco-rosso': 'prc-people',
+  laputa: 'lap-crew',
+};
+const characterAnchor = CHARACTER_ANCHORS[filmId] || 'characters';
 let meta = null;
 let characters = [];
 let selectedId = '';
@@ -139,7 +147,7 @@ function renderLedger() {
       actions.append(link);
     }
     const back = document.createElement('a');
-    back.href = `film.html?id=${encodeURIComponent(filmId)}`;
+    back.href = `film.html?id=${encodeURIComponent(filmId)}#${characterAnchor}`;
     back.textContent = ui.hall;
     actions.append(back);
 
@@ -186,11 +194,7 @@ function renderPage() {
   document.getElementById('character-index-cap').textContent = ui.index;
   document.querySelector('.character-intro__lead').textContent = ui.intro;
   document.querySelector('.character-back').textContent = ui.back;
-  let backHref = `film.html?id=${encodeURIComponent(filmId)}`;
-  try {
-    const saved = sessionStorage.getItem(`film-scroll:${filmId}`);
-    if (saved) backHref += `&scroll=${encodeURIComponent(saved)}`;
-  } catch (error) { /* private mode */ }
+  const backHref = `film.html?id=${encodeURIComponent(filmId)}#${characterAnchor}`;
   document.querySelector('.character-back').href = backHref;
   document.querySelector('.character-footer p').textContent = ui.footer;
   document.querySelector('.character-footer a').textContent = ui.hall;

@@ -169,6 +169,138 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Nago",
       "image": "img/scenes/portraits/mononoke/nago.png"
+    },
+    {
+      "id": "kaya",
+      "name": {
+        "ru": "Кая",
+        "en": "Kaya"
+      },
+      "role": {
+        "ru": "сестра Аситаки",
+        "en": "Ashitaka's sister"
+      },
+      "description": {
+        "ru": "Провожает брата и ждёт его возвращения.",
+        "en": "Sees her brother off and waits for his return."
+      },
+      "detail": {
+        "ru": "Кая остаётся в деревне, когда Аситака уходит на восток, и её просьба не забывать дом звучит тише всех проклятий. Она не участвует в битвах, но именно её ожидание делает путь брата личным. В её сценах дом становится не точкой на карте, а тем, что нужно вернуть.",
+        "en": "Kaya stays in the village when Ashitaka rides east, and her request not to forget home is quieter than any curse. She does not fight, but her waiting makes her brother's journey personal. In her scenes home becomes not a point on a map but something that must be returned to."
+      },
+      "image": "img/scenes/portraits/mononoke/kaya.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kaya",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/9/97/Kaya.png/revision/latest?cb=20110705002207"
+    },
+    {
+      "id": "yakul",
+      "name": {
+        "ru": "Якул",
+        "en": "Yakul"
+      },
+      "role": {
+        "ru": "красный лось",
+        "en": "red elk"
+      },
+      "description": {
+        "ru": "Молчаливый спутник Аситаки.",
+        "en": "Ashitaka's silent companion."
+      },
+      "detail": {
+        "ru": "Якул идёт рядом с Аситакой через лес, дым и войну, не спрашивая, зачем. Он не говорит, но его присутствие держит героя на земле, когда тот готов сорваться. В фильме животное — не украшение, а равноправный спутник, который тоже устаёт и тоже не уходит.",
+        "en": "Yakul rides beside Ashitaka through forest, smoke and war without asking why. He does not speak, but his presence keeps the hero grounded when he is about to break. In the film the animal is not decoration but an equal companion who also grows tired and also refuses to leave."
+      },
+      "image": "img/scenes/portraits/mononoke/yakul.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yakul",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/ef/Yakul.jpg/revision/latest?cb=20181031000131"
+    },
+    {
+      "id": "kohroku",
+      "name": {
+        "ru": "Кохроку",
+        "en": "Kohroku"
+      },
+      "role": {
+        "ru": "житель Железного города",
+        "en": "Irontown resident"
+      },
+      "description": {
+        "ru": "Работник, который не боится Эбоси.",
+        "en": "A worker who is not afraid of Eboshi."
+      },
+      "detail": {
+        "ru": "Кохроку живёт в Железном городе и знает цену каждой руки: здесь работают те, кого не приняли бы в других местах. Он вспыльчив, но честен, и его семья становится одной из причин, по которым город вообще стоит защищать. В его сценах Эбоси видна не только как военачальник, но и как создательница дома.",
+        "en": "Kohroku lives in Irontown and knows the value of every pair of hands: here work those who would not be accepted elsewhere. He is hot-tempered but honest, and his family becomes one of the reasons the town is worth defending at all. In his scenes Eboshi appears not only as a commander but as the maker of a home."
+      },
+      "image": "img/scenes/portraits/mononoke/kohroku.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kohroku",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d1/Kohroku_gives.jpg/revision/latest?cb=20181016005524"
+    },
+    {
+      "id": "gonza",
+      "name": {
+        "ru": "Гонза",
+        "en": "Gonza"
+      },
+      "role": {
+        "ru": "стражник Эбоси",
+        "en": "Eboshi's guard"
+      },
+      "description": {
+        "ru": "Сильный и преданный, но не жестокий.",
+        "en": "Strong and loyal, but not cruel."
+      },
+      "detail": {
+        "ru": "Гонза всегда рядом с Эбоси и готов выполнить приказ, однако не превращается в безликую тень. Он умеет удивляться, спорить и признавать чужую правду, когда видит её своими глазами. В нём Железный город показывает, что верность не отменяет совести.",
+        "en": "Gonza is always beside Eboshi and ready to carry out an order, yet he never becomes a faceless shadow. He can be surprised, argue and admit someone else's truth when he sees it with his own eyes. Through him Irontown shows that loyalty does not cancel conscience."
+      },
+      "image": "img/scenes/portraits/mononoke/gonza.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Gonza",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/4/42/Gonza_%282%29.jpg/revision/latest?cb=20181011031227"
+    },
+    {
+      "id": "toki",
+      "name": {
+        "ru": "Токи",
+        "en": "Toki"
+      },
+      "role": {
+        "ru": "работница Железного города",
+        "en": "Irontown worker"
+      },
+      "description": {
+        "ru": "Жена Кохроку, с острым языком.",
+        "en": "Kohroku's wife, with a sharp tongue."
+      },
+      "detail": {
+        "ru": "Токи работает у печей и говорит то, что другие боятся произнести вслух. Она подшучивает над мужем, защищает своих и не собирается изображать кротость перед мужчинами с оружием. В её сценах Железный город звучит как живой, усталый и очень упрямый.",
+        "en": "Toki works by the furnaces and says what others are afraid to say aloud. She teases her husband, protects her own and has no intention of playing meek before men with weapons. In her scenes Irontown sounds alive, tired and very stubborn."
+      },
+      "image": "img/scenes/portraits/mononoke/toki.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Toki_(Princess_Mononoke)",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e4/Toki.png/revision/latest?cb=20110704191258"
+    },
+    {
+      "id": "okkoto",
+      "name": {
+        "ru": "Оккото",
+        "en": "Okkoto"
+      },
+      "role": {
+        "ru": "вождь кабанов",
+        "en": "boar clan leader"
+      },
+      "description": {
+        "ru": "Старый вождь, который идёт на последний бой.",
+        "en": "An old leader going to his last battle."
+      },
+      "detail": {
+        "ru": "Оккото ведёт свой народ к Моро и Шисигами, потому что не верит, что люди оставят лес в покое. Он стар, слеп и полон ярости, но за ней стоит страх за тех, кто идёт за ним. Его финал — одна из самых тёмных сцен фильма о цене мести.",
+        "en": "Okkoto leads his people toward Moro and the Forest Spirit because he does not believe humans will leave the forest alone. He is old, blind and full of rage, but behind it is fear for those who follow him. His ending is one of the film's darkest scenes about the price of revenge."
+      },
+      "image": "img/scenes/portraits/mononoke/okkoto.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Okkoto",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/e/e2/Okkoto.png/revision/latest?cb=20181011142155"
     }
   ]
 }

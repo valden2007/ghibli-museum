@@ -222,6 +222,28 @@
       "image": "img/scenes/portraits/ponyo/kayo.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Kayo",
       "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg"
+    },
+    {
+      "id": "sisters",
+      "name": {
+        "ru": "Сёстры Поньо",
+        "en": "Ponyo's Sisters"
+      },
+      "role": {
+        "ru": "стая маленьких рыб",
+        "en": "a school of little fish"
+      },
+      "description": {
+        "ru": "Держатся вместе и повторяют за Поньо.",
+        "en": "They stay together and follow Ponyo."
+      },
+      "detail": {
+        "ru": "Сёстры Поньо — не отдельные герои, а хор моря: они повторяют за Поньо, спорят с ней и всё равно плывут следом. В их сценах видно, что семья Фудзимото огромна, а побег Поньо касается не только её одной.",
+        "en": "Ponyo's sisters are not separate heroes but the chorus of the sea: they repeat after Ponyo, argue with her and still swim after her. In their scenes it is clear that Fujimoto's family is enormous, and Ponyo's escape concerns more than just herself."
+      },
+      "image": "img/scenes/portraits/ponyo/sisters.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ponyo%27s_Sisters",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/2/28/Ponyos_%284%29.jpg/revision/latest?cb=20240810182934"
     }
   ]
 }

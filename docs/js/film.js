@@ -14,7 +14,7 @@ import { createMotionController } from './motion.js';
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261207-howl1';
+const SCENE_VERSION = '20261208-nav1';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
@@ -37,6 +37,9 @@ let sceneFallback = null;
 let activeSceneModule = null;
 let sceneThemeLink = null;
 let sceneDebugTimer = 0;
+let genericIndex = null;
+
+const CUSTOM_NAV_SELECTOR = '.howl-nav, .mon-nav, .ponyo-nav, .sa-nav, .wind-nav';
 
 const sectionIds = ['world', 'plot', 'characters', 'creation', 'inspiration', 'crew', 'facts', 'themes', 'gallery', 'opinion', 'trailer', 'sources'];
 
@@ -644,6 +647,17 @@ async function init() {
   if (emptyEl) emptyEl.hidden = true;
 
   renderText();
+  genericIndex = mountGenericIndex(film);
+  window.setTimeout(() => {
+    const id = location.hash.slice(1);
+    if (!id || new URLSearchParams(location.search).has('scroll')) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const header = document.querySelector('.site-header');
+    const top = target.getBoundingClientRect().top + window.scrollY
+      - (header ? header.getBoundingClientRect().height : 0) - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  }, 80);
   if (currentFilm?.id === 'nausicaa') document.body.classList.add('nau-ready');
   const syncAct2 = () => {
     if (!currentFilm) return;
@@ -676,7 +690,158 @@ async function init() {
     sections.forEach((sec) => io.observe(sec));
   }
 
-  onLangChange(() => { renderText(); syncAct2(); });
+  onLangChange(() => { renderText(); syncAct2(); genericIndex?.update(); });
 }
 
 init().catch((error) => console.error(error));
+
+function mountGenericIndex(film) {
+  if (document.querySelector(CUSTOM_NAV_SELECTOR)) return null;
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((section) => section && !section.hidden && section.querySelector('h2'));
+  if (sections.length < 2) return null;
+
+  const root = document.createElement('div');
+  root.className = 'film-index';
+  root.dataset.filmIndex = '';
+  root.innerHTML = `
+    <button class="film-index__button" type="button" aria-expanded="false" aria-controls="film-index-panel">
+      <span class="film-index__icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5"/><path d="m15 25 5-13 5 13-5-4-5 4Z"/><circle cx="20" cy="20" r="1.6"/></svg>
+      </span>
+      <span class="film-index__count" data-film-index-count>01/09</span>
+    </button>
+    <div class="film-index__panel" id="film-index-panel" hidden>
+      <div class="film-index__head">
+        <div><span class="film-index__kicker" data-film-index-kicker></span><strong data-film-index-title></strong></div>
+        <button class="film-index__close" type="button" data-film-index-close aria-label="Закрыть">×</button>
+      </div>
+      <nav class="film-index__list" data-film-index-list></nav>
+    </div>`;
+  document.body.append(root);
+
+  const button = root.querySelector('.film-index__button');
+  const panel = root.querySelector('.film-index__panel');
+  const list = root.querySelector('[data-film-index-list]');
+  const count = root.querySelector('[data-film-index-count]');
+  const title = root.querySelector('[data-film-index-title]');
+  const kicker = root.querySelector('[data-film-index-kicker]');
+  const closeBtn = root.querySelector('[data-film-index-close]');
+  let current = 0;
+  let listenerOpen = false;
+  let observer = null;
+
+  const copy = () => {
+    const lang = getLang();
+    return lang === 'en'
+      ? { kicker: 'hall index', title: 'Chapters', close: 'Close chapters', aria: 'Open the hall chapters' }
+      : { kicker: 'индекс зала', title: 'Главы', close: 'Закрыть главы', aria: 'Открыть главы зала' };
+  };
+
+  const setCurrent = (index) => {
+    current = Math.max(0, Math.min(index, entries.length - 1));
+    entries.forEach((entry, i) => {
+      entry.link.classList.toggle('is-current', i === current);
+      if (i === current) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+    count.textContent = `${String(current + 1).padStart(2, '0')}/${String(entries.length).padStart(2, '0')}`;
+  };
+
+  let entries = [];
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      (list.querySelector('.is-current') || list.querySelector('a'))?.focus({ preventScroll: true });
+      if (!listenerOpen) {
+        listenerOpen = true;
+        document.addEventListener('keydown', onDoc);
+        document.addEventListener('pointerdown', onDoc);
+      }
+    } else if (listenerOpen) {
+      listenerOpen = false;
+      document.removeEventListener('keydown', onDoc);
+      document.removeEventListener('pointerdown', onDoc);
+    }
+  };
+
+  const onDoc = (event) => {
+    if (panel.hidden) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      setOpen(false);
+      button.focus({ preventScroll: true });
+      return;
+    }
+    if (event.type === 'pointerdown' && !root.contains(event.target)) setOpen(false);
+  };
+
+  const scrollToSection = (section) => {
+    const header = document.querySelector('.site-header');
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 14;
+    const top = section.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+    history.replaceState(null, '', `${location.pathname}${location.search}#${section.id}`);
+    const heading = section.querySelector('h2');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+  };
+
+  const ensureObserver = () => {
+    if (observer || typeof IntersectionObserver !== 'function') return;
+    observer = new IntersectionObserver((items) => {
+      const visible = items.filter((item) => item.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const index = entries.findIndex((entry) => entry.id === visible.target.id);
+      if (index >= 0) setCurrent(index);
+    }, { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.12, 0.4] });
+    entries.forEach((entry) => {
+      const section = document.getElementById(entry.id);
+      if (section) observer.observe(section);
+    });
+  };
+
+  const update = () => {
+    const labels = copy();
+    title.textContent = labels.title;
+    kicker.textContent = labels.kicker;
+    closeBtn.setAttribute('aria-label', labels.close);
+    button.setAttribute('aria-label', labels.aria);
+    list.replaceChildren();
+    entries = [];
+    sections.forEach((section, index) => {
+      const heading = section.querySelector('h2');
+      const anchor = document.createElement('a');
+      anchor.href = `#${section.id}`;
+      anchor.innerHTML = `<span class="film-index__no">${String(index + 1).padStart(2, '0')}</span><span class="film-index__name"></span>`;
+      anchor.querySelector('.film-index__name').textContent = (heading?.textContent || section.id).trim();
+      anchor.addEventListener('click', (event) => {
+        event.preventDefault();
+        setOpen(false);
+        setCurrent(index);
+        scrollToSection(section);
+      });
+      list.append(anchor);
+      entries.push({ link: anchor, id: section.id });
+    });
+    setCurrent(current);
+    ensureObserver();
+  };
+
+  button.addEventListener('click', () => setOpen(panel.hidden));
+  closeBtn.addEventListener('click', () => {
+    setOpen(false);
+    button.focus({ preventScroll: true });
+  });
+  update();
+
+  return { update };
+}
