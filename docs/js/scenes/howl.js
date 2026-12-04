@@ -122,7 +122,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="howl"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261207-howl1';
+  link.href = 'css/films/howl.css?v=20261210-howl4';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);

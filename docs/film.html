@@ -36,7 +36,7 @@
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/nausicaa/nausicaa-valley-bg.webp">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-nausicaa.css" data-nausicaa-style>');
+        document.write('<link rel="stylesheet" href="css/scene-nausicaa.css?v=20261210-nau1" data-nausicaa-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'porco-rosso') {
@@ -57,7 +57,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261209-tot1" data-totoro-style>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261210-tot4" data-totoro-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'mononoke') {
@@ -74,7 +74,7 @@
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<link rel="preload" as="fetch" href="data/howl-slides.json?v=20261207-howl1" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261207-howl1" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261210-howl4" data-howl-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
@@ -853,16 +853,16 @@
           <div class="tot-art tot-art--catbus" data-tot-frame="catbus" aria-hidden="true">
             <img class="tot-frame__img" src="img/scenes/totoro/catbus.webp" alt="" width="1280" height="692" loading="lazy" decoding="async">
             <span class="tot-frame__scrim"></span>
-            <span class="tot-bus">
-              <span class="tot-bus__body"></span>
-              <span class="tot-bus__ear tot-bus__ear--l"></span>
-              <span class="tot-bus__ear tot-bus__ear--r"></span>
-              <span class="tot-bus__windows"></span>
-              <span class="tot-bus__legs"></span>
-              <span class="tot-bus__tail"></span>
-            </span>
             <span class="tot-frame__slot" data-tot-frame-slot hidden>кадр: котобус в поле — manual drop · docs/img/scenes/totoro/catbus.webp</span>
           </div>
+          <figure class="tot-catbus-artifact" data-tot-catbus>
+            <button class="tot-catbus-artifact__frame" type="button" aria-label="Разбудить котобуса" aria-pressed="false">
+              <img src="img/scenes/totoro/archive-catbus.webp" alt="Котобус у камфорного дерева" width="720" height="389" loading="lazy" decoding="async">
+              <span class="tot-catbus-artifact__eye tot-catbus-artifact__eye--l" aria-hidden="true"></span>
+              <span class="tot-catbus-artifact__eye tot-catbus-artifact__eye--r" aria-hidden="true"></span>
+            </button>
+            <figcaption data-tot-catbus-caption>котобус · кадр · нажми</figcaption>
+          </figure>
           <div class="tot-copy tot-glass">
             <p class="tot-overline">Глава V · котобус</p>
             <h2 class="tot-title" id="tot-catbus-title">Транспорт,<br>который приходит сам</h2>
@@ -905,12 +905,12 @@
 
         <div class="hall-wall hall-wall--cockpit" aria-hidden="true"></div>
         <section class="tot-chapter tot-cockpit" id="tot-cockpit" aria-labelledby="tot-cockpit-title">
-          <div class="tot-copy tot-glass">
-            <p class="tot-overline">Глава VIII · борт</p>
-            <h2 class="tot-title" id="tot-cockpit-title">Тихая<br>радиостанция</h2>
-            <p class="tot-lead">Приёмник на подоконнике и экран, на котором можно растянуть картинку. Музыка Дзё Хисаиси остаётся главным прибором этого зала.</p>
-          </div>
           <div class="tot-cockpit__grid">
+            <div class="tot-copy tot-glass">
+              <p class="tot-overline">Глава VIII · борт</p>
+              <h2 class="tot-title" id="tot-cockpit-title">Тихая<br>радиостанция</h2>
+              <p class="tot-lead">Приёмник на подоконнике и экран, на котором можно растянуть картинку. Музыка Дзё Хисаиси остаётся главным прибором этого зала.</p>
+            </div>
             <div class="tot-audio" data-tot-slot="audio" aria-label="Музыка Тоторо">
               <p class="tot-audio__label">Приёмник · музыка</p>
               <span class="tot-audio__radio" aria-hidden="true"></span>
@@ -1483,7 +1483,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261209-nav2"></script>
+  <script type="module" src="js/film.js?v=20261210-tot3"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>

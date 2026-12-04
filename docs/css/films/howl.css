@@ -2446,3 +2446,288 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   body.film-page[data-film-world="howl"] .film-section::after,
   body.film-page[data-film-world="howl"] .howl-wall { transition: none; }
 }
+
+/* ---------- Light romantic hall: parchment, sky and dusty brass ---------- */
+
+html:has(body.film-page[data-film-world="howl"]) {
+  background-color: #f6eedf;
+  scrollbar-color: #b08a52 #efe5d3;
+}
+html:has(body.film-page[data-film-world="howl"])::-webkit-scrollbar-track { background: #efe5d3; }
+html:has(body.film-page[data-film-world="howl"])::-webkit-scrollbar-thumb { background: #b08a52; }
+
+html.howl-arriving::before { background: #f7efdf; }
+
+body.film-page[data-film-world="howl"] {
+  --howl-ink: #2b3140;
+  --howl-night: #f7f1e6;
+  --howl-iron: #e9ddc9;
+  --howl-iron-deep: #f2e8d8;
+  --howl-copper: #a9763f;
+  --howl-brass: #8a6a34;
+  --howl-cream: #2b3140;
+  --howl-muted: #5f6674;
+  --howl-accent: #a8843f;
+  --howl-accent-soft: rgba(168, 132, 63, 0.12);
+  --howl-tint: rgba(168, 132, 63, 0.1);
+  --howl-plate: rgba(253, 248, 238, 0.62);
+  --howl-plate-edge: rgba(168, 132, 63, 0.42);
+  --howl-plate-text: #232a36;
+  --howl-plate-muted: rgba(35, 42, 54, 0.8);
+  --howl-wall: #f4ecdd;
+  --howl-wall-deep: #eadfc9;
+  --howl-rivet: rgba(168, 132, 63, 0.3);
+  --howl-light: rgba(168, 132, 63, 0.08);
+  --howl-frame: #efe4cf;
+  --howl-frame-edge: #b98a4e;
+  --howl-frame-glow: rgba(168, 132, 63, 0.18);
+  --howl-door: rgba(168, 132, 63, 0.3);
+  --howl-image-filter: saturate(1.02) brightness(1.02) contrast(1.01);
+  --howl-wall-extra: radial-gradient(circle, rgba(168, 132, 63, 0.14) 0 1px, transparent 1.6px);
+  --howl-wall-extra-size: 88px 88px;
+  --howl-plate-band: linear-gradient(90deg, var(--howl-accent), transparent);
+  --howl-plate-band-h: 3px;
+  --howl-frame-radius: 2px;
+  --howl-plate-radius: 4px;
+  background:
+    radial-gradient(58% 44% at 88% 0%, rgba(214, 178, 168, 0.24), transparent 64%),
+    radial-gradient(52% 40% at 4% 34%, rgba(148, 177, 219, 0.22), transparent 68%),
+    linear-gradient(178deg, #fcf8f0, #f4ebdc 58%, #efe3d1);
+  color: var(--howl-ink);
+}
+
+/* Hero: frame on the right, a cream letter page on the left. */
+body.film-page[data-film-world="howl"] .film-hero {
+  display: grid;
+  min-height: calc(100svh - var(--howl-nav-height, 63px));
+  padding: 0;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  background:
+    radial-gradient(56% 48% at 10% 6%, rgba(214, 190, 214, 0.42), transparent 64%),
+    linear-gradient(160deg, #fdf9f1, #f3e9d8 76%);
+}
+body.film-page[data-film-world="howl"] .howl-hero__world {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  min-height: calc(100svh - var(--howl-nav-height, 63px));
+  background: #eadfc9;
+}
+body.film-page[data-film-world="howl"] .howl-hero__world::after {
+  background:
+    linear-gradient(90deg, rgba(252, 247, 237, 0.96), rgba(252, 247, 237, 0.24) 14%, transparent 34%, transparent 88%, rgba(252, 247, 237, 0.16)),
+    linear-gradient(0deg, rgba(246, 238, 223, 0.34), transparent 42%);
+}
+body.film-page[data-film-world="howl"] .film-hero::after { display: none; }
+
+body.film-page[data-film-world="howl"] .film-hero-content {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: calc(var(--howl-nav-height, 63px) + 46px) clamp(28px, 4.4vw, 72px) 52px;
+  align-self: center;
+}
+body.film-page[data-film-world="howl"] .howl-hero__kicker {
+  position: static;
+  margin: 0 0 1rem;
+  color: #5e4318;
+}
+body.film-page[data-film-world="howl"] .howl-hero__location { color: #5e4318; }
+body.film-page[data-film-world="howl"] .film-meta { color: #5e4318; }
+body.film-page[data-film-world="howl"] .film-title {
+  border-bottom: 3px solid var(--howl-copper);
+  color: #232a36;
+  text-shadow: none;
+}
+body.film-page[data-film-world="howl"] .film-title span { color: #232a36; }
+body.film-page[data-film-world="howl"] .film-tagline { color: #4b5462; text-shadow: none; }
+
+/* Walls: warm plaster instead of riveted iron. */
+body.film-page[data-film-world="howl"] .howl-wall {
+  border-block: 1px solid rgba(168, 132, 63, 0.42);
+  background:
+    radial-gradient(circle, rgba(168, 132, 63, 0.36) 0 1.5px, transparent 2px) 12px 50% / 46px 16px repeat-x,
+    linear-gradient(180deg, #f8f0e0, #eadfc9 72%, #e3d5bc);
+  background-color: var(--howl-wall);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(120, 94, 56, 0.16);
+}
+body.film-page[data-film-world="howl"] .howl-wall__motif {
+  border-color: var(--howl-accent);
+  color: var(--howl-accent);
+  background: #fbf5e8;
+}
+
+body.film-page[data-film-world="howl"] .film-section {
+  background-color: var(--howl-wall);
+  background-image:
+    var(--howl-wall-extra, none),
+    repeating-linear-gradient(90deg, rgba(120, 96, 60, 0.045) 0 1px, transparent 1px 232px),
+    repeating-linear-gradient(0deg, rgba(120, 96, 60, 0.035) 0 1px, transparent 1px 132px),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.5), transparent 42%, rgba(214, 190, 158, 0.3));
+  background-size: var(--howl-wall-extra-size, auto), auto, auto, auto;
+}
+body.film-page[data-film-world="howl"] .film-section::before {
+  background:
+    linear-gradient(180deg, rgba(251, 246, 236, 0.58), transparent 24%, transparent 70%, rgba(232, 220, 198, 0.62)),
+    radial-gradient(120% 92% at 50% 46%, transparent 56%, rgba(120, 95, 60, 0.12));
+}
+
+body.film-page[data-film-world="howl"] .film-section h2 {
+  border-bottom-color: rgba(168, 132, 63, 0.55);
+  color: #232a36;
+}
+body.film-page[data-film-world="howl"] .film-section h2::after { background: var(--howl-copper); }
+
+/* Paper plates keep the frame behind them readable. */
+body.film-page[data-film-world="howl"] .howl-copy {
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    linear-gradient(0deg, rgba(253, 248, 238, 0.4), transparent 48%);
+  box-shadow: 0 22px 46px rgba(96, 76, 44, 0.16);
+  backdrop-filter: blur(6px) saturate(1.04);
+  -webkit-backdrop-filter: blur(6px) saturate(1.04);
+}
+body.film-page[data-film-world="howl"] .howl-copy::before { opacity: 0.1; }
+
+body.film-page[data-film-world="howl"] .howl-vitrine {
+  border-color: #e7d9bf;
+  outline-color: rgba(168, 132, 63, 0.55);
+  background: #efe4cf;
+  box-shadow: 0 22px 46px rgba(80, 62, 36, 0.24), 0 0 0 1px rgba(168, 132, 63, 0.18);
+}
+body.film-page[data-film-world="howl"] .howl-vitrine::before { opacity: 0.5; }
+body.film-page[data-film-world="howl"] .howl-vitrine.is-manual {
+  background:
+    radial-gradient(90% 80% at 50% 40%, rgba(255, 251, 242, 0.9), rgba(241, 231, 211, 0.98));
+  color: #5f5240;
+}
+
+body.film-page[data-film-world="howl"] .howl-artifacts { border-top-color: rgba(168, 132, 63, 0.28); }
+body.film-page[data-film-world="howl"] .howl-artifact {
+  border-color: rgba(168, 132, 63, 0.42);
+  background: rgba(255, 251, 242, 0.72);
+  box-shadow: 0 10px 22px rgba(96, 76, 44, 0.12);
+}
+body.film-page[data-film-world="howl"] .howl-artifact img { background: #eadfc9; }
+body.film-page[data-film-world="howl"] .howl-artifact figcaption { color: #8a6a34; }
+
+body.film-page[data-film-world="howl"] .howl-radio {
+  border-color: rgba(168, 132, 63, 0.4);
+  background:
+    radial-gradient(120% 90% at 12% 0%, var(--howl-accent-soft), transparent 62%),
+    rgba(255, 251, 242, 0.68);
+}
+body.film-page[data-film-world="howl"] .howl-radio__label { color: #2b3140; }
+body.film-page[data-film-world="howl"] .howl-radio__note { color: rgba(44, 51, 64, 0.66); }
+
+body.film-page[data-film-world="howl"] .howl-poster {
+  border-color: rgba(168, 132, 63, 0.42);
+  background: #fbf5e8;
+  box-shadow: 0 16px 32px rgba(80, 62, 36, 0.22);
+}
+
+body.film-page[data-film-world="howl"] #trailer {
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(206, 184, 208, 0.22), transparent 70%),
+    linear-gradient(178deg, #fbf5ea, #f2e8d7);
+}
+body.film-page[data-film-world="howl"] .howl-shift {
+  background: #f5ecdc;
+}
+body.film-page[data-film-world="howl"] .howl-slot,
+body.film-page[data-film-world="howl"] .howl-hero__slot {
+  border-color: rgba(168, 132, 63, 0.55);
+  color: var(--howl-plate-text);
+  background: rgba(253, 248, 238, 0.92);
+}
+
+/* Door wheel keeps its canonical colours, only the caption turns to paper. */
+body.film-page[data-film-world="howl"] .howl-wheel { color: #2b3140; }
+body.film-page[data-film-world="howl"] .howl-wheel::before {
+  background: radial-gradient(circle at 50% 40%, rgba(252, 247, 237, 0.86), rgba(252, 247, 237, 0.36) 48%, transparent 72%);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__caption {
+  border-color: rgba(168, 132, 63, 0.5);
+  background: rgba(253, 248, 238, 0.92);
+  box-shadow: 0 10px 24px rgba(74, 58, 32, 0.24);
+}
+body.film-page[data-film-world="howl"] .howl-wheel__kicker { color: #8a6a34; }
+body.film-page[data-film-world="howl"] .howl-wheel__caption strong { color: #2b3140; }
+body.film-page[data-film-world="howl"] .howl-wheel__frame { color: #8a6a34; }
+body.film-page[data-film-world="howl"] .howl-wheel__still { color: #6a6a5e; }
+
+body.film-page[data-film-world="howl"] .howl-nav__button {
+  border-color: rgba(168, 132, 63, 0.55);
+  color: #3a3f48;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.9), transparent 46%),
+    linear-gradient(180deg, #fdf8ee, #eadfc9);
+  box-shadow: 0 12px 26px rgba(74, 58, 32, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+body.film-page[data-film-world="howl"] .howl-nav__panel {
+  border-color: rgba(168, 132, 63, 0.45);
+  background:
+    radial-gradient(120% 70% at 14% 0%, var(--howl-accent-soft), transparent 64%),
+    repeating-linear-gradient(0deg, rgba(168, 132, 63, 0.04) 0 1px, transparent 1px 4px),
+    #fbf5e8;
+  box-shadow: 0 22px 50px rgba(74, 58, 32, 0.24);
+}
+body.film-page[data-film-world="howl"] .howl-nav__head { border-bottom-color: rgba(168, 132, 63, 0.26); }
+body.film-page[data-film-world="howl"] .howl-nav__head strong { color: #2b3140; }
+body.film-page[data-film-world="howl"] .howl-nav__close {
+  border-color: rgba(168, 132, 63, 0.5);
+  color: #2b3140;
+}
+body.film-page[data-film-world="howl"] .howl-nav__list a {
+  border-bottom-color: rgba(168, 132, 63, 0.18);
+  color: #3d4450;
+}
+body.film-page[data-film-world="howl"] .howl-nav__list a.is-current {
+  color: #232a36;
+  background: linear-gradient(90deg, var(--howl-accent-soft), transparent 82%);
+}
+body.film-page[data-film-world="howl"] .howl-nav__list a.is-current .howl-nav__no { color: #232a36; }
+body.film-page[data-film-world="howl"] .howl-nav__count {
+  color: #8a6a34;
+  background: #fdf8ee;
+}
+
+body.film-page[data-film-world="howl"] #film-facts li { border-bottom-color: rgba(168, 132, 63, 0.26); }
+body.film-page[data-film-world="howl"] .film-themes > * { border-bottom-color: rgba(168, 132, 63, 0.26); }
+body.film-page[data-film-world="howl"] .film-inspiration-item { border-top-color: rgba(168, 132, 63, 0.28); }
+
+@media (max-width: 980px) {
+  body.film-page[data-film-world="howl"] .film-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100svh - var(--howl-nav-height, 72px));
+  }
+  body.film-page[data-film-world="howl"] .howl-hero__world {
+    grid-column: 1;
+    grid-row: 1;
+    height: 42vh;
+    min-height: 280px;
+  }
+  body.film-page[data-film-world="howl"] .howl-hero__world::after {
+    background:
+      linear-gradient(0deg, rgba(252, 247, 237, 0.92), transparent 38%),
+      linear-gradient(90deg, rgba(252, 247, 237, 0.36), transparent 30%);
+  }
+  body.film-page[data-film-world="howl"] .film-hero-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 32px var(--howl-gutter) 132px;
+    align-self: start;
+  }
+  body.film-page[data-film-world="howl"] .film-title { font-size: clamp(2.35rem, 9.8vw, 3.6rem); }
+}
+
+@media (max-width: 480px) {
+  body.film-page[data-film-world="howl"] .howl-hero__world { height: 36vh; min-height: 240px; }
+  body.film-page[data-film-world="howl"] .film-hero-content { padding-top: 26px; }
+  body.film-page[data-film-world="howl"] .film-title { font-size: clamp(2.1rem, 9vw, 2.9rem); }
+}

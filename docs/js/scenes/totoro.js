@@ -28,6 +28,8 @@ const COPY = {
     catbusOverline: 'Глава V · котобус',
     catbusTitle: 'Транспорт,<br>который приходит сам',
     catbusLead: 'Он не ждёт на остановке и не спрашивает адрес. Он появляется, когда путь важнее расписания, и уносит в темноту, где горит табло с именем.',
+    catbusHint: 'котобус · кадр · нажми',
+    catbusAwake: 'котобус проснулся',
     hospitalOverline: 'Глава VI · письмо',
     hospitalTitle: 'Письмо<br>маме',
     hospitalLead: 'Тихая палата, куст у окна и кукуруза, которую несут через поля. Самое важное здесь происходит без слов.',
@@ -79,6 +81,8 @@ const COPY = {
     catbusOverline: 'Chapter V · the catbus',
     catbusTitle: 'Transport<br>that arrives by itself',
     catbusLead: 'It does not wait at the stop or ask for an address. It appears when the journey matters more than the timetable and carries you into the dark where a sign glows with a name.',
+    catbusHint: 'catbus · still · press',
+    catbusAwake: 'the catbus woke up',
     hospitalOverline: 'Chapter VI · the letter',
     hospitalTitle: 'A letter<br>to mother',
     hospitalLead: 'A quiet ward, a bush by the window and corn carried across the fields. The most important things here happen without words.',
@@ -256,7 +260,7 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch (error) { /* private mode */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 920));
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 1120));
   };
   const detach = () => {
     if (activeHandle) {
@@ -408,14 +412,16 @@ export async function mount(ctx) {
   const drop = route.querySelector('[data-tot-drop]');
   const status = route.querySelector('[data-tot-status]');
   const rainChapter = route.querySelector('#tot-rain');
-  const catbus = route.querySelector('.tot-bus');
+  const catbus = route.querySelector('[data-tot-catbus]');
+  const catbusFrame = catbus?.querySelector('.tot-catbus-artifact__frame');
+  const catbusCaption = catbus?.querySelector('[data-tot-catbus-caption]');
   const returnButton = route.querySelector('[data-tot-top]');
   const trailerResizer = mountTrailerResizer(route);
 
-  const observers = [];
   let ringTimer = 0;
   let ringing = false;
-  let catbusSeen = false;
+  let catbusAwake = false;
+  let catbusTimer = 0;
 
   const applyCopy = (lang = getLang()) => {
     const copy = COPY[lang] || COPY.ru;
@@ -438,6 +444,7 @@ export async function mount(ctx) {
     put('#tot-catbus .tot-overline', copy.catbusOverline);
     put('#tot-catbus .tot-title', copy.catbusTitle);
     put('#tot-catbus .tot-lead', copy.catbusLead);
+    if (catbusCaption) catbusCaption.textContent = catbusAwake ? copy.catbusAwake : copy.catbusHint;
     put('#tot-hospital .tot-overline', copy.hospitalOverline);
     put('#tot-hospital .tot-title', copy.hospitalTitle);
     put('#tot-hospital .tot-lead', copy.hospitalLead);
@@ -518,24 +525,23 @@ export async function mount(ctx) {
   drop?.addEventListener('click', onDrop);
   returnButton?.addEventListener('click', onReturn);
 
-  const watch = (element, onEnter) => {
-    if (!element || typeof IntersectionObserver !== 'function') return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        element.classList.add('is-near');
-        onEnter?.();
-      });
-    }, { rootMargin: '0px 0px -28% 0px', threshold: 0.25 });
-    observer.observe(element);
-    observers.push(observer);
+  const wakeCatbus = () => {
+    if (!catbus || !catbusFrame) return;
+    window.clearTimeout(catbusTimer);
+    catbusAwake = true;
+    catbus.classList.remove('is-awake');
+    void catbus.offsetWidth;
+    catbus.classList.add('is-awake');
+    catbusFrame.setAttribute('aria-pressed', 'true');
+    if (catbusCaption) catbusCaption.textContent = COPY[getLang()].catbusAwake;
+    catbusTimer = window.setTimeout(() => {
+      catbusAwake = false;
+      catbus.classList.remove('is-awake');
+      catbusFrame.setAttribute('aria-pressed', 'false');
+      if (catbusCaption) catbusCaption.textContent = COPY[getLang()].catbusHint;
+    }, reduced.matches ? 1200 : 2800);
   };
-
-  watch(route.querySelector('#tot-catbus'), () => {
-    if (catbusSeen || !catbus) return;
-    catbusSeen = true;
-    catbus.classList.add('is-crossing');
-  });
+  catbusFrame?.addEventListener('click', wakeCatbus);
 
   const cockpitSection = route.querySelector('#tot-cockpit');
   const radioObserver = typeof IntersectionObserver === 'function' && cockpitSection
@@ -561,7 +567,7 @@ export async function mount(ctx) {
     stillsLoaded: [...route.querySelectorAll('.tot-frame__img')].filter((img) => img.complete && img.naturalWidth > 0).length,
     frameSlots: route.querySelectorAll('[data-tot-frame-slot]:not([hidden])').length,
     rosterButtons: route.querySelectorAll('[data-tot-others]').length,
-    catbusOnce: catbusSeen,
+    catbusAwake,
     trailerWidth: trailerResizer.width,
     trailerDragging: trailerResizer.dragging,
     trailStops: trail.stats().stops,
@@ -584,7 +590,8 @@ export async function mount(ctx) {
     },
     unmount() {
       window.clearTimeout(ringTimer);
-      observers.forEach((observer) => observer.disconnect());
+      window.clearTimeout(catbusTimer);
+      catbusFrame?.removeEventListener('click', wakeCatbus);
       navObserver?.disconnect();
       trailerResizer.destroy();
       drop?.removeEventListener('click', onDrop);

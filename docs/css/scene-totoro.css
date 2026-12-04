@@ -361,70 +361,80 @@ body.film-page[data-film-world="totoro"] .tot-rain.is-ringing .tot-actor img { a
   100% { transform: translateY(0) rotate(0deg); }
 }
 
-/* ---------- Catbus: one ambient CSS run ---------- */
+/* ---------- Catbus: a real still, woken by touch ---------- */
 
-body.film-page[data-film-world="totoro"] .tot-bus {
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact {
   position: absolute;
-  z-index: 2;
-  right: 6%;
-  bottom: 24%;
+  z-index: 3;
+  right: clamp(28px, 5vw, 76px);
+  bottom: clamp(130px, 19vh, 200px);
+  width: clamp(300px, 30vw, 440px);
+  margin: 0;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.42));
+}
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__frame {
+  position: relative;
   display: block;
-  width: clamp(260px, 32vw, 480px);
-  height: clamp(112px, 13vw, 196px);
+  width: 100%;
+  aspect-ratio: 720 / 389;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(242, 236, 217, 0.55);
+  border-radius: 10px;
+  background: #0a140f;
+  cursor: pointer;
+}
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 58%;
+}
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__frame:focus-visible {
+  outline: 2px solid var(--tot-paper);
+  outline-offset: 3px;
+}
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__eye {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 247, 196, 0.98) 0 16%, rgba(255, 216, 100, 0.85) 34%, rgba(255, 176, 42, 0.4) 56%, transparent 72%);
+  filter: blur(2px);
   opacity: 0;
-  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
 }
-body.film-page[data-film-world="totoro"] .tot-bus__body {
-  position: absolute;
-  inset: 12% 4% 12% 0;
-  border-radius: 52% 24% 15% 16% / 64% 66% 24% 22%;
-  background: linear-gradient(180deg, #3d2f1f, #241a10 62%, #150f08);
-  box-shadow: inset 0 0 0 1px rgba(240, 233, 212, 0.2), 0 24px 44px rgba(0, 0, 0, 0.46);
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__eye--l { left: 21.4%; top: 56.2%; }
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact__eye--r { left: 34.1%; top: 49.7%; }
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact figcaption {
+  margin-top: 6px;
+  color: rgba(242, 236, 217, 0.86);
+  font-family: var(--tot-mono, ui-monospace, Consolas, monospace);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-align: right;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
-body.film-page[data-film-world="totoro"] .tot-bus__ear {
-  position: absolute;
-  top: -6%;
-  width: 16%;
-  height: 34%;
-  background: #332619;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact.is-awake .tot-catbus-artifact__frame img {
+  animation: tot-catbus-nudge 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
-body.film-page[data-film-world="totoro"] .tot-bus__ear--l { left: 12%; transform: rotate(-12deg); }
-body.film-page[data-film-world="totoro"] .tot-bus__ear--r { left: 34%; transform: rotate(10deg); }
-body.film-page[data-film-world="totoro"] .tot-bus__windows {
-  position: absolute;
-  top: 38%;
-  right: 16%;
-  left: 16%;
-  height: 22%;
-  border-radius: 6px;
-  background: repeating-linear-gradient(90deg, #f2d79a 0 14%, rgba(20, 24, 20, 0.72) 14% 18%);
-  box-shadow: 0 0 26px rgba(242, 215, 154, 0.34);
+body.film-page[data-film-world="totoro"] .tot-catbus-artifact.is-awake .tot-catbus-artifact__eye {
+  animation: tot-catbus-glow 1.2s ease-out both;
 }
-body.film-page[data-film-world="totoro"] .tot-bus__legs {
-  position: absolute;
-  right: 10%;
-  bottom: -10%;
-  left: 8%;
-  height: 26%;
-  background: repeating-linear-gradient(90deg, #1c140c 0 9px, transparent 9px 34px);
+@keyframes tot-catbus-nudge {
+  0%, 100% { transform: none; }
+  22% { transform: translate3d(-6px, 0, 0) scale(1.014); }
+  56% { transform: translate3d(4px, 0, 0) scale(1.018); }
 }
-body.film-page[data-film-world="totoro"] .tot-bus__tail {
-  position: absolute;
-  top: 6%;
-  right: -8%;
-  width: 26%;
-  height: 22%;
-  border-top: 9px solid #332619;
-  border-right: 9px solid #332619;
-  border-radius: 0 60% 0 0;
-}
-body.film-page[data-film-world="totoro"] .tot-bus.is-crossing { animation: tot-catbus-run 3.6s cubic-bezier(0.4, 0.1, 0.3, 1) 0.15s both; }
-@keyframes tot-catbus-run {
-  0% { transform: translate3d(-180%, 0, 0); opacity: 0; }
-  12% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { transform: translate3d(220%, 0, 0); opacity: 0; }
+@keyframes tot-catbus-glow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+  52% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
 }
 
 /* ---------- Forest notes (moved inspiration section) ---------- */
@@ -524,18 +534,20 @@ body.film-page[data-film-world="totoro"] .tot-cockpit__grid {
   z-index: 4;
   display: grid;
   width: 100%;
-  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.55fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.62fr);
+  grid-template-areas:
+    "copy audio"
+    "bay bay";
   align-items: start;
-  gap: clamp(24px, 3vw, 44px);
+  gap: clamp(24px, 3vw, 40px);
 }
+body.film-page[data-film-world="totoro"] .tot-cockpit__grid .tot-copy { grid-area: copy; align-self: start; }
 body.film-page[data-film-world="totoro"] .tot-bay {
   min-width: 0;
-  grid-column: 1;
-  grid-row: 1;
+  grid-area: bay;
 }
 body.film-page[data-film-world="totoro"] .tot-audio {
-  grid-column: 2;
-  grid-row: 1;
+  grid-area: audio;
   align-self: start;
 }
 body.film-page[data-film-world="totoro"] .tot-audio {
@@ -584,7 +596,7 @@ body.film-page[data-film-world="totoro"] .tot-audio__note { margin: 12px 0 0; co
 body.film-page[data-film-world="totoro"] .tot-audio .film-section { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 body.film-page[data-film-world="totoro"] .tot-audio .film-section > h2 { display: none; }
 body.film-page[data-film-world="totoro"] .tot-bay { min-width: 0; }
-body.film-page[data-film-world="totoro"] .tot-resizer { position: relative; width: min(100%, 920px); }
+body.film-page[data-film-world="totoro"] .tot-resizer { position: relative; width: min(100%, 1120px); margin-inline: auto; }
 body.film-page[data-film-world="totoro"] .tot-resizer.is-dragging { user-select: none; }
 body.film-page[data-film-world="totoro"] .tot-resizer.is-dragging .tot-screen { pointer-events: none; }
 body.film-page[data-film-world="totoro"] .tot-screen {
@@ -708,9 +720,13 @@ body.film-page[data-film-world="totoro"] .tot-archive__seal::before { position: 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  body.film-page[data-film-world="totoro"] .tot-cockpit__grid { grid-template-columns: minmax(0, 1fr); }
-  body.film-page[data-film-world="totoro"] .tot-bay,
-  body.film-page[data-film-world="totoro"] .tot-audio { grid-column: auto; grid-row: auto; }
+  body.film-page[data-film-world="totoro"] .tot-cockpit__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "audio"
+      "bay";
+  }
   body.film-page[data-film-world="totoro"] .tot-resizer { width: 100%; }
 }
 @media (max-width: 900px) {
@@ -723,6 +739,14 @@ body.film-page[data-film-world="totoro"] .tot-archive__seal::before { position: 
   body.film-page[data-film-world="totoro"] .tot-archive__extra { grid-template-columns: minmax(0, 1fr); }
   body.film-page[data-film-world="totoro"] .tot-teaser { gap: 18px; }
   body.film-page[data-film-world="totoro"] .tot-person { flex: 0 0 min(46%, 260px); }
+  body.film-page[data-film-world="totoro"] .tot-catbus-artifact {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 520px);
+    margin: 0 auto;
+    align-self: center;
+  }
 }
 @media (max-width: 620px) {
   body.film-page[data-film-world="totoro"] { --tot-gutter: 22px; }
@@ -735,16 +759,19 @@ body.film-page[data-film-world="totoro"] .tot-archive__seal::before { position: 
   body.film-page[data-film-world="totoro"] .tot-notes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   body.film-page[data-film-world="totoro"] .tot-teaser { margin-inline: -8px; padding-inline: 8px; }
   body.film-page[data-film-world="totoro"] .tot-person { flex: 0 0 76%; }
-  body.film-page[data-film-world="totoro"] .tot-bus { right: -18%; bottom: 16%; width: 74vw; opacity: 0.85; }
   body.film-page[data-film-world="totoro"] .tot-archive__seal { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body.film-page[data-film-world="totoro"] .tot-rainfall,
-  body.film-page[data-film-world="totoro"] .tot-bus,
   body.film-page[data-film-world="totoro"] .tot-drop__svg,
   body.film-page[data-film-world="totoro"] .tot-actor img { animation: none !important; }
-  body.film-page[data-film-world="totoro"] .tot-bus { opacity: 0; }
+  body.film-page[data-film-world="totoro"] .tot-catbus-artifact.is-awake .tot-catbus-artifact__frame img { animation: none; }
+  body.film-page[data-film-world="totoro"] .tot-catbus-artifact.is-awake .tot-catbus-artifact__eye {
+    animation: none;
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* ---------- Forest trail: in-hall chapter navigation ---------- */
