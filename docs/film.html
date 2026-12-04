@@ -81,7 +81,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/ponyo/hero.webp">');
-        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo1" data-ponyo-style>');
+        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo3" data-ponyo-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -323,13 +323,18 @@
         ride.type = 'button';
         ride.className = 'ponyo-ride';
         ride.dataset.ponyoRide = '';
-        ride.setAttribute('aria-label', lang === 'ru' ? 'Пустить бумажный кораблик: волна и пузыри' : 'Launch a paper boat: a wave and bubbles');
+        ride.setAttribute('aria-label', lang === 'ru' ? 'Пустить бумажный кораблик по воде' : 'Launch a paper boat across the water');
         ride.innerHTML = `
           <span class="ponyo-ride__boat" aria-hidden="true">
             <svg viewBox="0 0 34 26"><path d="M3 15.5 31 15.5 25 23H9L3 15.5Z"/><path d="M17 14V3l9 11H17Z"/><path d="M8 15.5c2.7 1.8 5.4 1.8 8.1 0 2.7-1.8 5.4-1.8 8.1 0"/></svg>
           </span>
           <span data-ponyo-i18n="rideLabel">${lang === 'ru' ? 'Пустить кораблик' : 'Launch the paper boat'}</span>`;
         heroContent?.append(ride);
+        const rideHint = document.createElement('span');
+        rideHint.className = 'ponyo-ride-hint';
+        rideHint.dataset.ponyoI18n = 'rideHint';
+        rideHint.textContent = lang === 'ru' ? 'нажми — и кораблик поплывёт' : 'press — the paper boat will sail';
+        ride.after(rideHint);
         document.getElementById('film-title').removeAttribute('data-reveal');
       }
       if (document.body.dataset.filmWorld === 'laputa') {
@@ -1435,7 +1440,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261205-ponyo2"></script>
+  <script type="module" src="js/film.js?v=20261205-ponyo3"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>

@@ -53,14 +53,15 @@ const UI = {
     slot: 'кадр: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · кадр',
     rideLabel: 'Пустить кораблик',
-    rideAria: 'Пустить бумажный кораблик: волна и пузыри',
+    rideAria: 'Пустить бумажный кораблик по воде',
+    rideHint: 'нажми — и кораблик поплывёт',
     chapterLabel: 'Главы',
     chapterAria: 'Открыть главы зала Поньо',
     chapterTitle: 'Главы зала',
     chapterHint: 'девять глав',
     chapterClose: 'Закрыть главы',
-    charactersIntro: 'На скале — Сосукэ и Лиза, в море — Поньо, Фудзимото и Гранмамаре. Полные истории — в хронике.',
-    charactersMore: 'Обитатели моря →',
+    charactersIntro: 'На скале — Сосукэ, Лиза и Коити, в море — Поньо, Фудзимото и Гранмамаре, в доме престарелых — Токи, Ёсиэ и Каё. Полные истории — в хронике.',
+    charactersMore: 'Обитатели моря и суши →',
     radioLabel: 'Радио у моря',
     radioNote: 'Дзё Хисаиси · музыка прилива.',
     posterCaption: 'Официальный постер',
@@ -72,14 +73,15 @@ const UI = {
     slot: 'still: {scene} — manual drop',
     stillCredit: 'Studio Ghibli · still',
     rideLabel: 'Launch the paper boat',
-    rideAria: 'Launch a paper boat: a wave and bubbles',
+    rideAria: 'Launch a paper boat across the water',
+    rideHint: 'press — the paper boat will sail',
     chapterLabel: 'Chapters',
     chapterAria: 'Open the Ponyo hall chapters',
     chapterTitle: 'Hall chapters',
     chapterHint: 'nine chapters',
     chapterClose: 'Close chapters',
-    charactersIntro: 'Sosuke and Lisa on the cliff, Ponyo, Fujimoto and Granmamare in the sea. Full stories live in the chronicle.',
-    charactersMore: 'People of the sea →',
+    charactersIntro: 'Sosuke, Lisa and Koichi on the cliff, Ponyo, Fujimoto and Granmamare in the sea, Toki, Yoshie and Kayo at the care home. Full stories live in the chronicle.',
+    charactersMore: 'People of sea and land →',
     radioLabel: 'Radio by the sea',
     radioNote: 'Joe Hisaishi · the tide score.',
     posterCaption: 'Official poster',
@@ -105,7 +107,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="ponyo"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/ponyo.css?v=20261205-ponyo1';
+  link.href = 'css/films/ponyo.css?v=20261205-ponyo3';
   link.dataset.ponyoStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -209,6 +211,28 @@ export async function mount(ctx) {
   }
   root.append(wake);
 
+  const voyage = document.createElement('div');
+  voyage.className = 'ponyo-hero__voyage';
+  voyage.dataset.ponyoInjected = 'voyage';
+  voyage.setAttribute('aria-hidden', 'true');
+  const boat = document.createElement('span');
+  boat.className = 'ponyo-boat';
+  boat.innerHTML = `
+    <svg viewBox="0 0 80 62" aria-hidden="true">
+      <path class="ponyo-boat__sail" d="M39 34V4l24 30H39Z"/>
+      <path class="ponyo-boat__fold" d="M39 34V4L23 34h16Z"/>
+      <path class="ponyo-boat__hull" d="M4 35h72L64 54H16L4 35Z"/>
+      <path class="ponyo-boat__stripe" d="M12 42h56"/>
+    </svg>`;
+  for (let i = 0; i < 4; i += 1) {
+    const bubble = document.createElement('i');
+    bubble.className = 'ponyo-boat__bubble';
+    bubble.style.setProperty('--b', i);
+    boat.append(bubble);
+  }
+  voyage.append(boat);
+  root.append(voyage);
+
   const heroKicker = document.querySelector('.film-hero-content .ponyo-hero__kicker') || document.createElement('p');
   heroKicker.className = 'ponyo-hero__kicker';
   heroKicker.dataset.ponyoI18n = 'heroKicker';
@@ -228,14 +252,22 @@ export async function mount(ctx) {
     heroContent?.append(ride);
   }
   ride.setAttribute('aria-label', UI[langNow()].rideAria);
+  let hint = heroContent?.querySelector('.ponyo-ride-hint');
+  if (!hint) {
+    hint = document.createElement('span');
+    hint.className = 'ponyo-ride-hint';
+    hint.dataset.ponyoI18n = 'rideHint';
+    hint.textContent = UI[langNow()].rideHint;
+    ride.after(hint);
+  }
 
   let rideTimer = 0;
   const launch = () => {
     window.clearTimeout(rideTimer);
     root.classList.remove('is-wavy');
     void root.offsetWidth;
-    root.classList.add('is-wavy');
-    rideTimer = window.setTimeout(() => root.classList.remove('is-wavy'), 2400);
+    root.classList.add('is-wavy', 'has-sailed');
+    rideTimer = window.setTimeout(() => root.classList.remove('is-wavy'), 3600);
   };
   ride.addEventListener('click', launch);
 
@@ -280,8 +312,8 @@ export async function mount(ctx) {
       subnavObserver?.disconnect();
       subnav?.removeEventListener('click', onSubnavClick, true);
       chapterNav.destroy();
-      root.classList.remove('is-wavy');
-      document.querySelectorAll('[data-ponyo-injected], .ponyo-wall, .ponyo-hero__kicker, .ponyo-ride').forEach((node) => node.remove());
+      root.classList.remove('is-wavy', 'has-sailed');
+      document.querySelectorAll('[data-ponyo-injected], .ponyo-wall, .ponyo-hero__kicker, .ponyo-ride, .ponyo-ride-hint').forEach((node) => node.remove());
       document.body.classList.remove('ponyo-hall');
       document.body.style.removeProperty('--ponyo-nav-height');
       document.body.style.removeProperty('--ponyo-subnav-height');

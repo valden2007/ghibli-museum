@@ -10,6 +10,8 @@ const indexList = document.getElementById('character-index-list');
 const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
+// Bump together with the entry script in character.html when chronicle data changes.
+const DATA_VERSION = '20261205-ponyo3';
 let meta = null;
 let characters = [];
 let selectedId = '';
@@ -244,7 +246,7 @@ onLangChange(renderPage);
 (async () => {
   await initI18n();
   try {
-    const response = await fetch(`data/${filmId}-characters.json`);
+    const response = await fetch(`data/${filmId}-characters.json?v=${DATA_VERSION}`);
     if (!response.ok) throw new Error(`${filmId}-characters.json ${response.status}`);
     const data = await response.json();
     meta = data.meta || null;

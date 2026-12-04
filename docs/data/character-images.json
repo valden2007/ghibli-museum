@@ -1236,6 +1236,54 @@
       "width": 200,
       "height": 260,
       "bytes": 72143
+    },
+    {
+      "film": "ponyo",
+      "character": "koichi",
+      "file": "img/scenes/portraits/ponyo/koichi.png",
+      "alt": "Koichi",
+      "sourcePage": "https://ghibli.fandom.com/wiki/K%C5%8Dichi_%28S%C5%8Dsuke%27s_father%29",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo026.jpg",
+      "originalPageTitle": "Kōichi (Sōsuke's father)",
+      "width": 400,
+      "height": 560,
+      "bytes": 118917
+    },
+    {
+      "film": "ponyo",
+      "character": "toki",
+      "file": "img/scenes/portraits/ponyo/toki.png",
+      "alt": "Toki",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Toki_(Ponyo)",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg",
+      "originalPageTitle": "Toki (Ponyo)",
+      "width": 400,
+      "height": 560,
+      "bytes": 95672
+    },
+    {
+      "film": "ponyo",
+      "character": "yoshie",
+      "file": "img/scenes/portraits/ponyo/yoshie.png",
+      "alt": "Yoshie",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yoshie",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg",
+      "originalPageTitle": "Yoshie",
+      "width": 400,
+      "height": 560,
+      "bytes": 103109
+    },
+    {
+      "film": "ponyo",
+      "character": "kayo",
+      "file": "img/scenes/portraits/ponyo/kayo.png",
+      "alt": "Kayo",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kayo",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg",
+      "originalPageTitle": "Kayo",
+      "width": 400,
+      "height": 560,
+      "bytes": 109298
     }
   ]
 }

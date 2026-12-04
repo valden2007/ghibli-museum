@@ -1,19 +1,22 @@
 {
   "film": "ponyo",
-  "title": { "ru": "Обитатели моря", "en": "People of the sea" },
+  "title": {
+    "ru": "Обитатели моря и суши",
+    "en": "People of sea and land"
+  },
   "meta": {
     "ru": {
-      "title": "Обитатели моря",
+      "title": "Обитатели моря и суши",
       "kicker": "Рыбка Поньо · 2008",
-      "intro": "Девочка-рыбка, мальчик с ведёрком, мама у моря и волшебник под водой — все, кто хочет, чтобы Поньо стала человеком.",
+      "intro": "Девочка-рыбка, мальчик с ведёрком, его родители, волшебник под водой и три старушки из дома престарелых — все, кто помогает Поньо стать человеком.",
       "back": "Вернуться в зал Поньо",
       "hall": "К экспозиции",
       "footer": "Рыбка Поньо · 2008 · Хаяо Миядзаки"
     },
     "en": {
-      "title": "People of the sea",
+      "title": "People of sea and land",
       "kicker": "Ponyo · 2008",
-      "intro": "A fish-girl, a boy with a bucket, a mother by the sea and a wizard under the water — everyone who wants Ponyo to become human.",
+      "intro": "A fish-girl, a boy with a bucket, his parents, a wizard under the water and three old women from the care home — everyone who helps Ponyo become human.",
       "back": "Back to the Ponyo hall",
       "hall": "To the exhibition",
       "footer": "Ponyo · 2008 · Hayao Miyazaki"
@@ -22,9 +25,18 @@
   "characters": [
     {
       "id": "ponyo",
-      "name": { "ru": "Поньо", "en": "Ponyo" },
-      "role": { "ru": "золотая рыбка", "en": "goldfish" },
-      "description": { "ru": "Рыбка, которая хочет стать девочкой и не боится ни глубины, ни людей.", "en": "A fish who wants to become a girl and is afraid of neither the deep nor people." },
+      "name": {
+        "ru": "Поньо",
+        "en": "Ponyo"
+      },
+      "role": {
+        "ru": "золотая рыбка",
+        "en": "goldfish"
+      },
+      "description": {
+        "ru": "Рыбка, которая хочет стать девочкой и не боится ни глубины, ни людей.",
+        "en": "A fish who wants to become a girl and is afraid of neither the deep nor people."
+      },
       "detail": {
         "ru": "Поньо — дочь морского волшебника и богини моря, но её любопытство сильнее любых правил. Встреча с Сосукэ превращает желание «стать человеком» в настоящее путешествие: она учится ходить, есть, дружить и отвечать за то, что натворила. Её сила — не магия, а открытость и упрямая радость.",
         "en": "Ponyo is the daughter of a sea wizard and a sea goddess, but her curiosity is stronger than any rule. Meeting Sosuke turns her wish to become human into a real journey: she learns to walk, eat, make friends and take responsibility for what she has done. Her power is not magic but openness and stubborn joy."
@@ -36,9 +48,18 @@
     },
     {
       "id": "sosuke",
-      "name": { "ru": "Сосукэ", "en": "Sosuke" },
-      "role": { "ru": "мальчик", "en": "boy" },
-      "description": { "ru": "Пятилетний мальчик, который сначала спасает рыбку, а потом — целый мир.", "en": "A five-year-old boy who saves a fish first and a whole world later." },
+      "name": {
+        "ru": "Сосукэ",
+        "en": "Sosuke"
+      },
+      "role": {
+        "ru": "мальчик",
+        "en": "boy"
+      },
+      "description": {
+        "ru": "Пятилетний мальчик, который сначала спасает рыбку, а потом — целый мир.",
+        "en": "A five-year-old boy who saves a fish first and a whole world later."
+      },
       "detail": {
         "ru": "Сосукэ живёт с мамой на скале и уже умеет быть взрослым: носит воду, ходит в садик и заботится о доме, пока отец в море. Поньо он встречает без страха и без вопросов, потому что для него доброта — обычная работа. Его спокойствие становится опорой для всей истории.",
         "en": "Sosuke lives with his mother on the cliff and already knows how to be grown-up: carrying water, going to nursery and looking after the house while his father is at sea. He meets Ponyo without fear or questions, because for him kindness is ordinary work. His calm becomes the support of the whole story."
@@ -50,9 +71,18 @@
     },
     {
       "id": "lisa",
-      "name": { "ru": "Лиза", "en": "Lisa" },
-      "role": { "ru": "мать Сосукэ", "en": "Sosuke's mother" },
-      "description": { "ru": "Мама, которая умеет держать дом, море и собственный характер.", "en": "A mother who can hold a house, the sea and her own temper." },
+      "name": {
+        "ru": "Лиза",
+        "en": "Lisa"
+      },
+      "role": {
+        "ru": "мать Сосукэ",
+        "en": "Sosuke's mother"
+      },
+      "description": {
+        "ru": "Мама, которая умеет держать дом, море и собственный характер.",
+        "en": "A mother who can hold a house, the sea and her own temper."
+      },
       "detail": {
         "ru": "Лиза работает в доме престарелых, водит машину, готовит и не собирается ждать, пока море само успокоится. Она вспыльчива, но честна; её раздражение быстро сменяется заботой. В мире, где взрослые часто отсутствуют, Лиза остаётся человеком, который приходит, когда нужен.",
         "en": "Lisa works at a care home, drives a car, cooks and does not plan to wait for the sea to calm down by itself. She is quick-tempered but honest; her irritation quickly turns into care. In a world where adults are often absent, Lisa is the person who arrives when she is needed."
@@ -63,9 +93,18 @@
     },
     {
       "id": "fujimoto",
-      "name": { "ru": "Фудзимото", "en": "Fujimoto" },
-      "role": { "ru": "морской волшебник", "en": "sea wizard" },
-      "description": { "ru": "Отец Поньо, который любит море и не доверяет людям.", "en": "Ponyo's father, who loves the sea and does not trust people." },
+      "name": {
+        "ru": "Фудзимото",
+        "en": "Fujimoto"
+      },
+      "role": {
+        "ru": "морской волшебник",
+        "en": "sea wizard"
+      },
+      "description": {
+        "ru": "Отец Поньо, который любит море и не доверяет людям.",
+        "en": "Ponyo's father, who loves the sea and does not trust people."
+      },
       "detail": {
         "ru": "Фудзимото живёт в подводной мастерской, разводит морскую жизнь и считает, что люди только портят воду. Он суров, но не злой: его запреты — это страх потерять дочь и веру в чистый мир. Когда Поньо выбирает землю, ему приходится признать, что любовь не удерживают сетью.",
         "en": "Fujimoto lives in an underwater workshop, tends sea life and believes people only spoil the water. He is stern but not evil: his rules are fear of losing his daughter and faith in a clean world. When Ponyo chooses the land, he has to admit that love cannot be kept in a net."
@@ -76,9 +115,18 @@
     },
     {
       "id": "granmamare",
-      "name": { "ru": "Гранмамаре", "en": "Granmamare" },
-      "role": { "ru": "морская богиня", "en": "sea goddess" },
-      "description": { "ru": "Мать Поньо и сама глубина: спокойная, огромная и нечеловечески добрая.", "en": "Ponyo's mother and the deep itself: calm, vast and inhumanly kind." },
+      "name": {
+        "ru": "Гранмамаре",
+        "en": "Granmamare"
+      },
+      "role": {
+        "ru": "морская богиня",
+        "en": "sea goddess"
+      },
+      "description": {
+        "ru": "Мать Поньо и сама глубина: спокойная, огромная и нечеловечески добрая.",
+        "en": "Ponyo's mother and the deep itself: calm, vast and inhumanly kind."
+      },
       "detail": {
         "ru": "Гранмамаре появляется из моря как сила, которую невозможно измерить, но говорит с детьми просто и тепло. Она не наказывает Поньо за побег и не отменяет её выбор; она проверяет, готовы ли люди принять её дочь. В её сцене море впервые становится не угрозой, а домом.",
         "en": "Granmamare rises from the sea as a force that cannot be measured, yet speaks to children simply and warmly. She does not punish Ponyo for running away or cancel her choice; she tests whether people are ready to accept her daughter. In her scene the sea becomes a home rather than a threat for the first time."
@@ -86,6 +134,94 @@
       "image": "img/scenes/portraits/ponyo/granmamare.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Granmamare",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/4/4f/Granmamare.png/revision/latest?cb=20210214125914"
+    },
+    {
+      "id": "koichi",
+      "name": {
+        "ru": "Коити",
+        "en": "Koichi"
+      },
+      "role": {
+        "ru": "отец Сосукэ, капитан",
+        "en": "Sosuke's father, captain"
+      },
+      "description": {
+        "ru": "Капитан, который возвращается домой сквозь шторм.",
+        "en": "A captain who comes home through the storm."
+      },
+      "detail": {
+        "ru": "Коити почти всё время в море: его катер идёт через ночь и волны, а связь с домом держится на коротких радиопереговорах. Он не успевает обнять сына вовремя, но именно его отсутствие объясняет, почему Сосукэ так рано учится быть взрослым. В финале море отпускает его обратно к семье.",
+        "en": "Koichi spends almost all his time at sea: his boat cuts through night and waves while home is reached only by short radio calls. He cannot hug his son on time, and that absence explains why Sosuke learns to be grown-up so early. In the end the sea lets him return to his family."
+      },
+      "image": "img/scenes/portraits/ponyo/koichi.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/K%C5%8Dichi_%28S%C5%8Dsuke%27s_father%29",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo026.jpg"
+    },
+    {
+      "id": "toki",
+      "name": {
+        "ru": "Токи",
+        "en": "Toki"
+      },
+      "role": {
+        "ru": "одна из трёх старушек",
+        "en": "one of the three old women"
+      },
+      "description": {
+        "ru": "Строгая старушка, которая всё замечает.",
+        "en": "A sharp-eyed old woman who misses nothing."
+      },
+      "detail": {
+        "ru": "Токи живёт в доме престарелых и ворчит на всех, кто суетится. За её строгостью — долгая память и неожиданная нежность к Поньо. Когда вода поднимается, именно Токи помогает взрослым не потерять голову и остаться людьми.",
+        "en": "Toki lives at the care home and grumbles at anyone who fusses. Behind her severity are a long memory and an unexpected tenderness for Ponyo. When the water rises, it is Toki who helps the adults keep their heads and stay human."
+      },
+      "image": "img/scenes/portraits/ponyo/toki.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Toki_(Ponyo)",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg"
+    },
+    {
+      "id": "yoshie",
+      "name": {
+        "ru": "Ёсиэ",
+        "en": "Yoshie"
+      },
+      "role": {
+        "ru": "одна из трёх старушек",
+        "en": "one of the three old women"
+      },
+      "description": {
+        "ru": "Добрая старушка в розовом платье.",
+        "en": "A kind old woman in a pink dress."
+      },
+      "detail": {
+        "ru": "Ёсиэ чаще других улыбается и радуется маленьким вещам: рыбе, прогулке, гостям. Она не спорит с миром, а принимает его таким, какой он есть. В её сценах дом престарелых перестаёт быть печальным местом и становится частью большой семьи.",
+        "en": "Yoshie smiles more often than the others and takes joy in small things: a fish, a walk, visitors. She does not argue with the world but accepts it as it is. In her scenes the care home stops being a sad place and becomes part of a large family."
+      },
+      "image": "img/scenes/portraits/ponyo/yoshie.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yoshie",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg"
+    },
+    {
+      "id": "kayo",
+      "name": {
+        "ru": "Каё",
+        "en": "Kayo"
+      },
+      "role": {
+        "ru": "одна из трёх старушек",
+        "en": "one of the three old women"
+      },
+      "description": {
+        "ru": "Быстрая старушка, которая хочет успеть всё.",
+        "en": "A quick old woman who wants to see everything."
+      },
+      "detail": {
+        "ru": "Каё легче всех срывается с места и громче всех смеётся. Ей мало сидеть у окна: она хочет идти, смотреть на воду и участвовать в общей радости. В финале именно её бег по траве делает чудо совсем домашним.",
+        "en": "Kayo is the quickest to leave her seat and the loudest to laugh. Sitting by the window is not enough: she wants to walk, look at the water and share the joy. In the finale her run across the grass makes the miracle feel like home."
+      },
+      "image": "img/scenes/portraits/ponyo/kayo.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kayo",
+      "sourceImage": "https://www.ghibli.jp/gallery/ponyo045.jpg"
     }
   ]
 }
