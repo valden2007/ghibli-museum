@@ -1,0 +1,206 @@
+{
+  "film": "howl",
+  "note": "Themed hero slideshow stills from the official Howl's Moving Castle gallery. One theme is shown at a time; the next frame is preloaded only when needed.",
+  "themes": {
+    "garden": [
+      {
+        "file": "img/scenes/howl/slides/valley-01.webp",
+        "caption": {
+          "ru": "телега на лугу",
+          "en": "the cart on the meadow"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl009.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-04.webp",
+        "caption": {
+          "ru": "дорога на холм",
+          "en": "the road up the hill"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl035.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-05.webp",
+        "caption": {
+          "ru": "сад у замка",
+          "en": "the garden by the castle"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl037.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-06.webp",
+        "caption": {
+          "ru": "огонь в зелёной долине",
+          "en": "fire in the green valley"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl048.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-02.webp",
+        "caption": {
+          "ru": "трава и небо",
+          "en": "grass and sky"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl033.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/valley-03.webp",
+        "caption": {
+          "ru": "ветер над долиной",
+          "en": "wind over the valley"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl034.jpg"
+      }
+    ],
+    "city": [
+      {
+        "file": "img/scenes/howl/slides/city-05.webp",
+        "caption": {
+          "ru": "город с высоты",
+          "en": "the town from above"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl030.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-02.webp",
+        "caption": {
+          "ru": "рыночная площадь",
+          "en": "the market square"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl006.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-04.webp",
+        "caption": {
+          "ru": "улица под часами",
+          "en": "the street by the clock"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl028.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-01.webp",
+        "caption": {
+          "ru": "крыши и черепица",
+          "en": "roofs and tiles"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl004.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-03.webp",
+        "caption": {
+          "ru": "дверь шляпной мастерской",
+          "en": "the hat-shop door"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl008.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/city-06.webp",
+        "caption": {
+          "ru": "шляпная мастерская",
+          "en": "the hat workshop"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl036.jpg"
+      }
+    ],
+    "war": [
+      {
+        "file": "img/scenes/howl/slides/war-03.webp",
+        "caption": {
+          "ru": "улица в огне",
+          "en": "a street on fire"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl038.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-01.webp",
+        "caption": {
+          "ru": "тревожный закат",
+          "en": "an uneasy sunset"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl010.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-02.webp",
+        "caption": {
+          "ru": "дирижабли над лугом",
+          "en": "airships over the meadow"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl032.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-04.webp",
+        "caption": {
+          "ru": "тень над Софи",
+          "en": "a shadow over Sophie"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl039.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-05.webp",
+        "caption": {
+          "ru": "птица уносит Софи",
+          "en": "the bird carries Sophie"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl040.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/war-06.webp",
+        "caption": {
+          "ru": "дом после налёта",
+          "en": "the house after the raid"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl041.jpg"
+      }
+    ],
+    "void": [
+      {
+        "file": "img/scenes/howl/slides/sky-01.webp",
+        "caption": {
+          "ru": "замок в облаках",
+          "en": "the castle in the clouds"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl011.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/sky-02.webp",
+        "caption": {
+          "ru": "звёздный поток",
+          "en": "the river of stars"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl043.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/sky-03.webp",
+        "caption": {
+          "ru": "искра в пустоте",
+          "en": "a spark in the void"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl044.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/sky-04.webp",
+        "caption": {
+          "ru": "падение сквозь свет",
+          "en": "falling through light"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl045.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/sky-05.webp",
+        "caption": {
+          "ru": "замок над облаками",
+          "en": "the castle above the clouds"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl049.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/sky-06.webp",
+        "caption": {
+          "ru": "балкон в небе",
+          "en": "the balcony in the sky"
+        },
+        "source": "https://www.ghibli.jp/gallery/howl050.jpg"
+      }
+    ]
+  }
+}

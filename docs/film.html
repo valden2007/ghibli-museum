@@ -72,7 +72,8 @@
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261204-howl28" data-howl-style>');
+        document.write('<link rel="preload" as="fetch" href="data/howl-slides.json" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261204-howl29" data-howl-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -284,8 +285,8 @@
         heroContent?.prepend(kicker);
         const place = document.documentElement.dataset.location || 'garden';
         const placeNames = {
-          ru: { garden: 'сад', city: 'город', war: 'война', void: 'пустота' },
-          en: { garden: 'garden', city: 'city', war: 'war', void: 'void' },
+          ru: { garden: 'долина', city: 'город', war: 'война', void: 'небо' },
+          en: { garden: 'valley', city: 'city', war: 'war', void: 'sky' },
         };
         const placeLabel = document.createElement('p');
         placeLabel.className = 'howl-hero__location';
