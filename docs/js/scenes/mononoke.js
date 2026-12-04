@@ -443,7 +443,9 @@ function buildCornerNav(scrollToSection, initialLang) {
   root.dataset.monNav = '';
   root.innerHTML = `
     <button class="mon-nav__button" type="button" aria-expanded="false" aria-controls="mon-nav-panel">
-      <span class="mon-nav__seal" aria-hidden="true">M</span>
+      <span class="mon-nav__seal" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M6 8l5 4 5-7 5 7 5-4-2 12-8 6-8-6L6 8Z"/><path d="M11 17h2M19 17h2M14 21h4"/></svg>
+      </span>
       <span class="mon-nav__count" data-mon-nav-count>01/09</span>
     </button>
     <div class="mon-nav__panel" id="mon-nav-panel" hidden>

@@ -57,12 +57,12 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-totoro.css" data-totoro-style>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261209-tot1" data-totoro-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'mononoke') {
         document.documentElement.dataset.mononokePreflight = 'true';
-        document.write('<link rel="stylesheet" href="css/films/mononoke.css?v=20261202-hall9" data-mononoke-style>');
+        document.write('<link rel="stylesheet" href="css/films/mononoke.css?v=20261209-mon1" data-mononoke-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'spirited-away') {
@@ -82,7 +82,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/ponyo/hero.webp">');
-        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo3" data-ponyo-style>');
+        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo4" data-ponyo-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'wind-rises') {
@@ -90,7 +90,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/wind-rises/hero.webp">');
-        document.write('<link rel="stylesheet" href="css/films/wind-rises.css?v=20261206-wind3" data-wind-style>');
+        document.write('<link rel="stylesheet" href="css/films/wind-rises.css?v=20261206-wind4" data-wind-style>');
         return;
       }
       document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
@@ -105,9 +105,9 @@
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261208-nav1">
+  <link rel="stylesheet" href="css/components.css?v=20261209-nav2">
   <link rel="stylesheet" href="css/catalog-card.css">
-  <link rel="stylesheet" href="css/hall-map.css">
+  <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
   <style>
     @view-transition { navigation: auto; }
@@ -1483,10 +1483,10 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261208-nav1"></script>
+  <script type="module" src="js/film.js?v=20261209-nav2"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>
-  <script type="module" src="js/hall-map.js"></script>
+  <script type="module" src="js/hall-map.js?v=20261209-nav2"></script>
 </body>
 </html>

@@ -5,6 +5,20 @@ import { onLangChange } from './i18n.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
+const COVERS = {
+  nausicaa: 'img/covers/nausicaa.webp',
+  laputa: 'img/covers/laputa.webp',
+  totoro: 'img/covers/totoro.webp',
+  kiki: 'img/covers/kiki.webp',
+  'porco-rosso': 'img/covers/porco-rosso.webp',
+  mononoke: 'img/covers/mononoke.webp',
+  'spirited-away': 'img/covers/spirited-away.webp',
+  howl: 'img/covers/howl.webp',
+  ponyo: 'img/covers/ponyo.webp',
+  'wind-rises': 'img/covers/wind-rises.webp',
+  'boy-heron': 'img/covers/boy-heron.webp',
+};
+
 const SHORT = {
   nausicaa: { ru: 'Долина', en: 'Valley' },
   laputa: { ru: 'Небо', en: 'Sky' },
@@ -268,7 +282,10 @@ function renderPlan() {
     plate.className = 'hall-frame__plate';
     const palette = Array.isArray(item.palette) ? item.palette : [];
     palette.slice(0, 3).forEach((color, slot) => plate.style.setProperty(`--p${slot + 1}`, color));
+    const cover = COVERS[item.id];
     plate.innerHTML = `
+      ${cover ? `<img class="hall-frame__cover" src="${cover}" alt="" loading="lazy" decoding="async">` : ''}
+      <span class="hall-frame__shade" aria-hidden="true"></span>
       <span class="hall-frame__here">${text.here}</span>
       <span class="hall-frame__no">${ROMAN[index] || index + 1}</span>
       <span class="hall-frame__year">${item.year || ''}</span>

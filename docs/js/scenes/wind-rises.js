@@ -163,7 +163,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="wind-rises"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/wind-rises.css?v=20261206-wind3';
+  link.href = 'css/films/wind-rises.css?v=20261206-wind4';
   link.dataset.windStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -442,14 +442,16 @@ function buildFrame(frames, lang) {
     const heading = section.querySelector('h2');
     if (heading) heading.dataset.windFolio = String(index + 1).padStart(2, '0');
 
-    const wall = document.createElement('div');
-    wall.className = `wind-wall wind-wall--${index % 4}`;
-    wall.dataset.windInjected = 'wall';
-    wall.setAttribute('aria-hidden', 'true');
-    const motif = document.createElement('span');
-    motif.className = 'wind-wall__motif';
-    wall.append(motif);
-    section.before(wall);
+    if (index > 0) {
+      const wall = document.createElement('div');
+      wall.className = `wind-wall wind-wall--${index % 4}`;
+      wall.dataset.windInjected = 'wall';
+      wall.setAttribute('aria-hidden', 'true');
+      const motif = document.createElement('span');
+      motif.className = 'wind-wall__motif';
+      wall.append(motif);
+      section.before(wall);
+    }
 
     const scene = STILL_FOR[id];
     const frame = frames[scene];

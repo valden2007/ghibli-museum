@@ -514,14 +514,16 @@ function buildFrame(frames, themeFrames, lang) {
     const heading = section.querySelector('h2');
     if (heading) heading.dataset.howlFolio = String(index + 1).padStart(2, '0');
 
-    const wall = document.createElement('div');
-    wall.className = `howl-wall howl-wall--${index % 4}`;
-    wall.dataset.howlInjected = 'wall';
-    wall.setAttribute('aria-hidden', 'true');
-    const motif = document.createElement('span');
-    motif.className = 'howl-wall__motif';
-    wall.append(motif);
-    section.before(wall);
+    if (index > 0) {
+      const wall = document.createElement('div');
+      wall.className = `howl-wall howl-wall--${index % 4}`;
+      wall.dataset.howlInjected = 'wall';
+      wall.setAttribute('aria-hidden', 'true');
+      const motif = document.createElement('span');
+      motif.className = 'howl-wall__motif';
+      wall.append(motif);
+      section.before(wall);
+    }
 
     const scene = STILL_FOR[id];
     const frame = scene ? frames[scene] || themeFrames[scene] : null;

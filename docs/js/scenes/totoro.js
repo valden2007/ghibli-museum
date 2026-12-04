@@ -256,7 +256,7 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch (error) { /* private mode */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 760));
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 920));
   };
   const detach = () => {
     if (activeHandle) {

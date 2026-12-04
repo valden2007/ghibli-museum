@@ -31,8 +31,8 @@ body.film-page[data-film-world="wind-rises"] {
   overflow-x: clip;
   color: var(--wind-ink);
   background:
-    radial-gradient(72% 44% at 88% 0%, rgba(207, 233, 248, 0.56), transparent 66%),
-    linear-gradient(180deg, #eaf7ff 0, var(--wind-paper-light) 26%, #eef8fe 100%);
+    radial-gradient(72% 44% at 88% 0%, rgba(195, 228, 248, 0.7), transparent 66%),
+    linear-gradient(180deg, #e1f2ff 0, var(--wind-paper-light) 26%, #e8f5ff 100%);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -377,8 +377,8 @@ body.film-page[data-film-world="wind-rises"] .film-section {
   align-items: center;
   border: 0;
   background:
-    radial-gradient(58% 64% at 8% 14%, rgba(141, 198, 228, 0.14), transparent 66%),
-    linear-gradient(180deg, #fbfeff, #f1f9fe 62%, #edf7fd);
+    radial-gradient(58% 64% at 8% 14%, rgba(141, 198, 228, 0.2), transparent 66%),
+    linear-gradient(180deg, #f8fdff, #eaf6fe 62%, #e3f2fb);
   scroll-margin-top: calc(var(--wind-nav-height, 63px) + var(--wind-subnav-height, 0px) + 14px);
 }
 body.film-page[data-film-world="wind-rises"] .film-section::before {

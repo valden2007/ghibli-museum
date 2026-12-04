@@ -55,6 +55,10 @@ const UI = {
     rideLabel: 'Пустить кораблик',
     rideAria: 'Пустить бумажный кораблик по воде',
     rideHint: 'нажми — и кораблик поплывёт',
+    pushLabel: 'Подтолкнуть кораблик',
+    pushAria: 'Подтолкнуть бумажный кораблик к правому краю',
+    pushHint: 'подтолкни — и он уплывёт',
+    boatAria: 'Подтолкнуть кораблик',
     chapterLabel: 'Главы',
     chapterAria: 'Открыть главы зала Поньо',
     chapterTitle: 'Главы зала',
@@ -75,6 +79,10 @@ const UI = {
     rideLabel: 'Launch the paper boat',
     rideAria: 'Launch a paper boat across the water',
     rideHint: 'press — the paper boat will sail',
+    pushLabel: 'Push the paper boat',
+    pushAria: 'Push the paper boat toward the right edge',
+    pushHint: 'push it — and it will sail away',
+    boatAria: 'Push the paper boat',
     chapterLabel: 'Chapters',
     chapterAria: 'Open the Ponyo hall chapters',
     chapterTitle: 'Hall chapters',
@@ -107,7 +115,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="ponyo"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/ponyo.css?v=20261205-ponyo3';
+  link.href = 'css/films/ponyo.css?v=20261205-ponyo4';
   link.dataset.ponyoStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -214,9 +222,10 @@ export async function mount(ctx) {
   const voyage = document.createElement('div');
   voyage.className = 'ponyo-hero__voyage';
   voyage.dataset.ponyoInjected = 'voyage';
-  voyage.setAttribute('aria-hidden', 'true');
-  const boat = document.createElement('span');
+  const boat = document.createElement('button');
+  boat.type = 'button';
   boat.className = 'ponyo-boat';
+  boat.disabled = true;
   boat.innerHTML = `
     <svg viewBox="0 0 80 62" aria-hidden="true">
       <path class="ponyo-boat__sail" d="M39 34V4l24 30H39Z"/>
@@ -224,12 +233,6 @@ export async function mount(ctx) {
       <path class="ponyo-boat__hull" d="M4 35h72L64 54H16L4 35Z"/>
       <path class="ponyo-boat__stripe" d="M12 42h56"/>
     </svg>`;
-  for (let i = 0; i < 4; i += 1) {
-    const bubble = document.createElement('i');
-    bubble.className = 'ponyo-boat__bubble';
-    bubble.style.setProperty('--b', i);
-    boat.append(bubble);
-  }
   voyage.append(boat);
   root.append(voyage);
 
@@ -261,15 +264,106 @@ export async function mount(ctx) {
     ride.after(hint);
   }
 
-  let rideTimer = 0;
-  const launch = () => {
-    window.clearTimeout(rideTimer);
-    root.classList.remove('is-wavy');
-    void root.offsetWidth;
-    root.classList.add('is-wavy', 'has-sailed');
-    rideTimer = window.setTimeout(() => root.classList.remove('is-wavy'), 3600);
+  let boatState = 'idle';
+  let boatAnimation = null;
+  const syncControls = () => {
+    const copy = UI[langNow()];
+    const stopped = boatState === 'stopped';
+    document.body.dataset.ponyoBoat = boatState;
+    ride.querySelector('[data-ponyo-i18n="rideLabel"]').textContent = stopped ? copy.pushLabel : copy.rideLabel;
+    hint.textContent = stopped ? copy.pushHint : copy.rideHint;
+    ride.setAttribute('aria-label', stopped ? copy.pushAria : copy.rideAria);
+    boat.setAttribute('aria-label', stopped ? copy.pushAria : copy.boatAria);
+    ride.disabled = boatState === 'moving';
+    boat.disabled = !stopped;
   };
-  ride.addEventListener('click', launch);
+  const boatGeometry = () => {
+    const heroWidth = root.clientWidth;
+    return {
+      startX: -heroWidth,
+      stopX: heroWidth * (heroWidth < 360 ? 0.33 : heroWidth < 700 ? 0.42 : 0.55) - boat.offsetLeft,
+      exitX: heroWidth + boat.offsetWidth,
+    };
+  };
+  const resetBoat = () => {
+    boatAnimation?.cancel();
+    boatAnimation = null;
+    const { startX } = boatGeometry();
+    boat.style.opacity = '0';
+    boat.style.transform = `translate3d(${startX}px, 0, 0)`;
+    boatState = 'idle';
+    root.classList.remove('is-wavy');
+    syncControls();
+  };
+  const sail = (to, duration, { fadeIn = false, push = false } = {}) => {
+    const from = boatState === 'stopped'
+      ? boatGeometry().stopX
+      : boatGeometry().startX;
+    boatAnimation?.cancel();
+    const frames = [];
+    for (let i = 0; i <= 24; i += 1) {
+      const p = i / 24;
+      const eased = p * p * (3 - 2 * p);
+      const x = from + (to - from) * eased;
+      const y = Math.sin(p * Math.PI * 3) * 2.4;
+      const rotate = Math.sin(p * Math.PI * 2) * 1.2;
+      frames.push({
+        offset: p,
+        opacity: fadeIn ? Math.min(1, p * 6) : 1,
+        transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg)`,
+      });
+    }
+    boatState = 'moving';
+    root.classList.add('is-wavy', 'has-sailed');
+    syncControls();
+    boatAnimation = boat.animate(frames, { duration, easing: 'linear', fill: 'both' });
+    boatAnimation.onfinish = () => {
+      boatAnimation?.cancel();
+      boatAnimation = null;
+      const { startX, stopX } = boatGeometry();
+      root.classList.remove('is-wavy');
+      if (push) {
+        boat.style.opacity = '0';
+        boat.style.transform = `translate3d(${startX}px, 0, 0)`;
+        boatState = 'idle';
+      } else {
+        boat.style.opacity = '1';
+        boat.style.transform = `translate3d(${stopX}px, 0, 0)`;
+        boatState = 'stopped';
+      }
+      syncControls();
+    };
+  };
+  const advanceBoat = () => {
+    if (boatState === 'moving') return;
+    if (boatState === 'stopped') {
+      if (reduced.matches) {
+        const { startX } = boatGeometry();
+        boat.style.opacity = '0';
+        boat.style.transform = `translate3d(${startX}px, 0, 0)`;
+        boatState = 'idle';
+        syncControls();
+        return;
+      }
+      sail(boatGeometry().exitX, 2700, { push: true });
+      return;
+    }
+    if (reduced.matches) {
+      const { stopX } = boatGeometry();
+      boat.style.opacity = '1';
+      boat.style.transform = `translate3d(${stopX}px, 0, 0)`;
+      boatState = 'stopped';
+      root.classList.add('has-sailed');
+      syncControls();
+      return;
+    }
+    sail(boatGeometry().stopX, 3300, { fadeIn: true });
+  };
+  resetBoat();
+  ride.addEventListener('click', advanceBoat);
+  boat.addEventListener('click', () => {
+    if (boatState === 'stopped') advanceBoat();
+  });
 
   buildFrame(frames, langNow());
   const chapterNav = buildChapterNav({ scrollToSection, initialLang: langNow() });
@@ -306,7 +400,7 @@ export async function mount(ctx) {
     resize() { measure(); },
     unmount() {
       window.clearTimeout(enhanceTimer);
-      window.clearTimeout(rideTimer);
+      boatAnimation?.cancel();
       offLang?.();
       layoutObserver?.disconnect();
       subnavObserver?.disconnect();
@@ -315,6 +409,7 @@ export async function mount(ctx) {
       root.classList.remove('is-wavy', 'has-sailed');
       document.querySelectorAll('[data-ponyo-injected], .ponyo-wall, .ponyo-hero__kicker, .ponyo-ride, .ponyo-ride-hint').forEach((node) => node.remove());
       document.body.classList.remove('ponyo-hall');
+      delete document.body.dataset.ponyoBoat;
       document.body.style.removeProperty('--ponyo-nav-height');
       document.body.style.removeProperty('--ponyo-subnav-height');
       delete window.__ponyoFrames;
@@ -334,14 +429,16 @@ function buildFrame(frames, lang) {
     const heading = section.querySelector('h2');
     if (heading) heading.dataset.ponyoFolio = String(index + 1).padStart(2, '0');
 
-    const wall = document.createElement('div');
-    wall.className = `ponyo-wall ponyo-wall--${index % 4}`;
-    wall.dataset.ponyoInjected = 'wall';
-    wall.setAttribute('aria-hidden', 'true');
-    const motif = document.createElement('span');
-    motif.className = 'ponyo-wall__motif';
-    wall.append(motif);
-    section.before(wall);
+    if (index > 0) {
+      const wall = document.createElement('div');
+      wall.className = `ponyo-wall ponyo-wall--${index % 4}`;
+      wall.dataset.ponyoInjected = 'wall';
+      wall.setAttribute('aria-hidden', 'true');
+      const motif = document.createElement('span');
+      motif.className = 'ponyo-wall__motif';
+      wall.append(motif);
+      section.before(wall);
+    }
 
     const scene = STILL_FOR[id];
     const frame = frames[scene];
@@ -507,6 +604,19 @@ function updateCopy(lang) {
   });
   document.querySelectorAll('.ponyo-ride').forEach((button) => {
     button.setAttribute('aria-label', copy.rideAria);
+  });
+  const stopped = document.body.dataset.ponyoBoat === 'stopped';
+  document.querySelectorAll('[data-ponyo-i18n="rideLabel"]').forEach((node) => {
+    node.textContent = stopped ? copy.pushLabel : copy.rideLabel;
+  });
+  document.querySelectorAll('[data-ponyo-i18n="rideHint"]').forEach((node) => {
+    node.textContent = stopped ? copy.pushHint : copy.rideHint;
+  });
+  document.querySelectorAll('.ponyo-ride').forEach((button) => {
+    button.setAttribute('aria-label', stopped ? copy.pushAria : copy.rideAria);
+  });
+  document.querySelectorAll('.ponyo-boat').forEach((button) => {
+    button.setAttribute('aria-label', stopped ? copy.pushAria : copy.boatAria);
   });
 }
 

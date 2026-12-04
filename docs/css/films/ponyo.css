@@ -285,7 +285,6 @@ body.film-page[data-film-world="ponyo"] .ponyo-hero.is-wavy .ponyo-hero__wake sp
 
 /* The paper boat itself: a small folded shape that crosses the water. */
 body.film-page[data-film-world="ponyo"] .ponyo-hero__voyage {
-  --ponyo-sail: clamp(250px, 56vw, 840px);
   position: absolute;
   z-index: 2;
   inset: auto 0 0 0;
@@ -298,9 +297,22 @@ body.film-page[data-film-world="ponyo"] .ponyo-boat {
   bottom: 38%;
   left: 8%;
   width: clamp(58px, 6.2vw, 88px);
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
   opacity: 0;
   filter: drop-shadow(0 7px 10px rgba(8, 51, 58, 0.24));
   transform-origin: 50% 100%;
+  pointer-events: none;
+}
+body.film-page[data-film-world="ponyo"] .ponyo-boat:not(:disabled) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+body.film-page[data-film-world="ponyo"] .ponyo-boat:focus-visible {
+  outline: 2px solid var(--ponyo-coral);
+  outline-offset: 4px;
 }
 body.film-page[data-film-world="ponyo"] .ponyo-boat > svg { display: block; width: 100%; height: auto; overflow: visible; }
 body.film-page[data-film-world="ponyo"] .ponyo-boat__hull {
@@ -331,43 +343,6 @@ body.film-page[data-film-world="ponyo"] .ponyo-boat__stripe {
   stroke: var(--ponyo-coral);
   stroke-width: 2.4;
   stroke-linecap: round;
-}
-body.film-page[data-film-world="ponyo"] .ponyo-boat__bubble {
-  position: absolute;
-  left: 8%;
-  bottom: 2%;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(255, 253, 239, 0.9);
-  border-radius: 50%;
-  background: rgba(255, 253, 239, 0.3);
-  opacity: 0;
-}
-body.film-page[data-film-world="ponyo"] .ponyo-boat__bubble:nth-of-type(2) { left: 22%; bottom: -3%; width: 5px; height: 5px; }
-body.film-page[data-film-world="ponyo"] .ponyo-boat__bubble:nth-of-type(3) { left: 35%; bottom: 4%; width: 9px; height: 9px; }
-body.film-page[data-film-world="ponyo"] .ponyo-boat__bubble:nth-of-type(4) { left: 47%; bottom: -1%; width: 6px; height: 6px; }
-body.film-page[data-film-world="ponyo"].is-wavy .ponyo-boat,
-body.film-page[data-film-world="ponyo"] .ponyo-hero.is-wavy .ponyo-boat {
-  animation: ponyo-sail 3.2s cubic-bezier(0.36, 0.05, 0.3, 1) both;
-}
-body.film-page[data-film-world="ponyo"].is-wavy .ponyo-boat__bubble,
-body.film-page[data-film-world="ponyo"] .ponyo-hero.is-wavy .ponyo-boat__bubble {
-  animation: ponyo-boat-bubble 1.5s ease-out both;
-  animation-delay: calc(0.55s + (var(--b) * 0.18s));
-}
-@keyframes ponyo-sail {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.72) rotate(-5deg); }
-  10% { opacity: 1; }
-  30% { transform: translate3d(calc(var(--ponyo-sail) * 0.3), -5px, 0) scale(1) rotate(2deg); }
-  55% { transform: translate3d(calc(var(--ponyo-sail) * 0.55), 2px, 0) scale(1) rotate(-1.5deg); }
-  80% { transform: translate3d(calc(var(--ponyo-sail) * 0.8), -3px, 0) scale(1.02) rotate(1.5deg); }
-  92% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(var(--ponyo-sail), 8px, 0) scale(0.94) rotate(3deg); }
-}
-@keyframes ponyo-boat-bubble {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
-  22% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate3d(calc(-22px - (var(--b) * 7px)), -34px, 0) scale(1.35); }
 }
 body.film-page[data-film-world="ponyo"] .ponyo-hero__slot {
   position: absolute;
@@ -922,6 +897,7 @@ body.film-page[data-film-world="ponyo"] .ponyo-nav__panel :focus-visible { outli
   body.film-page[data-film-world="ponyo"] .ponyo-hero__kicker { font-size: 0.56rem; }
   body.film-page[data-film-world="ponyo"] .film-hero-content { padding: 19px; }
   body.film-page[data-film-world="ponyo"] .ponyo-artifacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.film-page[data-film-world="ponyo"] .ponyo-boat { bottom: 60%; }
 }
 
 @media (min-width: 1700px) {
@@ -939,10 +915,4 @@ body.film-page[data-film-world="ponyo"] .ponyo-nav__panel :focus-visible { outli
     animation: none !important;
   }
   body.film-page[data-film-world="ponyo"] .ponyo-hero__wake span { display: none; }
-  body.film-page[data-film-world="ponyo"] .ponyo-boat__bubble { display: none; }
-  body.film-page[data-film-world="ponyo"].is-wavy .ponyo-boat,
-  body.film-page[data-film-world="ponyo"] .ponyo-hero.is-wavy .ponyo-boat {
-    opacity: 1;
-    transform: translate3d(calc(var(--ponyo-sail) * 0.38), 0, 0);
-  }
 }
