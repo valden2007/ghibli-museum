@@ -77,8 +77,76 @@ const UI = {
   },
 };
 
-const nav = () => document.querySelector('.site-header');
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const RICH_TEXT = {
+  world: {
+    ru: [
+      'Действие идёт в межвоенной Японии: страна учится делать самолёты, а Токио ещё помнит землетрясение 1923 года. В кадре — деревянные бараки, тесные мастерские, рисовая бумага и ветер, который постоянно залетает в разговоры.',
+      'Для Дзиро небо — не романтическая декорация, а рабочая среда: у него есть вес, сопротивление и цена ошибки. Поэтому мир кажется тихим: люди говорят вполголоса, а самое громкое происходит в цеху и в облаках.',
+    ],
+    en: [
+      'The story unfolds in interwar Japan: the country is learning to build airplanes while Tokyo still remembers the 1923 earthquake. Wooden barracks, crowded workshops, rice paper and wind that keeps entering every conversation.',
+      'For Jiro the sky is not a romantic backdrop but a working environment: it has weight, drag and the cost of a mistake. That is why the world feels quiet: people speak softly, while the loudest things happen in the workshop and in the clouds.',
+    ],
+  },
+  plot: {
+    ru: [
+      'Путь Дзиро идёт от студенческого чертежа к настоящей машине: университет, Mitsubishi, испытания, где каждая заклёпка проверяется небом. Рядом с инженерной линией появляется Наоко, и личная история начинает двигаться в одном ритме с работой.',
+      'Чем ближе мечта к совершенству, тем яснее, что самолёт нужен не только для красоты. Фильм не превращает это в приговор: он показывает, как человек продолжает работать, зная, что у творения своя судьба.',
+    ],
+    en: [
+      'Jiro moves from a student drawing to a real machine: university, Mitsubishi, tests where every rivet is checked by the sky. Nahoko enters beside the engineering line, and the personal story begins to move in the same rhythm as the work.',
+      'The closer the dream comes to perfection, the clearer it is that an airplane is not needed for beauty alone. The film does not turn this into a verdict: it shows a man continuing to work while knowing that a creation has a fate of its own.',
+    ],
+  },
+  creation: {
+    ru: [
+      'Миядзаки вырос рядом с авиацией: семья была связана с производством самолётных деталей, и эта тема осталась для него личной. Здесь он рисует не войну и не подвиг, а процесс — линии, заклёпки, руки, которые собирают крыло.',
+      'Полёт не объясняется спецэффектом. Он собирается из облаков, травы, ветра в волосах и пауз между словами; именно поэтому тишина в фильме звучит громче мотора.',
+    ],
+    en: [
+      'Miyazaki grew up close to aviation: his family was connected to aircraft parts, and the subject stayed personal. Here he draws neither war nor heroism but a process — lines, rivets and the hands that assemble a wing.',
+      'Flight is not explained by a special effect. It is assembled from clouds, grass, wind in the hair and pauses between words; that is why silence sounds louder than an engine here.',
+    ],
+  },
+  inspiration: {
+    ru: [
+      'Капрони появляется как собеседник из сна: он не даёт готовых ответов, а показывает, что мечта может быть больше одного человека. Рядом — стихотворение Поля Валери, давшее фильму название, и реальная биография Хорикоси, из которой взяты только контуры.',
+    ],
+    en: [
+      'Caproni arrives as a companion from a dream: he offers no ready answers, only the sense that a dream can be larger than one person. Beside him are Paul Valery’s poem that gave the film its title and the real Horikoshi biography, used only for its outlines.',
+    ],
+  },
+  crew: {
+    ru: [
+      'Музыка Дзё Хисаиси не подчёркивает драму, а оставляет ей воздух. В финале звучит «Hikouki-gumo» Юми Араи — песня о самолётных облаках, которая превращает инженерную историю в очень личное прощание.',
+    ],
+    en: [
+      'Joe Hisaishi’s score does not underline the drama; it gives it air. The ending uses Yumi Arai’s “Hikouki-gumo”, a song about airplane clouds that turns an engineering story into a very personal farewell.',
+    ],
+  },
+  facts: {
+    ru: [
+      'Дзиро — вольный портрет реального авиаконструктора Дзиро Хорикоси: многие события и герои изменены ради фильма. Голос взрослого Дзиро в японской версии принадлежит Хидэаки Анно, режиссёру «Евангелиона».',
+    ],
+    en: [
+      'Jiro is a free portrait of the real aircraft designer Jiro Horikoshi: many events and characters were changed for the film. In the Japanese version the adult Jiro is voiced by Hideaki Anno, director of “Evangelion”.',
+    ],
+  },
+  themes: {
+    ru: [
+      'Главная тема — не война сама по себе, а ответственность за созданное. Красота крыла и его военное назначение существуют в одной машине, и герой не может выбрать только первую половину.',
+      'Ветер здесь — движение между мечтой и реальностью: он приносит Наоко, уносит годы и напоминает, что всё живое меняется. Поэтому надежда в фильме тихая, но не наивная.',
+    ],
+    en: [
+      'The central theme is not war itself but responsibility for what one creates. The beauty of a wing and its military purpose exist in the same machine, and the hero cannot choose only the first half.',
+      'Wind here is movement between dream and reality: it brings Nahoko, carries years away and reminds us that everything alive changes. That is why the hope in this film is quiet but not naive.',
+    ],
+  },
+};
+
+const REPLACE_GENERIC = new Set(['world', 'plot', 'creation']);
+
+const nav = () => document.querySelector('.site-header');const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const text = (value, lang) => (value && (value[lang] || value.ru)) || '';
 const slugLang = (lang) => (lang === 'en' ? 'en' : 'ru');
 const LEGACY_SECTIONS = ['music', 'gallery', 'opinion', 'sources', 'act-2'];
@@ -95,7 +163,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="wind-rises"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/wind-rises.css?v=20261206-wind2';
+  link.href = 'css/films/wind-rises.css?v=20261206-wind3';
   link.dataset.windStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -240,38 +308,17 @@ export async function mount(ctx) {
     const plate = heroContent?.getBoundingClientRect();
     if (!plate || !heroRect.width) return;
     const w = heroRect.width;
-    const h = heroRect.height;
     const left = plate.left - heroRect.left;
     const top = plate.top - heroRect.top;
     const bottom = plate.bottom - heroRect.top;
-    const pw = plate.width;
-    let p0;
-    let p1;
-    let p2;
-    let p3;
-    if (w >= 900) {
-      p0 = { x: Math.max(40, left - 230), y: Math.max(46, top - 10) };
-      p1 = { x: Math.max(24, left - 80), y: top + 160 };
-      p2 = { x: Math.max(24, left - 60), y: bottom + 70 };
-      p3 = { x: Math.min(w - 450, left + pw * 0.72), y: bottom + 43 };
-    } else if (w <= 430) {
-      const y0 = Math.min(h - 120, bottom + 18);
-      const endX = w <= 360 ? 170 : w - 170;
-      p0 = { x: 34, y: y0 };
-      p1 = { x: w * 0.34, y: y0 + 2 };
-      p2 = { x: w * 0.6, y: y0 + 18 };
-      p3 = { x: endX, y: y0 + 12 };
-    } else {
-      const y0 = Math.min(h - 170, bottom + 42);
-      p0 = { x: 40, y: y0 };
-      p1 = { x: w * 0.3, y: y0 + 10 };
-      p2 = { x: w * 0.62, y: y0 + 24 };
-      p3 = { x: w - 260, y: y0 + 8 };
-    }
+    const offset = w >= 1100 ? 40 : w >= 900 ? 25 : w <= 360 ? 15 : 30;
+    const start = { x: -180, y: Math.max(140, top + 20) };
+    const elbow = { x: Math.max(36, left - 90), y: bottom + offset };
+    const end = { x: w + 180, y: bottom + offset - 14 };
 
     if (reduced.matches) {
       glider.style.opacity = '1';
-      glider.style.transform = `translate3d(${Math.max(40, left - 150)}px, ${top + 150}px, 0) rotate(-4deg)`;
+      glider.style.transform = `translate3d(${Math.min(w - 120, Math.max(40, left - 150))}px, ${bottom + 30}px, 0) rotate(-4deg)`;
       root.classList.add('is-gliding');
       flightTimer = window.setTimeout(() => {
         glider.style.opacity = '0';
@@ -285,36 +332,23 @@ export async function mount(ctx) {
       return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
     };
     const points = [];
-    if (w >= 900) {
-      const start = { x: Math.max(40, left - 230), y: Math.max(46, top - 10) };
-      const elbow = { x: Math.max(24, left - 70), y: bottom + 58 };
-      const end = { x: Math.min(w - 450, left + pw * 0.72), y: bottom + 43 };
-      const downA = { x: start.x, y: start.y + 230 };
-      const downB = { x: elbow.x - 30, y: elbow.y - 100 };
-      for (let i = 0; i <= 8; i += 1) {
-        const t = i / 8;
-        points.push({
-          x: cubic(start.x, downA.x, downB.x, elbow.x, t),
-          y: cubic(start.y, downA.y, downB.y, elbow.y, t),
-        });
-      }
-      const acrossA = { x: elbow.x + 90, y: elbow.y + 24 };
-      const acrossB = { x: end.x - 90, y: end.y + 14 };
-      for (let i = 1; i <= 6; i += 1) {
-        const t = i / 6;
-        points.push({
-          x: cubic(elbow.x, acrossA.x, acrossB.x, end.x, t),
-          y: cubic(elbow.y, acrossA.y, acrossB.y, end.y, t),
-        });
-      }
-    } else {
-      for (let i = 0; i < 14; i += 1) {
-        const t = i / 13;
-        points.push({
-          x: cubic(p0.x, p1.x, p2.x, p3.x, t),
-          y: cubic(p0.y, p1.y, p2.y, p3.y, t),
-        });
-      }
+    const downA = { x: start.x + 80, y: start.y + 140 };
+    const downB = { x: elbow.x - 70, y: elbow.y - 130 };
+    for (let i = 0; i <= 8; i += 1) {
+      const t = i / 8;
+      points.push({
+        x: cubic(start.x, downA.x, downB.x, elbow.x, t),
+        y: cubic(start.y, downA.y, downB.y, elbow.y, t),
+      });
+    }
+    const acrossA = { x: elbow.x + 130, y: elbow.y + 8 };
+    const acrossB = { x: end.x - 220, y: end.y + 8 };
+    for (let i = 1; i <= 7; i += 1) {
+      const t = i / 7;
+      points.push({
+        x: cubic(elbow.x, acrossA.x, acrossB.x, end.x, t),
+        y: cubic(elbow.y, acrossA.y, acrossB.y, end.y, t),
+      });
     }
     points.forEach((point, index) => {
       point.t = index / (points.length - 1);
@@ -328,7 +362,7 @@ export async function mount(ctx) {
       const bank = 1 - 0.09 * Math.sin(Math.PI * point.t);
       return {
         offset: point.t,
-        opacity: point.t === 0 || point.t === 1 ? 0 : 1,
+        opacity: 1,
         transform: `translate3d(${point.x - gw / 2}px, ${point.y - gh / 2}px, 0) rotate(${angle}deg) scaleY(${bank})`,
       };
     });
@@ -336,7 +370,7 @@ export async function mount(ctx) {
     glider.style.transform = '';
     root.classList.add('is-gliding');
     flightAnimation = glider.animate(frames, {
-      duration: 3600,
+      duration: 4200,
       easing: 'linear',
       fill: 'both',
     });
@@ -551,7 +585,29 @@ function buildFrame(frames, lang) {
       credit.textContent = copy.slot.replace('{scene}', text(frame?.caption, lang) || 'manual drop');
       plate.append(credit);
     }
+    appendRich(plate, id, lang);
   });
+}
+
+function appendRich(plate, id, lang) {
+  const texts = RICH_TEXT[id]?.[lang] || [];
+  if (!texts.length) return;
+  if (REPLACE_GENERIC.has(id)) {
+    plate.querySelectorAll(':scope > p').forEach((node) => node.classList.add('wind-legacy-copy'));
+    if (id === 'creation') plate.querySelector('#film-creation')?.classList.add('wind-legacy-copy');
+  }
+  if (id === 'inspiration') plate.querySelector('#film-inspiration')?.classList.add('wind-legacy-copy');
+  if (id === 'crew') plate.querySelector('#film-music')?.classList.add('wind-legacy-copy');
+  const block = document.createElement('div');
+  block.className = 'wind-prose';
+  block.dataset.windRich = id;
+  texts.forEach((paragraph) => {
+    const node = document.createElement('p');
+    node.textContent = paragraph;
+    block.append(node);
+  });
+  const anchor = plate.querySelector('.wind-radio') || plate.querySelector('.wind-credit');
+  plate.insertBefore(block, anchor || null);
 }
 
 function updateCopy(lang) {
@@ -577,6 +633,14 @@ function updateCopy(lang) {
   document.querySelectorAll('[data-wind-artifact-name]').forEach((node) => {
     const artifact = ARTIFACTS.find((item) => item.id === node.dataset.windArtifactName);
     if (artifact) node.textContent = text(artifact.name, lang);
+  });
+  document.querySelectorAll('[data-wind-rich]').forEach((block) => {
+    const texts = RICH_TEXT[block.dataset.windRich]?.[lang] || [];
+    block.replaceChildren(...texts.map((paragraph) => {
+      const node = document.createElement('p');
+      node.textContent = paragraph;
+      return node;
+    }));
   });
   document.querySelectorAll('.wind-launch').forEach((button) => {
     button.setAttribute('aria-label', copy.launchAria);

@@ -214,18 +214,18 @@ html[data-chronicle-world="ponyo"] body.character-page {
 }
 
 html[data-chronicle-world="wind-rises"] body.character-page {
-  --char-bg: #16140f;
-  --char-bg-deep: #0c0b08;
-  --char-surface: #241f17;
-  --char-surface-rgb: 36 31 23;
-  --char-wall: #2f2919;
-  --char-paper: #eae3d1;
-  --char-heading: #f3ecda;
-  --char-muted: #bfb6a0;
-  --char-accent: #c9a15f;
-  --char-accent-rgb: 201 161 95;
-  --char-accent-strong: #ecd19b;
-  --char-header: rgb(15 14 10 / 97%);
+  --char-bg: #0d1b26;
+  --char-bg-deep: #07121a;
+  --char-surface: #132633;
+  --char-surface-rgb: 19 38 51;
+  --char-wall: #1a3342;
+  --char-paper: #e7f2f8;
+  --char-heading: #f4fbff;
+  --char-muted: #b7cdd9;
+  --char-accent: #9cc9df;
+  --char-accent-rgb: 156 201 223;
+  --char-accent-strong: #cbe9f7;
+  --char-header: rgb(8 20 28 / 97%);
 }
 
 html[data-chronicle-world="boy-heron"] body.character-page {
