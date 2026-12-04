@@ -1,0 +1,79 @@
+{
+  "film": "wind-rises",
+  "title": { "ru": "Люди и небо", "en": "People and sky" },
+  "meta": {
+    "ru": {
+      "title": "Люди и небо",
+      "kicker": "Ветер крепчает · 2013",
+      "intro": "Конструктор, художница, итальянский мечтатель и верный коллега — четыре человека, между которыми проходит вся история.",
+      "back": "Вернуться в зал «Ветер крепчает»",
+      "hall": "К экспозиции",
+      "footer": "Ветер крепчает · 2013 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "People and sky",
+      "kicker": "The Wind Rises · 2013",
+      "intro": "A designer, a painter, an Italian dreamer and a loyal colleague — four people who carry the whole story.",
+      "back": "Back to The Wind Rises hall",
+      "hall": "To the exhibition",
+      "footer": "The Wind Rises · 2013 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "jiro",
+      "name": { "ru": "Дзиро", "en": "Jiro" },
+      "role": { "ru": "авиаконструктор", "en": "aircraft designer" },
+      "description": { "ru": "Мечтает о красивых самолётах.", "en": "Dreams of beautiful airplanes." },
+      "detail": {
+        "ru": "Дзиро смотрит на небо так, будто там уже нарисован готовый самолёт. Он живёт чертежами, испытаниями и чужими ошибками, которые принимает близко к сердцу. Его дар — видеть красоту крыла, но именно эта красота однажды столкнётся с тем, для чего самолёты строят.",
+        "en": "Jiro looks at the sky as if a finished airplane were already drawn there. He lives through blueprints, tests and other people's mistakes, which he takes to heart. His gift is seeing the beauty of a wing, and that beauty will one day meet the purpose airplanes are built for."
+      },
+      "image": "img/scenes/portraits/wind-rises/jiro.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Jiro_Horikoshi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d7/Jirou_Horikoshi.jpg/revision/latest/scale-to-width-down/228?cb=20210214130814",
+      "featured": true
+    },
+    {
+      "id": "nahoko",
+      "name": { "ru": "Наоко", "en": "Nahoko" },
+      "role": { "ru": "художница, жена Дзиро", "en": "painter, Jiro's wife" },
+      "description": { "ru": "Умеет ждать и отпускать.", "en": "Knows how to wait and how to let go." },
+      "detail": {
+        "ru": "Наоко появляется в жизни Дзиро как тихая ясность: она рисует, смеётся над его рассеянностью и не требует, чтобы он перестал смотреть на небо. Её любовь не громкая, но именно она держит дом, пока самолёты забирают его время. В её сценах ветер становится не силой, а прикосновением.",
+        "en": "Nahoko enters Jiro's life as a quiet clarity: she paints, laughs at his distraction and never asks him to stop looking at the sky. Her love is not loud, but it holds the house together while airplanes take his time. In her scenes the wind becomes a touch rather than a force."
+      },
+      "image": "img/scenes/portraits/wind-rises/nahoko.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Naoko_Satomi",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/d/d9/Nahoko_Satomi.jpg/revision/latest/scale-to-width-down/209?cb=20180212232627",
+      "featured": true
+    },
+    {
+      "id": "caproni",
+      "name": { "ru": "Капрони", "en": "Caproni" },
+      "role": { "ru": "итальянский авиаконструктор", "en": "Italian aircraft designer" },
+      "description": { "ru": "Приходит во снах, чтобы напомнить о мечте.", "en": "Arrives in dreams to remind Jiro of the dream." },
+      "detail": {
+        "ru": "Капрони — не соперник и не начальник, а старший товарищ по мечте. Он встречает Дзиро в облаках, показывает свои огромные машины и говорит о красоте так, как инженеры обычно не говорят. Его восторг заразителен, но в нём есть и предупреждение: творение живёт своей жизнью и не всегда служит тому, кто его придумал.",
+        "en": "Caproni is neither rival nor boss but an older companion in a shared dream. He meets Jiro among the clouds, shows him his enormous machines and speaks of beauty the way engineers usually do not. His delight is contagious, but it carries a warning: a creation has a life of its own and does not always serve the one who imagined it."
+      },
+      "image": "img/scenes/portraits/wind-rises/caproni.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Caproni",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/6/66/Caproni.jpg/revision/latest/scale-to-width-down/228?cb=20210214131501",
+      "featured": true
+    },
+    {
+      "id": "kurokawa",
+      "name": { "ru": "Курокава", "en": "Kurokawa" },
+      "role": { "ru": "коллега и друг", "en": "colleague and friend" },
+      "description": { "ru": "Возвращает мечту на землю.", "en": "Brings the dream back down to earth." },
+      "detail": {
+        "ru": "Курокава рядом, когда нужно не мечтать, а считать, спорить с начальством и переделывать чертёж. Он ворчит, подшучивает и всё же идёт вместе с Дзиро до конца. В их разговорах мечта становится работой: долгой, упрямой и совсем не романтической — и от этого только честнее.",
+        "en": "Kurokawa is there when it is time not to dream but to calculate, argue with the management and redraw the plan. He grumbles, teases and still walks the whole road with Jiro. In their conversations the dream becomes work: long, stubborn and not romantic at all — which only makes it more honest."
+      },
+      "image": "img/scenes/portraits/wind-rises/kurokawa.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kurokawa",
+      "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/b/bd/Kurokawa.jpg/revision/latest/scale-to-width-down/228?cb=20210220142414"
+    }
+  ]
+}

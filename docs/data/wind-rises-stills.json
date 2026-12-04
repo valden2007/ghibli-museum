@@ -1,0 +1,70 @@
+{
+  "film": "wind-rises",
+  "note": "Real Studio Ghibli stills from the official The Wind Rises gallery. No location is painted in code; a missing safe frame stays a manual-drop slot.",
+  "source": "https://www.ghibli.jp/works/kazetachinu/",
+  "frames": [
+    {
+      "scene": "hero",
+      "file": "img/scenes/wind-rises/hero.webp",
+      "caption": { "ru": "Дзиро и его самолёты", "en": "Jiro and his airplanes" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu043.jpg",
+      "role": "hero"
+    },
+    {
+      "scene": "world",
+      "file": "img/scenes/wind-rises/world.webp",
+      "caption": { "ru": "завод Mitsubishi", "en": "the Mitsubishi works" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu011.jpg",
+      "role": "world"
+    },
+    {
+      "scene": "plot",
+      "file": "img/scenes/wind-rises/plot.webp",
+      "caption": { "ru": "самолёт в цеху", "en": "the plane in the workshop" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu030.jpg",
+      "role": "plot"
+    },
+    {
+      "scene": "characters",
+      "file": "img/scenes/wind-rises/characters.webp",
+      "caption": { "ru": "Дзиро и Наоко", "en": "Jiro and Nahoko" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu029.jpg",
+      "role": "characters"
+    },
+    {
+      "scene": "creation",
+      "file": "img/scenes/wind-rises/creation.webp",
+      "caption": { "ru": "чертёж на уроке", "en": "a drawing lesson" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu007.jpg",
+      "role": "creation"
+    },
+    {
+      "scene": "inspiration",
+      "file": "img/scenes/wind-rises/inspiration.webp",
+      "caption": { "ru": "мечта Капрони", "en": "Caproni's dream" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu018.jpg",
+      "role": "inspiration"
+    },
+    {
+      "scene": "crew",
+      "file": "img/scenes/wind-rises/crew.webp",
+      "caption": { "ru": "двое на закате", "en": "two men at sunset" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu020.jpg",
+      "role": "crew"
+    },
+    {
+      "scene": "facts",
+      "file": "img/scenes/wind-rises/facts.webp",
+      "caption": { "ru": "прототип на перевозке", "en": "the prototype on its cart" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu013.jpg",
+      "role": "facts"
+    },
+    {
+      "scene": "themes",
+      "file": "img/scenes/wind-rises/themes.webp",
+      "caption": { "ru": "Наоко в поле", "en": "Nahoko in the field" },
+      "source": "https://www.ghibli.jp/gallery/kazetachinu047.jpg",
+      "role": "themes"
+    }
+  ]
+}
