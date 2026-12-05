@@ -797,3 +797,511 @@ body[data-film-world="boy-heron"] .boy-sr {
     font-size: 0.5rem;
   }
 }
+
+/* ---------- Step 3: inhabitants inset inside the 07 floor ---------- */
+
+body[data-film-world="boy-heron"] .boy-inhabitants {
+  position: relative;
+  width: 100%;
+  max-width: var(--boy-room);
+  margin: clamp(28px, 5vh, 56px) auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(210, 218, 198, 0.24);
+  background: #0a1210;
+  scroll-margin-top: var(--boy-anchor-offset);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: saturate(0.86) brightness(0.68);
+  pointer-events: none;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(7, 15, 12, 0.22), rgba(7, 15, 12, 0.76)),
+    linear-gradient(90deg, rgba(7, 15, 12, 0.34), transparent 62%);
+  pointer-events: none;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(18px, 3vw, 38px);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__plate {
+  padding: clamp(18px, 2.6vw, 32px);
+  border: 1px solid rgba(208, 218, 198, 0.3);
+  border-radius: 2px;
+  background: rgba(8, 16, 14, 0.62);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__kicker {
+  margin: 0 0 6px;
+  color: var(--boy-amber);
+  font: 700 0.56rem/1 var(--boy-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__title {
+  margin: 0 0 9px;
+  color: #f5efe2;
+  font-family: var(--boy-serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__lead {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--boy-muted);
+  font-size: clamp(0.94rem, 1vw, 1.01rem);
+  line-height: 1.66;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: clamp(18px, 2.6vw, 28px);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__card {
+  min-width: 0;
+  margin: 0;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(217, 154, 78, 0.38);
+  background: rgba(8, 14, 12, 0.72);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(0.9);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__monogram {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #f3ddb0;
+  background: radial-gradient(120% 90% at 50% 20%, rgba(217, 154, 78, 0.18), transparent 72%);
+  font-family: var(--boy-serif);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__caption {
+  display: grid;
+  gap: 3px;
+  padding-top: 9px;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__caption strong {
+  color: #f1ebdf;
+  font-family: var(--boy-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__caption span {
+  color: #d9b27a;
+  font: 0.52rem/1.4 var(--boy-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__link {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: clamp(16px, 2.4vw, 24px);
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c9a227;
+  border-radius: 6px;
+  color: #f3ddb0;
+  background: #181b22;
+  font: 0.6rem/1 var(--boy-mono);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__link:hover,
+body[data-film-world="boy-heron"] .boy-inhabitants__link:focus-visible {
+  border-color: var(--boy-amber);
+  background: rgba(217, 154, 78, 0.16);
+}
+
+body[data-film-world="boy-heron"] .boy-inhabitants__link:focus-visible {
+  outline: 2px solid var(--boy-amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Step 4: floor 09 — radio by the stone hearth ---------- */
+
+body[data-film-world="boy-heron"] .boy-room--radio {
+  position: relative;
+  display: block;
+  max-width: 1024px;
+  margin-inline: auto;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-niche {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-niche__window { aspect-ratio: 16 / 9; }
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-niche__img {
+  object-position: center 42%;
+  filter: saturate(0.84) brightness(0.82);
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-plaque {
+  position: absolute;
+  bottom: clamp(14px, 2.4vw, 30px);
+  left: 0;
+  width: min(46%, 42ch);
+  border-color: rgba(208, 218, 198, 0.32);
+  background: rgba(9, 16, 14, 0.72);
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-plaque__no { color: #f3ddb0; }
+
+body[data-film-world="boy-heron"] .boy-plaque--stone {
+  border-color: rgba(210, 218, 198, 0.32);
+  background: rgba(9, 16, 14, 0.68);
+}
+
+body[data-film-world="boy-heron"] .boy-radio {
+  position: absolute;
+  right: calc(80px + clamp(14px, 2.4vw, 30px));
+  bottom: clamp(14px, 2.4vw, 30px);
+  width: min(41%, 410px);
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(217, 154, 78, 0.46);
+  border-radius: 2px;
+  background: rgba(9, 16, 14, 0.78);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body[data-film-world="boy-heron"] .boy-radio__label {
+  margin: 0 0 4px;
+  color: var(--boy-amber);
+  font: 700 0.55rem/1 var(--boy-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-radio__note {
+  margin: 6px 0 0;
+  color: rgba(223, 230, 217, 0.66);
+  font: 0.52rem/1.45 var(--boy-mono);
+  letter-spacing: 0.04em;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player {
+  display: block;
+  width: 100%;
+  color: #e9e5d8;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-compact {
+  padding: 5px 0 2px;
+  gap: 9px;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-play {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  background: var(--boy-amber);
+  color: #1a120a;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-title {
+  color: #f1ebdf;
+  font-family: var(--boy-serif);
+  font-size: 0.94rem;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-arrow {
+  min-height: 44px;
+  border: 1px solid rgba(217, 154, 78, 0.5);
+  color: #f3ddb0;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-progress {
+  margin-top: 2px;
+  padding: 5px 0;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-seek {
+  min-height: 44px;
+  accent-color: var(--boy-amber);
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player:not(.fap-open) .fap-list-wrap {
+  display: none;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-time {
+  color: #d9b27a;
+  font: 0.52rem/1 var(--boy-mono);
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-list-wrap {
+  border-top: 1px solid rgba(210, 218, 198, 0.18);
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-list {
+  background: rgba(9, 16, 14, 0.55);
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-item {
+  min-height: 44px;
+  color: #f1ebdf;
+  font-size: 0.68rem;
+}
+
+body[data-film-world="boy-heron"] .boy-radio film-audio-player .fap-item.active { color: #f3ddb0; }
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-inset--tr {
+  top: clamp(14px, 2.4vw, 30px);
+  right: clamp(14px, 2.4vw, 30px);
+}
+
+/* ---------- Step 4: floor 10 — trailer in the world frame ---------- */
+
+body[data-film-world="boy-heron"] .boy-room--trailer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2.6vw, 30px);
+  border: 1px solid rgba(210, 218, 198, 0.26);
+  background: #0a1210;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  opacity: 0.38;
+  filter: saturate(0.78) brightness(0.55);
+  pointer-events: none;
+}
+
+body[data-film-world="boy-heron"] .boy-room--trailer::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(7, 15, 12, 0.55), rgba(7, 15, 12, 0.86));
+  pointer-events: none;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer,
+body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(210, 218, 198, 0.42);
+  background: #08100e;
+  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.5);
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__frame.is-dragging {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.58);
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__poster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #08100e;
+  background-repeat: no-repeat;
+  background-position: center 18%;
+  background-size: cover;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__slot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__slot .player-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__slot .player,
+body[data-film-world="boy-heron"] .boy-trailer__slot .player-media,
+body[data-film-world="boy-heron"] .boy-trailer__slot iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__slot .player {
+  position: absolute;
+  inset: 0;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__handle {
+  position: absolute;
+  z-index: 4;
+  right: -11px;
+  bottom: -11px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(217, 154, 78, 0.72);
+  border-radius: 2px;
+  background: rgba(9, 17, 14, 0.94);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__handle[hidden] { display: none; }
+
+body[data-film-world="boy-heron"] .boy-trailer__handle-grip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(135deg, transparent 46%, rgba(217, 154, 78, 0.9) 48% 52%, transparent 54%),
+    linear-gradient(135deg, transparent 62%, rgba(217, 154, 78, 0.55) 64% 68%, transparent 70%);
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__handle:focus-visible {
+  outline: 2px solid var(--boy-amber);
+  outline-offset: 3px;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__hint {
+  margin: 10px 0 0;
+  color: #d9b27a;
+  font: 0.56rem/1.45 var(--boy-mono);
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+
+body[data-film-world="boy-heron"] .boy-trailer__credit {
+  margin: 4px 0 0;
+  color: rgba(223, 230, 217, 0.6);
+  font: 0.52rem/1.4 var(--boy-mono);
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque {
+  width: min(100%, 56ch);
+  margin: clamp(18px, 3vw, 28px) auto 0;
+}
+
+/* ---------- Step 3/4 responsive ---------- */
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-inhabitants { margin-top: 24px; }
+  body[data-film-world="boy-heron"] .boy-inhabitants__inner { padding: 14px; }
+  body[data-film-world="boy-heron"] .boy-inhabitants__plate { padding: 16px; }
+  body[data-film-world="boy-heron"] .boy-inhabitants__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body[data-film-world="boy-heron"] .boy-inhabitants__media { aspect-ratio: 16 / 9; }
+  body[data-film-world="boy-heron"] .boy-inhabitants__caption strong { font-size: 0.96rem; }
+  body[data-film-world="boy-heron"] .boy-inhabitants__link { width: 100%; justify-content: center; }
+
+  body[data-film-world="boy-heron"] .boy-floor--radio .boy-niche__window { aspect-ratio: 4 / 3; }
+  body[data-film-world="boy-heron"] .boy-floor--radio .boy-plaque,
+  body[data-film-world="boy-heron"] .boy-radio {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+  }
+  body[data-film-world="boy-heron"] .boy-radio { margin-top: 12px; }
+  body[data-film-world="boy-heron"] .boy-floor--radio .boy-inset--tr {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+    left: auto;
+  }
+
+  body[data-film-world="boy-heron"] .boy-room--trailer { padding: 12px; }
+  body[data-film-world="boy-heron"] .boy-trailer__frame { width: 100% !important; max-width: 100% !important; }
+  body[data-film-world="boy-heron"] .boy-trailer__handle { display: none; }
+  body[data-film-world="boy-heron"] .boy-trailer__hint { display: none; }
+  body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque { width: 100%; margin-top: 16px; }
+}
+
+@media (max-width: 600px) {
+  body[data-film-world="boy-heron"] .boy-inhabitants__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-film-world="boy-heron"] .boy-inhabitants__link,
+  body[data-film-world="boy-heron"] .boy-trailer__frame {
+    transition: none;
+  }
+}

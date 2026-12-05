@@ -355,5 +355,56 @@ body.character-page .skip-link:focus { transform: none; }
 }
 
 .character-audio { max-width: 460px; margin-top: 18px; }
+
+/* Boy stills are landscape frames: keep the portrait slot landscape to avoid
+   upscaling 220x119 sources into a tall portrait crop. */
+html[data-chronicle-world="boy-heron"] .character-entry__portrait { aspect-ratio: 16 / 9; }
+
+html[data-chronicle-world="boy-heron"] .character-entry__actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player:not(.fap-open) .fap-list-wrap { display: none; }
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-item {
+  min-height: 44px;
+  padding: 8px 0;
+}
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-seek { min-height: 44px; }
 .character-audio film-audio-player { display: block; width: 100%; }
 @media (max-width: 600px) { .character-audio { max-width: 100%; } }
+/* Boy roster: long names wrap into rows instead of a clipped scroll strip. */
+@media (max-width: 800px) {
+  html[data-chronicle-world="boy-heron"] .character-index {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html[data-chronicle-world="boy-heron"] .character-index nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-play {
+  border-color: rgb(0 0 0 / 28%);
+  background: var(--char-accent);
+  color: #1a120a;
+}
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-title {
+  color: var(--char-heading);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-arrow {
+  border: 1px solid var(--char-line-strong);
+  color: var(--char-accent);
+}
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-seek { accent-color: var(--char-accent); }
+
+html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-time { color: var(--char-muted); }

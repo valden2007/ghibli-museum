@@ -1,0 +1,237 @@
+{
+  "film": "boy-heron",
+  "title": {
+    "ru": "Мальчик и птица",
+    "en": "The Boy and the Heron"
+  },
+  "meta": {
+    "ru": {
+      "title": "Обитатели башни",
+      "kicker": "Мальчик и птица · 2023",
+      "intro": "Проводник, мачеха, старый хранитель и те, кто живёт между мирами. Хроника зала «Мальчик и птица».",
+      "back": "Вернуться в зал «Мальчик и птица»",
+      "hall": "К экспозиции",
+      "footer": "Мальчик и птица · 2023 · Хаяо Миядзаки"
+    },
+    "en": {
+      "title": "Inhabitants of the Tower",
+      "kicker": "The Boy and the Heron · 2023",
+      "intro": "A guide, a stepmother, an old keeper and those who live between worlds. The chronicle of The Boy and the Heron hall.",
+      "back": "Back to The Boy and the Heron hall",
+      "hall": "To the exhibition",
+      "footer": "The Boy and the Heron · 2023 · Hayao Miyazaki"
+    }
+  },
+  "characters": [
+    {
+      "id": "mahito",
+      "name": {
+        "ru": "Махито",
+        "en": "Mahito"
+      },
+      "role": {
+        "ru": "мальчик",
+        "en": "boy"
+      },
+      "description": {
+        "ru": "Мальчик, потерявший мать.",
+        "en": "A boy who has lost his mother."
+      },
+      "detail": {
+        "ru": "После пожара в Токио Махито переезжает к отцу и Нацуко. Дневник матери и серая цапля приводят его в башню, где ему придётся выбрать, кем он будет.",
+        "en": "After the fire in Tokyo, Mahito moves to his father and Natsuko. His mother's diary and a grey heron lead him into the tower, where he must choose who he will become."
+      },
+      "image": "img/scenes/portraits/boy-heron/mahito.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Mahito_Maki"
+    },
+    {
+      "id": "heron",
+      "name": {
+        "ru": "Серая цапля",
+        "en": "The Grey Heron"
+      },
+      "role": {
+        "ru": "проводник",
+        "en": "guide"
+      },
+      "description": {
+        "ru": "Серая цапля, которая зовёт в башню.",
+        "en": "The grey heron who calls him to the tower."
+      },
+      "detail": {
+        "ru": "Не добрый дух и не простой проводник: цапля выманивает Махито, проверяет его и ведёт через этажи. За её обликом прячется человек.",
+        "en": "No kindly spirit and no simple guide: the heron lures Mahito, tests him and leads him through the floors. A man is hiding behind its shape."
+      },
+      "image": "img/scenes/portraits/boy-heron/heron.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Gray_Heron"
+    },
+    {
+      "id": "natsuko",
+      "name": {
+        "ru": "Нацуко",
+        "en": "Natsuko"
+      },
+      "role": {
+        "ru": "мачеха",
+        "en": "stepmother"
+      },
+      "description": {
+        "ru": "Мачеха Махито.",
+        "en": "Mahito's stepmother."
+      },
+      "detail": {
+        "ru": "Младшая сестра матери Махито. После её смерти Нацуко становится женой отца и мачехой мальчика; в башне она оказывается ещё одной нитью между живыми и мёртвыми.",
+        "en": "Mahito's mother's younger sister. After her death, Natsuko becomes the father's wife and the boy's stepmother; in the tower she is another thread between the living and the dead."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/Natsuko"
+    },
+    {
+      "id": "great-granduncle",
+      "name": {
+        "ru": "Прадед",
+        "en": "The Great-Granduncle"
+      },
+      "role": {
+        "ru": "хранитель башни",
+        "en": "master of the tower"
+      },
+      "description": {
+        "ru": "Старик, который складывает миры.",
+        "en": "The old man who builds worlds."
+      },
+      "detail": {
+        "ru": "Хранитель башни складывает миры из каменных блоков. Он предлагает Махито стать наследником, но башня держится только пока держится порядок.",
+        "en": "The tower's keeper builds worlds from stone blocks. He offers Mahito the inheritance, but the tower stands only while the order holds."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/Great_Granduncle"
+    },
+    {
+      "id": "himiko",
+      "name": {
+        "ru": "Химико",
+        "en": "Himiko"
+      },
+      "role": {
+        "ru": "мать",
+        "en": "mother"
+      },
+      "description": {
+        "ru": "Мать Махито.",
+        "en": "Mahito's mother."
+      },
+      "detail": {
+        "ru": "Погибает при пожаре в Токио. В мире башни Махито встречает её юной — Хими — и это меняет его представление о потере.",
+        "en": "She dies in the fire in Tokyo. In the tower's world Mahito meets her as a young girl, Himi, and this changes his understanding of loss."
+      },
+      "image": "img/scenes/portraits/boy-heron/himiko.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Himi"
+    },
+    {
+      "id": "kiriko",
+      "name": {
+        "ru": "Кирико",
+        "en": "Kiriko"
+      },
+      "role": {
+        "ru": "помощница в усадьбе",
+        "en": "helper at the estate"
+      },
+      "description": {
+        "ru": "Старая помощница в усадьбе.",
+        "en": "The old helper at the estate."
+      },
+      "detail": {
+        "ru": "Присматривает за домом и знает о башне больше, чем говорит. В мире башни у неё есть молодая двойник-охотница.",
+        "en": "She looks after the house and knows more about the tower than she says. In the tower's world she has a younger hunter double."
+      },
+      "image": "img/scenes/portraits/boy-heron/kiriko.png",
+      "sourcePage": "https://ghibli.fandom.com/wiki/Kiriko"
+    },
+    {
+      "id": "father",
+      "name": {
+        "ru": "Сёити",
+        "en": "Shoichi"
+      },
+      "role": {
+        "ru": "отец Махито",
+        "en": "Mahito's father"
+      },
+      "description": {
+        "ru": "Отец Махито.",
+        "en": "Mahito's father."
+      },
+      "detail": {
+        "ru": "Сёити Маки, владелец авиационного завода. Перевозит семью в деревню, женится на Нацуко и пытается удержать дом, пока Махито уходит в башню.",
+        "en": "Shoichi Maki owns an aircraft factory. He moves the family to the countryside, marries Natsuko and tries to hold the house together while Mahito goes into the tower."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/Shoichi_Maki"
+    },
+    {
+      "id": "parakeets",
+      "name": {
+        "ru": "Стая попугаев",
+        "en": "The Parakeets"
+      },
+      "role": {
+        "ru": "обитатели башни",
+        "en": "tower dwellers"
+      },
+      "description": {
+        "ru": "Воинственные обитатели башни.",
+        "en": "The tower's warlike inhabitants."
+      },
+      "detail": {
+        "ru": "Их король хочет занять место старого хранителя и построить собственный мир; Махито для них — чужак.",
+        "en": "Their king wants to take the old keeper's place and build a world of his own; to them Mahito is an outsider."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/Parakeets"
+    },
+    {
+      "id": "pelican",
+      "name": {
+        "ru": "Пеликан",
+        "en": "The Pelican"
+      },
+      "role": {
+        "ru": "птица мира башни",
+        "en": "bird of the tower world"
+      },
+      "description": {
+        "ru": "Раненый пеликан.",
+        "en": "A wounded pelican."
+      },
+      "detail": {
+        "ru": "Птица из мира башни, которая просит Махито о помощи. Её история — о голоде, выживании и цене чужого мира.",
+        "en": "A bird from the tower's world who asks Mahito for help. Its story is about hunger, survival and the price of another world."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Pelican"
+    },
+    {
+      "id": "warawara",
+      "name": {
+        "ru": "Варавара",
+        "en": "The Warawara"
+      },
+      "role": {
+        "ru": "белые духи",
+        "en": "white spirits"
+      },
+      "description": {
+        "ru": "Маленькие белые духи.",
+        "en": "The small white spirits."
+      },
+      "detail": {
+        "ru": "Рождаются и уходят; Махито видит их в мире башни. Они напоминают, что жизнь продолжается даже там, где всё кажется потерянным.",
+        "en": "They are born and depart; Mahito sees them in the tower's world. They remind him that life goes on even where everything seems lost."
+      },
+      "image": null,
+      "sourcePage": "https://ghibli.fandom.com/wiki/Warawara"
+    }
+  ]
+}

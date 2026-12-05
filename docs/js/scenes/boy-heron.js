@@ -26,6 +26,43 @@ const HERON_STATUS = {
   ru: 'Башня приоткрылась',
   en: 'The tower opens a crack',
 };
+const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261212-boy39';
+const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
+const INHABITANTS = {
+  kicker: { ru: 'Врезка · между этажами', en: 'Inset · between floors' },
+  title: { ru: 'Обитатели башни', en: 'Inhabitants of the tower' },
+  lead: {
+    ru: 'Четыре тени у воды башни: мальчик, цапля, мачеха и старый хранитель. Полная хроника — за этой дверью.',
+    en: 'Four figures by the tower’s water: a boy, a heron, a stepmother and the old keeper. The full chronicle is behind this door.',
+  },
+  link: { ru: 'Все обитатели башни', en: 'All inhabitants of the tower' },
+};
+const EXTRA = {
+  '09': {
+    title: { ru: 'Радио у каменной печи', en: 'Radio by the stone hearth' },
+    lead: {
+      ru: 'Эфир башни: мокрый камень, туман и голоса, которые остались в стенах.',
+      en: 'The tower broadcast: wet stone, fog and the voices left in the walls.',
+    },
+    glow: '#d99a4e',
+    label: { ru: 'Эфир башни', en: 'Tower broadcast' },
+    note: { ru: 'Каменная печь · треки из данных зала', en: 'Stone hearth · tracks from the hall data' },
+    fire: { ru: 'очаг', en: 'hearth' },
+  },
+  '10': {
+    title: { ru: 'Трейлер', en: 'Trailer' },
+    lead: {
+      ru: 'Официальный трейлер — в тонкой рамке башни.',
+      en: 'The official trailer in the tower’s thin frame.',
+    },
+    glow: '#a9c2c1',
+    hint: { ru: 'Потяни угол · рамка запоминает размер', en: 'Drag a corner · the frame remembers its size' },
+    credit: { ru: 'YouTube · официальный трейлер', en: 'YouTube · official trailer' },
+    posterAlt: { ru: 'Официальный постер «Мальчик и птица»', en: 'The Boy and the Heron official poster' },
+    handle: { ru: 'Изменить размер трейлера', en: 'Resize the trailer' },
+  },
+};
+const TRAILER_STORAGE = 'boy-trailer-width';
 const REPLACED = [
   'world', 'plot', 'characters', 'creation', 'inspiration', 'crew',
   'music', 'facts', 'themes', 'gallery', 'opinion', 'trailer', 'sources', 'act-2',
@@ -53,6 +90,227 @@ function artifactFigure(item) {
   const caption = tag('figcaption');
   figure.append(caption);
   return { figure, caption, image };
+}
+
+function setupTrailerResizer(frame, handle) {
+  if (!frame || !handle) return null;
+  const desktop = window.matchMedia('(min-width: 1000px)');
+  const minWidth = 300;
+  let width = 0;
+  let hasCustom = false;
+  let dragging = false;
+  let startX = 0;
+  let startWidth = 0;
+
+  const maxWidth = () => Math.max(minWidth, frame.parentElement?.getBoundingClientRect().width || 960);
+
+  const apply = (value, persist = false) => {
+    if (!desktop.matches) {
+      frame.style.removeProperty('width');
+      frame.style.removeProperty('max-width');
+      handle.hidden = true;
+      return;
+    }
+    handle.hidden = false;
+    const available = frame.parentElement?.getBoundingClientRect().width || 0;
+    const limit = available > 0 ? Math.max(minWidth, available) : Number.MAX_SAFE_INTEGER;
+    width = Math.round(Math.max(minWidth, Math.min(limit, value)));
+    hasCustom = true;
+    frame.style.width = `${width}px`;
+    frame.style.maxWidth = '100%';
+    if (persist) {
+      try { localStorage.setItem(TRAILER_STORAGE, String(width)); } catch (error) { /* private mode */ }
+    }
+  };
+
+  const restore = () => {
+    if (!desktop.matches) {
+      apply(0);
+      return;
+    }
+    handle.hidden = false;
+    let saved = 0;
+    try { saved = Number(localStorage.getItem(TRAILER_STORAGE)) || 0; } catch (error) { /* private */ }
+    if (saved) {
+      apply(saved);
+      return;
+    }
+    hasCustom = false;
+    width = 0;
+    frame.style.removeProperty('width');
+    frame.style.maxWidth = '100%';
+  };
+
+  const detach = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    handle.removeEventListener('lostpointercapture', onUp);
+  };
+
+  const onMove = (event) => {
+    if (!dragging) return;
+    event.preventDefault();
+    apply(startWidth + (event.clientX - startX));
+  };
+
+  const onUp = (event) => {
+    if (!dragging) return;
+    dragging = false;
+    frame.classList.remove('is-dragging');
+    detach();
+    try { handle.releasePointerCapture(event.pointerId); } catch (error) { /* already released */ }
+    apply(frame.getBoundingClientRect().width, true);
+  };
+
+  const onDown = (event) => {
+    if (!desktop.matches) return;
+    event.preventDefault();
+    dragging = true;
+    startX = event.clientX;
+    startWidth = frame.getBoundingClientRect().width;
+    frame.classList.add('is-dragging');
+    try {
+      handle.setPointerCapture(event.pointerId);
+    } catch (error) {
+      dragging = false;
+      frame.classList.remove('is-dragging');
+      return;
+    }
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    handle.addEventListener('lostpointercapture', onUp);
+  };
+
+  const onKey = (event) => {
+    if (!desktop.matches) return;
+    const current = frame.getBoundingClientRect().width;
+    let next = null;
+    if (event.key === 'ArrowLeft') next = current - 24;
+    if (event.key === 'ArrowRight') next = current + 24;
+    if (event.key === 'Home') next = minWidth;
+    if (event.key === 'End') next = maxWidth();
+    if (next === null) return;
+    event.preventDefault();
+    apply(next, true);
+  };
+
+  handle.addEventListener('pointerdown', onDown);
+  handle.addEventListener('keydown', onKey);
+  const onMedia = () => (desktop.matches ? restore() : apply(0));
+  desktop.addEventListener?.('change', onMedia);
+  const observer = typeof ResizeObserver === 'function' && frame.parentElement
+    ? new ResizeObserver(() => {
+      if (desktop.matches && !dragging && hasCustom) apply(width);
+    })
+    : null;
+  observer?.observe(frame.parentElement);
+  restore();
+
+  return {
+    get width() { return Math.round(frame.getBoundingClientRect().width); },
+    get dragging() { return dragging; },
+    destroy() {
+      observer?.disconnect();
+      desktop.removeEventListener?.('change', onMedia);
+      handle.removeEventListener('pointerdown', onDown);
+      handle.removeEventListener('keydown', onKey);
+      detach();
+      dragging = false;
+      frame.classList.remove('is-dragging');
+      frame.style.removeProperty('width');
+      frame.style.removeProperty('max-width');
+    },
+  };
+}
+
+function buildInhabitants(roster) {
+  const byId = new Map(roster.map((character) => [character.id, character]));
+  const data = TEASER_IDS.map((id) => byId.get(id) || {
+    id,
+    name: { ru: id, en: id },
+    role: { ru: '', en: '' },
+    image: null,
+  });
+
+  const section = tag('section', 'boy-inhabitants');
+  section.id = 'boy-inhabitants';
+  section.setAttribute('aria-labelledby', 'boy-inhabitants-title');
+
+  const backdrop = tag('img', 'boy-inhabitants__bg');
+  backdrop.src = 'img/scenes/boy/boy-water-crossing.webp';
+  backdrop.alt = '';
+  backdrop.loading = 'lazy';
+  backdrop.decoding = 'async';
+  backdrop.setAttribute('aria-hidden', 'true');
+
+  const inner = tag('div', 'boy-inhabitants__inner');
+  const plate = tag('div', 'boy-inhabitants__plate boy-glass');
+  const kicker = tag('p', 'boy-inhabitants__kicker');
+  const title = tag('h2', 'boy-inhabitants__title');
+  title.id = 'boy-inhabitants-title';
+  const lead = tag('p', 'boy-inhabitants__lead');
+  const grid = tag('div', 'boy-inhabitants__grid');
+  const cards = [];
+
+  data.forEach((character) => {
+    const figure = tag('figure', 'boy-inhabitants__card');
+    figure.dataset.character = character.id;
+    const media = tag('span', 'boy-inhabitants__media');
+    if (character.image) {
+      const image = tag('img');
+      image.src = character.image;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      media.append(image);
+    } else {
+      const monogram = tag('span', 'boy-inhabitants__monogram');
+      monogram.setAttribute('aria-hidden', 'true');
+      media.append(monogram);
+    }
+    const caption = tag('figcaption', 'boy-inhabitants__caption');
+    const name = tag('strong');
+    const role = tag('span');
+    caption.append(name, role);
+    figure.append(media, caption);
+    grid.append(figure);
+    cards.push({ character, name, role, monogram: media.querySelector('.boy-inhabitants__monogram') });
+  });
+
+  const link = tag('a', 'boy-inhabitants__link');
+  link.href = `character.html?id=boy-heron&character=${encodeURIComponent(TEASER_IDS[0])}`;
+
+  plate.append(kicker, title, lead, grid, link);
+  inner.append(plate);
+  section.append(backdrop, inner);
+
+  return {
+    section,
+    applyLang(lang = getLang()) {
+      kicker.textContent = INHABITANTS.kicker[lang] || INHABITANTS.kicker.ru;
+      title.textContent = INHABITANTS.title[lang] || INHABITANTS.title.ru;
+      lead.textContent = INHABITANTS.lead[lang] || INHABITANTS.lead.ru;
+      link.textContent = `${INHABITANTS.link[lang] || INHABITANTS.link.ru} →`;
+      cards.forEach(({ character, name, role, monogram }) => {
+        const nameText = character.name?.[lang] || character.name?.ru || '';
+        name.textContent = nameText;
+        role.textContent = character.role?.[lang] || character.role?.ru || '';
+        if (monogram) monogram.textContent = nameText.trim().charAt(0).toUpperCase();
+      });
+    },
+  };
+}
+
+function extraPlaque(extra, no) {
+  const plaque = tag('div', 'boy-plaque boy-plaque--stone');
+  const number = tag('p', 'boy-plaque__no', no);
+  const title = tag('h2', 'boy-plaque__title');
+  title.id = `boy-floor-title-${no}`;
+  const lead = tag('p', 'boy-plaque__lead');
+  plaque.append(number, title, lead);
+  return { plaque, title, lead };
 }
 
 function setupHeronMoment({ heronArt, heronImage, sill02, section02, window04 }) {
@@ -182,9 +440,17 @@ export async function mount(ctx) {
   document.body.classList.add('boy-hall');
 
   let data = null;
+  let roster = [];
   try {
-    const response = await fetch(DATA_URL);
-    if (response.ok) data = await response.json();
+    const [stillsResponse, charactersResponse] = await Promise.all([
+      fetch(DATA_URL),
+      fetch(CHARACTERS_URL).catch(() => null),
+    ]);
+    if (stillsResponse.ok) data = await stillsResponse.json();
+    if (charactersResponse?.ok) {
+      const charactersData = await charactersResponse.json();
+      roster = Array.isArray(charactersData?.characters) ? charactersData.characters : [];
+    }
   } catch (error) {
     // The route still renders a fallback line if the map is unavailable.
   }
@@ -306,7 +572,136 @@ export async function mount(ctx) {
     route.append(tag('p', 'boy-route__fallback', 'Карта башни не загрузилась. Обнови страницу.'));
   }
 
+  // Step 3: the character teaser is an inset inside the 07 narrative,
+  // between the room and the 07->08 water border. No generic section, no full list.
+  let inhabitants = null;
+  const section07 = sections[6];
+  if (section07) {
+    inhabitants = buildInhabitants(roster);
+    const sill07 = section07.querySelector('.boy-sill');
+    if (sill07) section07.insertBefore(inhabitants.section, sill07);
+    else section07.append(inhabitants.section);
+  }
+
+  // Step 4: the two final floors of the tower. The 08 sill now points to 09.
+  const section08 = sections[7];
+  if (section08) {
+    const sill08 = section08.querySelector('.boy-sill');
+    if (sill08) {
+      sill08.classList.remove('boy-sill--end');
+      const number = sill08.querySelector('.boy-sill__no');
+      if (number) number.textContent = '09';
+    }
+  }
+
+  const section09 = tag('section', 'boy-floor boy-floor--radio');
+  section09.id = 'boy-floor-09';
+  section09.dataset.boyFloor = '09';
+  section09.style.setProperty('--boy-glow', EXTRA['09'].glow);
+  const room09 = tag('div', 'boy-room boy-room--radio');
+  const niche09 = tag('figure', 'boy-niche boy-niche--radio');
+  const window09 = tag('div', 'boy-niche__window');
+  const stone09 = tag('img', 'boy-niche__img');
+  stone09.src = 'img/scenes/boy/boy-stone-world.webp';
+  stone09.alt = '';
+  stone09.loading = 'lazy';
+  stone09.decoding = 'async';
+  window09.append(stone09);
+  niche09.append(window09);
+  const fire09 = artifactFigure({
+    file: 'img/scenes/boy/boy-fire-glow-artifact.webp',
+    position: 'tr',
+    kind: 'fire',
+    caption: EXTRA['09'].fire,
+  });
+  niche09.append(fire09.figure);
+  captions.push({ node: fire09.caption, item: EXTRA['09'].fire });
+  const radio = tag('div', 'boy-radio');
+  const radioLabel = tag('p', 'boy-radio__label');
+  const radioPlayer = document.createElement('film-audio-player');
+  radioPlayer.setAttribute('compact', '');
+  radioPlayer.setAttribute('film-id', 'boy-heron');
+  const radioNote = tag('p', 'boy-radio__note');
+  radio.append(radioLabel, radioPlayer, radioNote);
+  const plaque09 = extraPlaque(EXTRA['09'], '09');
+  room09.append(niche09, plaque09.plaque, radio);
+  section09.append(room09);
+  const sill09 = tag('div', 'boy-sill');
+  sill09.setAttribute('aria-hidden', 'true');
+  sill09.append(tag('span', 'boy-sill__no', '10'));
+  sill09.append(tag('span', 'boy-sill__ripple'));
+  section09.append(sill09);
+  section09.setAttribute('aria-labelledby', plaque09.title.id);
+  section09.__copy = { title: plaque09.title, lead: plaque09.lead };
+  route.append(section09);
+
+  const section10 = tag('section', 'boy-floor boy-floor--trailer');
+  section10.id = 'boy-floor-10';
+  section10.dataset.boyFloor = '10';
+  section10.style.setProperty('--boy-glow', EXTRA['10'].glow);
+  const room10 = tag('div', 'boy-room boy-room--trailer');
+  const world10 = tag('img', 'boy-trailer__world');
+  world10.src = 'img/scenes/boy/boy-estate-bg.webp';
+  world10.alt = '';
+  world10.loading = 'lazy';
+  world10.decoding = 'async';
+  world10.setAttribute('aria-hidden', 'true');
+  room10.append(world10);
+  const trailer = tag('div', 'boy-trailer');
+  const trailerFrame = tag('div', 'boy-trailer__frame');
+  trailerFrame.dataset.boyTrailerFrame = '';
+  const trailerPoster = tag('div', 'boy-trailer__poster');
+  trailerPoster.style.backgroundImage = "url('img/covers/boy-heron.webp')";
+  trailerPoster.setAttribute('aria-hidden', 'true');
+  const trailerSlot = tag('div', 'boy-trailer__slot');
+  const filmPlayerSlot = document.getElementById('film-player-slot');
+  if (filmPlayerSlot) trailerSlot.append(filmPlayerSlot);
+  const trailerHandle = tag('button', 'boy-trailer__handle');
+  trailerHandle.type = 'button';
+  trailerHandle.dataset.boyTrailerHandle = '';
+  trailerHandle.setAttribute('aria-label', EXTRA['10'].handle.ru);
+  trailerHandle.append(tag('span', 'boy-trailer__handle-grip'));
+  trailerFrame.append(trailerPoster, trailerSlot, trailerHandle);
+  const trailerHint = tag('p', 'boy-trailer__hint');
+  const trailerCredit = tag('p', 'boy-trailer__credit');
+  trailer.append(trailerFrame, trailerHint, trailerCredit);
+  const plaque10 = extraPlaque(EXTRA['10'], '10');
+  room10.append(trailer, plaque10.plaque);
+  section10.append(room10);
+  const sill10 = tag('div', 'boy-sill boy-sill--end');
+  sill10.setAttribute('aria-hidden', 'true');
+  sill10.append(tag('span', 'boy-sill__no', ''));
+  section10.append(sill10);
+  section10.setAttribute('aria-labelledby', plaque10.title.id);
+  section10.__copy = { title: plaque10.title, lead: plaque10.lead };
+  route.append(section10);
+
+  let trailerResizer = null;
+
+  // One film audio core: the radio floor owns the compact player; drop the
+  // generic auto-mounted fixed widget if it appeared before this scene.
+  document.querySelectorAll('film-audio-player:not([compact])').forEach((element) => element.remove());
+
+  const extraSections = [section09, section10];
+  const extraIds = ['09', '10'];
+  extraSections.forEach((section, index) => {
+    const id = extraIds[index];
+    sections.push(section);
+    const li = tag('li');
+    const link = tag('a');
+    link.href = `#boy-floor-${id}`;
+    link.dataset.boyDepth = id;
+    const no = tag('span', 'boy-depth__no', id);
+    const name = tag('span', 'boy-depth__name');
+    link.append(no, name);
+    li.append(link);
+    depthList.append(li);
+    links.push(link);
+    names.push(name);
+  });
+
   content.prepend(route);
+  trailerResizer = setupTrailerResizer(trailerFrame, trailerHandle);
 
   const replaced = REPLACED.map((id) => {
     const node = document.getElementById(id);
@@ -342,6 +737,27 @@ export async function mount(ctx) {
     captions.forEach(({ node, item }) => {
       node.textContent = item.caption?.[lang] || item.caption?.ru || '';
     });
+    extraSections.forEach((section, index) => {
+      const id = extraIds[index];
+      const extra = EXTRA[id];
+      const titleText = extra.title[lang] || extra.title.ru;
+      const leadText = extra.lead[lang] || extra.lead.ru;
+      section.__copy.title.textContent = titleText;
+      section.__copy.lead.textContent = leadText;
+      const navIndex = 8 + index;
+      names[navIndex].textContent = titleText;
+      links[navIndex].setAttribute(
+        'aria-label',
+        `${lang === 'ru' ? 'Этаж' : 'Floor'} ${id}: ${titleText}`,
+      );
+      links[navIndex].title = `${id} · ${titleText}`;
+    });
+    inhabitants?.applyLang(lang);
+    radioLabel.textContent = EXTRA['09'].label[lang] || EXTRA['09'].label.ru;
+    radioNote.textContent = EXTRA['09'].note[lang] || EXTRA['09'].note.ru;
+    trailerHint.textContent = EXTRA['10'].hint[lang] || EXTRA['10'].hint.ru;
+    trailerCredit.textContent = EXTRA['10'].credit[lang] || EXTRA['10'].credit.ru;
+    trailerHandle.setAttribute('aria-label', EXTRA['10'].handle[lang] || EXTRA['10'].handle.ru);
     moment?.applyLang(lang);
   };
 
@@ -387,6 +803,13 @@ export async function mount(ctx) {
         entry.target.classList.add('is-active');
         links[index]?.classList.add('is-active');
         links[index]?.setAttribute('aria-current', 'true');
+        if (window.matchMedia('(max-width: 900px)').matches && links[index]) {
+          // Scroll the strip itself, never the page: scrollIntoView would
+          // move the document and read as a scroll-reveal while reading a floor.
+          const link = links[index];
+          const left = link.offsetLeft - (depth.clientWidth - link.offsetWidth) / 2;
+          depth.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+        }
       });
     }, { rootMargin: '-46% 0px -46% 0px', threshold: 0 });
 
@@ -417,6 +840,7 @@ export async function mount(ctx) {
       navObserver?.disconnect();
       media.removeEventListener?.('change', onMedia);
       moment?.cleanup();
+      trailerResizer?.destroy();
       offLang?.();
       heroMedia.remove();
       route.remove();

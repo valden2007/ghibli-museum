@@ -11,13 +11,14 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261209-nav2';
+const DATA_VERSION = '20261212-boy39';
 const CHARACTER_ANCHORS = {
   nausicaa: 'nau-people',
   totoro: 'tot-people',
   kiki: 'kik-people',
   'porco-rosso': 'prc-people',
   laputa: 'lap-crew',
+  'boy-heron': 'boy-inhabitants',
 };
 const characterAnchor = CHARACTER_ANCHORS[filmId] || 'characters';
 let meta = null;
