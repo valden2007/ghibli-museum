@@ -1,5 +1,18 @@
 # Handoff — Nausicaa place hall
 
+## Шаг 1 — «Мальчик и птица»: каркас башня-слои (готов; шаги 2–5 не начинать)
+
+- id зала из `films.json`: **`boy-heron`**. Процедурный canvas-герой удалён кодом: `canvas=0`, `createCanvasLayer/getContext/createLoop/requestAnimationFrame/three` в `js/scenes/boy-heron.js` = 0. Hero = реальный кадр `boy-tower-scaffold-bg.webp` (блоки башни), без нарисованного силуэта.
+- Каркас: 8 этажей-слоёв, каждый на реальном кадре официальной галереи 2023: 01 усадьба, 02 цапля-артефакт, 03 башня/блоки, 04 мир камней, 05 manual-drop далёкой волны попугаев, 06 вода-граница, 07 Махито-артефакт, 08 дневник/перо/чернила. Второй фото-фон не используется; нет кадра — честный слот, не рисунок.
+- Переходы между этажами — вода/туман: фоновый CSS-слой + одна медленная рябь (CSS-keyframes), не `hall-wall`-полоса, не сплошное полотно, не дымка-шов. Ambient пауза через IO `is-near`; **0 rAF**, событий 0 в покое, reduced-motion статично.
+- Навигация этажей — fixed список `.boy-tower-nav`, подсветка активного этажа дискретным IO-классом; не rail, не scroll-linked, не pin/sticky-vertical. `scroll-margin-top` = фактическая высота fixed-nav (desktop/mobile, ResizeObserver).
+- Текст: полупрозрачная glass-plate `.boy-floor__copy` (alpha 0.62, height:auto, ширина ≤56ch в колонке, без overlap/equal-edge выхода). Контраст h2/lead/index **7–15:1** на фактическом water/fog фоне. Hero meta усилен.
+- Мобильный 390: этажи в стек, water-границы упрощены, nav горизонтальный под шапкой, переполнения/обрезки текста нет. CLS: 0 при reload, 0.0005 на первом кадре от глобального аудио-виджета (не от каркаса); boot-gate `#film-content` visibility hidden до `.boy-ready`.
+- Автономность: в контенте этажей нет ссылок-оглядок на другие залы; сквозная навигация — только глобальный «План экспозиции». Старые generic-секции скрыты; хроника/тизер/радио/трейлер **не трогались** и в шаг 1 не входят.
+- QA: `consistency.mjs --page place --widths 1440 --root docs`: `contrast`, `text-contrast`, `busy-ground`, `loop-pause`, `no-visual`, `empty-visual` — **PASS**; `spill` после переноса ряби в псевдоэлемент — PASS. Остальные FAIL — глобальные pre-existing (nav, nav-covers план/аудио, cta, hidden generic h2 heading-scale, field-label audio seek, focus header). Скрин-пары: `docs/tests/shots/boy-s1-{before,after}-01..08.png`; before снят со старого generic+canvas, after — с нового каркаса. Дополнительно `boy-s1-hero-1440/390.png`, `boy-s1-mobile-390.png`.
+- Данные/звук/player: `films.json` (аудио 0, персонажи 5), `audio.json`, `character-images.json`, `player/*`, `audio*.js` не менялись. `film.js`/`film.html` — только cache-busting версии и preflight/hero-текст; `manifest.js` — без сдвоенного query (версия идёт из `SCENE_VERSION`).
+- **Ветка/коммит:** шаг 1 одним коммитом на `design-v2`; этаж 03 не тащит «Персонажей» (это шаг 3), крупная стая попугаев не используется, canvas-герой удалён. **Ждёт живого «шаг 1 ок» Ярика**; шаги 2–5 не начинать. После подтверждения: шаг 2 — цапля-момент (один жест по реальному артефакту, replay, reduced-motion конечный кадр, цаплю кодом не рисовать); шаг 3 — тизер 4 + `boy-characters.json` из канона 2023; шаг 4 — радио/трейлер-drag без player-core; шаг 5 — финальная QA ×этажи 1440/1024/768/390. Докидка кадров Яриком = замена manual-drop 1:1.
+
 ## Деплой / почему сайт показывает старую версию
 
 - Локальная ветка `design-v2` содержит все новые залы, но у неё нет upstream; remote `origin` имеет только `main`, и `main` отстаёт на 82 коммита (`8cc1e12`). GitHub Pages в проекте отдаёт `main/docs`, поэтому в браузере на сайте виден старый Мононоке. Локальный `http://127.0.0.1:8000/` показывает новую версию.

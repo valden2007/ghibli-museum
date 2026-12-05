@@ -1,0 +1,142 @@
+{
+  "film": "boy-heron",
+  "note": "Step-1 tower-layers frame. Every background is a real Studio Ghibli 2023 still; no procedural scenery. A missing safe frame stays a manual-drop slot. Heron/Mahito stay artifact insets, never full-bleed faces.",
+  "hero": {
+    "file": "img/scenes/boy/boy-tower-scaffold-bg.webp",
+    "caption": {
+      "ru": "башня · камни и леса",
+      "en": "the tower · stone and scaffold"
+    },
+    "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg"
+  },
+  "floors": [
+    {
+      "id": "01",
+      "title": {
+        "ru": "Усадьба",
+        "en": "The estate"
+      },
+      "lead": {
+        "ru": "Дом, куда Махито приезжает после потери матери. Огонь Токио остаётся далеко за кадром — только янтарный отсвет на краю.",
+        "en": "The house Mahito comes to after losing his mother. Tokyo's fire stays far beyond the frame — only an amber edge of light."
+      },
+      "file": "img/scenes/boy/boy-estate-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi034.jpg",
+      "artifact": {
+        "file": "img/scenes/boy/boy-fire-glow-artifact.webp",
+        "caption": {
+          "ru": "янтарный всполох",
+          "en": "an amber flare"
+        },
+        "source": "https://www.ghibli.jp/gallery/kimitachi023.jpg"
+      }
+    },
+    {
+      "id": "02",
+      "title": {
+        "ru": "Цапля-проводник",
+        "en": "The heron"
+      },
+      "lead": {
+        "ru": "Серая цапля зовёт его к башне. Она не добрый дух: она выманивает, проверяет и ведёт.",
+        "en": "The grey heron calls him to the tower. It is no kindly spirit: it lures, tests and leads."
+      },
+      "artifactOnly": true,
+      "artifact": {
+        "file": "img/scenes/boy/boy-heron-artifact.webp",
+        "caption": {
+          "ru": "серая цапля · клюв",
+          "en": "grey heron · beak"
+        },
+        "source": "https://www.ghibli.jp/gallery/kimitachi027.jpg"
+      },
+      "bg": "img/scenes/boy/boy-estate-bg.webp"
+    },
+    {
+      "id": "03",
+      "title": {
+        "ru": "Вход в башню",
+        "en": "The tower"
+      },
+      "lead": {
+        "ru": "Башня стоит за деревьями, как недостроенная декорация. Леса и камень ещё помнят строителей.",
+        "en": "The tower stands beyond the trees like an unfinished set. Scaffolding and stone still remember the builders."
+      },
+      "file": "img/scenes/boy/boy-tower-scaffold-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg"
+    },
+    {
+      "id": "04",
+      "title": {
+        "ru": "Мир камней",
+        "en": "The stone world"
+      },
+      "lead": {
+        "ru": "Прабабушка складывает миры из каменных блоков. Каждый блок — чья-то жизнь; башня держится, пока держится порядок.",
+        "en": "The great-aunt builds worlds from stone blocks. Each block is a life; the tower stands while the order holds."
+      },
+      "file": "img/scenes/boy/boy-stone-world-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi041.jpg"
+    },
+    {
+      "id": "05",
+      "title": {
+        "ru": "Зелёная волна",
+        "en": "The green wave"
+      },
+      "lead": {
+        "ru": "Вдали проходит зелёная волна перьев. Угроза не показана резнёй — только тенью на горизонте.",
+        "en": "A green wave of feathers passes in the distance. The threat is not shown as slaughter — only as a shadow on the horizon."
+      },
+      "manual": "кадр: далёкая волна попугаев — manual drop",
+      "bg": "img/scenes/boy/boy-tower-scaffold-bg.webp"
+    },
+    {
+      "id": "06",
+      "title": {
+        "ru": "Вода-граница",
+        "en": "The water border"
+      },
+      "lead": {
+        "ru": "Вода — граница между этажами. По ней нельзя идти; её можно только пересечь.",
+        "en": "Water is the border between floors. You cannot walk on it; you can only cross it."
+      },
+      "file": "img/scenes/boy/boy-water-border-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi044.jpg"
+    },
+    {
+      "id": "07",
+      "title": {
+        "ru": "Выбор",
+        "en": "The choice"
+      },
+      "lead": {
+        "ru": "Махито может стать наследником башни или вернуться. Дневник фиксирует выбор, а не объясняет его.",
+        "en": "Mahito can become the tower's heir or return. The diary records the choice rather than explaining it."
+      },
+      "artifactOnly": true,
+      "artifact": {
+        "file": "img/scenes/boy/boy-mahito-artifact.webp",
+        "caption": {
+          "ru": "Махито",
+          "en": "Mahito"
+        },
+        "source": "https://www.ghibli.jp/gallery/kimitachi003.jpg"
+      },
+      "bg": "img/scenes/boy/boy-water-border-bg.webp"
+    },
+    {
+      "id": "08",
+      "title": {
+        "ru": "Дневник",
+        "en": "The diary"
+      },
+      "lead": {
+        "ru": "Бумага, перо и чернила. Путь записан, чтобы его можно было оставить позади.",
+        "en": "Paper, a pen and ink. The path is written down so it can be left behind."
+      },
+      "file": "img/scenes/boy/boy-diary-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi020.jpg"
+    }
+  ]
+}

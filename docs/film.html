@@ -77,6 +77,14 @@
         document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261210-howl16" data-howl-style>');
         return;
       }
+      if (new URLSearchParams(location.search).get('id') === 'boy-heron') {
+        document.documentElement.dataset.boyPreflight = 'true';
+        document.documentElement.dataset.type = 'place';
+        document.write('<meta name="page-kind" content="place">');
+        document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261210-boy2" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261210-boy4" data-boy-style>');
+        return;
+      }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
         document.documentElement.dataset.ponyoPreflight = 'true';
         document.documentElement.dataset.type = 'place';
@@ -111,6 +119,22 @@
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
   <style>
     @view-transition { navigation: auto; }
+    .settings-slot { display: none; }
+    body[data-film-world="boy-heron"] .settings-slot {
+      display: block;
+      width: 54px;
+      height: 32px;
+      flex: 0 0 54px;
+    }
+    body[data-film-world="boy-heron"]:has(.settings-btn) .settings-slot { display: none; }
+    body[data-film-world="boy-heron"] .site-header,
+    body[data-film-world="boy-heron"] .site-header .logo {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif !important;
+    }
+    body[data-film-world="boy-heron"] .site-header #main-nav,
+    body[data-film-world="boy-heron"] .site-header .lang-switch {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    }
     html[data-nausicaa-preflight] #film-hero {
       min-height: 100svh;
       align-items: flex-start;
@@ -233,6 +257,13 @@
 </head>
 <body>
   <script>
+    if (new URLSearchParams(location.search).get('id') === 'boy-heron') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'boy-heron';
+      document.documentElement.dataset.boyPreflight = 'true';
+    }
+  </script>
+  <script>
     if (document.documentElement.dataset.laputaPreflight === 'true') {
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'laputa';
@@ -284,6 +315,7 @@
       <button type="button" data-lang="en">EN</button>
     </div>
     <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <span class="settings-slot" aria-hidden="true"></span>
   </header>
 
   <main>
@@ -297,6 +329,15 @@
       </div>
     </section>
     <script>
+      if (new URLSearchParams(location.search).get('id') === 'boy-heron') {
+        // Reserve the hero copy before the scene fetch so the route boot-gate
+        // and the late title do not shift layout.
+        let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+        try { const stored = localStorage.getItem('ghibli-lang'); if (stored === 'ru' || stored === 'en') lang = stored; } catch { /* storage optional */ }
+        document.getElementById('film-title').querySelector('span').textContent = lang === 'ru' ? 'Мальчик и птица' : 'The Boy and the Heron';
+        document.getElementById('film-meta').textContent = lang === 'ru' ? '2023 · Хаяо Миядзаки' : '2023 · Hayao Miyazaki';
+        document.getElementById('film-tagline').textContent = lang === 'ru' ? 'Мальчик и цапля в мире между живыми и мёртвыми.' : 'A boy and a heron in a world between living and dead.';
+      }
       if (document.body.dataset.filmWorld === 'howl') {
         // Reserve the hero copy before the scene fetch so the first paint and
         // the room boot-gate do not shift the title or tagline.
@@ -1478,7 +1519,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261210-nav3"></script>
+  <script type="module" src="js/film.js?v=20261210-boy2"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>
