@@ -4,12 +4,28 @@
   "themes": {
     "port": [
       {
+        "file": "img/scenes/howl/slides/port-02.webp",
+        "caption": {
+          "ru": "канал и лодки Портхэйвена",
+          "en": "the canal and boats of Port Haven"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Howl's_Moving_Castle_-_Porthaven.jpg"
+      },
+      {
         "file": "img/scenes/howl/slides/port-01.webp",
         "caption": {
           "ru": "рыбный рынок Портхэвена",
           "en": "the fish market of Port Haven"
         },
         "source": "https://www.ghibli.jp/gallery/howl021.jpg"
+      },
+      {
+        "file": "img/scenes/howl/slides/port-03.webp",
+        "caption": {
+          "ru": "Портхэйвен с другого берега",
+          "en": "Port Haven from across the water"
+        },
+        "source": "https://ghibli.fandom.com/wiki/File:Market_Scene.jpg"
       }
     ],
     "kingsbury": [
