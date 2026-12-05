@@ -682,3 +682,118 @@ body[data-film-world="boy-heron"] .boy-depth a:focus-visible {
     transition: none;
   }
 }
+
+/* ---------- Step-2: heron-call moment (one rAF impulse) ---------- */
+
+body[data-film-world="boy-heron"] .boy-inset__frame {
+  display: block;
+  overflow: hidden;
+  background: #0b1210;
+}
+
+body[data-film-world="boy-heron"] .boy-inset__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body[data-film-world="boy-heron"] .boy-inset--call {
+  cursor: pointer;
+}
+
+body[data-film-world="boy-heron"] .boy-inset--call:focus-visible {
+  outline: 2px solid var(--boy-amber);
+  outline-offset: 4px;
+}
+
+body[data-film-world="boy-heron"] .boy-inset--call .boy-inset__frame img {
+  transform-origin: 50% 38%;
+  will-change: transform, filter;
+}
+
+body[data-film-world="boy-heron"] .boy-inset--call .boy-inset__hint {
+  display: block;
+  padding: 4px 2px 1px;
+  color: #f3ddb0;
+  font: 0.56rem/1.35 var(--boy-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-inset--call.is-called {
+  border-color: rgba(217, 154, 78, 0.9);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(217, 154, 78, 0.4);
+}
+
+body[data-film-world="boy-heron"] .boy-wave {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: -30%;
+  width: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 194, 193, 0.2) 30%,
+    rgba(231, 227, 214, 0.16) 50%,
+    rgba(169, 194, 193, 0.12) 68%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+body[data-film-world="boy-heron"] .boy-lift {
+  position: absolute;
+  z-index: 5;
+  right: auto;
+  bottom: 8px;
+  left: 8px;
+  width: clamp(64px, 7.4vw, 108px);
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+
+body[data-film-world="boy-heron"] .boy-lift img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body[data-film-world="boy-heron"].boy-heron-called .boy-lift {
+  filter:
+    drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 12px rgba(217, 154, 78, 0.16));
+}
+
+body[data-film-world="boy-heron"] .boy-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-lift {
+    bottom: 6px;
+    left: 6px;
+    width: 84px;
+  }
+  body[data-film-world="boy-heron"] .boy-inset--call .boy-inset__hint {
+    font-size: 0.5rem;
+  }
+}
