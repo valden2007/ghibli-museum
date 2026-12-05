@@ -122,7 +122,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="howl"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/howl.css?v=20261210-howl10';
+  link.href = 'css/films/howl.css?v=20261210-howl11';
   link.dataset.howlStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -151,7 +151,7 @@ export async function mount(ctx) {
   let slidesData = { themes: {} };
   const [stillsResponse, slidesResponse] = await Promise.all([
     fetch('data/howl-stills.json?v=20261207-howl1').catch(() => null),
-    fetch('data/howl-slides.json?v=20261210-howl10').catch(() => null),
+    fetch('data/howl-slides.json?v=20261210-howl11').catch(() => null),
   ]);
   try {
     if (stillsResponse?.ok) data = await stillsResponse.json();
