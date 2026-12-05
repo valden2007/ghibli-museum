@@ -1,14 +1,18 @@
-// Boy and the Heron: step-1 tower-layers frame. Real stills only; no canvas,
-// no procedural scenery. The only ambient movement is a CSS water ripple on
-// the floor borders, paused by IntersectionObserver when a floor is away.
+// Boy and the Heron: step-1 "tower inside" rework.
+// Each floor is a niche in the tower wall; labels are mounted plaques/swatches.
+// Real stills only: no canvas, no procedural scenery, no rAF.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261210-boy2';
+const DATA_URL = 'data/boy-stills.json?v=20261211-boy9';
+const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
-const MANUAL_EN = 'still: distant parakeet wave — manual drop';
+const MANUAL_FALLBACK = {
+  ru: 'кадр: далёкая волна попугаев — manual drop',
+  en: 'still: distant parakeet wave — manual drop',
+};
 const REPLACED = [
   'world', 'plot', 'characters', 'creation', 'inspiration', 'crew',
-  'music', 'facts', 'themes', 'gallery', 'opinion', 'trailer', 'sources',
+  'music', 'facts', 'themes', 'gallery', 'opinion', 'trailer', 'sources', 'act-2',
 ];
 
 function tag(name, className, text) {
@@ -18,8 +22,10 @@ function tag(name, className, text) {
   return node;
 }
 
-function artifactFigure(item, className = 'boy-artifact') {
-  const figure = tag('figure', className);
+function artifactFigure(item) {
+  const position = item.position === 'tr' ? 'tr' : 'bl';
+  const kind = item.kind ? ` boy-inset--${item.kind}` : '';
+  const figure = tag('figure', `boy-inset boy-inset--${position}${kind}`);
   const image = tag('img');
   image.src = item.file;
   image.alt = '';
@@ -43,11 +49,11 @@ export async function mount(ctx) {
     const response = await fetch(DATA_URL);
     if (response.ok) data = await response.json();
   } catch (error) {
-    // The frame still renders as manual slots if the map is unavailable.
+    // The route still renders a fallback line if the map is unavailable.
   }
 
   const floors = Array.isArray(data?.floors) ? data.floors : [];
-  const heroFile = data?.hero?.file || 'img/scenes/boy/boy-tower-scaffold-bg.webp';
+  const heroFile = data?.hero?.file || FALLBACK_HERO;
 
   const heroMedia = tag('div', 'boy-hero__media');
   heroMedia.dataset.boyInjected = 'hero';
@@ -61,94 +67,88 @@ export async function mount(ctx) {
 
   const route = tag('div', 'boy-route');
   route.dataset.boyInjected = 'route';
-  const nav = tag('nav', 'boy-tower-nav');
-  nav.dataset.boyInjected = 'nav';
-  nav.setAttribute('aria-label', NAV_LABEL[getLang()] || NAV_LABEL.ru);
-  const navLabel = tag('span', 'boy-tower-nav__label', NAV_LABEL[getLang()] || NAV_LABEL.ru);
-  const navList = tag('ol', 'boy-tower-nav__list');
-  nav.append(navLabel, navList);
 
-  const floorEls = [];
+  const depth = tag('nav', 'boy-depth');
+  depth.dataset.boyInjected = 'depth';
+  const depthCap = tag('span', 'boy-depth__cap', NAV_LABEL[getLang()] || NAV_LABEL.ru);
+  const depthList = tag('ol', 'boy-depth__list');
+  depth.append(depthCap, depthList);
+  route.append(depth);
+
+  const sections = [];
   const links = [];
+  const names = [];
   const captions = [];
 
-  floors.forEach((floor) => {
-    const section = tag('section', 'boy-floor');
+  floors.forEach((floor, index) => {
+    const layout = floor.layout || 'wide';
+    const section = tag('section', `boy-floor boy-floor--${layout}`);
     section.id = `boy-floor-${floor.id}`;
     section.dataset.boyFloor = floor.id;
-    if (floor.artifactOnly) section.classList.add('boy-floor--artifact');
-    if (!floor.file && !floor.artifactOnly) section.classList.add('boy-floor--manual');
+    if (floor.deepSill) section.classList.add('boy-floor--deep-sill');
+    if (floor.glow) section.style.setProperty('--boy-glow', floor.glow);
 
-    const stage = tag('div', 'boy-floor__stage');
+    const room = tag('div', 'boy-room');
 
-    if (floor.file) {
-      const figure = tag('figure', 'boy-floor__still');
-      const image = tag('img');
-      image.src = floor.file;
+    if (floor.still) {
+      const niche = tag('figure', 'boy-niche');
+      const windowEl = tag('div', 'boy-niche__window');
+      const image = tag('img', 'boy-niche__img');
+      image.src = floor.still;
       image.alt = '';
       image.loading = 'lazy';
       image.decoding = 'async';
-      figure.append(image);
+      windowEl.append(image);
+      niche.append(windowEl);
       if (floor.artifact) {
-        const art = artifactFigure(floor.artifact, 'boy-floor__artifact');
-        figure.append(art.figure);
+        const art = artifactFigure(floor.artifact);
+        niche.append(art.figure);
         captions.push({ node: art.caption, item: floor.artifact });
       }
-      stage.append(figure);
-    } else if (floor.artifactOnly && floor.artifact) {
-      if (floor.bg) {
-        const backdrop = tag('img', 'boy-floor__backdrop');
-        backdrop.src = floor.bg;
-        backdrop.alt = '';
-        backdrop.loading = 'lazy';
-        backdrop.decoding = 'async';
-        backdrop.setAttribute('aria-hidden', 'true');
-        stage.append(backdrop);
-      }
-      const art = artifactFigure(floor.artifact, 'boy-artifact boy-floor__artifact-card');
-      stage.append(art.figure);
-      captions.push({ node: art.caption, item: floor.artifact });
-    } else {
-      if (floor.bg) {
-        const backdrop = tag('img', 'boy-floor__backdrop');
-        backdrop.src = floor.bg;
-        backdrop.alt = '';
-        backdrop.loading = 'lazy';
-        backdrop.decoding = 'async';
-        backdrop.setAttribute('aria-hidden', 'true');
-        stage.append(backdrop);
-      }
-      const slot = tag('div', 'boy-floor__manual');
-      slot.dataset.manual = 'true';
-      stage.append(slot);
-      captions.push({ node: slot, item: null, manual: floor.manual });
+      room.append(niche);
+    } else if (layout === 'manual') {
+      const manual = tag('div', 'boy-manual');
+      const manualText = tag('p', 'boy-manual__text');
+      manual.append(manualText);
+      room.append(manual);
+      section.__manual = manualText;
     }
 
-    section.append(stage);
+    const plaque = tag('div', 'boy-plaque');
+    if (layout === 'page') plaque.classList.add('boy-plaque--paper');
+    const number = tag('p', 'boy-plaque__no', floor.id);
+    const title = tag('h2', 'boy-plaque__title');
+    title.id = `boy-floor-title-${floor.id}`;
+    const lead = tag('p', 'boy-plaque__lead');
+    plaque.append(number, title, lead);
+    room.append(plaque);
+    section.setAttribute('aria-labelledby', title.id);
+    section.__copy = { title, lead };
 
-    const water = tag('div', 'boy-floor__water');
+    section.append(room);
 
-    const copy = tag('div', 'boy-floor__copy boy-glass');
-    const index = tag('p', 'boy-floor__index', floor.id);
-    const title = tag('h2', 'boy-floor__title');
-    const lead = tag('p', 'boy-floor__lead');
-    copy.append(index, title, lead);
-    water.append(copy);
-    section.append(water);
+    const sill = tag('div', 'boy-sill');
+    sill.setAttribute('aria-hidden', 'true');
+    const nextId = floors[index + 1]?.id;
+    if (!nextId) sill.classList.add('boy-sill--end');
+    sill.append(tag('span', 'boy-sill__no', nextId || ''));
+    sill.append(tag('span', 'boy-sill__ripple'));
+    section.append(sill);
 
     route.append(section);
-    floorEls.push(section);
+    sections.push(section);
 
     const li = tag('li');
     const link = tag('a');
     link.href = `#boy-floor-${floor.id}`;
-    link.textContent = floor.id;
-    link.dataset.boyNav = floor.id;
+    link.dataset.boyDepth = floor.id;
+    const no = tag('span', 'boy-depth__no', floor.id);
+    const name = tag('span', 'boy-depth__name');
+    link.append(no, name);
     li.append(link);
-    navList.append(li);
+    depthList.append(li);
     links.push(link);
-
-    section.__boyCopy = { title, lead };
+    names.push(name);
   });
 
   if (!floors.length) {
@@ -156,7 +156,6 @@ export async function mount(ctx) {
   }
 
   content.prepend(route);
-  document.body.append(nav);
 
   const replaced = REPLACED.map((id) => {
     const node = document.getElementById(id);
@@ -168,40 +167,55 @@ export async function mount(ctx) {
   }).filter(Boolean);
 
   const applyLang = (lang = getLang()) => {
-    navLabel.textContent = NAV_LABEL[lang] || NAV_LABEL.ru;
-    nav.setAttribute('aria-label', NAV_LABEL[lang] || NAV_LABEL.ru);
+    depthCap.textContent = NAV_LABEL[lang] || NAV_LABEL.ru;
+    depth.setAttribute('aria-label', NAV_LABEL[lang] || NAV_LABEL.ru);
     floors.forEach((floor, index) => {
-      const section = floorEls[index];
-      const titleText = floor.title?.[lang] || floor.title?.ru || floor.title?.en || '';
-      const leadText = floor.lead?.[lang] || floor.lead?.ru || floor.lead?.en || '';
-      section.__boyCopy.title.textContent = titleText;
-      section.__boyCopy.lead.textContent = leadText;
-      section.__boyCopy.title.dataset.boyLang = lang;
+      const titleText = floor.title?.[lang] || floor.title?.ru || '';
+      const leadText = floor.lead?.[lang] || floor.lead?.ru || '';
+      sections[index].__copy.title.textContent = titleText;
+      sections[index].__copy.lead.textContent = leadText;
+      names[index].textContent = titleText;
       links[index].setAttribute(
         'aria-label',
         `${lang === 'ru' ? 'Этаж' : 'Floor'} ${floor.id}: ${titleText}`,
       );
-    });
-    captions.forEach(({ node, item, manual }) => {
-      if (item) {
-        node.textContent = item.caption?.[lang] || item.caption?.ru || '';
-      } else {
-        node.textContent = lang === 'en' ? MANUAL_EN : (manual || MANUAL_EN);
+      links[index].title = `${floor.id} · ${titleText}`;
+      if (sections[index].__manual) {
+        const manual = floor.manual?.[lang] || floor.manual?.ru
+          || MANUAL_FALLBACK[lang] || MANUAL_FALLBACK.ru;
+        sections[index].__manual.textContent = manual;
       }
+    });
+    captions.forEach(({ node, item }) => {
+      node.textContent = item.caption?.[lang] || item.caption?.ru || '';
     });
   };
 
   const header = document.querySelector('.site-header');
   const measure = () => {
     if (header) {
-      document.body.style.setProperty('--boy-nav-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+      document.body.style.setProperty(
+        '--boy-nav-height',
+        `${Math.ceil(header.getBoundingClientRect().height)}px`,
+      );
     }
+    const mobile = window.matchMedia('(max-width: 900px)').matches;
+    const depthHeight = mobile ? Math.ceil(depth.getBoundingClientRect().height) : 0;
+    const navHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 63;
+    document.body.style.setProperty(
+      '--boy-anchor-offset',
+      `${navHeight + depthHeight + 14}px`,
+    );
   };
   measure();
+
   const navObserver = typeof ResizeObserver === 'function' && header
     ? new ResizeObserver(measure)
     : null;
   navObserver?.observe(header);
+  const media = window.matchMedia('(max-width: 900px)');
+  const onMedia = () => measure();
+  media.addEventListener?.('change', onMedia);
 
   let activeObserver = null;
   let ambientObserver = null;
@@ -209,9 +223,9 @@ export async function mount(ctx) {
     activeObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const index = floorEls.indexOf(entry.target);
+        const index = sections.indexOf(entry.target);
         if (index < 0) return;
-        floorEls.forEach((floor) => floor.classList.remove('is-active'));
+        sections.forEach((section) => section.classList.remove('is-active'));
         links.forEach((link) => {
           link.classList.remove('is-active');
           link.removeAttribute('aria-current');
@@ -220,24 +234,24 @@ export async function mount(ctx) {
         links[index]?.classList.add('is-active');
         links[index]?.setAttribute('aria-current', 'true');
       });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    }, { rootMargin: '-46% 0px -46% 0px', threshold: 0 });
 
     ambientObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         entry.target.classList.toggle('is-near', entry.isIntersecting);
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.04 });
+    }, { rootMargin: '140px 0px 140px 0px', threshold: 0 });
 
-    floorEls.forEach((section) => {
+    sections.forEach((section) => {
       activeObserver.observe(section);
       ambientObserver.observe(section);
     });
   }
 
   applyLang();
+  sections[0]?.classList.add('is-active', 'is-near');
   links[0]?.classList.add('is-active');
   links[0]?.setAttribute('aria-current', 'true');
-  floorEls[0]?.classList.add('is-active', 'is-near');
   document.body.classList.add('boy-ready');
 
   const offLang = onLangChange(applyLang);
@@ -247,9 +261,9 @@ export async function mount(ctx) {
       activeObserver?.disconnect();
       ambientObserver?.disconnect();
       navObserver?.disconnect();
+      media.removeEventListener?.('change', onMedia);
       offLang?.();
       heroMedia.remove();
-      nav.remove();
       route.remove();
       replaced.forEach(({ node, wasHidden }) => {
         node.classList.remove('boy-replaced');
@@ -257,9 +271,10 @@ export async function mount(ctx) {
       });
       document.body.classList.remove('boy-hall', 'boy-ready');
       document.body.style.removeProperty('--boy-nav-height');
+      document.body.style.removeProperty('--boy-anchor-offset');
     },
     onEffects() {
-      // Ambient water is CSS-only; reduced-motion handles it.
+      // Ambient sills are CSS-only; reduced motion restores a still frame.
     },
     resize: measure,
   };

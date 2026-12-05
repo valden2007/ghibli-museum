@@ -1,142 +1,130 @@
 {
   "film": "boy-heron",
-  "note": "Step-1 tower-layers frame. Every background is a real Studio Ghibli 2023 still; no procedural scenery. A missing safe frame stays a manual-drop slot. Heron/Mahito stay artifact insets, never full-bleed faces.",
+  "note": "Tower-inside rework of step 1. Every background is a real Studio Ghibli 2023 still; no procedural scenery. Backgrounds avoid large faces: the heron, Mahito and the fire stay artifact insets. A missing frame stays a manual-drop slot.",
   "hero": {
-    "file": "img/scenes/boy/boy-tower-scaffold-bg.webp",
-    "caption": {
-      "ru": "башня · камни и леса",
-      "en": "the tower · stone and scaffold"
-    },
-    "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg"
+    "file": "img/scenes/boy/boy-estate-bg.webp",
+    "source": "https://www.ghibli.jp/gallery/kimitachi034.jpg"
   },
   "floors": [
     {
       "id": "01",
-      "title": {
-        "ru": "Усадьба",
-        "en": "The estate"
-      },
+      "title": { "ru": "Усадьба", "en": "The estate" },
       "lead": {
         "ru": "Дом, куда Махито приезжает после потери матери. Огонь Токио остаётся далеко за кадром — только янтарный отсвет на краю.",
         "en": "The house Mahito comes to after losing his mother. Tokyo's fire stays far beyond the frame — only an amber edge of light."
       },
-      "file": "img/scenes/boy/boy-estate-bg.webp",
+      "layout": "wide",
+      "glow": "#d99a4e",
+      "still": "img/scenes/boy/boy-estate-detail.webp",
       "source": "https://www.ghibli.jp/gallery/kimitachi034.jpg",
       "artifact": {
         "file": "img/scenes/boy/boy-fire-glow-artifact.webp",
-        "caption": {
-          "ru": "янтарный всполох",
-          "en": "an amber flare"
-        },
+        "position": "tr",
+        "kind": "fire",
+        "caption": { "ru": "янтарный всполох", "en": "an amber flare" },
         "source": "https://www.ghibli.jp/gallery/kimitachi023.jpg"
       }
     },
     {
       "id": "02",
-      "title": {
-        "ru": "Цапля-проводник",
-        "en": "The heron"
-      },
+      "title": { "ru": "Цапля-проводник", "en": "The heron" },
       "lead": {
         "ru": "Серая цапля зовёт его к башне. Она не добрый дух: она выманивает, проверяет и ведёт.",
         "en": "The grey heron calls him to the tower. It is no kindly spirit: it lures, tests and leads."
       },
-      "artifactOnly": true,
+      "layout": "tall-right",
+      "glow": "#a9c2c1",
+      "still": "img/scenes/boy/boy-heron-shore.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi019.jpg",
       "artifact": {
         "file": "img/scenes/boy/boy-heron-artifact.webp",
-        "caption": {
-          "ru": "серая цапля · клюв",
-          "en": "grey heron · beak"
-        },
+        "position": "bl",
+        "caption": { "ru": "серая цапля · клюв", "en": "grey heron · beak" },
         "source": "https://www.ghibli.jp/gallery/kimitachi027.jpg"
-      },
-      "bg": "img/scenes/boy/boy-estate-bg.webp"
+      }
     },
     {
       "id": "03",
-      "title": {
-        "ru": "Вход в башню",
-        "en": "The tower"
-      },
+      "title": { "ru": "Леса башни", "en": "Tower scaffold" },
       "lead": {
-        "ru": "Башня стоит за деревьями, как недостроенная декорация. Леса и камень ещё помнят строителей.",
-        "en": "The tower stands beyond the trees like an unfinished set. Scaffolding and stone still remember the builders."
+        "ru": "Башня собрана из чужих миров: каменные блоки висят в воздухе, как недостроенные декорации.",
+        "en": "The tower is built from borrowed worlds: stone blocks hang in the air like an unfinished set."
       },
-      "file": "img/scenes/boy/boy-tower-scaffold-bg.webp",
+      "layout": "square-right",
+      "glow": "#8fae6a",
+      "deepSill": true,
+      "still": "img/scenes/boy/boy-tower-blocks.webp",
       "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg"
     },
     {
       "id": "04",
-      "title": {
-        "ru": "Мир камней",
-        "en": "The stone world"
-      },
+      "title": { "ru": "Мир камней", "en": "The stone world" },
       "lead": {
-        "ru": "Прабабушка складывает миры из каменных блоков. Каждый блок — чья-то жизнь; башня держится, пока держится порядок.",
-        "en": "The great-aunt builds worlds from stone blocks. Each block is a life; the tower stands while the order holds."
+        "ru": "Здесь складывают миры из каменных блоков. Каждый блок — чья-то жизнь; башня держится, пока держится порядок.",
+        "en": "Here, worlds are built from stone blocks. Each block is a life; the tower stands while the order holds."
       },
-      "file": "img/scenes/boy/boy-stone-world-bg.webp",
+      "layout": "tall-left",
+      "glow": "#e3d6a0",
+      "still": "img/scenes/boy/boy-stone-world.webp",
       "source": "https://www.ghibli.jp/gallery/kimitachi041.jpg"
     },
     {
       "id": "05",
-      "title": {
-        "ru": "Зелёная волна",
-        "en": "The green wave"
-      },
+      "title": { "ru": "Зелёная волна", "en": "The green wave" },
       "lead": {
         "ru": "Вдали проходит зелёная волна перьев. Угроза не показана резнёй — только тенью на горизонте.",
         "en": "A green wave of feathers passes in the distance. The threat is not shown as slaughter — only as a shadow on the horizon."
       },
-      "manual": "кадр: далёкая волна попугаев — manual drop",
-      "bg": "img/scenes/boy/boy-tower-scaffold-bg.webp"
+      "layout": "manual",
+      "glow": "#a8c25a",
+      "manual": {
+        "ru": "кадр: далёкая волна попугаев — manual drop",
+        "en": "still: distant parakeet wave — manual drop"
+      }
     },
     {
       "id": "06",
-      "title": {
-        "ru": "Вода-граница",
-        "en": "The water border"
-      },
+      "title": { "ru": "Вода-граница", "en": "The water border" },
       "lead": {
         "ru": "Вода — граница между этажами. По ней нельзя идти; её можно только пересечь.",
         "en": "Water is the border between floors. You cannot walk on it; you can only cross it."
       },
-      "file": "img/scenes/boy/boy-water-border-bg.webp",
+      "layout": "pano",
+      "glow": "#e0a86a",
+      "deepSill": true,
+      "still": "img/scenes/boy/boy-water-crossing.webp",
       "source": "https://www.ghibli.jp/gallery/kimitachi044.jpg"
     },
     {
       "id": "07",
-      "title": {
-        "ru": "Выбор",
-        "en": "The choice"
-      },
+      "title": { "ru": "Возвращение", "en": "The return" },
       "lead": {
-        "ru": "Махито может стать наследником башни или вернуться. Дневник фиксирует выбор, а не объясняет его.",
-        "en": "Mahito can become the tower's heir or return. The diary records the choice rather than explaining it."
+        "ru": "Махито может остаться наследником башни или вернуться. Над усадьбой снова огонь — но уже не страшный.",
+        "en": "Mahito can stay the tower's heir or return. Fire is over the estate again — but it is no longer frightening."
       },
-      "artifactOnly": true,
+      "layout": "tall-right",
+      "glow": "#d97a6a",
+      "still": "img/scenes/boy/boy-return-fireworks.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi022.jpg",
       "artifact": {
         "file": "img/scenes/boy/boy-mahito-artifact.webp",
-        "caption": {
-          "ru": "Махито",
-          "en": "Mahito"
-        },
+        "position": "bl",
+        "kind": "portrait",
+        "caption": { "ru": "Махито", "en": "Mahito" },
         "source": "https://www.ghibli.jp/gallery/kimitachi003.jpg"
-      },
-      "bg": "img/scenes/boy/boy-water-border-bg.webp"
+      }
     },
     {
       "id": "08",
-      "title": {
-        "ru": "Дневник",
-        "en": "The diary"
-      },
+      "title": { "ru": "Дневник", "en": "The diary" },
       "lead": {
         "ru": "Бумага, перо и чернила. Путь записан, чтобы его можно было оставить позади.",
         "en": "Paper, a pen and ink. The path is written down so it can be left behind."
       },
-      "file": "img/scenes/boy/boy-diary-bg.webp",
-      "source": "https://www.ghibli.jp/gallery/kimitachi020.jpg"
+      "layout": "page",
+      "glow": "#b7c27a",
+      "still": "img/scenes/boy/boy-diary-bg.webp",
+      "source": "https://www.ghibli.jp/gallery/kimitachi016.jpg"
     }
   ]
 }
