@@ -2447,64 +2447,126 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   body.film-page[data-film-world="howl"] .howl-wall { transition: none; }
 }
 
-/* ---------- Simple film-colour hall: cream wall, sky and meadow, no photo backdrop ---------- */
+/* ---------- Film-world shell: cast-iron night, copper glow, tinted glass ---------- */
 
-body.film-page[data-film-world="howl"] {
-  --howl-brass: #c49a67;
-  --howl-copper: #a9613a;
-  --howl-accent: #b07a4a;
-  --howl-accent-soft: rgba(176, 122, 74, 0.14);
-  --howl-wall: #f3e8d6;
-  --howl-wall-deep: #e6d4ba;
-  --howl-frame: #c49a67;
-  --howl-frame-edge: #8a5a2b;
-  --howl-frame-glow: rgba(176, 122, 74, 0.18);
-  --howl-light: rgba(127, 169, 201, 0.12);
-  --howl-plate-edge: rgba(176, 122, 74, 0.62);
+/* Four smooth room walls (no dot pattern across the surface). */
+:root[data-location="chipping"],
+:root[data-location="garden"],
+:root[data-room="garden"] {
+  --howl-shell-bg:
+    radial-gradient(60% 52% at 18% 0%, rgba(201, 154, 99, 0.26), transparent 64%),
+    radial-gradient(55% 50% at 8% 100%, rgba(64, 110, 84, 0.13), transparent 70%),
+    linear-gradient(180deg, #162925, #0c1513 68%, #0c1614);
+  --howl-plate-tint: rgba(10, 22, 18, 0.66);
+  --howl-shell-tint: rgba(90, 140, 110, 0.08);
 }
 
-body.film-page[data-film-world="howl"] .film-section {
-  background:
-    radial-gradient(70% 50% at 85% 0%, rgba(127, 169, 201, 0.18), transparent 64%),
-    radial-gradient(60% 50% at 10% 100%, rgba(125, 155, 106, 0.16), transparent 66%),
-    linear-gradient(180deg, #f8f0e3, #efe2cd 60%, #e8d8bf);
+:root[data-location="kingsbury"],
+:root[data-location="war"],
+:root[data-room="war"] {
+  --howl-shell-bg:
+    radial-gradient(60% 52% at 18% 0%, rgba(201, 154, 99, 0.3), transparent 64%),
+    radial-gradient(55% 50% at 8% 100%, rgba(122, 74, 54, 0.14), transparent 70%),
+    linear-gradient(180deg, #2a211b, #101012 68%, #121214);
+  --howl-plate-tint: rgba(26, 18, 15, 0.66);
+  --howl-shell-tint: rgba(176, 122, 74, 0.08);
+}
+
+:root[data-location="port"],
+:root[data-location="city"],
+:root[data-room="city"] {
+  --howl-shell-bg:
+    radial-gradient(60% 52% at 18% 0%, rgba(201, 154, 99, 0.24), transparent 64%),
+    radial-gradient(55% 50% at 8% 100%, rgba(47, 93, 110, 0.16), transparent 70%),
+    linear-gradient(180deg, #152a31, #0b151a 68%, #0a1419);
+  --howl-plate-tint: rgba(9, 19, 24, 0.66);
+  --howl-shell-tint: rgba(90, 130, 170, 0.08);
+}
+
+:root[data-location="void"],
+:root[data-room="void"] {
+  --howl-shell-bg:
+    radial-gradient(60% 52% at 18% 0%, rgba(201, 154, 99, 0.18), transparent 64%),
+    radial-gradient(55% 50% at 8% 100%, rgba(70, 60, 130, 0.15), transparent 70%),
+    linear-gradient(180deg, #1b1a35, #0a0a18 68%, #0b0b1a);
+  --howl-plate-tint: rgba(12, 12, 28, 0.66);
+  --howl-shell-tint: rgba(120, 110, 190, 0.08);
+}
+
+body.film-page[data-film-world="howl"] {
+  --howl-copper: #a9613a;
+  --howl-brass: #c49a67;
+  --howl-accent: #c99a63;
+  --howl-accent-soft: rgba(201, 154, 99, 0.12);
+  --howl-wall: #0d1418;
+  --howl-wall-deep: #070c0e;
+  --howl-frame: #b07a4a;
+  --howl-frame-edge: #8a5a2b;
+  --howl-frame-glow: rgba(201, 154, 99, 0.12);
+  --howl-plate-edge: rgba(201, 154, 99, 0.5);
+  --howl-plate-text: #f1ebdf;
+  --howl-plate-muted: rgba(241, 235, 223, 0.9);
+  --howl-light: rgba(201, 154, 99, 0.08);
+}
+
+/* Smooth cast-iron wall, no photographic second image and no dot pattern. */
+body.film-page[data-film-world="howl"] .film-section,
+body.film-page[data-film-world="howl"] #trailer {
+  background: var(--howl-shell-bg);
 }
 body.film-page[data-film-world="howl"] .film-section::before {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 30%, transparent 72%, rgba(120, 90, 55, 0.08)),
-    radial-gradient(120% 92% at 50% 46%, transparent 62%, rgba(120, 90, 55, 0.08));
+    linear-gradient(180deg, rgba(4, 8, 10, 0.38), transparent 24%, transparent 74%, rgba(4, 8, 10, 0.42)),
+    radial-gradient(120% 92% at 50% 46%, transparent 58%, rgba(2, 6, 8, 0.32));
   opacity: 1;
   filter: none;
 }
+body.film-page[data-film-world="howl"] .film-section::after {
+  background-color: var(--howl-shell-tint);
+}
 
+/* Thin riveted separator only; the wall itself stays smooth. */
 body.film-page[data-film-world="howl"] .howl-wall {
-  border-block: 1px solid rgba(176, 122, 74, 0.4);
-  background: linear-gradient(180deg, #f6ecdb, #e6d4ba);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(120, 90, 55, 0.16);
+  border-block: 1px solid rgba(201, 154, 99, 0.38);
+  background:
+    radial-gradient(circle, rgba(201, 154, 99, 0.5) 0 1.5px, transparent 2px) 12px 50% / 46px 16px repeat-x,
+    linear-gradient(180deg, #1a2226, #0b1013 72%, #141a1d);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
 }
 body.film-page[data-film-world="howl"] .howl-wall::before,
-body.film-page[data-film-world="howl"] .howl-wall::after { color: rgba(138, 90, 43, 0.42); }
+body.film-page[data-film-world="howl"] .howl-wall::after { color: rgba(201, 154, 99, 0.45); }
 body.film-page[data-film-world="howl"] .howl-wall__motif {
   border-color: var(--howl-accent);
   color: var(--howl-accent);
-  background: #f8efe0;
+  background: #0d1418;
 }
+body.film-page[data-film-world="howl"] .film-section h2::before { color: var(--howl-plate-text); }
+body.film-page[data-film-world="howl"] .film-inspiration-item h3 { color: var(--howl-plate-text); }
+body.film-page[data-film-world="howl"] #world .howl-poster figcaption { color: #e0bd8a; }
 
+/* Thin flat copper frame instead of a thick brown baguette. */
 body.film-page[data-film-world="howl"] .howl-vitrine {
-  border-color: var(--howl-frame);
-  outline-color: rgba(176, 122, 74, 0.5);
-  background: var(--howl-frame);
-  box-shadow: 0 24px 52px rgba(90, 64, 38, 0.26), 0 0 0 1px rgba(176, 122, 74, 0.18);
+  border: 1px solid var(--howl-frame);
+  padding: 4px;
+  border-radius: 2px;
+  outline: 1px solid rgba(201, 154, 99, 0.3);
+  background: rgba(8, 12, 14, 0.88);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(201, 154, 99, 0.1);
 }
 
+/* Poster sits in the same thin copper frame, no white cardboard. */
 body.film-page[data-film-world="howl"] #world .howl-poster {
-  border-color: rgba(176, 122, 74, 0.5);
-  background: #f8efe0;
-  box-shadow: 0 16px 32px rgba(90, 64, 38, 0.22);
+  padding: 4px;
+  border: 1px solid var(--howl-frame);
+  background: rgba(8, 12, 14, 0.88);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
 }
 
-body.film-page[data-film-world="howl"] #trailer {
-  background:
-    radial-gradient(78% 60% at 50% 0%, rgba(127, 169, 201, 0.14), transparent 70%),
-    linear-gradient(180deg, #f8f0e3, #eadbc4);
+/* Translucent tinted glass-plate; the still stays visible through it. */
+body.film-page[data-film-world="howl"] .howl-copy,
+body.film-page[data-film-world="howl"] #trailer .howl-copy {
+  background-color: var(--howl-plate-tint);
+  background-image:
+    linear-gradient(0deg, rgba(6, 10, 12, 0.55), transparent 40%),
+    linear-gradient(160deg, var(--howl-accent-soft), transparent 58%);
 }
