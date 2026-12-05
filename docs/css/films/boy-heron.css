@@ -112,11 +112,9 @@ body[data-film-world="boy-heron"] .boy-route {
   z-index: 1;
   padding: 0 0 clamp(56px, 8vh, 96px);
   background:
-    radial-gradient(40% 26% at 16% 6%, rgba(217, 154, 78, 0.08), transparent 70%),
-    radial-gradient(46% 30% at 84% 18%, rgba(111, 138, 106, 0.1), transparent 72%),
-    radial-gradient(54% 38% at 50% 94%, rgba(44, 53, 52, 0.55), transparent 76%),
-    repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(18deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 11px),
+    radial-gradient(46% 34% at 18% 4%, rgba(217, 154, 78, 0.07), transparent 72%),
+    radial-gradient(54% 38% at 82% 16%, rgba(111, 138, 106, 0.1), transparent 74%),
+    radial-gradient(64% 44% at 50% 96%, rgba(44, 53, 52, 0.55), transparent 78%),
     linear-gradient(180deg, #0c1512 0%, #101b17 40%, #0b1310 100%);
 }
 
@@ -146,63 +144,13 @@ body[data-film-world="boy-heron"] .boy-floor::before {
   pointer-events: none;
 }
 
-body[data-film-world="boy-heron"] .boy-floor--tall-right::before,
-body[data-film-world="boy-heron"] .boy-floor--square-right::before { --boy-glow-x: 68%; }
-body[data-film-world="boy-heron"] .boy-floor--tall-left::before,
-body[data-film-world="boy-heron"] .boy-floor--page::before { --boy-glow-x: 32%; }
-
 body[data-film-world="boy-heron"] .boy-room {
   position: relative;
   max-width: var(--boy-room);
   margin: 0 auto;
 }
 
-/* ---------- Grid rooms: still + wall plaque, or one wide window ---------- */
-
-body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-room {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-  gap: clamp(22px, 3.4vw, 52px);
-  align-items: center;
-}
-body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-niche { grid-column: 2; grid-row: 1; }
-body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-plaque { grid-column: 1; grid-row: 1; justify-self: start; }
-
-body[data-film-world="boy-heron"] .boy-floor--square-right .boy-room {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
-  gap: clamp(22px, 3.4vw, 52px);
-  align-items: center;
-}
-body[data-film-world="boy-heron"] .boy-floor--square-right .boy-niche { grid-column: 2; grid-row: 1; }
-body[data-film-world="boy-heron"] .boy-floor--square-right .boy-plaque { grid-column: 1; grid-row: 1; justify-self: start; }
-
-body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-room {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.82fr);
-  gap: clamp(22px, 3.4vw, 52px);
-  align-items: center;
-}
-body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-niche { grid-column: 1; grid-row: 1; }
-body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-plaque { grid-column: 2; grid-row: 1; justify-self: end; }
-
-body[data-film-world="boy-heron"] .boy-floor--page .boy-room {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  gap: clamp(22px, 3.4vw, 52px);
-  align-items: center;
-}
-body[data-film-world="boy-heron"] .boy-floor--page .boy-niche { grid-column: 1; grid-row: 1; }
-body[data-film-world="boy-heron"] .boy-floor--page .boy-plaque { grid-column: 2; grid-row: 1; justify-self: end; }
-
-body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-plaque,
-body[data-film-world="boy-heron"] .boy-floor--square-right .boy-plaque,
-body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-plaque,
-body[data-film-world="boy-heron"] .boy-floor--page .boy-plaque {
-  position: static;
-  align-self: center;
-  width: min(100%, 37ch);
-}
+/* ---------- One vitrine rhythm: the still fills the room, the plaque floats on it ---------- */
 
 /* ---------- The niche ---------- */
 
@@ -226,10 +174,6 @@ body[data-film-world="boy-heron"] .boy-niche__window {
 
 body[data-film-world="boy-heron"] .boy-floor--wide .boy-niche__window { aspect-ratio: 16 / 9; }
 body[data-film-world="boy-heron"] .boy-floor--pano .boy-niche__window { aspect-ratio: 2.4 / 1; }
-body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-niche__window,
-body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-niche__window { aspect-ratio: 4 / 5; }
-body[data-film-world="boy-heron"] .boy-floor--square-right .boy-niche__window { aspect-ratio: 1 / 1; }
-body[data-film-world="boy-heron"] .boy-floor--page .boy-niche__window { aspect-ratio: 16 / 10; }
 
 body[data-film-world="boy-heron"] .boy-niche__window::after {
   position: absolute;
@@ -315,7 +259,7 @@ body[data-film-world="boy-heron"] .boy-plaque--paper {
   position: relative;
   overflow: hidden;
   border-color: rgba(60, 48, 32, 0.28);
-  background: rgba(236, 230, 216, 0.84);
+  background: rgba(240, 234, 220, 0.92);
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -452,10 +396,12 @@ body[data-film-world="boy-heron"] .boy-sill__ripple {
   right: 0;
   bottom: -30%;
   left: 0;
-  background: repeating-linear-gradient(
+  background: linear-gradient(
     180deg,
-    rgba(169, 194, 193, 0.055) 0 1px,
-    transparent 1px 12px
+    rgba(169, 194, 193, 0.09),
+    rgba(169, 194, 193, 0.015) 38%,
+    rgba(169, 194, 193, 0.05) 68%,
+    transparent
   );
   animation: boy-sill-drift 26s ease-in-out infinite alternate;
   animation-play-state: paused;
@@ -555,12 +501,6 @@ body[data-film-world="boy-heron"] .boy-depth a:focus-visible {
 
 @media (max-width: 1024px) {
   body[data-film-world="boy-heron"] { --boy-gutter: clamp(16px, 4vw, 40px); }
-  body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--square-right .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--page .boy-room {
-    gap: clamp(18px, 2.6vw, 32px);
-  }
   body[data-film-world="boy-heron"] .boy-plaque__title { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
 }
 
@@ -618,20 +558,6 @@ body[data-film-world="boy-heron"] .boy-depth a:focus-visible {
   body[data-film-world="boy-heron"] .boy-floor { padding: 26px 14px 0; }
   body[data-film-world="boy-heron"] .boy-floor::before { inset: 0 14px; }
 
-  body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--square-right .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-room,
-  body[data-film-world="boy-heron"] .boy-floor--page .boy-room {
-    display: block;
-  }
-  body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-plaque,
-  body[data-film-world="boy-heron"] .boy-floor--square-right .boy-plaque,
-  body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-plaque,
-  body[data-film-world="boy-heron"] .boy-floor--page .boy-plaque {
-    width: 100%;
-    max-width: none;
-    margin-top: 14px;
-  }
   body[data-film-world="boy-heron"] .boy-floor--wide .boy-plaque,
   body[data-film-world="boy-heron"] .boy-floor--pano .boy-plaque {
     position: static;
@@ -639,10 +565,7 @@ body[data-film-world="boy-heron"] .boy-depth a:focus-visible {
     margin-top: 14px;
   }
   body[data-film-world="boy-heron"] .boy-floor--pano .boy-niche__window { aspect-ratio: 1.9 / 1; }
-  body[data-film-world="boy-heron"] .boy-floor--tall-right .boy-niche__window,
-  body[data-film-world="boy-heron"] .boy-floor--tall-left .boy-niche__window { aspect-ratio: 1 / 1; }
-  body[data-film-world="boy-heron"] .boy-floor--page .boy-niche__window { aspect-ratio: 4 / 3; }
-  body[data-film-world="boy-heron"] .boy-floor--square-right .boy-niche__window { aspect-ratio: 4 / 3; }
+  body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 1.6 / 1; }
 
   body[data-film-world="boy-heron"] .boy-inset { width: 92px; }
   body[data-film-world="boy-heron"] .boy-inset--fire { width: 78px; }
@@ -1304,4 +1227,175 @@ body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque {
   body[data-film-world="boy-heron"] .boy-trailer__frame {
     transition: none;
   }
+}
+
+/* ---------- Finish pass: full-bleed vitrines, adaptive sills, exhibit manual drop ---------- */
+
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-room,
+body[data-film-world="boy-heron"] .boy-floor--pano .boy-room {
+  display: block;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-niche,
+body[data-film-world="boy-heron"] .boy-floor--pano .boy-niche {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-niche__window,
+body[data-film-world="boy-heron"] .boy-floor--pano .boy-niche__window {
+  border: 1px solid rgba(210, 218, 198, 0.3);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+body[data-film-world="boy-heron"] .boy-lift {
+  right: clamp(18px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.2vw, 28px);
+  left: auto;
+  width: clamp(54px, 6.4vw, 92px);
+  opacity: 0;
+}
+
+body[data-film-world="boy-heron"].boy-heron-called .boy-lift { opacity: 1; }
+
+body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window {
+  aspect-ratio: 4 / 1;
+  background: #d9b27a;
+}
+
+body[data-film-world="boy-heron"] .boy-plaque-right .boy-plaque {
+  right: clamp(14px, 2.6vw, 34px);
+  left: auto;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-plaque__no { color: #f3ddb0; }
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-plaque--paper .boy-plaque__no { color: #1f1206; }
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-niche__img {
+  object-position: center 42%;
+  filter: saturate(0.9) brightness(0.94);
+}
+
+/* The manual drop is an exhibit window: world frame, fog, caption, no black hole. */
+body[data-film-world="boy-heron"] .boy-floor--manual .boy-room { display: block; }
+
+body[data-film-world="boy-heron"] .boy-floor--manual .boy-manual {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 2.2 / 1;
+  padding: 0;
+  border: 1px solid rgba(210, 218, 198, 0.34);
+  background:
+    radial-gradient(72% 122% at 28% 16%, rgba(228, 238, 222, 0.45), transparent 62%),
+    radial-gradient(86% 126% at 78% 88%, rgba(180, 202, 188, 0.36), transparent 68%),
+    radial-gradient(58% 90% at 52% 50%, rgba(168, 194, 90, 0.14), transparent 70%),
+    linear-gradient(160deg, #5d7265 0%, #3c5145 52%, #2a3b32 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(6, 12, 10, 0.5),
+    0 24px 56px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--manual .boy-manual::before {
+  background:
+    linear-gradient(180deg, rgba(220, 232, 214, 0.12), transparent 28%, rgba(8, 16, 14, 0.42)),
+    linear-gradient(90deg, rgba(8, 16, 14, 0.34), transparent 55%);
+}
+
+body[data-film-world="boy-heron"] .boy-floor--manual .boy-manual::after {
+  position: absolute;
+  inset: 10px;
+  content: "";
+  border: 1px solid rgba(210, 218, 198, 0.2);
+  pointer-events: none;
+}
+
+body[data-film-world="boy-heron"] .boy-manual__text {
+  position: absolute;
+  top: clamp(14px, 2.4vw, 24px);
+  right: clamp(14px, 2.4vw, 24px);
+  z-index: 2;
+  max-width: 34ch;
+  margin: 0;
+  color: #e7e3d6;
+  font: 0.64rem/1.7 var(--boy-mono);
+  letter-spacing: 0.04em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--manual .boy-plaque {
+  position: absolute;
+  bottom: clamp(14px, 2.6vw, 34px);
+  left: clamp(14px, 2.6vw, 34px);
+  width: min(88%, 47ch);
+}
+
+/* Adaptive water/fog threshold: light frames get pale fog, dark frames deep water. */
+body[data-film-world="boy-heron"] .boy-sill::before {
+  background: linear-gradient(180deg, rgba(169, 194, 193, 0.1), rgba(9, 17, 14, 0) 32%, rgba(9, 17, 14, 0.52));
+  border-top-color: rgba(169, 194, 193, 0.28);
+}
+
+body[data-film-world="boy-heron"] .boy-tone-light .boy-sill::before {
+  background:
+    radial-gradient(58% 110% at 22% 0%, rgba(246, 249, 238, 0.4), transparent 72%),
+    radial-gradient(64% 120% at 78% 100%, rgba(226, 236, 222, 0.2), transparent 74%),
+    linear-gradient(180deg, rgba(242, 247, 236, 0.1), rgba(226, 236, 222, 0.24) 42%, transparent);
+  border-top-color: rgba(246, 249, 238, 0.42);
+}
+
+body[data-film-world="boy-heron"] .boy-tone-light .boy-sill__ripple {
+  background:
+    radial-gradient(54% 100% at 30% 30%, rgba(250, 252, 244, 0.24), transparent 76%),
+    linear-gradient(180deg, rgba(246, 249, 238, 0.16), rgba(246, 249, 238, 0.03) 46%, rgba(246, 249, 238, 0.1) 74%, transparent);
+}
+
+body[data-film-world="boy-heron"] .boy-tone-light .boy-sill__no { color: rgba(38, 52, 43, 0.3); }
+
+body[data-film-world="boy-heron"] .boy-tone-warm .boy-sill::before {
+  background:
+    radial-gradient(58% 110% at 26% 0%, rgba(248, 214, 160, 0.42), transparent 74%),
+    radial-gradient(64% 120% at 76% 100%, rgba(226, 168, 104, 0.16), transparent 76%),
+    linear-gradient(180deg, rgba(243, 200, 138, 0.12), rgba(217, 154, 78, 0.18) 42%, transparent);
+  border-top-color: rgba(243, 200, 138, 0.42);
+}
+
+body[data-film-world="boy-heron"] .boy-tone-warm .boy-sill__ripple {
+  background: linear-gradient(180deg, rgba(245, 205, 146, 0.24), transparent 46%, rgba(245, 205, 146, 0.14));
+}
+
+body[data-film-world="boy-heron"] .boy-tone-warm .boy-sill__no { color: rgba(54, 34, 20, 0.32); }
+
+body[data-film-world="boy-heron"] .boy-tone-dark .boy-sill__ripple {
+  background: linear-gradient(180deg, rgba(169, 194, 193, 0.09), rgba(169, 194, 193, 0.015) 38%, rgba(169, 194, 193, 0.05) 68%, transparent);
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 2.8 / 1; }
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 1.6 / 1; }
+  body[data-film-world="boy-heron"] .boy-floor--manual .boy-manual { aspect-ratio: 4 / 3; }
+  body[data-film-world="boy-heron"] .boy-floor--manual .boy-plaque {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+  }
+  body[data-film-world="boy-heron"] .boy-plaque-right .boy-plaque { right: auto; left: auto; }
+  body[data-film-world="boy-heron"] .boy-manual__text { top: 12px; right: 12px; font-size: 0.56rem; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 2.8 / 1; }
+}
+
+@media (max-width: 600px) {
+  body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 1.6 / 1; }
 }

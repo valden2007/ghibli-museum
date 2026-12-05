@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261211-boy9';
+const DATA_URL = 'data/boy-stills.json?v=20261213-boy48';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -493,6 +493,8 @@ export async function mount(ctx) {
     const section = tag('section', `boy-floor boy-floor--${layout}`);
     section.id = `boy-floor-${floor.id}`;
     section.dataset.boyFloor = floor.id;
+    section.classList.add(`boy-tone-${floor.tone || 'dark'}`);
+    if (floor.plaqueSide === 'right') section.classList.add('boy-plaque-right');
     if (floor.deepSill) section.classList.add('boy-floor--deep-sill');
     if (floor.glow) section.style.setProperty('--boy-glow', floor.glow);
 
@@ -528,7 +530,7 @@ export async function mount(ctx) {
     }
 
     const plaque = tag('div', 'boy-plaque');
-    if (layout === 'page') plaque.classList.add('boy-plaque--paper');
+    if (layout === 'page' || floor.id === '08') plaque.classList.add('boy-plaque--paper');
     const number = tag('p', 'boy-plaque__no', floor.id);
     const title = tag('h2', 'boy-plaque__title');
     title.id = `boy-floor-title-${floor.id}`;
@@ -594,7 +596,7 @@ export async function mount(ctx) {
     }
   }
 
-  const section09 = tag('section', 'boy-floor boy-floor--radio');
+  const section09 = tag('section', 'boy-floor boy-floor--radio boy-tone-dark');
   section09.id = 'boy-floor-09';
   section09.dataset.boyFloor = '09';
   section09.style.setProperty('--boy-glow', EXTRA['09'].glow);
@@ -602,20 +604,12 @@ export async function mount(ctx) {
   const niche09 = tag('figure', 'boy-niche boy-niche--radio');
   const window09 = tag('div', 'boy-niche__window');
   const stone09 = tag('img', 'boy-niche__img');
-  stone09.src = 'img/scenes/boy/boy-stone-world.webp';
+  stone09.src = 'img/scenes/boy/boy-stone-hearth.webp';
   stone09.alt = '';
   stone09.loading = 'lazy';
   stone09.decoding = 'async';
   window09.append(stone09);
   niche09.append(window09);
-  const fire09 = artifactFigure({
-    file: 'img/scenes/boy/boy-fire-glow-artifact.webp',
-    position: 'tr',
-    kind: 'fire',
-    caption: EXTRA['09'].fire,
-  });
-  niche09.append(fire09.figure);
-  captions.push({ node: fire09.caption, item: EXTRA['09'].fire });
   const radio = tag('div', 'boy-radio');
   const radioLabel = tag('p', 'boy-radio__label');
   const radioPlayer = document.createElement('film-audio-player');
@@ -635,7 +629,7 @@ export async function mount(ctx) {
   section09.__copy = { title: plaque09.title, lead: plaque09.lead };
   route.append(section09);
 
-  const section10 = tag('section', 'boy-floor boy-floor--trailer');
+  const section10 = tag('section', 'boy-floor boy-floor--trailer boy-tone-light');
   section10.id = 'boy-floor-10';
   section10.dataset.boyFloor = '10';
   section10.style.setProperty('--boy-glow', EXTRA['10'].glow);
