@@ -2446,3 +2446,21 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   body.film-page[data-film-world="howl"] .film-section::after,
   body.film-page[data-film-world="howl"] .howl-wall { transition: none; }
 }
+
+/* ---------- Pre-dot hall backdrop: real room stills, not the dotted wall ---------- */
+
+:root[data-location="chipping"] { --howl-room-bg: url("../../img/scenes/howl/garden-bg.webp"); }
+:root[data-location="kingsbury"] { --howl-room-bg: url("../../img/scenes/howl/city-bg.webp"); }
+:root[data-location="port"] { --howl-room-bg: url("../../img/scenes/howl/slides/port-02.webp"); }
+:root[data-location="void"] { --howl-room-bg: url("../../img/scenes/howl/void-bg.webp"); }
+
+body.film-page[data-film-world="howl"] .film-section {
+  background: #0a1015;
+}
+body.film-page[data-film-world="howl"] .film-section::before {
+  background:
+    linear-gradient(180deg, rgba(5, 9, 12, 0.72), rgba(5, 9, 12, 0.9)),
+    var(--howl-room-bg, none) center / cover no-repeat;
+  opacity: 0.78;
+  filter: saturate(0.88);
+}
