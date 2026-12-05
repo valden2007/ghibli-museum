@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261213-boy48';
+const DATA_URL = 'data/boy-stills.json?v=20261213-boy57';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -47,7 +47,7 @@ const EXTRA = {
     glow: '#d99a4e',
     label: { ru: 'Эфир башни', en: 'Tower broadcast' },
     note: { ru: 'Каменная печь · треки из данных зала', en: 'Stone hearth · tracks from the hall data' },
-    fire: { ru: 'очаг', en: 'hearth' },
+    manual: { ru: 'кадр: каменная печь — manual drop', en: 'still: stone hearth — manual drop' },
   },
   '10': {
     title: { ru: 'Трейлер', en: 'Trailer' },
@@ -596,20 +596,14 @@ export async function mount(ctx) {
     }
   }
 
-  const section09 = tag('section', 'boy-floor boy-floor--radio boy-tone-dark');
+  const section09 = tag('section', 'boy-floor boy-floor--radio boy-floor--manual boy-tone-dark');
   section09.id = 'boy-floor-09';
   section09.dataset.boyFloor = '09';
   section09.style.setProperty('--boy-glow', EXTRA['09'].glow);
   const room09 = tag('div', 'boy-room boy-room--radio');
-  const niche09 = tag('figure', 'boy-niche boy-niche--radio');
-  const window09 = tag('div', 'boy-niche__window');
-  const stone09 = tag('img', 'boy-niche__img');
-  stone09.src = 'img/scenes/boy/boy-stone-hearth.webp';
-  stone09.alt = '';
-  stone09.loading = 'lazy';
-  stone09.decoding = 'async';
-  window09.append(stone09);
-  niche09.append(window09);
+  const manual09 = tag('div', 'boy-manual boy-manual--hearth');
+  const manualText09 = tag('p', 'boy-manual__text');
+  manual09.append(manualText09);
   const radio = tag('div', 'boy-radio');
   const radioLabel = tag('p', 'boy-radio__label');
   const radioPlayer = document.createElement('film-audio-player');
@@ -618,7 +612,7 @@ export async function mount(ctx) {
   const radioNote = tag('p', 'boy-radio__note');
   radio.append(radioLabel, radioPlayer, radioNote);
   const plaque09 = extraPlaque(EXTRA['09'], '09');
-  room09.append(niche09, plaque09.plaque, radio);
+  room09.append(manual09, plaque09.plaque, radio);
   section09.append(room09);
   const sill09 = tag('div', 'boy-sill');
   sill09.setAttribute('aria-hidden', 'true');
@@ -749,6 +743,7 @@ export async function mount(ctx) {
     inhabitants?.applyLang(lang);
     radioLabel.textContent = EXTRA['09'].label[lang] || EXTRA['09'].label.ru;
     radioNote.textContent = EXTRA['09'].note[lang] || EXTRA['09'].note.ru;
+    manualText09.textContent = EXTRA['09'].manual[lang] || EXTRA['09'].manual.ru;
     trailerHint.textContent = EXTRA['10'].hint[lang] || EXTRA['10'].hint.ru;
     trailerCredit.textContent = EXTRA['10'].credit[lang] || EXTRA['10'].credit.ru;
     trailerHandle.setAttribute('aria-label', EXTRA['10'].handle[lang] || EXTRA['10'].handle.ru);

@@ -162,7 +162,7 @@ body[data-film-world="boy-heron"] .boy-niche {
   border: 1px solid rgba(210, 218, 198, 0.22);
   background: linear-gradient(150deg, #2b3633, #18221f 52%, #101917);
   box-shadow:
-    inset 0 0 0 1px rgba(217, 154, 78, 0.14),
+    inset 0 0 0 1px rgba(196, 210, 196, 0.22),
     0 28px 64px rgba(0, 0, 0, 0.44);
 }
 
@@ -195,7 +195,7 @@ body[data-film-world="boy-heron"] .boy-niche__img {
 
 body[data-film-world="boy-heron"] .boy-floor.is-active .boy-niche {
   box-shadow:
-    inset 0 0 0 1px rgba(217, 154, 78, 0.34),
+    inset 0 0 0 1px rgba(196, 210, 196, 0.34),
     0 30px 68px rgba(0, 0, 0, 0.48);
 }
 
@@ -225,7 +225,7 @@ body[data-film-world="boy-heron"] .boy-floor--pano .boy-plaque { background: rgb
 body[data-film-world="boy-heron"] .boy-floor--pano .boy-plaque__no { color: #f3ddb0; }
 
 body[data-film-world="boy-heron"] .boy-floor.is-active .boy-plaque {
-  border-color: rgba(217, 154, 78, 0.36);
+  border-color: rgba(196, 210, 196, 0.46);
 }
 
 body[data-film-world="boy-heron"] .boy-plaque__no {
@@ -1176,7 +1176,7 @@ body[data-film-world="boy-heron"] .boy-trailer__credit {
 
 body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque {
   width: min(100%, 56ch);
-  margin: clamp(18px, 3vw, 28px) auto 0;
+  margin: clamp(18px, 3vw, 28px) 0 0;
 }
 
 /* ---------- Step 3/4 responsive ---------- */
@@ -1398,4 +1398,40 @@ body[data-film-world="boy-heron"] .boy-tone-dark .boy-sill__ripple {
 
 @media (max-width: 600px) {
   body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__window { aspect-ratio: 1.6 / 1; }
+}
+
+/* Atmosphere pass: stone/fog shell, no gold baguette on the vitrines. */
+body[data-film-world="boy-heron"] .boy-floor--wide .boy-niche__window,
+body[data-film-world="boy-heron"] .boy-floor--pano .boy-niche__window {
+  border-color: rgba(196, 210, 196, 0.36);
+}
+
+body[data-film-world="boy-heron"] #boy-floor-04 .boy-niche__img {
+  filter: saturate(0.7) brightness(0.82) contrast(1.04);
+}
+
+body[data-film-world="boy-heron"] #boy-floor-05 .boy-niche__img {
+  filter: saturate(0.85) brightness(0.78) contrast(1.04);
+}
+
+body[data-film-world="boy-heron"] #boy-floor-06 .boy-niche__img {
+  filter: saturate(0.92) brightness(0.92);
+}
+
+/* 09 has no recognizable hearth still in the official set: exhibit window, not a wrong still. */
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual {
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(58% 104% at 50% 84%, rgba(217, 154, 78, 0.24), transparent 66%),
+    radial-gradient(72% 120% at 22% 12%, rgba(196, 210, 196, 0.2), transparent 68%),
+    linear-gradient(160deg, #3e4b42 0%, #2a2c24 50%, #15130f 100%);
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual__text {
+  top: clamp(14px, 2.4vw, 24px);
+  right: clamp(14px, 2.4vw, 24px);
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual { aspect-ratio: 4 / 3; }
 }

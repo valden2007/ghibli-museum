@@ -1,6 +1,6 @@
 {
  "film": "boy-heron",
- "note": "Finish pass of the tower floors. Every background is a real Studio Ghibli 2023 still; no procedural scenery. The stills now carry the floor narrative directly: burning home, heron in the showcase, calm water border, final return, stone kitchen. Faces stay inside real scenes, never as oval portrait backgrounds. A missing frame stays a manual-drop window.",
+ "note": "Atmosphere pass: every background is a recognizable Studio Ghibli 2023 scene, not a similar-looking blur or a portrait turnaround. Each still sits in the hall palette (twilight moss, wet stone, memory amber, pale fog); a scene without a recognizable frame in that tone becomes an exhibit window, never abstract filler.",
  "hero": {
   "file": "img/scenes/boy/boy-estate-bg.webp",
   "source": "https://www.ghibli.jp/gallery/kimitachi034.jpg"
@@ -13,8 +13,8 @@
     "en": "The estate"
    },
    "lead": {
-    "ru": "Дом, куда Махито приезжает после потери матери. Огонь Токио остаётся далеко за кадром — только янтарный отсвет на краю.",
-    "en": "The house Mahito comes to after losing his mother. Tokyo's fire stays far beyond the frame — only an amber edge of light."
+    "ru": "Дом, куда Махито приезжает после потери матери. Огонь Токио — прощание с матерью в самом кадре, не на краю.",
+    "en": "The house Mahito comes to after losing his mother. Tokyo’s fire is a farewell to his mother in the frame itself, not at the edge."
    },
    "layout": "wide",
    "glow": "#d99a4e",
@@ -55,16 +55,15 @@
     "en": "Tower scaffold"
    },
    "lead": {
-    "ru": "Башня собрана из чужих миров: каменные блоки висят в воздухе, как недостроенные декорации.",
-    "en": "The tower is built from borrowed worlds: stone blocks hang in the air like an unfinished set."
+    "ru": "Башня собрана из чужих миров: под каменным сводом висят белые ленты, как недостроенные декорации.",
+    "en": "The tower is built from borrowed worlds: white streamers hang under the stone vault like an unfinished set."
    },
    "layout": "wide",
    "glow": "#8fae6a",
    "deepSill": true,
-   "still": "img/scenes/boy/boy-tower-blocks.webp",
-   "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg",
-   "tone": "light",
-   "plaqueSide": "right"
+   "still": "img/scenes/boy/boy-tower-worlds.webp",
+   "source": "https://www.ghibli.jp/gallery/kimitachi038.jpg",
+   "tone": "dark"
   },
   {
    "id": "04",
@@ -78,7 +77,7 @@
    },
    "layout": "wide",
    "glow": "#e3d6a0",
-   "still": "img/scenes/boy/boy-stone-world.webp",
+   "still": "img/scenes/boy/boy-block-build.webp",
    "source": "https://www.ghibli.jp/gallery/kimitachi041.jpg",
    "tone": "light"
   },
@@ -89,16 +88,14 @@
     "en": "The green wave"
    },
    "lead": {
-    "ru": "Вдали проходит зелёная волна перьев. Угроза не показана резнёй — только тенью на горизонте.",
-    "en": "A green wave of feathers passes in the distance. The threat is not shown as slaughter — only as a shadow on the horizon."
+    "ru": "Зелёная волна перьев проходит над водой. Угроза не показана резнёй — только тенью на горизонте.",
+    "en": "A green wave of feathers passes over the water. The threat is not shown as slaughter — only as a shadow on the horizon."
    },
-   "layout": "manual",
+   "layout": "wide",
    "glow": "#a8c25a",
-   "manual": {
-    "ru": "кадр: далёкая волна попугаев — manual drop",
-    "en": "still: distant parakeet wave — manual drop"
-   },
-   "tone": "light"
+   "tone": "light",
+   "still": "img/scenes/boy/boy-parakeet-wave.webp",
+   "source": "https://www.ghibli.jp/gallery/kimitachi032.jpg"
   },
   {
    "id": "06",
@@ -114,8 +111,8 @@
    "glow": "#e0a86a",
    "deepSill": true,
    "still": "img/scenes/boy/boy-water-border.webp",
-   "source": "https://www.ghibli.jp/gallery/kimitachi044.jpg",
-   "tone": "light"
+   "source": "https://www.ghibli.jp/gallery/kimitachi021.jpg",
+   "tone": "dark"
   },
   {
    "id": "07",
@@ -124,13 +121,13 @@
     "en": "The return"
    },
    "lead": {
-    "ru": "Махито может остаться наследником башни или вернуться. Над усадьбой снова огонь — но уже не страшный.",
-    "en": "Mahito can stay the tower's heir or return. Fire is over the estate again — but it is no longer frightening."
+    "ru": "Махито может остаться наследником башни или вернуться. Выбор — за ним, и он делает его сам.",
+    "en": "Mahito can stay the tower’s heir or return. The choice is his, and he makes it himself."
    },
    "layout": "wide",
    "glow": "#d97a6a",
-   "still": "img/scenes/boy/boy-final-choice.webp",
-   "source": "https://www.ghibli.jp/gallery/kimitachi049.jpg",
+   "still": "img/scenes/boy/boy-choice.webp",
+   "source": "https://www.ghibli.jp/gallery/kimitachi042.jpg",
    "tone": "dark",
    "plaqueSide": "right"
   },
