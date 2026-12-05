@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261213-boy57';
+const DATA_URL = 'data/boy-stills.json?v=20261213-boy62';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -22,9 +22,10 @@ const HERON_HINT = {
   ru: 'позвать к башне',
   en: 'call to the tower',
 };
-const HERON_STATUS = {
-  ru: 'Башня приоткрылась',
-  en: 'The tower opens a crack',
+const HERON_REVEAL = {
+  label: { ru: 'Показать истинный облик цапли', en: 'Show the heron’s true form' },
+  hint: { ru: 'Коснись цапли · истинный облик', en: 'Touch the heron · true form' },
+  trueHint: { ru: 'Вернуть облик птицы', en: 'Return to the bird' },
 };
 const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261212-boy39';
 const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
@@ -313,124 +314,46 @@ function extraPlaque(extra, no) {
   return { plaque, title, lead };
 }
 
-function setupHeronMoment({ heronArt, heronImage, sill02, section02, window04 }) {
-  if (!heronArt || !heronImage || !sill02 || !section02 || !window04) return null;
-
-  heronArt.classList.add('boy-inset--call');
-  heronArt.setAttribute('role', 'button');
-  heronArt.tabIndex = 0;
-
-  const hint = tag('span', 'boy-inset__hint');
-  heronArt.append(hint);
-
-  const status = tag('span', 'boy-sr');
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
-  section02.append(status);
-
-  const wave = tag('span', 'boy-wave');
-  wave.setAttribute('aria-hidden', 'true');
-  sill02.append(wave);
-
-  const block = tag('span', 'boy-lift');
-  block.setAttribute('aria-hidden', 'true');
-  const blockImage = tag('img');
-  blockImage.src = 'img/scenes/boy/boy-block.webp';
-  blockImage.alt = '';
-  blockImage.loading = 'lazy';
-  blockImage.decoding = 'async';
-  block.append(blockImage);
-  window04.append(block);
-
-  let rafId = 0;
-  let running = false;
-
-  const ease = (p) => 1 - Math.pow(1 - p, 3);
-
-  const apply = (p) => {
-    const e = ease(p);
-    heronImage.style.transform = `rotate(${(-5 * e).toFixed(2)}deg) scale(${(1 - 0.03 * e).toFixed(3)}) translateY(${(-2 * e).toFixed(2)}px)`;
-    heronImage.style.filter = `brightness(${(1 + 0.08 * e).toFixed(3)})`;
-    wave.style.transform = `translate3d(${(-12 * e).toFixed(2)}%, 0, 0)`;
-    wave.style.opacity = (0.72 * e).toFixed(2);
-    block.style.transform = `translate3d(0, ${(-18 * e).toFixed(2)}px, 0) rotate(${(1.5 * e).toFixed(2)}deg)`;
+function setupHeronReveal(windowEl, hint) {
+  if (!windowEl) return null;
+  const toggle = (force) => {
+    const next = typeof force === 'boolean' ? force : !windowEl.classList.contains('is-true');
+    windowEl.classList.toggle('is-true', next);
+    windowEl.setAttribute('aria-pressed', String(next));
+    const lang = getLang();
+    windowEl.setAttribute('aria-label', HERON_REVEAL[next ? 'trueHint' : 'label'][lang] || HERON_REVEAL.label.ru);
+    if (hint) hint.textContent = HERON_REVEAL[next ? 'trueHint' : 'hint'][lang] || HERON_REVEAL.hint.ru;
+    return next;
   };
-
-  const reset = () => {
-    heronImage.style.transform = '';
-    heronImage.style.filter = '';
-    wave.style.transform = '';
-    wave.style.opacity = '';
-    block.style.transform = '';
-    heronArt.classList.remove('is-called');
-    document.body.classList.remove('boy-heron-called');
-    void heronArt.offsetWidth;
-  };
-
-  const stop = () => {
-    running = false;
-    rafId = 0;
-  };
-
-  const activate = () => {
-    if (running) return;
-    reset();
-    running = true;
-    heronArt.classList.add('is-called');
-    document.body.classList.add('boy-heron-called');
-    status.textContent = '';
-    status.textContent = HERON_STATUS[getLang()] || HERON_STATUS.ru;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      apply(1);
-      stop();
-      return;
-    }
-
-    const start = performance.now();
-    const duration = 1150;
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      apply(p);
-      if (p < 1) rafId = requestAnimationFrame(step);
-      else stop();
-    };
-    rafId = requestAnimationFrame(step);
-  };
-
+  const onClick = () => toggle();
   const onKey = (event) => {
     if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
       event.preventDefault();
-      activate();
+      toggle();
     }
   };
-
-  heronArt.addEventListener('click', activate);
-  heronArt.addEventListener('keydown', onKey);
-
+  windowEl.addEventListener('click', onClick);
+  windowEl.addEventListener('keydown', onKey);
   return {
+    toggle,
     applyLang(lang = getLang()) {
-      heronArt.setAttribute('aria-label', HERON_LABEL[lang] || HERON_LABEL.ru);
-      heronArt.setAttribute('title', HERON_TITLE[lang] || HERON_TITLE.ru);
-      hint.textContent = HERON_HINT[lang] || HERON_HINT.ru;
+      const trueForm = windowEl.classList.contains('is-true');
+      windowEl.setAttribute('aria-label', HERON_REVEAL[trueForm ? 'trueHint' : 'label'][lang] || HERON_REVEAL.label.ru);
+      if (hint) hint.textContent = HERON_REVEAL[trueForm ? 'trueHint' : 'hint'][lang] || HERON_REVEAL.hint.ru;
     },
     cleanup() {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
-      running = false;
-      heronArt.removeEventListener('click', activate);
-      heronArt.removeEventListener('keydown', onKey);
-      heronArt.classList.remove('boy-inset--call', 'is-called');
-      document.body.classList.remove('boy-heron-called');
-      heronImage.style.transform = '';
-      heronImage.style.filter = '';
-      wave.remove();
-      block.remove();
-      hint.remove();
-      status.remove();
+      windowEl.removeEventListener('click', onClick);
+      windowEl.removeEventListener('keydown', onKey);
+      windowEl.classList.remove('is-true');
+      windowEl.removeAttribute('aria-pressed');
+      windowEl.removeAttribute('aria-label');
+      windowEl.removeAttribute('role');
+      windowEl.removeAttribute('tabindex');
+      windowEl.classList.remove('boy-heron-reveal');
     },
   };
 }
+
 
 export async function mount(ctx) {
   const { root } = ctx;
@@ -481,12 +404,9 @@ export async function mount(ctx) {
   const sections = [];
   const links = [];
   const names = [];
-  const captions = [];
-  let heronArt = null;
-  let heronImage = null;
-  let sill02 = null;
-  let section02 = null;
-  let window04 = null;
+  let heronWindow = null;
+  let heronTrue = null;
+  let heronHint = null;
 
   floors.forEach((floor, index) => {
     const layout = floor.layout || 'wide';
@@ -509,17 +429,21 @@ export async function mount(ctx) {
       image.loading = 'lazy';
       image.decoding = 'async';
       windowEl.append(image);
-      niche.append(windowEl);
-      if (floor.id === '04') window04 = windowEl;
-      if (floor.artifact) {
-        const art = artifactFigure(floor.artifact);
-        niche.append(art.figure);
-        captions.push({ node: art.caption, item: floor.artifact });
-        if (floor.id === '02') {
-          heronArt = art.figure;
-          heronImage = art.image;
-        }
+      if (floor.id === '02') {
+        heronTrue = tag('img', 'boy-niche__true');
+        heronTrue.src = 'img/scenes/boy/boy-heron-true.webp';
+        heronTrue.alt = '';
+        heronTrue.loading = 'lazy';
+        heronTrue.decoding = 'async';
+        windowEl.append(heronTrue);
+        heronHint = tag('span', 'boy-heron-hint');
+        windowEl.classList.add('boy-heron-reveal');
+        windowEl.setAttribute('role', 'button');
+        windowEl.tabIndex = 0;
+        windowEl.setAttribute('aria-pressed', 'false');
+        heronWindow = windowEl;
       }
+      niche.append(windowEl);
       room.append(niche);
     } else if (layout === 'manual') {
       const manual = tag('div', 'boy-manual');
@@ -536,6 +460,7 @@ export async function mount(ctx) {
     title.id = `boy-floor-title-${floor.id}`;
     const lead = tag('p', 'boy-plaque__lead');
     plaque.append(number, title, lead);
+    if (floor.id === '02' && heronHint) plaque.append(heronHint);
     room.append(plaque);
     section.setAttribute('aria-labelledby', title.id);
     section.__copy = { title, lead };
@@ -549,10 +474,6 @@ export async function mount(ctx) {
     sill.append(tag('span', 'boy-sill__no', nextId || ''));
     sill.append(tag('span', 'boy-sill__ripple'));
     section.append(sill);
-    if (floor.id === '02') {
-      sill02 = sill;
-      section02 = section;
-    }
 
     route.append(section);
     sections.push(section);
@@ -700,7 +621,7 @@ export async function mount(ctx) {
     return { node, wasHidden };
   }).filter(Boolean);
 
-  const moment = setupHeronMoment({ heronArt, heronImage, sill02, section02, window04 });
+  const heronReveal = setupHeronReveal(heronWindow, heronHint);
 
   const applyLang = (lang = getLang()) => {
     depthCap.textContent = NAV_LABEL[lang] || NAV_LABEL.ru;
@@ -721,9 +642,6 @@ export async function mount(ctx) {
           || MANUAL_FALLBACK[lang] || MANUAL_FALLBACK.ru;
         sections[index].__manual.textContent = manual;
       }
-    });
-    captions.forEach(({ node, item }) => {
-      node.textContent = item.caption?.[lang] || item.caption?.ru || '';
     });
     extraSections.forEach((section, index) => {
       const id = extraIds[index];
@@ -747,7 +665,7 @@ export async function mount(ctx) {
     trailerHint.textContent = EXTRA['10'].hint[lang] || EXTRA['10'].hint.ru;
     trailerCredit.textContent = EXTRA['10'].credit[lang] || EXTRA['10'].credit.ru;
     trailerHandle.setAttribute('aria-label', EXTRA['10'].handle[lang] || EXTRA['10'].handle.ru);
-    moment?.applyLang(lang);
+    heronReveal?.applyLang(lang);
   };
 
   const header = document.querySelector('.site-header');
@@ -828,7 +746,7 @@ export async function mount(ctx) {
       ambientObserver?.disconnect();
       navObserver?.disconnect();
       media.removeEventListener?.('change', onMedia);
-      moment?.cleanup();
+      heronReveal?.cleanup();
       trailerResizer?.destroy();
       offLang?.();
       heroMedia.remove();

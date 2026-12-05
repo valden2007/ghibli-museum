@@ -1428,10 +1428,257 @@ body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual {
 }
 
 body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual__text {
-  top: clamp(14px, 2.4vw, 24px);
-  right: clamp(14px, 2.4vw, 24px);
+  top: clamp(14px, 2vw, 22px);
+  right: auto;
+  left: 50%;
+  max-width: min(80%, 54ch);
+  transform: translateX(-50%);
+  text-align: center;
 }
 
 @media (max-width: 900px) {
   body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Yaroslav review: tower nav, thin stone seams, heron reveal ---------- */
+
+/* Tower-shaped floor navigation: a small stone tower with ten floors. */
+body[data-film-world="boy-heron"] .boy-depth {
+  top: 50%;
+  left: max(10px, calc((100vw - var(--boy-room)) / 2 - 106px));
+  display: grid;
+  width: 92px;
+  padding: 44px 8px 14px;
+  gap: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(196, 210, 196, 0.34);
+  border-radius: 3px 3px 2px 2px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 28%),
+    linear-gradient(180deg, #263830 0%, #16231e 56%, #0b1411 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 24px 56px rgba(0, 0, 0, 0.46);
+}
+
+body[data-film-world="boy-heron"] .boy-depth::before {
+  position: absolute;
+  top: -23px;
+  right: 1px;
+  left: 1px;
+  height: 25px;
+  content: "";
+  background: linear-gradient(180deg, #35493f, #1b2a24);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -1px 0 rgba(196, 210, 196, 0.22));
+}
+
+body[data-film-world="boy-heron"] .boy-depth::after {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  left: -4px;
+  height: 7px;
+  content: "";
+  background: linear-gradient(180deg, #2b3c34, #111a16);
+  border: 1px solid rgba(196, 210, 196, 0.22);
+}
+
+body[data-film-world="boy-heron"] .boy-depth__cap {
+  padding: 0 0 7px;
+  color: #d9b27a;
+  font: 700 0.5rem/1 var(--boy-mono);
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+body[data-film-world="boy-heron"] .boy-depth__list {
+  gap: 0;
+}
+
+body[data-film-world="boy-heron"] .boy-depth__list li {
+  border-top: 1px solid rgba(196, 210, 196, 0.13);
+}
+
+body[data-film-world="boy-heron"] .boy-depth a {
+  min-height: 30px;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 2px;
+  color: #b9c6b8;
+  font: 0.55rem/1 var(--boy-mono);
+  letter-spacing: 0.08em;
+}
+
+body[data-film-world="boy-heron"] .boy-depth a::before {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(196, 210, 196, 0.44);
+  background: rgba(8, 16, 14, 0.7);
+  opacity: 0.8;
+}
+
+body[data-film-world="boy-heron"] .boy-depth a.is-active {
+  color: #f3ddb0;
+  background: rgba(217, 154, 78, 0.14);
+  box-shadow: inset 0 0 18px rgba(217, 154, 78, 0.12);
+}
+
+body[data-film-world="boy-heron"] .boy-depth a.is-active::before {
+  width: 7px;
+  border-color: #f3ddb0;
+  background: #d99a4e;
+  box-shadow: 0 0 8px rgba(217, 154, 78, 0.85);
+  opacity: 1;
+}
+
+@media (max-width: 1199px) and (min-width: 901px) {
+  body[data-film-world="boy-heron"] .boy-depth {
+    left: 2px;
+    width: 38px;
+    padding: 26px 3px 6px;
+  }
+  body[data-film-world="boy-heron"] .boy-depth::before { top: -12px; height: 14px; }
+  body[data-film-world="boy-heron"] .boy-depth::after { right: -2px; left: -2px; height: 4px; }
+  body[data-film-world="boy-heron"] .boy-depth__cap { display: none; }
+  body[data-film-world="boy-heron"] .boy-depth a { min-height: 22px; gap: 0; font-size: 0.44rem; }
+  body[data-film-world="boy-heron"] .boy-depth a::before { display: none; }
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-depth {
+    position: sticky;
+    top: var(--boy-nav-height, 63px);
+    left: auto;
+    width: 100%;
+    padding: 5px 8px;
+    transform: none;
+    border: 0;
+    border-bottom: 1px solid rgba(196, 210, 196, 0.2);
+    border-radius: 0;
+    background: rgba(9, 17, 14, 0.88);
+    box-shadow: none;
+  }
+  body[data-film-world="boy-heron"] .boy-depth::before,
+  body[data-film-world="boy-heron"] .boy-depth::after { display: none; }
+  body[data-film-world="boy-heron"] .boy-depth__cap { display: none; }
+}
+
+/* Slim stone/fog seams instead of heavy dark bands. */
+body[data-film-world="boy-heron"] .boy-sill {
+  height: clamp(22px, 3vh, 34px);
+  margin-top: clamp(12px, 2vh, 20px);
+  place-items: initial;
+}
+
+body[data-film-world="boy-heron"] .boy-floor--deep-sill .boy-sill {
+  height: clamp(30px, 4vh, 44px);
+}
+
+body[data-film-world="boy-heron"] .boy-sill__no {
+  position: absolute;
+  top: 50%;
+  right: clamp(14px, 2.4vw, 30px);
+  transform: translateY(-50%);
+  color: rgba(231, 227, 214, 0.38);
+  font: 600 0.56rem/1 var(--boy-mono);
+  letter-spacing: 0.18em;
+}
+
+body[data-film-world="boy-heron"] .boy-tone-light .boy-sill__no { color: rgba(38, 52, 43, 0.42); }
+body[data-film-world="boy-heron"] .boy-tone-warm .boy-sill__no { color: rgba(54, 34, 20, 0.44); }
+
+/* Heron reveal: the bird crossfades into the real true-form still. */
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__window {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__img,
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__true {
+  transition: opacity 620ms ease;
+}
+
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__true {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  opacity: 0;
+  filter: saturate(0.86) brightness(0.84);
+}
+
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__window.is-true .boy-niche__img { opacity: 0; }
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__window.is-true .boy-niche__true { opacity: 1; }
+
+body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__window:focus-visible {
+  outline: 2px solid var(--boy-amber);
+  outline-offset: 3px;
+}
+
+body[data-film-world="boy-heron"] .boy-heron-hint {
+  position: static;
+  display: block;
+  margin: 12px 0 0;
+  padding: 0;
+  color: #f3ddb0;
+  font: 0.58rem/1.35 var(--boy-mono);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* 03: the tower's borrowed-world scaffold, muted into the shell. */
+body[data-film-world="boy-heron"] #boy-floor-03 .boy-niche__img {
+  filter: saturate(0.78) brightness(0.84);
+}
+
+/* 09: no hearth still in the official set — a stone-arch exhibit window, not a black hole. */
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual {
+  aspect-ratio: 2.4 / 1;
+  box-shadow:
+    inset 0 -26px 46px rgba(217, 154, 78, 0.16),
+    inset 0 0 80px rgba(217, 154, 78, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 30px 64px rgba(0, 0, 0, 0.46);
+  border: 1px solid rgba(196, 210, 196, 0.36);
+  border-radius: 44% 44% 3px 3px / 22% 22% 3px 3px;
+  box-shadow:
+    inset 0 0 80px rgba(217, 154, 78, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 30px 64px rgba(0, 0, 0, 0.46);
+}
+
+/* Wet-stone plates, not black rectangles. */
+body[data-film-world="boy-heron"] .boy-plaque:not(.boy-plaque--paper) {
+  background: linear-gradient(145deg, rgba(24, 36, 30, 0.72), rgba(8, 14, 12, 0.64));
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 210, 196, 0.06),
+    0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__img,
+  body[data-film-world="boy-heron"] #boy-floor-02 .boy-niche__true { transition: none; }
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-depth a { min-height: 44px; }
+}
+
+@media (max-width: 900px) {
+  body[data-film-world="boy-heron"] .boy-depth::before {
+    position: static;
+    display: block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 27px;
+    content: "";
+    background: linear-gradient(180deg, #3a5045, #16231e);
+    clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
+    filter: none;
+  }
 }

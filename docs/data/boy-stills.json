@@ -13,8 +13,8 @@
     "en": "The estate"
    },
    "lead": {
-    "ru": "Дом, куда Махито приезжает после потери матери. Огонь Токио — прощание с матерью в самом кадре, не на краю.",
-    "en": "The house Mahito comes to after losing his mother. Tokyo’s fire is a farewell to his mother in the frame itself, not at the edge."
+    "ru": "Дом, куда Махито приезжает после потери матери. Пожар, который забрал её, стоит перед глазами — это событие, которое его изменило.",
+    "en": "The house Mahito comes to after losing his mother. The fire that took her is still before his eyes — the event that changed him."
    },
    "layout": "wide",
    "glow": "#d99a4e",
@@ -37,15 +37,6 @@
    "glow": "#a9c2c1",
    "still": "img/scenes/boy/boy-heron-call.webp",
    "source": "https://www.ghibli.jp/gallery/kimitachi027.jpg",
-   "artifact": {
-    "file": "img/scenes/boy/boy-heron-artifact.webp",
-    "position": "tr",
-    "caption": {
-     "ru": "серая цапля · клюв",
-     "en": "grey heron · beak"
-    },
-    "source": "https://www.ghibli.jp/gallery/kimitachi027.jpg"
-   },
    "tone": "light"
   },
   {
@@ -55,15 +46,15 @@
     "en": "Tower scaffold"
    },
    "lead": {
-    "ru": "Башня собрана из чужих миров: под каменным сводом висят белые ленты, как недостроенные декорации.",
-    "en": "The tower is built from borrowed worlds: white streamers hang under the stone vault like an unfinished set."
+    "ru": "Башня собрана из чужих миров: каменные блоки висят в воздухе, как недостроенные декорации.",
+    "en": "The tower is built from borrowed worlds: stone blocks hang in the air like an unfinished set."
    },
    "layout": "wide",
    "glow": "#8fae6a",
    "deepSill": true,
-   "still": "img/scenes/boy/boy-tower-worlds.webp",
-   "source": "https://www.ghibli.jp/gallery/kimitachi038.jpg",
-   "tone": "dark"
+   "still": "img/scenes/boy/boy-tower-blocks.webp",
+   "source": "https://www.ghibli.jp/gallery/kimitachi047.jpg",
+   "tone": "light"
   },
   {
    "id": "04",
