@@ -14,7 +14,7 @@ import { createMotionController } from './motion.js';
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261210-howl16';
+const SCENE_VERSION = '20261210-nav3';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
@@ -23,8 +23,6 @@ const contentEl = document.querySelector('#film-content');
 const emptyEl = document.querySelector('#film-empty');
 const heroEl = document.querySelector('#film-hero');
 const heroBg = document.querySelector('#film-hero-bg');
-const prevLink = document.querySelector('#prev-film');
-const nextLink = document.querySelector('#next-film');
 
 let films = [];
 let imagesData = {};
@@ -540,26 +538,6 @@ function renderText() {
     });
     showSection('sources');
   } else hideSection('sources');
-
-  // neighbors
-  const sorted = [...films].sort((a, b) => a.year - b.year);
-  const idx = sorted.findIndex((f) => f.id === film.id);
-  const prev = idx > 0 ? sorted[idx - 1] : null;
-  const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
-  if (prevLink) {
-    if (prev) {
-      prevLink.href = `film.html?id=${encodeURIComponent(prev.id)}`;
-      prevLink.textContent = `← ${prev.title[lang] || prev.title.ru}`;
-      prevLink.hidden = false;
-    } else prevLink.hidden = true;
-  }
-  if (nextLink) {
-    if (next) {
-      nextLink.href = `film.html?id=${encodeURIComponent(next.id)}`;
-      nextLink.textContent = `${next.title[lang] || next.title.ru} →`;
-      nextLink.hidden = false;
-    } else nextLink.hidden = true;
-  }
 
   activeScene?.updateContent?.(film, lang);
   if (lightbox && !lightbox.hidden) renderLightbox();

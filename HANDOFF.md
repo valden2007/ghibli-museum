@@ -15,6 +15,8 @@
 - **Кеш:** `howl.css?v=20261210-howl16`, `data/howl-slides.json?v=20261210-howl16`, `scene-totoro.css?v=20261210-tot4`, `scene-nausicaa.css?v=20261210-nau1`, `film.js?v=20261210-howl16` + `SCENE_VERSION=20261210-howl16`.
 - **Howl shell QA:** 4 комнаты (chipping/kingsbury/port/void) × 1440/1024/768/390 — 0 overflow, консоль 0, canvas 0. Контраст h2/p/credit 5.8–16:1, h3 вдохновения 6.3+:1; CLS при свопе/reload 0 (первый кадр 0.0002). Скрин-пары: `docs/tests/shots/howl-palette-fix-{before,after}-{chipping,kingsbury,port,void}.png`. `consistency.mjs` ×4 комнаты (1440, `--root docs`): `contrast`/`text-contrast` PASS; остальные FAIL — pre-existing вне shell (nav-covers, scroll-reveal, loop-pause, card-*, button-styles, cta, photo-upscale, hover-move, field-label, focus wheel).
 - **Следующий шаг:** волна открытия двери + дым/угольки — отдельным раундом, не смешивать с этой правкой оболочки.
+- **Старая навигация удалена полностью:** видимые полосы `.film-neighbors` с prev/next в `film.html` и `milestone.html`, их JS-обработчики в `film.js`/`milestone.js` и CSS-правила в `components.css`/`films/totoro.css`. `#film-subnav` остаётся в DOM скрытым как источник ссылок для кастомных навигаций (не видимая старая полоса). Переключение фильмов — только план-карта залов.
+- **Кеш навигации:** `components.css?v=20261210-nav3`, `film.js?v=20261210-nav3` + `SCENE_VERSION=20261210-nav3`, `milestone.js?v=20261210-nav3`, `scene-totoro.css?v=20261210-tot5`; `character.html` тоже подтянул `components.css` до nav3.
 
 ## Ф-12 — единая навигация, возврат к персонажам, полные хроники (реализовано)
 

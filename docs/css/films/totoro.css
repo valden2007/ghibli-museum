@@ -12,7 +12,3 @@ body.film-page[data-film-world="totoro"] .film-section h2 {
 body.film-page[data-film-world="totoro"] .film-character {
   border-radius: 18px;
 }
-
-body.film-page[data-film-world="totoro"] .film-neighbors a {
-  border-radius: 999px;
-}

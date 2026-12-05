@@ -57,7 +57,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261210-tot4" data-totoro-style>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261210-tot5" data-totoro-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'mononoke') {
@@ -105,7 +105,7 @@
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261209-nav2">
+  <link rel="stylesheet" href="css/components.css?v=20261210-nav3">
   <link rel="stylesheet" href="css/catalog-card.css">
   <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
@@ -1461,11 +1461,6 @@
         <h2 data-i18n="film.sources">Источники</h2>
         <ul id="film-sources"></ul>
       </section>
-
-      <nav class="film-neighbors">
-        <a id="prev-film" href="index.html#films">← Предыдущий</a>
-        <a id="next-film" href="index.html#films">Следующий →</a>
-      </nav>
     </section>
 
     <section class="container" id="film-empty" hidden>
@@ -1483,7 +1478,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261210-howl16"></script>
+  <script type="module" src="js/film.js?v=20261210-nav3"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>

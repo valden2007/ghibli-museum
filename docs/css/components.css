@@ -559,14 +559,6 @@
   max-width: 70ch;
 }
 
-.film-neighbors {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
 
 .player-slot {
   margin: var(--space-6) 0;

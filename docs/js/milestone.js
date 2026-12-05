@@ -10,8 +10,6 @@ const contentEl = document.querySelector('#milestone-content');
 const emptyEl = document.querySelector('#milestone-empty');
 const detailEl = document.querySelector('#milestone-detail');
 const relatedEl = document.querySelector('#milestone-related');
-const prevLink = document.querySelector('#prev-milestone');
-const nextLink = document.querySelector('#next-milestone');
 
 const PRIMARY_MOTIF = {
   '1985-founding': 'clouds',
@@ -124,30 +122,6 @@ function render() {
         a.textContent = film.title[lang] || film.title.ru;
         relatedEl.append(a);
       });
-    }
-  }
-
-  // neighbors by year
-  const sorted = [...milestones].sort((a, b) => a.year - b.year || a.slug.localeCompare(b.slug));
-  const idx = sorted.findIndex((m) => m.slug === current.slug);
-  const prev = idx > 0 ? sorted[idx - 1] : null;
-  const next = idx < sorted.length - 1 ? sorted[idx + 1] : null;
-  if (prevLink) {
-    if (prev) {
-      prevLink.href = `milestone.html?id=${encodeURIComponent(prev.slug)}`;
-      prevLink.textContent = `← ${prev.title[lang] || prev.title.ru}`;
-      prevLink.hidden = false;
-    } else {
-      prevLink.hidden = true;
-    }
-  }
-  if (nextLink) {
-    if (next) {
-      nextLink.href = `milestone.html?id=${encodeURIComponent(next.slug)}`;
-      nextLink.textContent = `${next.title[lang] || next.title.ru} →`;
-      nextLink.hidden = false;
-    } else {
-      nextLink.hidden = true;
     }
   }
 
