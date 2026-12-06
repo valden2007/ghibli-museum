@@ -82,9 +82,9 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/boy/boy-estate-bg.webp">');
-        document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261213-boy67" crossorigin>');
-        document.write('<link rel="preload" as="fetch" href="data/boy-heron-characters.json?v=20261213-boy67" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261213-boy67" data-boy-style>');
+        document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261213-boy68" crossorigin>');
+        document.write('<link rel="preload" as="fetch" href="data/boy-heron-characters.json?v=20261213-boy68" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261213-boy68" data-boy-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
@@ -103,14 +103,7 @@
         document.write('<link rel="stylesheet" href="css/films/wind-rises.css?v=20261206-wind4" data-wind-style>');
         return;
       }
-      document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
-      document.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
-      const fontSheet = document.createElement('link');
-      fontSheet.rel = 'stylesheet';
-      fontSheet.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap';
-      fontSheet.media = 'print';
-      fontSheet.onload = () => { fontSheet.media = 'all'; };
-      document.head.append(fontSheet);
+      document.write('<link rel="stylesheet" href="css/fonts.css">');
     })();
   </script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -119,6 +112,7 @@
   <link rel="stylesheet" href="css/catalog-card.css">
   <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
+  <link rel="modulepreload" href="js/film-audio-player.js" crossorigin>
   <style>
     @view-transition { navigation: auto; }
     .settings-slot { display: none; }
@@ -275,6 +269,21 @@
       document.body.classList.add('film-page');
       document.body.dataset.filmWorld = 'nausicaa';
       delete document.documentElement.dataset.nausicaaPreflight;
+    }
+    if (document.documentElement.dataset.totoroPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'totoro';
+      delete document.documentElement.dataset.totoroPreflight;
+    }
+    if (document.documentElement.dataset.kikiPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'kiki';
+      delete document.documentElement.dataset.kikiPreflight;
+    }
+    if (document.documentElement.dataset.porcoPreflight === 'true') {
+      document.body.classList.add('film-page');
+      document.body.dataset.filmWorld = 'porco-rosso';
+      delete document.documentElement.dataset.porcoPreflight;
     }
     if (document.documentElement.dataset.mononokePreflight === 'true') {
       document.body.classList.add('film-page');
@@ -1521,7 +1530,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261213-boy67"></script>
+  <script type="module" src="js/film.js?v=20261213-boy68"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>

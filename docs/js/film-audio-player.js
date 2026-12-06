@@ -145,7 +145,22 @@ class FilmAudioPlayer extends HTMLElement {
         ev.stopPropagation();
         this.setMin(!this.classList.contains('is-min'));
       });
-      try { if (localStorage.getItem('fap-min') === '1') this.setMin(true); } catch (e) { /* private mode */ }
+      try {
+        const storedMin = localStorage.getItem('fap-min');
+        if (storedMin === '1') this.setMin(true);
+        // On phones the full floating panel is too large for the first paint:
+        // start as the small bubble so it cannot cause a large layout shift.
+        else if (storedMin === null && window.matchMedia('(max-width: 720px)').matches) {
+          this.setMin(true);
+          // Park it above the hall map / trail instead of on top of them.
+          if (this.bubbleBtn) {
+            this.bubbleBtn.style.setProperty('left', 'auto', 'important');
+            this.bubbleBtn.style.setProperty('top', 'auto', 'important');
+            this.bubbleBtn.style.setProperty('right', '16px', 'important');
+            this.bubbleBtn.style.setProperty('bottom', '80px', 'important');
+          }
+        }
+      } catch (e) { /* private mode */ }
     }
     if (this.seekEl) {
       ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((ev) => {
@@ -448,8 +463,8 @@ if (!customElements.get('film-audio-player')) {
 
 // auto-mount on film pages
 if (/film\.html$/.test(location.pathname)) {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  if (document.body) mount();
+  else document.addEventListener('DOMContentLoaded', mount);
 }
 function mount() {
   if (document.querySelector('film-audio-player')) return;

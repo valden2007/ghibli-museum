@@ -82,6 +82,24 @@ body.film-page[data-film-world="totoro"] .film-hero-content {
   z-index: 2;
   width: min(calc(100% - 2 * var(--tot-gutter)), 1200px);
   margin-inline: auto;
+  /* Reserve the final content box so the late title/tagline/CTA render cannot
+     move the centred hero (CLS). Values are the measured final heights. */
+  min-height: 271px;
+}
+@media (max-width: 1250px) {
+  body.film-page[data-film-world="totoro"] .film-hero-content { min-height: 251px; }
+}
+@media (max-width: 1050px) {
+  body.film-page[data-film-world="totoro"] .film-hero-content { min-height: 227px; }
+}
+@media (max-width: 820px) {
+  body.film-page[data-film-world="totoro"] .film-hero-content { min-height: 222px; }
+}
+@media (max-width: 560px) {
+  body.film-page[data-film-world="totoro"] .film-hero-content { min-height: 276px; }
+}
+@media (max-width: 429px) {
+  body.film-page[data-film-world="totoro"] .film-hero-content { min-height: 256px; }
 }
 body.film-page[data-film-world="totoro"] .film-hero .film-meta {
   margin: 0 0 1.1rem;

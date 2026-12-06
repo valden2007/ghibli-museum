@@ -346,6 +346,21 @@
   .burger {
     display: inline-block;
   }
+  .site-header {
+    min-height: 64px;
+    gap: 8px;
+    padding: 8px 60px 8px 16px;
+  }
+  .site-header .logo {
+    white-space: nowrap;
+    font-size: 1.1rem;
+  }
+  .site-header .settings-btn {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+  }
 }
 .filters {
   display: flex;
@@ -993,9 +1008,29 @@ iframe.player-media {
 .gate-content {
   position: relative;
   z-index: 2;
+  width: min(100%, 480px);
+  min-width: 0;
   text-align: center;
   max-width: 480px;
   padding: 24px;
+}
+
+.gate-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.gate-select option {
+  color: #123;
+  background: #fff;
 }
 
 .gate-title {
@@ -1510,6 +1545,12 @@ iframe.player-media {
   margin-bottom: var(--space-8);
 }
 
+/* Keep the back-link out of the first paint until the chronicle has rendered:
+   otherwise it is visible for a moment and jumps to the bottom (CLS). */
+main > #history-list:empty + section.container {
+  display: none;
+}
+
 .history-milestone {
   padding: var(--space-8) 0;
   border-bottom: 1px solid var(--color-border);
@@ -1939,9 +1980,17 @@ film-audio-player .fap-time {
 film-audio-player:not([compact]) .fap-widget {
   position: fixed; right: 16px; bottom: 16px; z-index: 60;
   cursor: move;
+  width: min(380px, calc(100vw - 32px));
+  box-sizing: border-box;
   background: rgba(20,24,20,0.85); color: #e8e4d7; border-radius: 12px;
   padding: 10px 12px; min-width: 220px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
   backdrop-filter: blur(6px); font-family: system-ui, sans-serif;
+}
+film-audio-player:not([compact]) .fap-title {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+film-audio-player:not([compact]) .fap-time {
+  font-variant-numeric: tabular-nums;
 }
 film-audio-player:not([compact]) .fap-row { display: flex; align-items: center; gap: 10px; }
 film-audio-player:not([compact]) .fap-play {

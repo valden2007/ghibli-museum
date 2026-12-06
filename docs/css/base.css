@@ -9,6 +9,11 @@ html, body {
   padding: 0;
 }
 
+html {
+  /* Reserve the scrollbar so late-rendered halls do not shift centred content. */
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--font-size-body);
