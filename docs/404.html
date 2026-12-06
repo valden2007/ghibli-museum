@@ -11,7 +11,7 @@
       const first = location.pathname.split('/').filter(Boolean)[0];
       const basePath = githubPages && first ? `/${first}/` : '/';
       document.write(`<base href="${location.origin}${basePath}">`);
-      const styles = ['css/tokens.css', 'css/base.css', 'css/components.css?v=20261207-qa6'];
+      const styles = ['css/tokens.css', 'css/base.css', 'css/components.css?v=20261207-qa7'];
       styles.forEach((href) => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
