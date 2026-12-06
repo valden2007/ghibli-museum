@@ -11,7 +11,7 @@
 - **QA chronicle:** `photo-upscale`, `contrast`, `text-contrast`, `overlap-text`, `cut-text`, `spill`, `nav` — PASS. Шаблонные FAIL `card-layout`/`no-visual`/`scroll-linked` — это master-detail-хроника с одинаковыми карточками и sticky-индексом, не дефект портретов.
 - **Метрики:** 10 этажей, nav-башня, 02 true-form, 09 hearth, teaser 4 PNG, canvas 0, overflow 0, console/404 0, CLS 0 на 1440; 390 — overflow 0, CLS 0.008 (глобальный header/audio); 10 залов 1440 — без overflow/ошибок.
 - **Скрины:** `docs/tests/shots/boy-final-{01..10}-1440.png`, `boy-final-{teaser,02-true,09-390}.png`.
-- **Данные/звук/player:** `films.json`, `audio.json`, `character-images.json`, `player/*`, `audio*.js`, `audio-manager`, `film-audio-player` не тронуты; `character.html`/`character-chronicle.js` — версии; `film.js` — только `SCENE_VERSION=20261213-boy67`.
+- **Данные/звук/player:** `films.json`, `audio.json`, `character-images.json`, `player/*`, `audio*.js`, `audio-manager`, `film-audio-player` не тронуты; `character.html`/`character-chronicle.js` — версии; `film.js` — только `SCENE_VERSION=20261213-boy68`.
 - **Вход:** после живого «ок» — шаг 5 QA отдельным прогоном. Не пушить.
 
 ## Правки по живому ревью Ярика: башня-навигация, тонкие швы, цапля-оборотень (design-v2, не запушено)
@@ -962,6 +962,14 @@ Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js
 - Google Fonts CDN всё ещё подключён на `index/history/milestone/film` (preconnect + stylesheet + noscript) — нарушение правила «без внешних CDN», влияет на font swap и CLS.
 - `catalog-prototype.html` и `milestone.html` — сироты без ссылок из навигации; prototype содержит 141 символ, milestone без `id` показывает «Веха не найдена».
 - Вне запушенных коммитов остаётся WIP: глобальный выбор темы сайта (`gate.js`, `settings-ui.js`, `audio-manager.js`, `audio.js`, `player/*`), компактные плееры в каталоге (`catalog-card.js`, `main.js`), `nausicaa.css` и новые audio-файлы.
-- Контент Boy: 01 — сжатый кадр трейлера 1600×588 (мягкий на больших экранах); 09 — кроп печи всё ещё включает попугаев.
+- Контент Boy: 01 — сжатый кадр трейлера 1600×588 (мягкий на больших экранах); 09 — заменён на реальный кадр огня в каменном очаге без попугаев.
 - Пуш: `design-v2` и `main` указывают на `a44b7b0`; GitHub Pages публикует из `main /docs`.
 
+
+## Раунд: CLS + кадр печи + выбор музыки (2026-12-06)
+
+- CLS старых залов: причиной был поздний `data-film-world` у Totoro/Kiki/Porco (CSS зала применялся после первой отрисовки). Ранний dataset + зарезервированная высота hero + стабильная мобильная шапка + `scrollbar-gutter: stable` дали CLS: главная 0.002/0.004, Totoro 0.002/0.052, Kiki 0.016, Porco 0.012, History 0.
+- Шрифты: Google Fonts CDN убран с `index/history/milestone/film`; Cormorant Garamond / Manrope / Caveat лежат в `docs/fonts/` и подключены локальным `css/fonts.css`. Это тот же вид без внешнего CDN и без позднего font swap.
+- Печь 09: `boy-hearth.webp` заменён на реальный кадр огня в каменном очаге (film-grab `The Boy and the Heron 43`, кроп без лица и без попугаев). Подпись: «кадр: огонь в каменном очаге». Версия сцены `20261213-boy68`.
+- Музыка: в gate и настройках есть выбор «Тема сайта» из всех 98 треков `audio.json` (RU-названия фильмов + трек). Выбор сохраняется в `globalTrack`, применяется сразу и переживает перезагрузку. На мобиле полный плеер стартует свёрнутым в bubble, чтобы не давать CLS и не перекрывать карту/тропу.
+- Аудит 27 страниц × 1440/390: битых изображений, 404 и горизонтального overflow нет; единственный старый console error `milestones.find` исправлен.
