@@ -2,7 +2,7 @@
 
 ## Финальные правки по второму ревью (design-v2, не запушено)
 
-- **01 — реальный кадр пожара.** Поставлен кадр `kimitachi033` (Махито и мать/Хими в огне); это событие, которое его изменило. Текст: «Пожар, который забрал её, стоит перед глазами…». Кадра горящей усадьбы снаружи в официальном наборе 2023 нет.
+- **01 — реальный кадр пожара.** Поставлен реальный кадр сцены пожара (film-grab `The Boy and the Heron 43`: мать в пламени, Махито в комнате); это событие, которое его изменило. Текст: «Пожар, который забрал её, стоит перед глазами…». Кадра горящей усадьбы снаружи в официальном наборе 2023 нет.
 - **09 — найден реальный кадр печи.** В каменную арку 09 поставлен кроп `kimitachi037` (каменная печь/очаг башни, `boy-hearth.webp`), подпись «кадр: каменная печь»; radio/plaque поверх. Это не manual-drop и не пустая арка; попугаи — часть кухни-печи, не отдельная лента.
 - **Портреты — 10/10.** Добавлены реальные PNG: Нацуко (`natsuko.png`, kimitachi048), Прадед (`great-granduncle.png`, kimitachi012), Сёити (`shoichi.png`, kimitachi005), Пеликан (`pelican.png`, kimitachi052), Стая попугаев (`parakeets.png`, kimitachi037), Варавара (`warawara.png`, kimitachi007). Тизер теперь с 4 PNG/0 монограмм; хроника — 10 PNG/0 монограмм.
 - **Перегородки убраны полностью.** `.boy-sill` скрыт (`display:none`); между этажами нет тёмных полос/швов. Подпись живёт в кадре (плашка), навигация — башня.
@@ -11,7 +11,7 @@
 - **QA chronicle:** `photo-upscale`, `contrast`, `text-contrast`, `overlap-text`, `cut-text`, `spill`, `nav` — PASS. Шаблонные FAIL `card-layout`/`no-visual`/`scroll-linked` — это master-detail-хроника с одинаковыми карточками и sticky-индексом, не дефект портретов.
 - **Метрики:** 10 этажей, nav-башня, 02 true-form, 09 hearth, teaser 4 PNG, canvas 0, overflow 0, console/404 0, CLS 0 на 1440; 390 — overflow 0, CLS 0.008 (глобальный header/audio); 10 залов 1440 — без overflow/ошибок.
 - **Скрины:** `docs/tests/shots/boy-final-{01..10}-1440.png`, `boy-final-{teaser,02-true,09-390}.png`.
-- **Данные/звук/player:** `films.json`, `audio.json`, `character-images.json`, `player/*`, `audio*.js`, `audio-manager`, `film-audio-player` не тронуты; `character.html`/`character-chronicle.js` — версии; `film.js` — только `SCENE_VERSION=20261213-boy64`.
+- **Данные/звук/player:** `films.json`, `audio.json`, `character-images.json`, `player/*`, `audio*.js`, `audio-manager`, `film-audio-player` не тронуты; `character.html`/`character-chronicle.js` — версии; `film.js` — только `SCENE_VERSION=20261213-boy65`.
 - **Вход:** после живого «ок» — шаг 5 QA отдельным прогоном. Не пушить.
 
 ## Правки по живому ревью Ярика: башня-навигация, тонкие швы, цапля-оборотень (design-v2, не запушено)
