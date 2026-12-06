@@ -248,19 +248,7 @@
 }
 
 .chron-head {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
-
-.chron-no {
-  padding-top: 7px;
-  color: var(--chron-accent, var(--chron-gold));
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 300;
-  line-height: 1;
+  display: block;
 }
 
 .chron-years {
@@ -344,13 +332,78 @@
   margin-bottom: 0;
 }
 
-.chron-body__lead::first-letter {
-  float: left;
-  margin: 0.08em 0.1em 0 0;
-  color: var(--chron-accent, var(--chron-gold));
-  font-family: var(--font-display);
-  font-size: 3.4em;
-  line-height: 0.78;
+.chron-films {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--chron-line);
+}
+
+.chron-films__label,
+.chron-film-wall__label {
+  margin: 0 0 12px;
+  color: var(--chron-gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chron-films__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px;
+}
+
+.chron-film {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.chron-film__cover {
+  overflow: hidden;
+  background: #0d1216;
+  border: 1px solid var(--chron-line);
+  border-radius: 2px;
+  aspect-ratio: 2 / 3;
+}
+
+.chron-film__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chron-film__year {
+  color: var(--chron-gold);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.chron-film__title {
+  color: var(--chron-muted);
+  font-size: 0.66rem;
+  line-height: 1.25;
+}
+
+.chron-film:hover .chron-film__cover,
+.chron-film:focus-visible .chron-film__cover {
+  border-color: var(--chron-gold);
+}
+
+.chron-film-wall {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--chron-line);
+}
+
+.chron-films__grid--wall {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
 }
 
 .chron-archive {
@@ -643,22 +696,9 @@
     white-space: normal;
   }
 
-  .chron-head {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .chron-no {
-    font-size: 1.2rem;
-  }
-
   .chron-body {
     font-size: 0.98rem;
     line-height: 1.72;
-  }
-
-  .chron-body__lead::first-letter {
-    font-size: 2.8em;
   }
 
   .chron-inlay {
@@ -668,6 +708,16 @@
   .chron-inlay .history-frame {
     max-width: none;
     aspect-ratio: 16 / 10;
+  }
+
+  .chron-films__grid,
+  .chron-films__grid--wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .chron-film__title {
+    font-size: 0.62rem;
   }
 
   .chron-end {

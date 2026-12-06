@@ -16,6 +16,67 @@ let tocLinks = [];
 
 const NEUTRAL_PALETTE = ['#2f5d3a', '#6b8f4e', '#a8c09a', '#d9c9a3', '#7a6a55'];
 
+const EXTRA_FILMS = {
+  'grave-fireflies': { year: 1988, title: { ru: 'Могила светлячков', en: 'Grave of the Fireflies' } },
+  'only-yesterday': { year: 1991, title: { ru: 'Только вчера', en: 'Only Yesterday' } },
+  'ocean-waves': { year: 1993, title: { ru: 'Шёпот океана', en: 'Ocean Waves' } },
+  'pom-poko': { year: 1994, title: { ru: 'Помпоко', en: 'Pom Poko' } },
+  'whisper-of-the-heart': { year: 1995, title: { ru: 'Шёпот сердца', en: 'Whisper of the Heart' } },
+  'the-cat-returns': { year: 2002, title: { ru: 'Возвращение кота', en: 'The Cat Returns' } },
+  'tales-from-earthsea': { year: 2006, title: { ru: 'Сказания Земноморья', en: 'Tales from Earthsea' } },
+  arrietty: { year: 2010, title: { ru: 'Ариэтти из страны лилипутов', en: 'Arrietty' } },
+  'poppy-hill': { year: 2011, title: { ru: 'Со склона Кокуррико', en: 'From Up on Poppy Hill' } },
+  kaguya: { year: 2013, title: { ru: 'Сказание о принцессе Кагуя', en: 'The Tale of the Princess Kaguya' } },
+  marnie: { year: 2014, title: { ru: 'Воспоминания о Марни', en: 'When Marnie Was There' } },
+  earwig: { year: 2020, title: { ru: 'Ая и ведьма', en: 'Earwig and the Witch' } },
+  'red-turtle': { year: 2016, title: { ru: 'Красная черепаха', en: 'The Red Turtle' } },
+  yamadas: { year: 1999, title: { ru: 'Мои соседи Ямада', en: 'My Neighbors the Yamadas' } },
+};
+
+const CHAPTER_FILMS = {
+  roots: ['nausicaa'],
+  founding: ['laputa'],
+  'first-decade': ['totoro', 'grave-fireflies', 'kiki', 'only-yesterday', 'porco-rosso', 'ocean-waves', 'pom-poko', 'whisper-of-the-heart'],
+  'mononoke-world': ['mononoke'],
+  'golden-age': ['spirited-away', 'the-cat-returns', 'howl', 'tales-from-earthsea', 'ponyo'],
+  generations: ['arrietty', 'poppy-hill', 'wind-rises', 'kaguya'],
+  'pause-loss': ['marnie', 'red-turtle'],
+  'digital-era': ['earwig', 'boy-heron'],
+  'boy-heron-new-era': ['boy-heron'],
+  '2026': ['boy-heron'],
+  method: ['totoro', 'spirited-away', 'boy-heron'],
+};
+
+const FILMOGRAPHY_ORDER = [
+  'nausicaa', 'laputa', 'grave-fireflies', 'totoro', 'kiki', 'only-yesterday',
+  'porco-rosso', 'ocean-waves', 'pom-poko', 'whisper-of-the-heart', 'mononoke',
+  'yamadas', 'spirited-away', 'the-cat-returns', 'howl', 'tales-from-earthsea',
+  'ponyo', 'arrietty', 'poppy-hill', 'wind-rises', 'kaguya', 'marnie',
+  'red-turtle', 'earwig', 'boy-heron',
+];
+
+function filmEntry(id) {
+  const film = films.find((f) => f.id === id);
+  if (film) {
+    return {
+      id,
+      year: film.year,
+      title: film.title,
+      cover: `img/films/${id}.webp`,
+      href: `film.html?id=${encodeURIComponent(id)}`,
+    };
+  }
+  const extra = EXTRA_FILMS[id];
+  if (!extra) return null;
+  return {
+    id,
+    year: extra.year,
+    title: extra.title,
+    cover: `img/films-covers/${id}.webp`,
+    href: null,
+  };
+}
+
 const CHAPTER_META = {
   roots: {
     years: '1941–1984',
@@ -355,7 +416,7 @@ function renderFilmography() {
   });
   table.append(tbody);
   wrap.append(table);
-  section.append(head, wrap);
+  section.append(head, wrap, renderFilmWall(lang));
 
   const special = chapters.filmographySpecial || [];
   if (special.length) {
@@ -375,6 +436,67 @@ function renderFilmography() {
   listEl.append(section);
 }
 
+function makeFilmCard(entry, lang) {
+  if (!entry) return null;
+  const card = document.createElement(entry.href ? 'a' : 'div');
+  card.className = 'chron-film';
+  if (entry.href) card.href = entry.href;
+
+  const cover = document.createElement('div');
+  cover.className = 'chron-film__cover';
+  const img = document.createElement('img');
+  img.src = entry.cover;
+  img.alt = entry.title[lang] || entry.title.ru;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  cover.append(img);
+
+  const year = document.createElement('span');
+  year.className = 'chron-film__year';
+  year.textContent = entry.year;
+  const title = document.createElement('span');
+  title.className = 'chron-film__title';
+  title.textContent = entry.title[lang] || entry.title.ru;
+
+  card.append(cover, year, title);
+  return card;
+}
+
+function renderChapterFilms(chapterId, lang) {
+  const ids = CHAPTER_FILMS[chapterId];
+  if (!ids || !ids.length) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'chron-films';
+  const label = document.createElement('p');
+  label.className = 'chron-films__label';
+  label.textContent = lang === 'en' ? 'Films of this chapter' : 'Фильмы этой главы';
+  const grid = document.createElement('div');
+  grid.className = 'chron-films__grid';
+  ids.forEach((id) => {
+    const card = makeFilmCard(filmEntry(id), lang);
+    if (card) grid.append(card);
+  });
+  if (!grid.children.length) return null;
+  wrap.append(label, grid);
+  return wrap;
+}
+
+function renderFilmWall(lang) {
+  const wall = document.createElement('div');
+  wall.className = 'chron-film-wall';
+  const label = document.createElement('p');
+  label.className = 'chron-film-wall__label';
+  label.textContent = lang === 'en' ? 'The studio in covers' : 'Студия в обложках';
+  const grid = document.createElement('div');
+  grid.className = 'chron-films__grid chron-films__grid--wall';
+  FILMOGRAPHY_ORDER.forEach((id) => {
+    const card = makeFilmCard(filmEntry(id), lang);
+    if (card) grid.append(card);
+  });
+  wall.append(label, grid);
+  return wall;
+}
+
 function render() {
   if (!listEl) return;
   const lang = getLang();
@@ -390,9 +512,6 @@ function render() {
 
     const head = document.createElement('header');
     head.className = 'chron-head';
-    const no = document.createElement('span');
-    no.className = 'chron-no';
-    no.textContent = String(index + 1).padStart(2, '0');
     const headBody = document.createElement('div');
     if (meta.years) {
       const years = document.createElement('p');
@@ -404,7 +523,7 @@ function render() {
     title.className = 'chron-heading';
     title.textContent = ch.title[lang] || ch.title.ru;
     headBody.append(title);
-    head.append(no, headBody);
+    head.append(headBody);
 
     const grid = document.createElement('div');
     grid.className = `chron-grid${index % 2 ? ' is-flip' : ''}`;
@@ -429,14 +548,16 @@ function render() {
 
     const body = document.createElement('div');
     body.className = 'chron-body';
-    toParagraphs(ch.body[lang] || ch.body.ru).forEach((text, pIndex) => {
+    toParagraphs(ch.body[lang] || ch.body.ru).forEach((text) => {
       const p = document.createElement('p');
-      if (pIndex === 0) p.className = 'chron-body__lead';
       p.textContent = text;
       body.append(p);
     });
     grid.append(body);
     section.append(head, grid);
+
+    const chapterFilms = renderChapterFilms(ch.id, lang);
+    if (chapterFilms) section.append(chapterFilms);
 
     const slugs = ch.milestoneSlugs || [];
     if (slugs.length) {

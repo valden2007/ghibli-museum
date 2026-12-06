@@ -274,7 +274,7 @@
 .timeline-frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: clamp(220px, 34vh, 380px);
   object-fit: cover;
 }
 
@@ -375,7 +375,8 @@
 
 .timeline-section {
   position: relative;
-  overflow: hidden;
+  /* overflow:hidden would create a scroll container and break the sticky
+     viewfinder; the decorative weather layer is already clipped below. */
   transition: background 0.8s ease;
   background: color-mix(in srgb, var(--timeline-accent, transparent) 6%, var(--color-bg));
 }
@@ -392,6 +393,7 @@
     border-left: 2px solid var(--color-accent);
   }
   .timeline-frame img {
+    height: auto;
     aspect-ratio: 16 / 10;
   }
 }

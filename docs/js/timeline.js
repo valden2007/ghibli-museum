@@ -29,7 +29,7 @@ export async function initTimeline() {
   let items;
   let films = [];
   try {
-    const tr = await fetch('data/timeline.json?v=3');
+    const tr = await fetch('data/timeline.json?v=5');
     const data = tr.ok ? await tr.json() : null;
     items = Array.isArray(data) ? data : (data && data.milestones) ? data.milestones : await loadTimeline();
     films = await loadFilms();

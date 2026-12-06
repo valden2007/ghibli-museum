@@ -6,7 +6,7 @@ import { initNav } from './nav.js';
 import { initHero } from './hero.js';
 import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
-import { initTimeline } from './timeline.js?v=20261206-timeline1';
+import { initTimeline } from './timeline.js?v=20261206-timeline2';
 
 import { createCatalogCard } from './catalog-card.js';
 import './film-audio-player.js';
