@@ -13,13 +13,13 @@
     "en": "The estate"
    },
    "lead": {
-    "ru": "Дом, куда Махито приезжает после потери матери. Горящее здание — событие, которое забрало её и изменило его.",
-    "en": "The house Mahito comes to after losing his mother. The burning building is the event that took her and changed him."
+    "ru": "Дом, куда Махито приезжает после потери матери. Горящий город — событие, которое забрало её и изменило его.",
+    "en": "The house Mahito comes to after losing his mother. The burning city is the event that took her and changed him."
    },
    "layout": "wide",
    "glow": "#d99a4e",
-   "still": "img/scenes/boy/boy-burning-building.webp",
-   "source": "https://film-grab.com/wp-content/uploads/photo-gallery/The_Boy_and_The_Heron_37.jpg",
+   "still": "img/scenes/boy/boy-burning-city.webp",
+   "source": "https://www.youtube.com/watch?v=6Tju5Zddqpg",
    "tone": "warm",
    "plaqueSide": "right"
   },
