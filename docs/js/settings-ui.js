@@ -47,12 +47,31 @@ export function initSettingsUI() {
 
   // global track
   const trackRow = document.createElement('div');
-  trackRow.className = 'settings-row';
+  trackRow.className = 'settings-row settings-row--track';
   const trackLabel = document.createElement('span');
   trackLabel.textContent = 'Тема сайта';
   const trackSelect = document.createElement('select');
   trackSelect.className = 'settings-select';
-  trackRow.append(trackLabel, trackSelect);
+  const trackStop = document.createElement('button');
+  trackStop.type = 'button';
+  trackStop.className = 'settings-stop';
+  trackStop.addEventListener('click', () => {
+    if (!window.audioManager) return;
+    if (window.audioManager.isGlobalPlaying?.()) {
+      window.audioManager.pauseGlobal?.();
+      return;
+    }
+    if (window.audioManager.isMuted?.()) window.audioManager.setMuted(false);
+    window.audioManager.playGlobal?.();
+  });
+  function syncThemeButton(playing) {
+    trackStop.textContent = playing ? 'Стоп' : 'Играть';
+    trackStop.dataset.playing = playing ? 'true' : 'false';
+    trackStop.setAttribute('aria-label', playing ? 'Остановить тему сайта' : 'Включить тему сайта');
+  }
+  window.addEventListener('ghibli:global-state', (event) => syncThemeButton(Boolean(event.detail?.playing)));
+  syncThemeButton(Boolean(window.audioManager?.isGlobalPlaying?.()));
+  trackRow.append(trackLabel, trackSelect, trackStop);
   panel.append(trackRow);
 
   // effects

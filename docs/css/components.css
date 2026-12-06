@@ -1236,7 +1236,8 @@ iframe.player-media {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-4);
-  min-width: 240px;
+  width: min(320px, calc(100vw - 32px));
+  min-width: 0;
   z-index: 100;
   box-shadow: 0 12px 30px rgba(0,0,0,0.3);
 }
@@ -1248,6 +1249,45 @@ iframe.player-media {
   gap: var(--space-3);
   margin-bottom: var(--space-3);
   font-size: var(--font-size-small);
+}
+
+.settings-row--track {
+  flex-wrap: wrap;
+}
+
+.settings-row--track > span {
+  flex: 1 1 100%;
+}
+
+.settings-row--track .settings-select {
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 8px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.settings-stop {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.settings-stop[data-playing="true"] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .settings-opts {

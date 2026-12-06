@@ -58,6 +58,10 @@ function ensureGlobal() {
   return globalAudio;
 }
 
+function emitGlobalState(playing) {
+  window.dispatchEvent(new CustomEvent('ghibli:global-state', { detail: { playing: Boolean(playing) } }));
+}
+
 function fade(audio, from, to, ms, onDone) {
   if (!audio) { onDone?.(); return; }
   const id = ++fadeToken;
@@ -104,8 +108,15 @@ export function setVolume(v) {
   globalAudio.volume = Math.max(0, Math.min(1, base * factor));
 }
 
+export function isGlobalPlaying() {
+  return Boolean(globalAudio && !globalAudio.paused);
+}
+
 export async function playGlobal() {
-  if (muted || playInProgress) return;
+  if (muted || playInProgress) {
+    if (muted) emitGlobalState(false);
+    return;
+  }
   playInProgress = true;
   try {
     await loadData();
@@ -132,18 +143,30 @@ export async function playGlobal() {
         }
       }
       fade(a, wasPaused ? 0 : prevVol, targetVol, FADE_MS);
+      emitGlobalState(true);
       window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: 'global' } }));
-    } catch (e) { /* autoplay blocked */ }
+    } catch (e) {
+      /* autoplay blocked */
+      emitGlobalState(false);
+    }
   } finally {
     playInProgress = false;
   }
 }
 
 export function fadeOutGlobal(ms = FADE_MS) {
-  if (!globalAudio || globalAudio.paused) return;
+  if (!globalAudio || globalAudio.paused) {
+    emitGlobalState(false);
+    return;
+  }
   fade(globalAudio, globalAudio.volume, 0, ms, () => {
     try { globalAudio.pause(); globalAudio.currentTime = 0; } catch (e) {}
+    emitGlobalState(false);
   });
+}
+
+export function pauseGlobal() {
+  fadeOutGlobal();
 }
 
 export function fadeInGlobal(ms = FADE_MS) {
@@ -173,13 +196,19 @@ export async function setGlobalTrack(file) {
   try { globalAudio.pause(); } catch (e) {}
   globalAudio.src = globalSrc();
   globalAudio.load();
-  if (wasPlaying && !muted) {
+  if (!muted && getSettings().sound) {
     globalAudio.volume = 0;
     try {
       await globalAudio.play();
       setVolume(getSettings().volume);
       fade(globalAudio, 0, globalAudio.volume, FADE_MS);
-    } catch (e) { /* autoplay blocked */ }
+      emitGlobalState(true);
+    } catch (e) {
+      /* autoplay blocked */
+      emitGlobalState(false);
+    }
+  } else {
+    emitGlobalState(false);
   }
 }
 
@@ -191,7 +220,7 @@ function updateMuteButton() {
 }
 
 export function initAudioManager() {
-  window.audioManager = { setMuted, toggleMute, playGlobal, fadeOutGlobal, isMuted, setVolume, getGlobalAudio, getAvailableTracks, setGlobalTrack };
+  window.audioManager = { setMuted, toggleMute, playGlobal, pauseGlobal, stopGlobal: pauseGlobal, fadeOutGlobal, isGlobalPlaying, isMuted, setVolume, getGlobalAudio, getAvailableTracks, setGlobalTrack };
   window.addEventListener('ghibli-audio-play', (e) => {
     if (e?.detail?.id === 'global') return;
     fadeOutGlobal();
