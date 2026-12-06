@@ -182,7 +182,8 @@ async function init() {
 
   try {
     const tr = await fetch('data/timeline.json?v=2');
-    milestones = tr.ok ? await tr.json() : await loadTimeline();
+    const timeline = tr.ok ? await tr.json() : await loadTimeline();
+    milestones = Array.isArray(timeline) ? timeline : (timeline && Array.isArray(timeline.milestones) ? timeline.milestones : []);
     films = await loadFilms();
   } catch (error) {
     console.error(error);
