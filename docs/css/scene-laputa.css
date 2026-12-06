@@ -547,3 +547,117 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__co
 
 .lap-chart__foot [data-lap-chart-count] { color: #f0dfb3; }
 .lap-chart__foot [data-lap-chart-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* Inline flight route: no floating icon, no modal panel. */
+.lap-route-nav {
+  position: sticky;
+  z-index: 30;
+  top: var(--lap-nav-height, 63px);
+  display: grid;
+  gap: 4px;
+  padding: 9px var(--lap-gutter) 8px;
+  border-top: 1px solid rgba(213, 188, 126, 0.32);
+  border-bottom: 1px solid rgba(213, 188, 126, 0.32);
+  background:
+    linear-gradient(180deg, rgba(9, 24, 26, 0.96), rgba(7, 17, 20, 0.94));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.lap-route-nav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lap-route-nav__kicker {
+  color: #d8c58f;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lap-route-nav__count {
+  color: #f0dfb3;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.lap-route-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 2px 0 4px;
+  gap: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(213, 188, 126, 0.42) transparent;
+}
+
+.lap-route-nav__list::-webkit-scrollbar { height: 6px; }
+.lap-route-nav__list::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(213, 188, 126, 0.42); }
+
+.lap-route-nav__list li { flex: 0 0 auto; scroll-snap-align: start; }
+
+.lap-route-nav__list button {
+  display: inline-flex;
+  min-height: 38px;
+  padding: 5px 10px 5px 6px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #cfc6ab;
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lap-route-nav__list button span {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid rgba(213, 188, 126, 0.3);
+  border-radius: 50%;
+  color: #9d8a61;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.54rem;
+  font-weight: 700;
+}
+
+.lap-route-nav__list button em { font-style: normal; }
+
+.lap-route-nav__list button:hover,
+.lap-route-nav__list button:focus-visible {
+  border-color: rgba(213, 188, 126, 0.46);
+  color: #fff0c4;
+}
+
+.lap-route-nav__list button.is-active {
+  border-color: rgba(240, 223, 179, 0.62);
+  color: #fff0c4;
+  background: rgba(213, 188, 126, 0.1);
+}
+
+.lap-route-nav__list button.is-active span {
+  border-color: #f0dfb3;
+  color: #f0dfb3;
+  box-shadow: 0 0 12px rgba(240, 223, 179, 0.22);
+}
+
+@media (max-width: 600px) {
+  .lap-route-nav { top: var(--lap-nav-height, 72px); padding-inline: 12px; }
+  .lap-route-nav__list button { min-height: 40px; }
+}

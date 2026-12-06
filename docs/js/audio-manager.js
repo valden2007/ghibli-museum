@@ -172,6 +172,33 @@ export function pauseGlobal() {
   fadeOutGlobal();
 }
 
+// Pause keeps the current position, unlike the navigation fade-out.
+export function pauseGlobalKeep() {
+  if (!globalAudio) { emitGlobalState(false); return; }
+  try { globalAudio.pause(); } catch (error) { /* noop */ }
+  emitGlobalState(false);
+}
+
+export function toggleGlobalPlay() {
+  if (!globalAudio) return playGlobal();
+  if (!globalAudio.paused) pauseGlobalKeep();
+  else return playGlobal();
+  return undefined;
+}
+
+export function seekGlobal(seconds) {
+  const audio = ensureGlobal();
+  const duration = Number(audio.duration);
+  if (!Number.isFinite(duration) || duration <= 0) return;
+  const target = Math.max(0, Math.min(duration, Number(seconds) || 0));
+  const ranges = audio.seekable;
+  if (ranges && ranges.length) {
+    const end = ranges.end(ranges.length - 1);
+    if (target > end + 0.5) return;
+  }
+  audio.currentTime = target;
+}
+
 export function fadeInGlobal(ms = FADE_MS) {
   const a = ensureGlobal();
   a.volume = 0;
@@ -183,7 +210,7 @@ export function getGlobalAudio() { return globalAudio; }
 export async function getAvailableTracks() {
   await loadData();
   await loadFilmsData();
-  const list = [{ label: 'Тема по умолчанию', file: null }];
+  const list = [{ label: 'Музыкальная тема сайта', file: null }];
   for (const [filmId, info] of Object.entries(audioData?.films || {})) {
     for (const t of (info?.tracks || [])) {
       list.push({ label: filmTitle(filmId) + ' — ' + t.title, file: t.file });
@@ -223,7 +250,7 @@ function updateMuteButton() {
 }
 
 export function initAudioManager() {
-  window.audioManager = { setMuted, toggleMute, playGlobal, pauseGlobal, stopGlobal: pauseGlobal, fadeOutGlobal, isGlobalPlaying, isMuted, setVolume, getGlobalAudio, getAvailableTracks, setGlobalTrack };
+  window.audioManager = { setMuted, toggleMute, playGlobal, pauseGlobal, pauseGlobalKeep, toggleGlobalPlay, stopGlobal: pauseGlobal, fadeOutGlobal, seekGlobal, isGlobalPlaying, isMuted, setVolume, getGlobalAudio, getAvailableTracks, setGlobalTrack };
   window.addEventListener('ghibli-audio-play', (e) => {
     if (e?.detail?.id === 'global') return;
     fadeOutGlobal();
@@ -239,16 +266,16 @@ export function initAudioManager() {
     const isFilm = /film\.html$/.test(location.pathname);
     if (isIndex) {
       let started = false;
-      const startOnce = () => {
-        if (!started) {
-          started = true;
-          playGlobal();
-        }
+      const startOnce = (event) => {
+        if (event?.target?.closest?.('.site-theme, .settings-panel, .settings-btn')) return;
+        if (started) return;
+        started = true;
+        playGlobal();
         document.removeEventListener('pointerdown', startOnce);
         document.removeEventListener('keydown', startOnce);
       };
-      document.addEventListener('pointerdown', startOnce, { once: true });
-      document.addEventListener('keydown', startOnce, { once: true });
+      document.addEventListener('pointerdown', startOnce);
+      document.addEventListener('keydown', startOnce);
       // fade out on navigation to film
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a');

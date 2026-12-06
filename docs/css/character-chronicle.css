@@ -408,3 +408,14 @@ html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-a
 html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-seek { accent-color: var(--char-accent); }
 
 html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-time { color: var(--char-muted); }
+
+
+.character-audio__label {
+  margin: 0 0 8px;
+  color: var(--char-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

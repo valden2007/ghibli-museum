@@ -16,7 +16,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261207-qa5">
+  <link rel="stylesheet" href="css/components.css?v=20261207-qa6">
   <link rel="stylesheet" href="css/character-chronicle.css?v=20261212-boy39">
   <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
 </head>
@@ -34,6 +34,7 @@
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
     </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
 
   <main id="character-main" class="wrap">
@@ -67,8 +68,13 @@
     <a href="film.html?id=laputa">К экспозиции</a>
   </footer>
 
-  <script type="module" src="js/film-audio-player.js"></script>
-  <script type="module" src="js/character-chronicle.js?v=20261207-qa5"></script>
-  <script type="module" src="js/hall-map.js?v=20261207-qa5"></script>
+  <script type="module" src="js/film-audio-player.js?v=20261207-qa6"></script>
+  <script type="module" src="js/character-chronicle.js?v=20261207-qa6"></script>
+  <script type="module" src="js/hall-map.js?v=20261207-qa6"></script>
+  <script type="module" src="js/settings-ui.js?v=20261207-qa6"></script>
+  <script type="module">
+    import { initNav } from './js/nav.js';
+    initNav();
+  </script>
 </body>
 </html>

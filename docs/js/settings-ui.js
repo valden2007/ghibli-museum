@@ -3,7 +3,7 @@ import { setLang, getLang } from './i18n.js';
 import * as audio from './audio.js';
 // Ensures the global-track selector is populated on pages that do not load
 // the audio manager themselves (history, milestone).
-import './audio-manager.js';
+import './audio-manager.js?v=20261207-qa6';
 
 export function initSettingsUI() {
   const header = document.querySelector('.site-header');
@@ -49,7 +49,7 @@ export function initSettingsUI() {
   const trackRow = document.createElement('div');
   trackRow.className = 'settings-row settings-row--track';
   const trackLabel = document.createElement('span');
-  trackLabel.textContent = 'Тема сайта';
+  trackLabel.textContent = 'Музыкальная тема сайта';
   const trackSelect = document.createElement('select');
   trackSelect.className = 'settings-select';
   const trackStop = document.createElement('button');
@@ -57,23 +57,60 @@ export function initSettingsUI() {
   trackStop.className = 'settings-stop';
   trackStop.addEventListener('click', () => {
     if (!window.audioManager) return;
-    if (window.audioManager.isGlobalPlaying?.()) {
-      window.audioManager.pauseGlobal?.();
-      return;
-    }
     if (window.audioManager.isMuted?.()) window.audioManager.setMuted(false);
-    window.audioManager.playGlobal?.();
+    window.audioManager.toggleGlobalPlay?.();
   });
   function syncThemeButton(playing) {
-    trackStop.textContent = playing ? '⏹' : '▶';
+    trackStop.textContent = playing ? '⏸' : '▶';
     trackStop.dataset.playing = playing ? 'true' : 'false';
-    trackStop.setAttribute('aria-label', playing ? 'Остановить тему сайта' : 'Включить тему сайта');
-    trackStop.title = playing ? 'Остановить тему сайта' : 'Включить тему сайта';
+    trackStop.setAttribute('aria-label', playing ? 'Пауза музыкальной темы сайта' : 'Включить музыкальную тему сайта');
+    trackStop.title = playing ? 'Пауза' : 'Играть';
   }
   window.addEventListener('ghibli:global-state', (event) => syncThemeButton(Boolean(event.detail?.playing)));
   syncThemeButton(Boolean(window.audioManager?.isGlobalPlaying?.()));
   trackRow.append(trackLabel, trackSelect, trackStop);
   panel.append(trackRow);
+
+  // Seek + time for the site theme. The theme element is created on first play.
+  const seekRow = document.createElement('div');
+  seekRow.className = 'settings-row settings-row--seek';
+  const seek = document.createElement('input');
+  seek.type = 'range';
+  seek.min = '0';
+  seek.max = '1000';
+  seek.value = '0';
+  seek.className = 'settings-seek';
+  seek.setAttribute('aria-label', 'Позиция музыкальной темы сайта');
+  const seekTime = document.createElement('span');
+  seekTime.className = 'settings-time';
+  seekTime.textContent = '0:00 / 0:00';
+  seekRow.append(seek, seekTime);
+  panel.append(seekRow);
+
+  const fmtTime = (value) => {
+    const seconds = Math.max(0, Math.floor(Number(value) || 0));
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  };
+  let themeAudio = null;
+  const syncThemeProgress = () => {
+    const audio = window.audioManager?.getGlobalAudio?.();
+    if (audio && audio !== themeAudio) {
+      themeAudio = audio;
+      ['timeupdate', 'loadedmetadata', 'play', 'pause'].forEach((type) => {
+        audio.addEventListener(type, syncThemeProgress);
+      });
+    }
+    const duration = Number(themeAudio?.duration) || 0;
+    const current = Number(themeAudio?.currentTime) || 0;
+    seek.value = duration ? String(Math.round((current / duration) * 1000)) : '0';
+    seekTime.textContent = `${fmtTime(current)} / ${fmtTime(duration)}`;
+  };
+  window.addEventListener('ghibli:global-state', syncThemeProgress);
+  seek.addEventListener('input', () => {
+    if (!themeAudio || !Number.isFinite(themeAudio.duration) || themeAudio.duration <= 0) return;
+    window.audioManager?.seekGlobal?.((Number(seek.value) / 1000) * themeAudio.duration);
+  });
+  syncThemeProgress();
 
   // effects
   const effRow = document.createElement('div');

@@ -11,7 +11,7 @@
       const first = location.pathname.split('/').filter(Boolean)[0];
       const basePath = githubPages && first ? `/${first}/` : '/';
       document.write(`<base href="${location.origin}${basePath}">`);
-      const styles = ['css/tokens.css', 'css/base.css', 'css/components.css'];
+      const styles = ['css/tokens.css', 'css/base.css', 'css/components.css?v=20261207-qa6'];
       styles.forEach((href) => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -20,7 +20,7 @@
       });
       const module = document.createElement('script');
       module.type = 'module';
-      module.src = `${basePath}js/404.js`;
+      module.src = `${basePath}js/404.js?v=20261207-qa6`;
       document.head.append(module);
     })();
   </script>
@@ -40,12 +40,24 @@
     .lost-card strong { display:block; margin-top:8px; font-size:.78rem; line-height:1.15; text-transform:uppercase; }
     .lost-card span { color:#586157; font-size:.75rem; }
     .lost-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
-    .lost-lang { color:#fff; background:rgba(0,0,0,.24); border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:8px 12px; }
+    .lost-topbar { position:fixed; z-index:10; top:0; right:0; left:0; display:flex; height:63px; padding:0 24px; align-items:center; justify-content:space-between; }
+    .lost-topbar .logo { color:#f4efe1; font-size:1.1rem; text-decoration:none; }
+    .lost-topbar .lang-switch { position:absolute; top:50%; right:78px; margin:0; transform:translateY(-50%); }
+    .lost-topbar .lang-switch button { color:#f4efe1; background:rgba(0,0,0,.24); border-color:rgba(255,255,255,.4); }
+    .lost-topbar .lang-switch button.active { color:#f0cf83; border-color:#f0cf83; }
+    @media(max-width:720px){ .lost-topbar{padding:0 16px} .lost-topbar .lang-switch{right:116px;gap:4px} .lost-topbar .lang-switch button{padding:6px 9px} }
     @media(max-width:560px){.lost-cards{gap:7px}.lost-card{padding:6px}.lost-card strong{font-size:.65rem}.lost-card span{font-size:.65rem}}
     @media(prefers-reduced-motion:reduce){.lost-light{animation:none;opacity:.55}}
   </style>
 </head>
 <body>
+  <header class="lost-topbar">
+    <a class="logo" href="index.html">Ghibli Museum</a>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
   <main class="lost-page">
     <div class="lost-lights" aria-hidden="true"><i class="lost-light"></i><i class="lost-light"></i><i class="lost-light"></i></div>
     <section class="lost-content" aria-labelledby="lost-title">
@@ -55,7 +67,6 @@
       <div id="lost-cards" class="lost-cards" aria-label="Films"></div>
       <div class="lost-actions">
         <a class="btn btn-primary" href="index.html" data-i18n="lost.home">Вернуться в музей</a>
-        <button class="lost-lang" type="button" id="lost-lang">EN</button>
       </div>
     </section>
   </main>

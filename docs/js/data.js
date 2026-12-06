@@ -1,5 +1,5 @@
 export async function loadFilms() {
-  const response = await fetch('data/films.json?v=20261207-qa5');
+  const response = await fetch('data/films.json?v=20261207-qa6');
   if (!response.ok) {
     throw new Error('Не удалось загрузить films.json');
   }

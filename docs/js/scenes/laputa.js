@@ -55,29 +55,13 @@ function makeHeroLink(root) {
 }
 
 function makeChart(route, getMotion) {
-  const chart = route.querySelector('.lap-chart');
-  if (!chart) return { setActive() {}, setLanguage() {}, destroy() {} };
-  const panel = chart.querySelector('.lap-chart__panel');
-  const toggle = chart.querySelector('.lap-chart__toggle');
-  const close = chart.querySelector('.lap-chart__close');
-  const shade = chart.querySelector('.lap-chart__shade');
-  const buttons = [...chart.querySelectorAll('[data-lap-goto]')];
-  const countEl = chart.querySelector('[data-lap-chart-count]');
-  const currentEl = chart.querySelector('[data-lap-chart-current]');
+  const nav = route.querySelector('.lap-route-nav');
+  if (!nav) return { setActive() {}, setLanguage() {}, destroy() {} };
+  const buttons = [...nav.querySelectorAll('[data-lap-goto]')];
+  const count = nav.querySelector('[data-lap-chart-count]');
+  const kicker = nav.querySelector('.lap-route-nav__kicker');
   let currentId = null;
-  const applyScale = () => {
-    const scale = Math.min(1, (window.innerWidth - 28) / 380, (window.innerHeight - 120) / 520);
-    chart.style.setProperty('--chart-scale', Math.max(0.62, Number(scale.toFixed(3))));
-  };
-  const setOpen = (open) => {
-    chart.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    (open ? close : toggle).focus({ preventScroll: true });
-  };
-  const onToggle = () => setOpen(!chart.classList.contains('is-open'));
-  const onClose = () => setOpen(false);
-  const onKeyDown = (event) => { if (event.key === 'Escape' && chart.classList.contains('is-open')) setOpen(false); };
+
   const setActive = (id) => {
     if (currentId === id) return;
     currentId = id;
@@ -89,49 +73,45 @@ function makeChart(route, getMotion) {
       if (active) button.setAttribute('aria-current', 'location');
       else button.removeAttribute('aria-current');
     });
-    if (countEl && index >= 0) {
-      countEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
+    if (count && index >= 0) {
+      count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
     }
-    if (currentEl) currentEl.textContent = (buttons[index]?.lastChild?.textContent || '').trim();
+    const list = nav.querySelector('.lap-route-nav__list');
+    const active = buttons[index];
+    if (list && active) {
+      const left = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+      list.scrollTo({ left: Math.max(0, left), behavior: getMotion() ? 'smooth' : 'auto' });
+    }
   };
+
   const onPoint = (event) => {
     const button = event.currentTarget;
-    const target = document.getElementById(button.dataset.lapGoto);
+    const id = button.dataset.lapGoto;
+    const target = document.getElementById(id);
     if (!target) return;
-    target.scrollIntoView({ behavior: getMotion() ? 'smooth' : 'instant', block: 'start' });
-    setActive(button.dataset.lapGoto);
-    setOpen(false);
+    const header = document.querySelector('.site-header');
+    const offset = (header?.getBoundingClientRect().height || 0) + nav.getBoundingClientRect().height + 14;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: getMotion() ? 'smooth' : 'auto' });
+    setActive(id);
   };
+
   buttons.forEach((button) => button.addEventListener('click', onPoint));
-  toggle.addEventListener('click', onToggle);
-  close.addEventListener('click', onClose);
-  shade.addEventListener('click', onClose);
-  document.addEventListener('keydown', onKeyDown);
-  window.addEventListener('resize', applyScale, { passive: true });
-  applyScale();
   setActive('film-hero');
+
   return {
     setActive,
     setLanguage(lang) {
-      chart.setAttribute('aria-label', lang === 'ru' ? 'Карта полёта' : 'Flight chart');
-      toggle.setAttribute('aria-label', lang === 'ru' ? 'Открыть карту полёта' : 'Open flight chart');
-      close.setAttribute('aria-label', lang === 'ru' ? 'Закрыть карту' : 'Close chart');
-      chart.querySelector('[data-lap-chart-heading]').textContent = lang === 'ru' ? 'Небесный маршрут' : 'Sky route';
-      chart.querySelector('[data-lap-chart-subtitle]').textContent = lang === 'ru' ? 'Лапута · хроника полёта' : 'Laputa · flight chronicle';
+      nav.setAttribute('aria-label', lang === 'ru' ? 'Небесный маршрут' : 'Sky route');
+      if (kicker) kicker.textContent = lang === 'ru' ? 'Небесный маршрут' : 'Sky route';
       buttons.forEach((button) => {
         const location = LOCATIONS.find((item) => item.target === button.dataset.lapGoto);
-        if (location) button.lastChild.textContent = location[lang];
+        const name = button.querySelector('em');
+        if (location && name) name.textContent = location[lang];
       });
-      const active = buttons.find((button) => button.classList.contains('is-active'));
-      if (currentEl && active) currentEl.textContent = (active.lastChild?.textContent || '').trim();
     },
     destroy() {
-      toggle.removeEventListener('click', onToggle);
-      close.removeEventListener('click', onClose);
-      shade.removeEventListener('click', onClose);
       buttons.forEach((button) => button.removeEventListener('click', onPoint));
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', applyScale);
     },
   };
 }
@@ -701,7 +681,6 @@ export async function mount(ctx) {
   const musicSlot = document.getElementById('film-music-player');
   const originalMusicChildren = musicSlot ? [...musicSlot.childNodes] : [];
   const restoreSections = moveSections(route);
-  const chart = makeChart(route, () => motionEnabled);
   const crew = route.querySelector('[data-lap-crew]');
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
@@ -711,6 +690,7 @@ export async function mount(ctx) {
 
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
+  const chart = makeChart(route, () => motionEnabled);
   let activeEvent = null;
 
   root.classList.add('laputa-hero');

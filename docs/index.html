@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261207-qa5">
+  <link rel="stylesheet" href="css/components.css?v=20261207-qa6">
   <link rel="stylesheet" href="css/catalog-card.css">
 </head>
 <body>
@@ -101,13 +101,19 @@
   <footer class="site-footer">
     <div class="container">
       <p data-i18n="footer.text">Сделано с любовью к анимации.</p>
-    <button id="mute-toggle" type="button" aria-label="Mute" aria-pressed="false">Sound</button>
+      <div class="site-theme" id="site-theme">
+        <span class="site-theme__label">Музыкальная тема сайта</span>
+        <button id="site-theme-toggle" class="site-theme__toggle" type="button" aria-label="Играть музыкальную тему сайта">▶</button>
+        <input id="site-theme-seek" class="site-theme__seek" type="range" min="0" max="1000" value="0" aria-label="Позиция музыкальной темы сайта">
+        <span id="site-theme-time" class="site-theme__time">0:00 / 0:00</span>
+      </div>
     </div>
   </footer>
 
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script type="module" src="js/main.js?v=20261206-timeline2"></script>
-  <script type="module" src="js/settings-ui.js"></script>
-  <script type="module" src="js/audio-manager.js"></script>
+  <script type="module" src="js/main.js?v=20261207-qa6"></script>
+  <script type="module" src="js/settings-ui.js?v=20261207-qa6"></script>
+  <script type="module" src="js/audio-manager.js?v=20261207-qa6"></script>
+  <script type="module" src="js/site-theme-player.js?v=20261207-qa6"></script>
 </body>
 </html>

@@ -2,6 +2,39 @@ import { get as getSettings } from './settings.js';
 
 const AUDIO_JSON = 'data/audio.json';
 
+const HANDOFF_KEY = 'ghibli.audio.handoff';
+const HANDOFF_TTL = 15 * 60 * 1000;
+
+function savePlayerHandoff(player) {
+  if (!player?.audio || !player.state?.current) return false;
+  try {
+    sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({
+      filmId: player.filmId,
+      trackId: player.state.current.id,
+      file: player.state.current.file,
+      time: player.audio.currentTime || 0,
+      playing: !player.audio.paused,
+      muted: player.audio.muted || localStorage.getItem('ghibli.muted') === '1',
+      at: Date.now(),
+    }));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function stashPlayingHandoff() {
+  const players = [...document.querySelectorAll('film-audio-player')];
+  const playing = players.find((player) => player.audio && !player.audio.paused);
+  const source = playing || players.find((player) => player.audio && player.state?.current);
+  if (source) savePlayerHandoff(source);
+}
+
+window.addEventListener('pagehide', stashPlayingHandoff);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stashPlayingHandoff();
+});
+
 function filmIdFromUrl() {
   try { return new URLSearchParams(location.search).get('id'); } catch (e) { return null; }
 }
@@ -19,6 +52,7 @@ class FilmAudioPlayer extends HTMLElement {
   connectedCallback() {
     this.filmId = this.getAttribute('film-id') || filmIdFromUrl();
     this.compact = this.hasAttribute('compact');
+    this.resume = this.hasAttribute('resume');
     if (!this.compact && this.parentElement && this.parentElement !== document.body) {
       document.body.append(this);
       return;
@@ -286,6 +320,8 @@ class FilmAudioPlayer extends HTMLElement {
       this.audio.addEventListener('timeupdate', () => this.updateProgress());
       this.audio.addEventListener('loadedmetadata', () => this.updateProgress());
 
+      if (this.resume) this.restoreHandoff();
+
       if (!this.compact && getSettings().sound && !(window.audioManager && window.audioManager.isMuted && window.audioManager.isMuted())) {
         this.audio.play().then(() => {
           this.state.playing = true;
@@ -298,6 +334,62 @@ class FilmAudioPlayer extends HTMLElement {
       this.playBtn.disabled = true;
     }
   }
+
+  restoreHandoff() {
+    let handoff = null;
+    try { handoff = JSON.parse(sessionStorage.getItem(HANDOFF_KEY) || 'null'); } catch (error) { /* private */ }
+    if (!handoff || handoff.filmId !== this.filmId) return;
+    if (!Number.isFinite(handoff.at) || Date.now() - handoff.at > HANDOFF_TTL) return;
+    const track = this.state.tracks.find((item) => item.id === handoff.trackId)
+      || this.state.tracks.find((item) => item.file === handoff.file);
+    if (!track) return;
+    this.state.current = track;
+    this.titleEl.textContent = track.title;
+    this.audio.src = track.file;
+    this.audio.load();
+    this.buildList();
+    const applyTime = () => {
+      try { this.audio.currentTime = Math.max(0, Number(handoff.time) || 0); } catch (error) { /* metadata */ }
+      this.updateProgress();
+    };
+    if (this.audio.readyState >= 1) applyTime();
+    else this.audio.addEventListener('loadedmetadata', applyTime, { once: true });
+    if (!handoff.playing || handoff.muted) {
+      this.state.playing = false;
+      this.updatePlay();
+      return;
+    }
+    this.audio.volume = getSettings().volume;
+    this.audio.play().then(() => {
+      this.state.playing = true;
+      this.updatePlay();
+      this.updateProgress();
+      window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: this.filmId, uid: this.uid } }));
+    }).catch(() => {
+      // A new document may block unmuted playback. Start muted at the same
+      // position and restore sound on the first real gesture.
+      this.audio.muted = true;
+      this.audio.play().then(() => {
+        this.state.playing = true;
+        this.updatePlay();
+        const unmute = () => {
+          if (!this.audio) return;
+          this.audio.muted = false;
+          this.audio.volume = getSettings().volume;
+          this.updatePlay();
+          document.removeEventListener('pointerdown', unmute);
+          document.removeEventListener('keydown', unmute);
+        };
+        document.addEventListener('pointerdown', unmute, { once: true });
+        document.addEventListener('keydown', unmute, { once: true });
+      }).catch(() => {
+        this.state.playing = false;
+        this.updatePlay();
+      });
+    });
+  }
+
+  saveHandoff() { return savePlayerHandoff(this); }
 
   buildList() {
     this.listEl.innerHTML = '';

@@ -1,8 +1,8 @@
 import { initI18n, getLang, setLang, onLangChange } from './i18n.js';
 
 const UI = {
-  ru: { index: 'Персонажи', prev: 'Предыдущий', next: 'Следующий', hall: 'К экспозиции', source: 'Источник', error: 'Хроника персонажей пока недоступна.' },
-  en: { index: 'Characters', prev: 'Previous', next: 'Next', hall: 'To the exhibition', source: 'Source', error: 'The character chronicle is not available yet.' },
+  ru: { index: 'Персонажи', prev: 'Предыдущий', next: 'Следующий', hall: 'К экспозиции', source: 'Источник', audio: 'Музыка зала', error: 'Хроника персонажей пока недоступна.' },
+  en: { index: 'Characters', prev: 'Previous', next: 'Next', hall: 'To the exhibition', source: 'Source', audio: 'Hall music', error: 'The character chronicle is not available yet.' },
 };
 
 const ledger = document.getElementById('character-ledger');
@@ -11,7 +11,7 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261207-qa5';
+const DATA_VERSION = '20261207-qa6';
 const CHARACTER_ANCHORS = {
   nausicaa: 'nau-people',
   totoro: 'tot-people',
@@ -181,6 +181,8 @@ function renderLedger() {
 }
 
 function renderPage() {
+  const audioLabel = document.querySelector('.character-audio__label');
+  if (audioLabel) audioLabel.textContent = UI[getLang()].audio;
   const lang = getLang();
   const ui = copy(lang);
   document.documentElement.lang = lang;
@@ -221,10 +223,14 @@ function mountChronicleAudio() {
   if (!host || document.querySelector('.character-audio')) return;
   const wrap = document.createElement('div');
   wrap.className = 'character-audio';
+  const label = document.createElement('p');
+  label.className = 'character-audio__label';
+  label.textContent = UI[getLang()].audio;
   const player = document.createElement('film-audio-player');
   player.setAttribute('compact', '');
+  player.setAttribute('resume', '');
   player.setAttribute('film-id', filmId);
-  wrap.append(player);
+  wrap.append(label, player);
   host.append(wrap);
 }
 

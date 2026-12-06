@@ -4,7 +4,7 @@ import { get as getSettings } from './settings.js';
 import * as audio from './audio.js';
 
 const cardsEl = document.querySelector('#lost-cards');
-const langButton = document.querySelector('#lost-lang');
+const langButtons = [...document.querySelectorAll('.lang-switch [data-lang]')];
 
 function shuffle(items) {
   const result = [...items];
@@ -57,16 +57,21 @@ async function init() {
 
   const [films, images] = await Promise.all([loadFilms(), loadImages()]);
   renderCards(films, images);
-  langButton.textContent = getLang() === 'ru' ? 'EN' : 'RU';
-  langButton.addEventListener('click', () => {
-    setLang(getLang() === 'ru' ? 'en' : 'ru');
+  const syncLang = () => {
+    langButtons.forEach((button) => {
+      button.classList.toggle('active', button.dataset.lang === getLang());
+    });
+  };
+  syncLang();
+  langButtons.forEach((button) => {
+    button.addEventListener('click', () => setLang(button.dataset.lang));
   });
   onLangChange(() => {
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const value = t(el.dataset.i18n);
       if (value !== null) el.textContent = value;
     });
-    langButton.textContent = getLang() === 'ru' ? 'EN' : 'RU';
+    syncLang();
     renderCards(films, images);
   });
 
