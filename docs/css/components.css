@@ -2369,3 +2369,251 @@ body.hall-plan-open {
   width: 100%;
   overflow: hidden !important;
 }
+
+/* ---------- Compact film radio: one receiver artifact, not a stretched bar ---------- */
+body.film-page film-audio-player[compact] {
+  --fap-accent: #d8a64a;
+  --fap-face: #17140f;
+  --fap-edge: rgba(238, 220, 180, 0.3);
+  --fap-ink: #f1e6cc;
+  --fap-muted: #b9ad95;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 430px);
+  margin-inline: auto;
+  padding: 14px 15px 12px;
+  border: 1px solid var(--fap-edge);
+  border-radius: 12px;
+  color: var(--fap-ink);
+  background:
+    radial-gradient(90% 60% at 18% 0%, rgba(255, 255, 255, 0.08), transparent 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 30%),
+    var(--fap-face);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.22),
+    0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.film-page film-audio-player[compact] .fap-compact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+body.film-page film-audio-player[compact] .fap-play {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.38), transparent 38%),
+    var(--fap-accent);
+  color: #1b1207;
+  font-size: 15px;
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.28),
+    0 0 0 4px var(--fap-edge),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.film-page film-audio-player[compact] .fap-title {
+  display: flex;
+  min-height: 36px;
+  padding: 7px 10px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  color: var(--fap-accent);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.24));
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 10px rgba(255, 220, 150, 0.28);
+}
+
+body.film-page film-audio-player[compact] .fap-arrow {
+  display: inline-flex;
+  min-height: 34px;
+  padding: 0 10px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--fap-edge);
+  border-radius: 999px;
+  color: var(--fap-ink);
+  background: rgba(0, 0, 0, 0.24);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.film-page film-audio-player[compact] .fap-arrow::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fap-accent);
+  box-shadow: 0 0 7px var(--fap-accent);
+  content: "";
+}
+
+body.film-page film-audio-player[compact] .fap-progress {
+  position: relative;
+  margin-top: 12px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.film-page film-audio-player[compact] .fap-progress::before {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  left: 2px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--fap-edge) 0 1px, transparent 1px 12px);
+  opacity: 0.55;
+  content: "";
+}
+
+body.film-page film-audio-player[compact] .fap-seek {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.film-page film-audio-player[compact] .fap-seek::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.film-page film-audio-player[compact] .fap-seek::-webkit-slider-thumb {
+  width: 10px;
+  height: 18px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: var(--fap-accent);
+  box-shadow: 0 0 8px rgba(255, 220, 150, 0.4);
+}
+
+body.film-page film-audio-player[compact] .fap-seek::-moz-range-track {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.film-page film-audio-player[compact] .fap-seek::-moz-range-thumb {
+  width: 10px;
+  height: 18px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--fap-accent);
+}
+
+body.film-page film-audio-player[compact] .fap-time {
+  color: var(--fap-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+body.film-page film-audio-player[compact] .fap-item {
+  color: var(--fap-ink);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+}
+
+body.film-page film-audio-player[compact] .fap-list {
+  max-height: 180px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+body.film-page film-audio-player[compact] .fap-item.active {
+  color: var(--fap-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Per-film receiver faces. */
+body.film-page[data-film-world="kiki"] film-audio-player[compact] {
+  --fap-accent: #e8b96a;
+  --fap-face: #1a1410;
+  --fap-edge: rgba(232, 185, 106, 0.38);
+}
+body.film-page[data-film-world="porco-rosso"] film-audio-player[compact] {
+  --fap-accent: #d7a05a;
+  --fap-face: #171310;
+  --fap-edge: rgba(215, 160, 90, 0.38);
+}
+body.film-page[data-film-world="totoro"] film-audio-player[compact] {
+  --fap-accent: #b7cf8e;
+  --fap-face: #121810;
+  --fap-edge: rgba(183, 207, 142, 0.34);
+}
+body.film-page[data-film-world="laputa"] film-audio-player[compact] {
+  --fap-accent: #d5bc7e;
+  --fap-face: #101a1b;
+  --fap-edge: rgba(213, 188, 126, 0.42);
+}
+body.film-page[data-film-world="nausicaa"] film-audio-player[compact] {
+  --fap-accent: #c9b26a;
+  --fap-face: #14170f;
+  --fap-edge: rgba(201, 178, 106, 0.4);
+}
+body.film-page[data-film-world="mononoke"] film-audio-player[compact] {
+  --fap-accent: #c9a25a;
+  --fap-face: #12150f;
+  --fap-edge: rgba(201, 162, 90, 0.38);
+}
+body.film-page[data-film-world="spirited-away"] film-audio-player[compact] {
+  --fap-accent: #d8b25a;
+  --fap-face: #12101a;
+  --fap-edge: rgba(216, 178, 90, 0.38);
+}
+body.film-page[data-film-world="howl"] film-audio-player[compact] {
+  --fap-accent: var(--howl-accent, #a9c77c);
+  --fap-face: #11161a;
+  --fap-edge: rgba(220, 214, 190, 0.3);
+}
+body.film-page[data-film-world="ponyo"] film-audio-player[compact] {
+  --fap-accent: #f0a06a;
+  --fap-face: #102026;
+  --fap-edge: rgba(240, 160, 106, 0.36);
+}
+body.film-page[data-film-world="wind-rises"] film-audio-player[compact] {
+  --fap-accent: #d8c08a;
+  --fap-face: #171a1e;
+  --fap-edge: rgba(216, 192, 138, 0.34);
+}
+body.film-page[data-film-world="boy-heron"] film-audio-player[compact] {
+  --fap-accent: #d99a4e;
+  --fap-face: #121a17;
+  --fap-edge: rgba(217, 154, 78, 0.38);
+}
+
+@media (max-width: 620px) {
+  body.film-page film-audio-player[compact] { padding: 12px 12px 10px; border-radius: 10px; }
+  body.film-page film-audio-player[compact] .fap-play { width: 42px; height: 42px; }
+  body.film-page film-audio-player[compact] .fap-arrow { min-height: 32px; padding: 0 8px; }
+  body.film-page film-audio-player[compact] .fap-title { min-height: 32px; padding: 6px 8px; font-size: 10px; }
+}
+
+@media (max-width: 520px) {
+  body.film-page film-audio-player[compact] .fap-compact {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "play title"
+      "arrow arrow";
+    row-gap: 8px;
+  }
+  body.film-page film-audio-player[compact] .fap-play { grid-area: play; }
+  body.film-page film-audio-player[compact] .fap-title { grid-area: title; }
+  body.film-page film-audio-player[compact] .fap-arrow {
+    grid-area: arrow;
+    justify-self: end;
+  }
+}

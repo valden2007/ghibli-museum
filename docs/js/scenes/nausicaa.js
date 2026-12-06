@@ -172,8 +172,8 @@ function applyNausicaaCopy(route, lang) {
   aria('.nau-artifacts', 'nau.crypt.artifacts');
   text('.nau-artifact--crypt figcaption', 'nau.crypt.caption');
   text('.nau-artifact--ohmu figcaption', 'nau.crypt.ohmuCaption');
-  aria('.nau-beacon', 'nau.crypt.beacon');
-  text('.nau-beacon__label', 'nau.crypt.seed');
+  aria('.nau-seed', 'nau.crypt.beacon');
+  text('.nau-seed__label', 'nau.crypt.seed');
   text('#nau-plot .nau-overline', 'nau.plot.overline');
   html('#nau-plot .nau-title', 'nau.plot.title');
   text('#nau-plot .nau-lead', 'nau.plot.lead');
@@ -572,9 +572,39 @@ export async function mount(ctx) {
   const galleryA11y = bindGalleryAccessibility(route);
   const lightboxFocus = bindLightboxFocus();
   const trailerResizer = mountTrailerResizer(route);
-  const beacon = route.querySelector('.nau-beacon');
-  const beaconCore = beacon?.querySelector('.nau-beacon__core');
+  const seed = route.querySelector('[data-nau-seed]');
+  const seedRead = route.querySelector('[data-nau-seed-read]');
   const radio = route.querySelector('.nau-audio');
+
+  const SEED_STAGES = {
+    ru: [
+      'посадить',
+      'росток тянется к свету',
+      'побег держится за камень',
+      'лес отвечает',
+    ],
+    en: [
+      'plant it',
+      'the sprout reaches for light',
+      'the shoot holds the stone',
+      'the forest answers',
+    ],
+  };
+  let growth = 0;
+
+  const setSeed = (stage, lang = getLang()) => {
+    growth = Math.max(0, Math.min(3, Number(stage) || 0));
+    if (!seed) return;
+    const copy = (SEED_STAGES[lang] || SEED_STAGES.ru)[growth];
+    seed.dataset.growth = String(growth);
+    seed.setAttribute('aria-pressed', String(growth === 3));
+    seed.setAttribute('aria-label', lang === 'ru'
+      ? `Семя: ${copy}. Коснуться`
+      : `Seed: ${copy}. Touch it`);
+    if (seedRead) seedRead.textContent = copy;
+  };
+
+  const onSeed = () => setSeed(growth >= 3 ? 0 : growth + 1);
 
   body.classList.add('nau-room');
   body.dataset.nauMotion = motionEnabled ? 'on' : 'off';
@@ -607,32 +637,9 @@ export async function mount(ctx) {
   }, { threshold: 0 }) : null;
   radioObserver?.observe(radio);
 
-  const finishEvent = () => {
-    activeEvent = null;
-    if (beacon) {
-      beacon.setAttribute('aria-pressed', 'false');
-      if (window.gsap) window.gsap.set(beacon, { scale: 1 });
-    }
-  };
-
   const stopEvent = () => {
     activeEvent?.timeline?.kill();
     activeEvent = null;
-    if (beacon && window.gsap) window.gsap.set(beacon, { scale: 1 });
-  };
-
-  const pulseBeacon = () => {
-    if (!motionEnabled || !window.gsap) {
-      if (beacon) beacon.setAttribute('aria-pressed', beacon.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-      return;
-    }
-    stopEvent();
-    if (!beacon || !beaconCore) return;
-    beacon.setAttribute('aria-pressed', 'true');
-    const timeline = window.gsap.timeline({ onComplete: finishEvent });
-    activeEvent = { type: 'beacon', timeline };
-    timeline.fromTo(beacon, { scale: 1 }, { scale: 1.1, duration: 0.24, yoyo: true, repeat: 1, ease: 'power2.out' }, 0);
-    timeline.fromTo(beaconCore, { scale: 0.8, opacity: 0.55 }, { scale: 1.8, opacity: 1, duration: 0.5, yoyo: true, repeat: 1, ease: 'power2.out' }, 0);
   };
 
   const destroyAnimations = () => {
@@ -671,7 +678,7 @@ export async function mount(ctx) {
     bindAudio();
     if (heroActions) heroActions.querySelector('[data-nau-cta-label]').textContent = lang === 'ru' ? 'Войти в долину' : 'Enter the valley';
     if (returnButton) returnButton.querySelector('[data-nau-top-label]').textContent = lang === 'ru' ? 'К началу долины' : 'Back to the valley';
-    if (beacon) beacon.setAttribute('aria-label', lang === 'ru' ? 'Разбудить семя' : 'Wake the seed');
+    setSeed(growth, lang);
   };
 
   const onResize = () => window.ScrollTrigger?.refresh();
@@ -690,7 +697,8 @@ export async function mount(ctx) {
     behavior: mediaQuery.matches ? 'auto' : 'smooth',
     block: 'start',
   });
-  beacon?.addEventListener('click', pulseBeacon);
+  setSeed(0);
+  seed?.addEventListener('click', onSeed);
   returnButton?.addEventListener('click', onReturn);
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
@@ -703,6 +711,7 @@ export async function mount(ctx) {
       rafLoops: motionEnabled ? 1 : 0,
       ambientRaf: 0,
       activeEvents: activeEvent ? 1 : 0,
+      seedGrowth: growth,
       textPins: triggers.filter((trigger) => trigger.vars.pin).length,
       portraitPins: triggers.filter((trigger) => trigger.vars.pin).length,
       scrubTriggers: triggers.filter((trigger) => trigger.vars.scrub).length,
@@ -746,7 +755,7 @@ export async function mount(ctx) {
       audioObserver.disconnect();
       audioStateObserver?.disconnect();
       unsubscribeSettings?.();
-      beacon?.removeEventListener('click', pulseBeacon);
+      seed?.removeEventListener('click', onSeed);
       returnButton?.removeEventListener('click', onReturn);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

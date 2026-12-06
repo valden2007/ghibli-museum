@@ -628,3 +628,10 @@ body.film-page[data-film-world="porco-rosso"] .prc-resizer {
   width: 100%;
   max-width: 1120px;
 }
+
+
+/* Radio: one compact receiver above the trailer. */
+body.film-page[data-film-world="porco-rosso"] .prc-audio {
+  width: min(100%, 500px);
+  margin-inline: auto;
+}

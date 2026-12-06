@@ -587,3 +587,10 @@ body.film-page[data-film-world="kiki"] .kik-windrose__note {
   body.film-page[data-film-world="kiki"] .kik-windrose__needle { transition: none; }
 }
 
+
+
+/* Radio: one compact receiver above the trailer. */
+body.film-page[data-film-world="kiki"] .kik-audio {
+  width: min(100%, 500px);
+  margin-inline: auto;
+}

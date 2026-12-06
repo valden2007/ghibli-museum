@@ -115,7 +115,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="ponyo"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/ponyo.css?v=20261207-qa3';
+  link.href = 'css/films/ponyo.css?v=20261207-qa4';
   link.dataset.ponyoStyle = '';
   themed?.remove();
   document.head.append(link);

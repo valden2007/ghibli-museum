@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261207-qa3';
+const DATA_URL = 'data/boy-stills.json?v=20261207-qa4';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -27,7 +27,7 @@ const HERON_REVEAL = {
   hint: { ru: 'Коснись цапли · истинный облик', en: 'Touch the heron · true form' },
   trueHint: { ru: 'Вернуть облик птицы', en: 'Return to the bird' },
 };
-const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261207-qa3';
+const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261207-qa4';
 const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
 const INHABITANTS = {
   kicker: { ru: 'Врезка · между этажами', en: 'Inset · between floors' },
@@ -314,6 +314,55 @@ function extraPlaque(extra, no) {
   return { plaque, title, lead };
 }
 
+const BUILD_COPY = {
+  ru: {
+    label: 'сложи башню',
+    aria: 'Сложить башню из камней',
+    stages: ['поставить камень', 'камень 1 / 3', 'камень 2 / 3', 'башня держится'],
+  },
+  en: {
+    label: 'build the tower',
+    aria: 'Build the tower from stones',
+    stages: ['place a stone', 'stone 1 / 3', 'stone 2 / 3', 'the tower holds'],
+  },
+};
+
+function createBlockTower() {
+  const button = tag('button', 'boy-build');
+  button.type = 'button';
+  button.dataset.stage = '0';
+  const label = tag('span', 'boy-build__label');
+  const stack = tag('span', 'boy-build__stack');
+  const glow = tag('span', 'boy-build__glow');
+  glow.setAttribute('aria-hidden', 'true');
+  [1, 2, 3].forEach((n) => {
+    const block = tag('span', `boy-build__block boy-build__block--${n}`);
+    block.setAttribute('aria-hidden', 'true');
+    stack.append(block);
+  });
+  stack.append(glow);
+  const read = tag('span', 'boy-build__read');
+  read.setAttribute('aria-live', 'polite');
+  button.append(label, stack, read);
+
+  let stage = 0;
+  const apply = (lang = getLang()) => {
+    const copy = BUILD_COPY[lang] || BUILD_COPY.ru;
+    button.dataset.stage = String(stage);
+    button.setAttribute('aria-label', `${copy.aria}: ${copy.stages[stage]}`);
+    label.textContent = copy.label;
+    read.textContent = copy.stages[stage];
+    button.classList.toggle('is-complete', stage === 3);
+  };
+  const onClick = () => {
+    stage = stage >= 3 ? 0 : stage + 1;
+    apply();
+  };
+  button.addEventListener('click', onClick);
+  apply();
+  return { element: button, applyLang: apply };
+}
+
 function setupHeronReveal(windowEl, hint) {
   if (!windowEl) return null;
   const toggle = (force) => {
@@ -404,6 +453,7 @@ export async function mount(ctx) {
   const sections = [];
   const links = [];
   const names = [];
+  let builder = null;
   let heronWindow = null;
   let heronTrue = null;
   let heronHint = null;
@@ -444,6 +494,10 @@ export async function mount(ctx) {
         heronWindow = windowEl;
       }
       niche.append(windowEl);
+      if (floor.id === '04') {
+        builder = createBlockTower();
+        windowEl.append(builder.element);
+      }
       room.append(niche);
     } else if (layout === 'manual') {
       const manual = tag('div', 'boy-manual');
@@ -524,7 +578,7 @@ export async function mount(ctx) {
   const room09 = tag('div', 'boy-room boy-room--radio');
   const manual09 = tag('div', 'boy-manual boy-manual--hearth');
   const hearth09 = tag('img', 'boy-manual__img');
-  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261207-qa3';
+  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261207-qa4';
   hearth09.alt = '';
   hearth09.loading = 'lazy';
   hearth09.decoding = 'async';
@@ -667,6 +721,7 @@ export async function mount(ctx) {
       links[navIndex].title = `${id} · ${titleText}`;
     });
     inhabitants?.applyLang(lang);
+    builder?.applyLang(lang);
     radioLabel.textContent = EXTRA['09'].label[lang] || EXTRA['09'].label.ru;
     radioNote.textContent = EXTRA['09'].note[lang] || EXTRA['09'].note.ru;
     manualText09.textContent = EXTRA['09'].manual[lang] || EXTRA['09'].manual.ru;

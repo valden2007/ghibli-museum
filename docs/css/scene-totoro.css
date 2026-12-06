@@ -1184,3 +1184,20 @@ body.film-page[data-film-world="totoro"] .tot-resizer {
   width: 100%;
   max-width: 1120px;
 }
+
+
+/* Radio: one compact receiver; keep the floating player away from it. */
+body.film-page[data-film-world="totoro"] .tot-audio {
+  width: min(100%, 540px);
+  margin-inline: auto;
+}
+
+body.film-page[data-film-world="totoro"] film-audio-player:not([compact]) .fap-widget {
+  position: fixed !important;
+  position-anchor: none !important;
+  top: auto !important;
+  left: auto !important;
+  right: 16px;
+  bottom: 16px;
+  width: min(320px, calc(100vw - 32px));
+}
