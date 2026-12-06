@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261213-boy62';
+const DATA_URL = 'data/boy-stills.json?v=20261213-boy64';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -27,7 +27,7 @@ const HERON_REVEAL = {
   hint: { ru: 'Коснись цапли · истинный облик', en: 'Touch the heron · true form' },
   trueHint: { ru: 'Вернуть облик птицы', en: 'Return to the bird' },
 };
-const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261212-boy39';
+const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261213-boy64';
 const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
 const INHABITANTS = {
   kicker: { ru: 'Врезка · между этажами', en: 'Inset · between floors' },
@@ -48,7 +48,7 @@ const EXTRA = {
     glow: '#d99a4e',
     label: { ru: 'Эфир башни', en: 'Tower broadcast' },
     note: { ru: 'Каменная печь · треки из данных зала', en: 'Stone hearth · tracks from the hall data' },
-    manual: { ru: 'кадр: каменная печь — manual drop', en: 'still: stone hearth — manual drop' },
+    manual: { ru: 'кадр: каменная печь', en: 'still: the stone hearth' },
   },
   '10': {
     title: { ru: 'Трейлер', en: 'Trailer' },
@@ -523,8 +523,13 @@ export async function mount(ctx) {
   section09.style.setProperty('--boy-glow', EXTRA['09'].glow);
   const room09 = tag('div', 'boy-room boy-room--radio');
   const manual09 = tag('div', 'boy-manual boy-manual--hearth');
+  const hearth09 = tag('img', 'boy-manual__img');
+  hearth09.src = 'img/scenes/boy/boy-hearth.webp';
+  hearth09.alt = '';
+  hearth09.loading = 'lazy';
+  hearth09.decoding = 'async';
   const manualText09 = tag('p', 'boy-manual__text');
-  manual09.append(manualText09);
+  manual09.append(hearth09, manualText09);
   const radio = tag('div', 'boy-radio');
   const radioLabel = tag('p', 'boy-radio__label');
   const radioPlayer = document.createElement('film-audio-player');

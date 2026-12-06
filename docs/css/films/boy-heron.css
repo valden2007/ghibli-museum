@@ -1682,3 +1682,24 @@ body[data-film-world="boy-heron"] .boy-plaque:not(.boy-plaque--paper) {
     filter: none;
   }
 }
+
+/* Final live-review: no partition bands at all; the floor plaque signs the frame. */
+body[data-film-world="boy-heron"] .boy-sill { display: none !important; }
+
+body[data-film-world="boy-heron"] .boy-manual__img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: saturate(0.82) brightness(0.82);
+}
+
+body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual__text {
+  z-index: 2;
+  padding: 4px 8px;
+  border: 1px solid rgba(196, 210, 196, 0.26);
+  background: rgba(8, 16, 14, 0.72);
+}

@@ -83,7 +83,7 @@
         "ru": "Младшая сестра матери Махито. После её смерти Нацуко становится женой отца и мачехой мальчика; в башне она оказывается ещё одной нитью между живыми и мёртвыми.",
         "en": "Mahito's mother's younger sister. After her death, Natsuko becomes the father's wife and the boy's stepmother; in the tower she is another thread between the living and the dead."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/natsuko.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Natsuko"
     },
     {
@@ -104,7 +104,7 @@
         "ru": "Хранитель башни складывает миры из каменных блоков. Он предлагает Махито стать наследником, но башня держится только пока держится порядок.",
         "en": "The tower's keeper builds worlds from stone blocks. He offers Mahito the inheritance, but the tower stands only while the order holds."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/great-granduncle.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Great_Granduncle"
     },
     {
@@ -167,7 +167,7 @@
         "ru": "Сёити Маки, владелец авиационного завода. Перевозит семью в деревню, женится на Нацуко и пытается удержать дом, пока Махито уходит в башню.",
         "en": "Shoichi Maki owns an aircraft factory. He moves the family to the countryside, marries Natsuko and tries to hold the house together while Mahito goes into the tower."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/shoichi.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Shoichi_Maki"
     },
     {
@@ -188,7 +188,7 @@
         "ru": "Их король хочет занять место старого хранителя и построить собственный мир; Махито для них — чужак.",
         "en": "Their king wants to take the old keeper's place and build a world of his own; to them Mahito is an outsider."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/parakeets.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Parakeets"
     },
     {
@@ -209,7 +209,7 @@
         "ru": "Птица из мира башни, которая просит Махито о помощи. Её история — о голоде, выживании и цене чужого мира.",
         "en": "A bird from the tower's world who asks Mahito for help. Its story is about hunger, survival and the price of another world."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/pelican.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/The_Pelican"
     },
     {
@@ -230,7 +230,7 @@
         "ru": "Рождаются и уходят; Махито видит их в мире башни. Они напоминают, что жизнь продолжается даже там, где всё кажется потерянным.",
         "en": "They are born and depart; Mahito sees them in the tower's world. They remind him that life goes on even where everything seems lost."
       },
-      "image": null,
+      "image": "img/scenes/portraits/boy-heron/warawara.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Warawara"
     }
   ]
