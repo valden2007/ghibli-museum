@@ -950,3 +950,18 @@ Stage only:
 - `docs/tests/shots/nausicaa-roundI-radar-*.png`
 
 Leave all unrelated working-tree changes unstaged, especially `docs/js/audio*.js`, `docs/js/audio-manager.js`, `docs/data/audio.json`, `docs/js/player/*.js`, `docs/js/film.js`, consent/drawer/settings files, other halls, audio data and unrelated assets. Protected paths must be absent from the commit diff.
+
+## Аудит всего сайта — 2026-12-06
+
+Прогон 27 страниц × 1440/390: `index.html`, 11 залов `film.html?id=…`, 11 `character.html?id=…`, `history.html`, `catalog-prototype.html`, `milestone.html`, `404.html`. Проверялись консоль, HTTP-статусы, битые изображения, горизонтальный overflow, CLS, вес и LCP.
+
+- Консоль/404: единственная реальная ошибка — `milestones.find is not a function` на `milestone.html`; `timeline.json` имеет форму `{intro, milestones}`, а код ждал массив. Исправлено нормализацией в `js/milestone.js`.
+- Битая графика и overflow: не найдено. Два `<img>` без `src` до взаимодействия (`films-decor`, `.lightbox-image`) аудитор помечает как broken, но реальных 404 нет.
+- CLS (mobile/desktop): `index` 0.27/0.05; `totoro` 1.22/1.02; `kiki` 0.49/0.25; `porco-rosso` 0.48/0.25; `history` 0.16/0.07. Основные источники — `#film-hero` и `.film-hero-content` (контент залов Totoro/Kiki/Porco дорисовывается после load), мобильная шапка (63→102 px), `gate-content` на главной, `history-chapter-body`.
+- Вес (transfer, 1440): `index` 0.28 МБ; `totoro` 0.96; `boy-heron` 1.11 (390 — 1.20); `character boy-heron` 1.14. Бюджет <1 МБ превышен на Boy/хронике на 10–20%.
+- Google Fonts CDN всё ещё подключён на `index/history/milestone/film` (preconnect + stylesheet + noscript) — нарушение правила «без внешних CDN», влияет на font swap и CLS.
+- `catalog-prototype.html` и `milestone.html` — сироты без ссылок из навигации; prototype содержит 141 символ, milestone без `id` показывает «Веха не найдена».
+- Вне запушенных коммитов остаётся WIP: глобальный выбор темы сайта (`gate.js`, `settings-ui.js`, `audio-manager.js`, `audio.js`, `player/*`), компактные плееры в каталоге (`catalog-card.js`, `main.js`), `nausicaa.css` и новые audio-файлы.
+- Контент Boy: 01 — сжатый кадр трейлера 1600×588 (мягкий на больших экранах); 09 — кроп печи всё ещё включает попугаев.
+- Пуш: `design-v2` и `main` указывают на `a44b7b0`; GitHub Pages публикует из `main /docs`.
+
