@@ -12,6 +12,7 @@ const defaults = () => {
     effects,
     lang: (document.documentElement.lang === 'en') ? 'en' : 'ru',
     themeTrack: null,
+    globalTrack: 'audio/boy-heron/track_01.m4a',
   };
 };
 

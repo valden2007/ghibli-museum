@@ -1,10 +1,12 @@
 import { get as getSettings, set as setSettings } from './settings.js';
 
 let audioData = null;
+let filmsData = null;
 let globalAudio = null;
 let muted = localStorage.getItem('ghibli.muted') === '1';
-let started = false;
 let fading = false;
+let fadeToken = 0;
+let playInProgress = false;
 let applyingMuted = false;
 
 const GLOBAL_VOLUME = 0.25;
@@ -21,7 +23,25 @@ async function loadData() {
   return audioData;
 }
 
+async function loadFilmsData() {
+  if (filmsData) return filmsData;
+  try {
+    const res = await fetch('data/films.json');
+    filmsData = await res.json();
+  } catch (e) {
+    filmsData = [];
+  }
+  return filmsData;
+}
+
+function filmTitle(filmId) {
+  const film = (filmsData || []).find((f) => f.id === filmId);
+  return film?.title?.ru || film?.title?.en || filmId;
+}
+
 function globalSrc() {
+  const chosen = getSettings().globalTrack;
+  if (chosen) return chosen;
   return (audioData?.global?.theme_file) || 'audio/global/mononoke_theme.mp3';
 }
 
@@ -40,9 +60,11 @@ function ensureGlobal() {
 
 function fade(audio, from, to, ms, onDone) {
   if (!audio) { onDone?.(); return; }
+  const id = ++fadeToken;
   fading = true;
   const start = performance.now();
   const tick = (now) => {
+    if (id !== fadeToken) return; // cancelled by a newer fade
     const t = Math.min(1, (now - start) / ms);
     audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
     if (t < 1) requestAnimationFrame(tick);
@@ -63,9 +85,12 @@ export function setMuted(v) {
   document.dispatchEvent(new CustomEvent('ghibli:mute', { detail: { muted } }));
   updateMuteButton();
   if (!applyingMuted) {
-    applyingMuted = true;
-    try { setSettings({ sound: !muted }); } catch (e) {}
-    applyingMuted = false;
+    const desiredSound = !muted;
+    if (getSettings().sound !== desiredSound) {
+      applyingMuted = true;
+      try { setSettings({ sound: desiredSound }); } catch (e) {}
+      applyingMuted = false;
+    }
   }
 }
 
@@ -80,21 +105,38 @@ export function setVolume(v) {
 }
 
 export async function playGlobal() {
-  if (muted || started) return;
-  await loadData();
-  const a = ensureGlobal();
+  if (muted || playInProgress) return;
+  playInProgress = true;
   try {
-    a.volume = 0;
-    await a.play();
-    setVolume(getSettings().volume);
-    if (!applyingMuted) {
-      applyingMuted = true;
-      try { setSettings({ sound: true }); } catch (e) {}
-      applyingMuted = false;
-    }
-    fade(a, 0, a.volume, FADE_MS);
-    started = true;
-  } catch (e) { /* autoplay blocked */ }
+    await loadData();
+    const a = ensureGlobal();
+    if (muted) return;
+    // cancel any in-progress fade (e.g. fade-out from muting)
+    fadeToken++;
+    fading = false;
+    try {
+      const wasPaused = a.paused;
+      if (wasPaused) {
+        a.volume = 0;
+        await a.play();
+      }
+      const prevVol = a.volume;
+      setVolume(getSettings().volume);
+      const targetVol = a.volume;
+      if (!applyingMuted) {
+        const desiredSound = true;
+        if (getSettings().sound !== desiredSound) {
+          applyingMuted = true;
+          try { setSettings({ sound: desiredSound }); } catch (e) {}
+          applyingMuted = false;
+        }
+      }
+      fade(a, wasPaused ? 0 : prevVol, targetVol, FADE_MS);
+      window.dispatchEvent(new CustomEvent('ghibli-audio-play', { detail: { id: 'global' } }));
+    } catch (e) { /* autoplay blocked */ }
+  } finally {
+    playInProgress = false;
+  }
 }
 
 export function fadeOutGlobal(ms = FADE_MS) {
@@ -112,6 +154,35 @@ export function fadeInGlobal(ms = FADE_MS) {
 
 export function getGlobalAudio() { return globalAudio; }
 
+export async function getAvailableTracks() {
+  await loadData();
+  await loadFilmsData();
+  const list = [{ label: 'Тема по умолчанию', file: null }];
+  for (const [filmId, info] of Object.entries(audioData?.films || {})) {
+    for (const t of (info?.tracks || [])) {
+      list.push({ label: filmTitle(filmId) + ' — ' + t.title, file: t.file });
+    }
+  }
+  return list;
+}
+
+export async function setGlobalTrack(file) {
+  setSettings({ globalTrack: file || null });
+  if (!globalAudio) return;
+  const wasPlaying = !globalAudio.paused;
+  try { globalAudio.pause(); } catch (e) {}
+  globalAudio.src = globalSrc();
+  globalAudio.load();
+  if (wasPlaying && !muted) {
+    globalAudio.volume = 0;
+    try {
+      await globalAudio.play();
+      setVolume(getSettings().volume);
+      fade(globalAudio, 0, globalAudio.volume, FADE_MS);
+    } catch (e) { /* autoplay blocked */ }
+  }
+}
+
 function updateMuteButton() {
   const btn = document.getElementById('mute-toggle');
   if (!btn) return;
@@ -120,7 +191,11 @@ function updateMuteButton() {
 }
 
 export function initAudioManager() {
-  window.audioManager = { setMuted, toggleMute, playGlobal, fadeOutGlobal, isMuted, setVolume };
+  window.audioManager = { setMuted, toggleMute, playGlobal, fadeOutGlobal, isMuted, setVolume, getGlobalAudio, getAvailableTracks, setGlobalTrack };
+  window.addEventListener('ghibli-audio-play', (e) => {
+    if (e?.detail?.id === 'global') return;
+    fadeOutGlobal();
+  });
   loadData().then(() => {
     // mute button
     const btn = document.getElementById('mute-toggle');
@@ -131,8 +206,12 @@ export function initAudioManager() {
     const isIndex = /index\.html$/.test(location.pathname) || location.pathname.endsWith('/');
     const isFilm = /film\.html$/.test(location.pathname);
     if (isIndex) {
+      let started = false;
       const startOnce = () => {
-        if (!started) playGlobal();
+        if (!started) {
+          started = true;
+          playGlobal();
+        }
         document.removeEventListener('pointerdown', startOnce);
         document.removeEventListener('keydown', startOnce);
       };

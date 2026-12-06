@@ -120,6 +120,7 @@ export async function initGate() {
   let selectedLang = settings.lang;
   let selectedSound = settings.sound;
   let selectedEffects = settings.effects;
+  let selectedGlobalTrack = settings.globalTrack || 'audio/boy-heron/track_01.m4a';
 
   const langGroup = makeGroup('Язык / Language', [
     { label: 'RU', value: 'ru' },
@@ -139,6 +140,18 @@ export async function initGate() {
     { label: 'Выключены', value: 'off', hint: 'Без анимаций и частиц.' },
   ], selectedEffects, (v) => { selectedEffects = v; });
   questions.append(effectsGroup);
+
+  // global track selector
+  const trackGroup = document.createElement('div');
+  trackGroup.className = 'gate-group';
+  const trackLabel = document.createElement('p');
+  trackLabel.className = 'gate-group-label';
+  trackLabel.textContent = 'Тема сайта';
+  const trackSelect = document.createElement('select');
+  trackSelect.className = 'gate-select';
+  trackSelect.addEventListener('change', () => { selectedGlobalTrack = trackSelect.value; });
+  trackGroup.append(trackLabel, trackSelect);
+  questions.append(trackGroup);
 
   const note = document.createElement('p');
   note.className = 'gate-note';
@@ -161,17 +174,15 @@ export async function initGate() {
     lineFg.setAttribute('x2', String(x2));
   }
 
+  let filmsData = null;
+  let audioData = null;
   const preloadPromise = (async () => {
     const tasks = [];
-    // fonts
     tasks.push(document.fonts.ready.then(() => setProgress(20)).catch(() => setProgress(20)));
-    // films.json
-    tasks.push(fetch('data/films.json').then(() => setProgress(40)).catch(() => setProgress(40)));
-    // images: totoro etc (just count as 60)
+    tasks.push(fetch('data/films.json').then((r) => r.json()).then((d) => { filmsData = d; setProgress(40); }).catch(() => setProgress(40)));
+    tasks.push(fetch('data/audio.json').then((r) => r.json()).then((d) => { audioData = d; setProgress(50); }).catch(() => setProgress(50)));
     tasks.push(new Promise((res) => { setTimeout(() => { setProgress(60); res(); }, 300); }));
-    // video (none in fallback)
     tasks.push(Promise.resolve().then(() => setProgress(80)));
-    // final
     tasks.push(new Promise((res) => { setTimeout(() => { setProgress(100); res(); }, 500); }));
     await Promise.all(tasks);
   })();
@@ -183,6 +194,23 @@ export async function initGate() {
     setProgress(100);
     enterBtn.disabled = false;
     subtitle.textContent = 'Добро пожаловать';
+    if (audioData) {
+      const filmTitle = (id) => (filmsData || []).find((f) => f.id === id)?.title?.ru || id;
+      const defOpt = document.createElement('option');
+      defOpt.value = 'audio/boy-heron/track_01.m4a';
+      defOpt.textContent = 'По умолчанию — The Great Collapse (Мальчик и птица)';
+      if (selectedGlobalTrack === defOpt.value) defOpt.selected = true;
+      trackSelect.append(defOpt);
+      for (const [filmId, info] of Object.entries(audioData.films || {})) {
+        for (const t of (info.tracks || [])) {
+          const opt = document.createElement('option');
+          opt.value = t.file;
+          opt.textContent = filmTitle(filmId) + ' — ' + t.title;
+          if (t.file === selectedGlobalTrack) opt.selected = true;
+          trackSelect.append(opt);
+        }
+      }
+    }
   });
 
   // focus trap
@@ -204,12 +232,15 @@ export async function initGate() {
 
   // enter
   enterBtn.addEventListener('click', () => {
-    setSettings({ lang: selectedLang, sound: selectedSound, effects: selectedEffects });
+    setSettings({ lang: selectedLang, sound: selectedSound, effects: selectedEffects, globalTrack: selectedGlobalTrack });
     markGateSeen();
     // audio init by gesture
     audio.init();
     audio.setEnabled(selectedSound);
     audio.setVolume(getSettings().volume || 0.5);
+    // The pointerdown that started the ambient may have used the previous
+    // track; switch to the one picked in the gate right away.
+    window.audioManager?.setGlobalTrack?.(selectedGlobalTrack);
     // global ambient is managed by audio-manager.js (no legacy synth ambient)
     if (selectedEffects === 'off') {
       overlay.style.transition = 'opacity 0.2s ease';

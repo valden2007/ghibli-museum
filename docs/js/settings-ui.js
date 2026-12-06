@@ -1,6 +1,9 @@
 import { get as getSettings, set as setSettings, subscribe as subscribeSettings } from './settings.js';
 import { setLang, getLang } from './i18n.js';
 import * as audio from './audio.js';
+// Ensures the global-track selector is populated on pages that do not load
+// the audio manager themselves (history, milestone).
+import './audio-manager.js';
 
 export function initSettingsUI() {
   const header = document.querySelector('.site-header');
@@ -41,6 +44,16 @@ export function initSettingsUI() {
   volSlider.step = '0.05';
   volRow.append(volLabel, volSlider);
   panel.append(volRow);
+
+  // global track
+  const trackRow = document.createElement('div');
+  trackRow.className = 'settings-row';
+  const trackLabel = document.createElement('span');
+  trackLabel.textContent = 'Тема сайта';
+  const trackSelect = document.createElement('select');
+  trackSelect.className = 'settings-select';
+  trackRow.append(trackLabel, trackSelect);
+  panel.append(trackRow);
 
   // effects
   const effRow = document.createElement('div');
@@ -92,6 +105,7 @@ export function initSettingsUI() {
     soundToggle.textContent = s.sound ? 'Вкл' : 'Выкл';
     soundToggle.classList.toggle('active', s.sound);
     volSlider.value = s.volume;
+    if (trackSelect.options.length) trackSelect.value = s.globalTrack || '';
     Object.keys(effButtons).forEach((k) => effButtons[k].classList.toggle('active', s.effects === k));
     if (window.__langOpts) {
       Object.keys(window.__langOpts).forEach((k) => window.__langOpts[k].classList.toggle('active', s.lang === k));
@@ -102,6 +116,32 @@ export function initSettingsUI() {
   const initialSettings = getSettings();
   sync(initialSettings);
   audio.setThemeTrack(initialSettings.themeTrack);
+  let prevSound = initialSettings.sound;
+  // populate global track selector
+  function populateTracks() {
+    if (!window.audioManager) return false;
+    window.audioManager.getAvailableTracks().then((tracks) => {
+      trackSelect.innerHTML = '';
+      tracks.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.file || '';
+        opt.textContent = t.label;
+        if ((t.file || '') === (getSettings().globalTrack || '')) opt.selected = true;
+        trackSelect.append(opt);
+      });
+    });
+    return true;
+  }
+  if (!populateTracks()) {
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (populateTracks() || ++tries > 50) clearInterval(timer);
+    }, 200);
+  }
+  trackSelect.addEventListener('change', () => {
+    const val = trackSelect.value || null;
+    if (window.audioManager) window.audioManager.setGlobalTrack(val);
+  });
   subscribeSettings(sync);
 
   soundToggle.addEventListener('click', () => {
@@ -148,12 +188,15 @@ export function initSettingsUI() {
       window.audioManager.setMuted(!s.sound);
       window.audioManager.setVolume(s.volume);
     }
-    if (s.sound) {
+    const justTurnedOn = s.sound && !prevSound;
+    const justTurnedOff = !s.sound && prevSound;
+    prevSound = s.sound;
+    if (justTurnedOn) {
       audio.init();
       if (/index\.html$/.test(location.pathname) || location.pathname.endsWith('/')) {
         window.audioManager?.playGlobal?.();
       }
-    } else if (window.audioManager) {
+    } else if (justTurnedOff && window.audioManager) {
       window.audioManager.fadeOutGlobal?.();
     }
   });

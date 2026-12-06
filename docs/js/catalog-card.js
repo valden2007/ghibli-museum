@@ -111,6 +111,11 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
 
   card.append(frame, heading, passport);
 
+  const audioPlayer = document.createElement('film-audio-player');
+  audioPlayer.setAttribute('film-id', film.id);
+  audioPlayer.setAttribute('compact', '');
+  card.append(audioPlayer);
+
   let intersecting = true;
   let hovered = false;
   let focused = false;

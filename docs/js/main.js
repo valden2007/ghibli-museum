@@ -9,6 +9,7 @@ import { initReveal } from './reveal.js';
 import { initTimeline } from './timeline.js';
 
 import { createCatalogCard } from './catalog-card.js';
+import './film-audio-player.js';
 
 const grid = document.querySelector('#film-grid');
 const filtersEl = document.querySelector('#film-filters');
