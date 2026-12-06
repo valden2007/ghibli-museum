@@ -466,3 +466,13 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] [data-lap-reveal
 body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__content > * { opacity: 1; transform: none; }
 
 .lap-radio film-audio-player[compact] { display: block; width: 100%; }
+
+
+/* Final cockpit order: copy and radio stacked, then a wide trailer. */
+.lap-cockpit__top {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* Trailer: trim the vitrine gutters so the screen is almost hall-wide. */
+.lap-vitrine--music .lap-vitrine__content { padding-inline: clamp(18px, 2.5vw, 36px); }

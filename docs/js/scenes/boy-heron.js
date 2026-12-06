@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261206-qa1';
+const DATA_URL = 'data/boy-stills.json?v=20261207-qa2';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -27,7 +27,7 @@ const HERON_REVEAL = {
   hint: { ru: 'Коснись цапли · истинный облик', en: 'Touch the heron · true form' },
   trueHint: { ru: 'Вернуть облик птицы', en: 'Return to the bird' },
 };
-const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261206-qa1';
+const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261207-qa2';
 const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
 const INHABITANTS = {
   kicker: { ru: 'Врезка · между этажами', en: 'Inset · between floors' },
@@ -47,7 +47,7 @@ const EXTRA = {
     },
     glow: '#d99a4e',
     label: { ru: 'Эфир башни', en: 'Tower broadcast' },
-    note: { ru: 'Каменная печь · треки из данных зала', en: 'Stone hearth · tracks from the hall data' },
+    note: { ru: 'Дзё Хисаиси · музыка башни', en: 'Joe Hisaishi · the tower score' },
     manual: { ru: 'кадр: огонь в каменном очаге', en: 'still: fire in the stone hearth' },
   },
   '10': {
@@ -524,7 +524,7 @@ export async function mount(ctx) {
   const room09 = tag('div', 'boy-room boy-room--radio');
   const manual09 = tag('div', 'boy-manual boy-manual--hearth');
   const hearth09 = tag('img', 'boy-manual__img');
-  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261206-qa1';
+  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261207-qa2';
   hearth09.alt = '';
   hearth09.loading = 'lazy';
   hearth09.decoding = 'async';
@@ -580,7 +580,8 @@ export async function mount(ctx) {
   const trailerCredit = tag('p', 'boy-trailer__credit');
   trailer.append(trailerFrame, trailerHint, trailerCredit);
   const plaque10 = extraPlaque(EXTRA['10'], '10');
-  room10.append(trailer, plaque10.plaque);
+  // Label and lead sit above the trailer frame, not below it.
+  room10.append(plaque10.plaque, trailer);
   section10.append(room10);
   const sill10 = tag('div', 'boy-sill boy-sill--end');
   sill10.setAttribute('aria-hidden', 'true');
@@ -591,10 +592,6 @@ export async function mount(ctx) {
   route.append(section10);
 
   let trailerResizer = null;
-
-  // One film audio core: the radio floor owns the compact player; drop the
-  // generic auto-mounted fixed widget if it appeared before this scene.
-  document.querySelectorAll('film-audio-player:not([compact])').forEach((element) => element.remove());
 
   const extraSections = [section09, section10];
   const extraIds = ['09', '10'];
@@ -615,6 +612,12 @@ export async function mount(ctx) {
   });
 
   content.prepend(route);
+
+  // The generic "Музыка и создатели" tab should land on the radio floor
+  // that owns the music, not on the removed legacy section.
+  const musicNav = document.querySelector('#film-subnav a[href="#crew"]');
+  if (musicNav) musicNav.setAttribute('href', '#boy-floor-09');
+
   trailerResizer = setupTrailerResizer(trailerFrame, trailerHandle);
 
   const replaced = REPLACED.map((id) => {

@@ -438,3 +438,152 @@ body.film-page[data-film-world="kiki"] .kik-orders::after {
     grid-template-areas: "trailer" "radio";
   }
 }
+
+
+/* Final cockpit order: radio above, trailer almost full width. */
+body.film-page[data-film-world="kiki"] .kik-cockpit__grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "radio" "trailer";
+}
+
+body.film-page[data-film-world="kiki"] .kik-bay,
+body.film-page[data-film-world="kiki"] .kik-resizer {
+  width: 100%;
+  max-width: 1120px;
+}
+/* Weather vane: a clickable wind rose in the flight chapter. */
+body.film-page[data-film-world="kiki"] .kik-windrose {
+  display: flex;
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 12px 14px;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(228, 214, 184, 0.28);
+  border-radius: 6px;
+  color: var(--kik-cream);
+  background: rgba(9, 18, 30, 0.5);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose:hover {
+  border-color: var(--kik-amber);
+  background: rgba(17, 35, 52, 0.66);
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose:focus-visible {
+  outline: 2px solid var(--kik-amber);
+  outline-offset: 3px;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__dial {
+  position: relative;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  border: 1px solid rgba(228, 214, 184, 0.4);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(232, 185, 106, 0.18), rgba(7, 15, 26, 0.86) 68%);
+  box-shadow: inset 0 0 0 5px rgba(9, 18, 30, 0.55);
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__card {
+  position: absolute;
+  color: var(--kik-paper);
+  font-family: var(--kik-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__card--n { top: 6px; left: 50%; transform: translateX(-50%); }
+body.film-page[data-film-world="kiki"] .kik-windrose__card--e { top: 50%; right: 7px; transform: translateY(-50%); }
+body.film-page[data-film-world="kiki"] .kik-windrose__card--s { bottom: 6px; left: 50%; transform: translateX(-50%); }
+body.film-page[data-film-world="kiki"] .kik-windrose__card--w { top: 50%; left: 7px; transform: translateY(-50%); }
+
+body.film-page[data-film-world="kiki"] .kik-windrose__needle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 30px;
+  margin: -30px 0 0 -1px;
+  background: linear-gradient(180deg, var(--kik-amber), rgba(232, 185, 106, 0.22));
+  transform-origin: 50% 100%;
+  transform: rotate(45deg);
+  transition: transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__needle::before {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 0;
+  height: 0;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--kik-amber);
+  border-left: 5px solid transparent;
+  content: "";
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose[data-wind="ne"] .kik-windrose__needle { transform: rotate(45deg); }
+body.film-page[data-film-world="kiki"] .kik-windrose[data-wind="nw"] .kik-windrose__needle { transform: rotate(-45deg); }
+body.film-page[data-film-world="kiki"] .kik-windrose[data-wind="sw"] .kik-windrose__needle { transform: rotate(-135deg); }
+body.film-page[data-film-world="kiki"] .kik-windrose[data-wind="se"] .kik-windrose__needle { transform: rotate(135deg); }
+
+body.film-page[data-film-world="kiki"] .kik-windrose__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--kik-ink);
+  border-radius: 50%;
+  background: var(--kik-amber);
+  transform: translate(-50%, -50%);
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__read {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__kicker {
+  color: var(--kik-amber);
+  font-family: var(--kik-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__name {
+  color: var(--kik-cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+body.film-page[data-film-world="kiki"] .kik-windrose__note {
+  color: #cfd0c2;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 620px) {
+  body.film-page[data-film-world="kiki"] .kik-windrose { padding: 10px 12px; gap: 11px; }
+  body.film-page[data-film-world="kiki"] .kik-windrose__dial { flex-basis: 68px; width: 68px; height: 68px; }
+  body.film-page[data-film-world="kiki"] .kik-windrose__needle { height: 24px; margin-top: -24px; }
+  body.film-page[data-film-world="kiki"] .kik-windrose__name { font-size: 0.98rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="kiki"] .kik-windrose,
+  body.film-page[data-film-world="kiki"] .kik-windrose__needle { transition: none; }
+}
+

@@ -1171,3 +1171,16 @@ body.film-page[data-film-world="totoro"] .tot-trail :focus-visible {
   }
   body.film-page[data-film-world="totoro"] .tot-trail__button:hover { transform: none; }
 }
+
+
+/* Final cockpit order: copy, radio, then a wide trailer. */
+body.film-page[data-film-world="totoro"] .tot-cockpit__grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "audio" "bay";
+}
+
+body.film-page[data-film-world="totoro"] .tot-bay,
+body.film-page[data-film-world="totoro"] .tot-resizer {
+  width: 100%;
+  max-width: 1120px;
+}

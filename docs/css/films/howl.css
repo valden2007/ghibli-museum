@@ -2596,30 +2596,176 @@ body.film-page[data-film-world="howl"] .howl-vitrine {
 }
 
 body.film-page[data-film-world="howl"] .howl-wall {
-  background-image: linear-gradient(180deg, var(--howl-wall), #0b1013 72%, #141a1d) !important;
+  background-image:
+    radial-gradient(circle, var(--howl-rivet) 0 1.5px, transparent 2px),
+    linear-gradient(180deg, var(--howl-wall), #0b1013 72%, #141a1d) !important;
+  background-size: 46px 16px, auto !important;
+  background-position: 0 50%, 0 0 !important;
+  background-repeat: repeat-x, no-repeat !important;
 }
 
 body.film-page[data-film-world="howl"] .howl-wall::before,
 body.film-page[data-film-world="howl"] .howl-wall::after {
-  top: 50%;
-  right: auto;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--howl-accent);
-  content: "";
-  transform: translateY(-50%);
-}
-
-body.film-page[data-film-world="howl"] .howl-wall::before {
-  left: calc(50% - 84px);
-}
-
-body.film-page[data-film-world="howl"] .howl-wall::after {
-  left: calc(50% + 84px);
+  content: none;
 }
 
 body.film-page[data-film-world="howl"] .howl-wall__motif {
   z-index: 2;
   background: var(--howl-wall-deep);
+  box-shadow: 0 0 0 9px var(--howl-wall-deep);
 }
+
+body.film-page[data-film-world="howl"] #trailer .howl-copy { max-width: 1120px; }
+
+
+/* Calcifer hearth: feed the fire in the crew room. */
+body.film-page[data-film-world="howl"] .howl-hearth {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid rgba(207, 160, 92, 0.32);
+  border-radius: 4px;
+  background: rgba(14, 12, 10, 0.42);
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__label {
+  margin: 0 0 10px;
+  color: var(--howl-accent, #c9a15f);
+  font-family: var(--howl-mono, ui-monospace, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__fire {
+  position: relative;
+  flex: 0 0 104px;
+  width: 104px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid rgba(207, 160, 92, 0.5);
+  border-radius: 50%;
+  background: #160b06;
+  color: #f4e6c6;
+  font: inherit;
+  cursor: pointer;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__fire img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: brightness(0.74) saturate(0.92);
+  transition: filter 360ms ease, transform 360ms ease;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="1"] .howl-hearth__fire img { filter: brightness(0.88) saturate(1); }
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="2"] .howl-hearth__fire img { filter: brightness(1) saturate(1.06); transform: scale(1.02); }
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="3"] .howl-hearth__fire img { filter: brightness(1.12) saturate(1.12); transform: scale(1.04); }
+
+body.film-page[data-film-world="howl"] .howl-hearth__glow {
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 128, 52, 0.5), transparent 68%);
+  opacity: 0.18;
+  transition: opacity 360ms ease;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="1"] .howl-hearth__glow { opacity: 0.4; }
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="2"] .howl-hearth__glow { opacity: 0.62; }
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="3"] .howl-hearth__glow { opacity: 0.86; }
+
+body.film-page[data-film-world="howl"] .howl-hearth__cta {
+  display: block;
+  padding: 5px 4px 6px;
+  color: #e6c48c;
+  font-family: var(--howl-mono, ui-monospace, monospace);
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__fire:hover img { filter: brightness(1.08) saturate(1.12); }
+body.film-page[data-film-world="howl"] .howl-hearth__fire:focus-visible { outline: 2px solid var(--howl-accent, #c9a15f); outline-offset: 3px; }
+
+body.film-page[data-film-world="howl"] .howl-hearth__fire.is-fed img { animation: howl-hearth-feed 420ms ease-out 1; }
+
+body.film-page[data-film-world="howl"] .howl-hearth__read {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__line {
+  margin: 0;
+  color: #e9dcc0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__count {
+  margin: 0;
+  color: #c9a15f;
+  font-family: var(--howl-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__logs {
+  display: flex;
+  gap: 5px;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth__logs i {
+  display: block;
+  width: 16px;
+  height: 5px;
+  border: 1px solid rgba(207, 160, 92, 0.5);
+  border-radius: 3px;
+  background: transparent;
+  transform: rotate(-8deg);
+  transition: background 240ms ease;
+}
+
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="1"] .howl-hearth__logs i:nth-child(1),
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="2"] .howl-hearth__logs i:nth-child(1),
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="2"] .howl-hearth__logs i:nth-child(2),
+body.film-page[data-film-world="howl"] .howl-hearth[data-heat="3"] .howl-hearth__logs i {
+  background: #d68344;
+  border-color: #d68344;
+}
+
+@keyframes howl-hearth-feed {
+  0% { filter: brightness(1.2) saturate(1.2); transform: scale(1.06); }
+  100% { filter: brightness(1.12) saturate(1.12); transform: scale(1.04); }
+}
+
+@media (max-width: 620px) {
+  body.film-page[data-film-world="howl"] .howl-hearth__body { align-items: flex-start; }
+  body.film-page[data-film-world="howl"] .howl-hearth__fire { flex-basis: 82px; width: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.film-page[data-film-world="howl"] .howl-hearth__fire img,
+  body.film-page[data-film-world="howl"] .howl-hearth__glow,
+  body.film-page[data-film-world="howl"] .howl-hearth__logs i { transition: none; }
+  body.film-page[data-film-world="howl"] .howl-hearth__fire.is-fed img { animation: none; }
+}
+
+
+/* Trailer: near full hall width. */
+body.film-page[data-film-world="howl"] #trailer .howl-copy { width: min(100%, 1200px); max-width: 1200px; }

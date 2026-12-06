@@ -1096,3 +1096,11 @@ body.film-page[data-film-world="mononoke"] .mon-nav__panel :focus-visible { outl
   body.film-page[data-film-world="mononoke"] .mon-moment.is-breathing .mon-moment__fog { opacity: 0.7; }
   body.film-page[data-film-world="mononoke"] .mon-nav__button:hover { transform: none; }
 }
+
+body.film-page[data-film-world="mononoke"] .mon-trailer__bay { width: min(100%, 1120px); }
+
+
+/* Trailer: almost hall-wide. */
+body.film-page[data-film-world="mononoke"] #trailer .mon-copy {
+  width: min(calc(100% - 2 * var(--mon-plate-inset)), 1200px);
+}

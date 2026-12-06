@@ -63,6 +63,15 @@ const UI = {
     charactersIntro: 'В замке живут четверо: девочка, волшебник, огонь и ученик. А вокруг — ведьма, королевский двор и война. Полные истории — в хронике.',
     charactersMore: 'Обитатели замка →',
     radioLabel: 'Радио у камина',
+    hearthLabel: 'Очаг · Кальцифер',
+    hearthCta: 'Подбросить полено',
+    hearthCount: 'поленьев: {n} / 3',
+    hearthLines: [
+      'Кальцифер: «Полено — и замок пойдёт выше облаков».',
+      'Кальцифер: «Ещё. Только не сырое».',
+      'Кальцифер: «Вот теперь я вижу дорогу».',
+      'Кальцифер: «Сыт. Замок идёт».',
+    ],
     radioNote: 'Дзё Хисаиси · музыка замка.',
     posterCaption: 'Официальный постер',
     trailerCredit: 'YouTube · официальный трейлер',
@@ -94,6 +103,15 @@ const UI = {
     charactersIntro: 'Four inhabitants live in the castle: a girl, a wizard, a fire and an apprentice. Around them are a witch, the royal court and a war. Full stories live in the chronicle.',
     charactersMore: 'Inhabitants of the castle →',
     radioLabel: 'The hearth radio',
+    hearthLabel: 'Hearth · Calcifer',
+    hearthCta: 'Add a log',
+    hearthCount: 'logs: {n} / 3',
+    hearthLines: [
+      'Calcifer: “One log — and the castle climbs above the clouds.”',
+      'Calcifer: “More. Just not a damp one.”',
+      'Calcifer: “Now I can see the road.”',
+      'Calcifer: “Fed. The castle walks.”',
+    ],
     radioNote: 'Joe Hisaishi · the castle score.',
     posterCaption: 'Official poster',
     trailerCredit: 'YouTube · official trailer',
@@ -644,6 +662,64 @@ function buildFrame(frames, themeFrames, lang) {
       player.setAttribute('film-id', 'howl');
       radio.append(head, player);
       plate.append(radio);
+
+      // Calcifer: feed the fire, the hearth answers.
+      const hearth = document.createElement('div');
+      hearth.className = 'howl-hearth';
+      hearth.dataset.howlHearth = '';
+      hearth.dataset.heat = '0';
+      const hearthLabel = document.createElement('p');
+      hearthLabel.className = 'howl-hearth__label';
+      hearthLabel.dataset.howlI18n = 'hearthLabel';
+      hearthLabel.textContent = copy.hearthLabel;
+      const hearthBody = document.createElement('div');
+      hearthBody.className = 'howl-hearth__body';
+      const fire = document.createElement('button');
+      fire.className = 'howl-hearth__fire';
+      fire.type = 'button';
+      fire.setAttribute('aria-label', copy.hearthCta);
+      const fireImage = document.createElement('img');
+      fireImage.src = 'img/scenes/portraits/howl/calcifer.png';
+      fireImage.alt = '';
+      fireImage.loading = 'lazy';
+      fireImage.decoding = 'async';
+      const glow = document.createElement('span');
+      glow.className = 'howl-hearth__glow';
+      glow.setAttribute('aria-hidden', 'true');
+      const cta = document.createElement('span');
+      cta.className = 'howl-hearth__cta';
+      cta.dataset.howlI18n = 'hearthCta';
+      cta.textContent = copy.hearthCta;
+      fire.append(fireImage, glow, cta);
+      const read = document.createElement('div');
+      read.className = 'howl-hearth__read';
+      const line = document.createElement('p');
+      line.className = 'howl-hearth__line';
+      line.dataset.howlHearthLine = '';
+      line.setAttribute('aria-live', 'polite');
+      line.textContent = copy.hearthLines[0];
+      const count = document.createElement('p');
+      count.className = 'howl-hearth__count';
+      count.dataset.howlHearthCount = '';
+      count.textContent = copy.hearthCount.replace('{n}', '0');
+      const logs = document.createElement('span');
+      logs.className = 'howl-hearth__logs';
+      logs.setAttribute('aria-hidden', 'true');
+      logs.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
+      read.append(line, count, logs);
+      hearthBody.append(fire, read);
+      hearth.append(hearthLabel, hearthBody);
+      plate.append(hearth);
+
+      let heat = 0;
+      fire.addEventListener('click', () => {
+        heat = heat >= 3 ? 1 : heat + 1;
+        hearth.dataset.heat = String(heat);
+        fire.classList.remove('is-fed');
+        void fire.offsetWidth;
+        fire.classList.add('is-fed');
+        updateHearthCopy(slugLang(getLang()));
+      });
     }
 
     if (id === 'trailer') {
@@ -687,6 +763,19 @@ function buildFrame(frames, themeFrames, lang) {
   });
 }
 
+function updateHearthCopy(lang) {
+  const copy = UI[lang] || UI.ru;
+  const hearth = document.querySelector('[data-howl-hearth]');
+  if (!hearth) return;
+  const heat = Math.max(0, Math.min(3, Number(hearth.dataset.heat) || 0));
+  const line = hearth.querySelector('[data-howl-hearth-line]');
+  if (line) line.textContent = copy.hearthLines[heat];
+  const count = hearth.querySelector('[data-howl-hearth-count]');
+  if (count) count.textContent = copy.hearthCount.replace('{n}', String(heat));
+  const fire = hearth.querySelector('.howl-hearth__fire');
+  if (fire) fire.setAttribute('aria-label', copy.hearthCta);
+}
+
 function updateCopy(lang) {
   const copy = UI[lang] || UI.ru;
   const store = window.__howlStills || {};
@@ -719,6 +808,7 @@ function updateCopy(lang) {
   if (locationNode) {
     locationNode.textContent = `${copy.locationPrefix} · ${themeLabel(theme, lang)}`;
   }
+  updateHearthCopy(lang);
 }
 
 function buildWheel({ host, initialLang, initialTheme, onTheme, onPreload, themeLabel }) {

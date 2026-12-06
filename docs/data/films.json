@@ -414,7 +414,7 @@
         "en": "Aerial scenes set the rhythm of the adventure."
       }
     ],
-    "trailerId": null,
+    "trailerId": "5lMRfLJGXSM",
     "watch": [],
     "palette": [
       "#4a6fa5",
@@ -456,7 +456,7 @@
           "ru": "Хранительница древней силы.",
           "en": "Keeper of an ancient power."
         },
-        "image": null
+        "image": "img/scenes/portraits/laputa/sheeta.png"
       },
       {
         "id": "pazu",
@@ -472,7 +472,7 @@
           "ru": "Мечтает найти Лапуту.",
           "en": "Dreams of finding Laputa."
         },
-        "image": null
+        "image": "img/scenes/portraits/laputa/pazu.png"
       },
       {
         "id": "dola",
@@ -488,7 +488,7 @@
           "ru": "Хитрая и добрая пиратка.",
           "en": "Cunning and kind pirate."
         },
-        "image": null
+        "image": "img/scenes/portraits/laputa/dola.png"
       },
       {
         "id": "muska",
@@ -504,7 +504,7 @@
           "ru": "Ищет древнюю силу.",
           "en": "Seeks ancient power."
         },
-        "image": null
+        "image": "img/scenes/portraits/laputa/muska.png"
       }
     ],
     "tagline": {
@@ -619,7 +619,7 @@
         "en": "A child's perception of the world is the film's main device."
       }
     ],
-    "trailerId": null,
+    "trailerId": "HaLISMAGdOE",
     "watch": [],
     "palette": [
       "#2f5d3a",
@@ -675,7 +675,7 @@
           "ru": "Заботливая и ответственная.",
           "en": "Caring and responsible."
         },
-        "image": null
+        "image": "img/scenes/portraits/totoro/satsuki.png"
       },
       {
         "id": "mei",
@@ -691,7 +691,7 @@
           "ru": "Любопытная и смелая.",
           "en": "Curious and brave."
         },
-        "image": null
+        "image": "img/scenes/portraits/totoro/mei.png"
       },
       {
         "id": "totoro",
@@ -707,7 +707,7 @@
           "ru": "Большой мохнатый хранитель леса.",
           "en": "Big fluffy guardian of the forest."
         },
-        "image": null
+        "image": "img/scenes/portraits/totoro/totoro.png"
       },
       {
         "id": "catbus",
@@ -723,7 +723,7 @@
           "ru": "Кот-автобус, перевозящий духов.",
           "en": "Cat-bus that carries spirits."
         },
-        "image": null
+        "image": "img/scenes/portraits/totoro/catbus.png"
       },
       {
         "id": "father",
@@ -739,7 +739,7 @@
           "ru": "Добрый и поддерживающий.",
           "en": "Kind and supportive."
         },
-        "image": null
+        "image": "img/scenes/portraits/totoro/father.png"
       }
     ],
     "tagline": {
@@ -854,7 +854,7 @@
         "en": "Burnout is shown through the loss of magic, not through drama."
       }
     ],
-    "trailerId": null,
+    "trailerId": "t6-fT0hjTvc",
     "watch": [],
     "palette": [
       "#6b4a7a",
@@ -910,7 +910,7 @@
           "ru": "Ищет своё призвание.",
           "en": "Seeks her calling."
         },
-        "image": null
+        "image": "img/scenes/portraits/kiki/kiki.png"
       },
       {
         "id": "jiji",
@@ -926,7 +926,7 @@
           "ru": "Компаньон Кики.",
           "en": "Kiki's companion."
         },
-        "image": null
+        "image": "img/scenes/portraits/kiki/jiji.png"
       },
       {
         "id": "tombo",
@@ -942,7 +942,7 @@
           "ru": "Увлекается авиацией.",
           "en": "Interested in aviation."
         },
-        "image": null
+        "image": "img/scenes/portraits/kiki/tombo.png"
       },
       {
         "id": "osono",
@@ -958,7 +958,7 @@
           "ru": "Поддерживает Кики.",
           "en": "Supports Kiki."
         },
-        "image": null
+        "image": "img/scenes/portraits/kiki/osono.png"
       },
       {
         "id": "ursula",
@@ -974,7 +974,7 @@
           "ru": "Помогает Кики понять себя.",
           "en": "Helps Kiki understand herself."
         },
-        "image": null
+        "image": "img/scenes/portraits/kiki/ursula.png"
       }
     ],
     "tagline": {
@@ -1089,7 +1089,7 @@
         "en": "Nostalgia for a bygone era is the main emotion."
       }
     ],
-    "trailerId": null,
+    "trailerId": "3LRyNwYg1f8",
     "watch": [],
     "palette": [
       "#1a3a5a",
@@ -1145,7 +1145,7 @@
           "ru": "Ас, превращённый в свинью.",
           "en": "Ace turned into a pig."
         },
-        "image": null
+        "image": "img/scenes/portraits/porco-rosso/porco.png"
       },
       {
         "id": "gina",
@@ -1161,7 +1161,7 @@
           "ru": "Старая знакомая Порко.",
           "en": "Porco's old acquaintance."
         },
-        "image": null
+        "image": "img/scenes/portraits/porco-rosso/gina.png"
       },
       {
         "id": "fio",
@@ -1177,7 +1177,7 @@
           "ru": "Ремонтирует самолёт Порко.",
           "en": "Repairs Porco's plane."
         },
-        "image": null
+        "image": "img/scenes/portraits/porco-rosso/fio.png"
       },
       {
         "id": "curtis",
@@ -1193,7 +1193,7 @@
           "ru": "Американский пилот, соперник Порко.",
           "en": "American pilot, Porco's rival."
         },
-        "image": null
+        "image": "img/scenes/portraits/porco-rosso/curtis.png"
       }
     ],
     "tagline": {
@@ -1308,7 +1308,7 @@
         "en": "The forest and spirits are shown as a living organism."
       }
     ],
-    "trailerId": null,
+    "trailerId": "vf6c6n35wr4",
     "watch": [],
     "palette": [
       "#1a2a1a",
@@ -1364,7 +1364,7 @@
           "ru": "Ищет исцеление и мир.",
           "en": "Seeks healing and peace."
         },
-        "image": null
+        "image": "img/scenes/portraits/mononoke/ashitaka.png"
       },
       {
         "id": "san",
@@ -1380,7 +1380,7 @@
           "ru": "Ненавидит людей, но не может от них отвернуться.",
           "en": "Hates humans but cannot turn away."
         },
-        "image": null
+        "image": "img/scenes/portraits/mononoke/san.png"
       },
       {
         "id": "eboshi",
@@ -1396,7 +1396,7 @@
           "ru": "Строит город, вырубая лес.",
           "en": "Builds a town by cutting the forest."
         },
-        "image": null
+        "image": "img/scenes/portraits/mononoke/eboshi.png"
       },
       {
         "id": "moro",
@@ -1412,7 +1412,7 @@
           "ru": "Приёмная мать Сан.",
           "en": "San's adoptive mother."
         },
-        "image": null
+        "image": "img/scenes/portraits/mononoke/moro.png"
       },
       {
         "id": "shishigami",
@@ -1428,7 +1428,7 @@
           "ru": "Хранитель леса, дарующий жизнь и смерть.",
           "en": "Guardian of the forest, giver of life and death."
         },
-        "image": null
+        "image": "img/scenes/portraits/mononoke/shishigami.png"
       }
     ],
     "tagline": {
@@ -1543,7 +1543,7 @@
         "en": "The spirit world is shown as a workplace, not just a magical place."
       }
     ],
-    "trailerId": null,
+    "trailerId": "fDUFP7EeXLE",
     "watch": [],
     "palette": [
       "#6b1a2b",
@@ -1599,7 +1599,7 @@
           "ru": "Взрослеет через труд.",
           "en": "Grows up through labor."
         },
-        "image": null
+        "image": "img/scenes/portraits/spirited-away/chihiro.png"
       },
       {
         "id": "haku",
@@ -1615,7 +1615,7 @@
           "ru": "Помогает Тихиро.",
           "en": "Helps Chihiro."
         },
-        "image": null
+        "image": "img/scenes/portraits/spirited-away/haku.png"
       },
       {
         "id": "yubaba",
@@ -1631,7 +1631,7 @@
           "ru": "Владелица бани духов.",
           "en": "Owner of the spirit bathhouse."
         },
-        "image": null
+        "image": "img/scenes/portraits/spirited-away/yubaba.png?v=20261206-qa2"
       },
       {
         "id": "no-face",
@@ -1647,7 +1647,7 @@
           "ru": "Ищет признание.",
           "en": "Seeks recognition."
         },
-        "image": null
+        "image": "img/scenes/portraits/spirited-away/no-face.png"
       },
       {
         "id": "zeniba",
@@ -1663,7 +1663,7 @@
           "ru": "Добрая ведьма.",
           "en": "Kind witch."
         },
-        "image": null
+        "image": "img/scenes/portraits/spirited-away/zeniba.png"
       }
     ],
     "tagline": {
@@ -1778,7 +1778,7 @@
         "en": "Calcifer is a fire demon who keeps the castle moving."
       }
     ],
-    "trailerId": null,
+    "trailerId": "DJeUGpcle8s",
     "watch": [],
     "palette": [
       "#4a5a7a",
@@ -1834,7 +1834,7 @@
           "ru": "Превращается в старуху.",
           "en": "Turned into an old woman."
         },
-        "image": null
+        "image": "img/scenes/portraits/howl/sophie.png"
       },
       {
         "id": "howl",
@@ -1850,7 +1850,7 @@
           "ru": "Владелец замка.",
           "en": "Owner of the castle."
         },
-        "image": null
+        "image": "img/scenes/portraits/howl/howl.png?v=20261206-qa2"
       },
       {
         "id": "calcifer",
@@ -1866,7 +1866,7 @@
           "ru": "Двигает замок.",
           "en": "Moves the castle."
         },
-        "image": null
+        "image": "img/scenes/portraits/howl/calcifer.png"
       },
       {
         "id": "markl",
@@ -1882,7 +1882,7 @@
           "ru": "Помощник Хаула.",
           "en": "Howl's assistant."
         },
-        "image": null
+        "image": "img/scenes/portraits/howl/markl.png"
       },
       {
         "id": "turnip",
@@ -1898,7 +1898,7 @@
           "ru": "Говорящее пугало.",
           "en": "Talking scarecrow."
         },
-        "image": null
+        "image": "img/scenes/portraits/howl/turnip.png"
       }
     ],
     "tagline": {
@@ -2013,7 +2013,7 @@
         "en": "A child's perception of magic without fear."
       }
     ],
-    "trailerId": null,
+    "trailerId": "h6XP82TyFWw",
     "watch": [],
     "palette": [
       "#c94a3a",
@@ -2069,7 +2069,7 @@
           "ru": "Мечтает стать человеком.",
           "en": "Dreams of becoming human."
         },
-        "image": null
+        "image": "img/scenes/portraits/ponyo/ponyo.png"
       },
       {
         "id": "sosuke",
@@ -2085,7 +2085,7 @@
           "ru": "Друг Поньо.",
           "en": "Ponyo's friend."
         },
-        "image": null
+        "image": "img/scenes/portraits/ponyo/sosuke.png"
       },
       {
         "id": "lisa",
@@ -2101,7 +2101,7 @@
           "ru": "Заботливая мать.",
           "en": "Caring mother."
         },
-        "image": null
+        "image": "img/scenes/portraits/ponyo/lisa.png"
       },
       {
         "id": "fujimoto",
@@ -2117,7 +2117,7 @@
           "ru": "Отец Поньо.",
           "en": "Ponyo's father."
         },
-        "image": null
+        "image": "img/scenes/portraits/ponyo/fujimoto.png"
       },
       {
         "id": "granmamare",
@@ -2133,7 +2133,7 @@
           "ru": "Мать Поньо.",
           "en": "Ponyo's mother."
         },
-        "image": null
+        "image": "img/scenes/portraits/ponyo/granmamare.png"
       }
     ],
     "tagline": {
@@ -2248,7 +2248,7 @@
         "en": "Wind is an image connecting dream and reality."
       }
     ],
-    "trailerId": null,
+    "trailerId": "TXuswYJFrDM",
     "watch": [],
     "palette": [
       "#6fa8dc",
@@ -2304,7 +2304,7 @@
           "ru": "Мечтает о красивых самолётах.",
           "en": "Dreams of beautiful airplanes."
         },
-        "image": null
+        "image": "img/scenes/portraits/wind-rises/jiro.png"
       },
       {
         "id": "nahoko",
@@ -2320,7 +2320,7 @@
           "ru": "Поддерживает мужа.",
           "en": "Supports her husband."
         },
-        "image": null
+        "image": "img/scenes/portraits/wind-rises/nahoko.png"
       },
       {
         "id": "caproni",
@@ -2336,7 +2336,7 @@
           "ru": "Вдохновляет Дзиро.",
           "en": "Inspires Jiro."
         },
-        "image": null
+        "image": "img/scenes/portraits/wind-rises/caproni.png"
       },
       {
         "id": "kurokawa",
@@ -2352,7 +2352,7 @@
           "ru": "Работает с Дзиро.",
           "en": "Works with Jiro."
         },
-        "image": null
+        "image": "img/scenes/portraits/wind-rises/kurokawa.png"
       }
     ],
     "tagline": {
@@ -2467,7 +2467,7 @@
         "en": "The world beyond the threshold is shown as an intertwining of living and dead."
       }
     ],
-    "trailerId": null,
+    "trailerId": "t5khm-VjEu4",
     "watch": [],
     "palette": [
       "#1a1a2a",
@@ -2523,7 +2523,7 @@
           "ru": "Потерял мать.",
           "en": "Lost his mother."
         },
-        "image": null
+        "image": "img/scenes/portraits/boy-heron/mahito.png"
       },
       {
         "id": "heron",
@@ -2539,7 +2539,7 @@
           "ru": "Зовёт Махито.",
           "en": "Calls Mahito."
         },
-        "image": null
+        "image": "img/scenes/portraits/boy-heron/heron.png"
       },
       {
         "id": "himiko",
@@ -2555,7 +2555,7 @@
           "ru": "Мать Махито.",
           "en": "Mahito's mother."
         },
-        "image": null
+        "image": "img/scenes/portraits/boy-heron/himiko.png"
       },
       {
         "id": "kiriko",
@@ -2571,7 +2571,7 @@
           "ru": "Помогает Махито.",
           "en": "Helps Mahito."
         },
-        "image": null
+        "image": "img/scenes/portraits/boy-heron/kiriko.png"
       },
       {
         "id": "pelican",
@@ -2587,7 +2587,7 @@
           "ru": "Живёт в мире духов.",
           "en": "Lives in the spirit world."
         },
-        "image": null
+        "image": "img/scenes/portraits/boy-heron/pelican.png"
       }
     ],
     "tagline": {

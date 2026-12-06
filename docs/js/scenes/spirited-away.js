@@ -54,6 +54,8 @@ const UI = {
     trailerCredit: 'YouTube · официальный трейлер',
     trailerHint: 'Потяни угол, чтобы изменить размер · сохраняется',
     resize: 'Изменить размер трейлера',
+    radioLabel: 'Приёмник · музыка',
+    radioNote: 'Дзё Хисаиси · музыка бани.',
     sootHint: 'сажа · разгони',
   },
   en: {
@@ -73,6 +75,8 @@ const UI = {
     trailerCredit: 'YouTube · official trailer',
     trailerHint: 'Drag a corner to resize · remembered',
     resize: 'Resize trailer',
+    radioLabel: 'Receiver · music',
+    radioNote: 'Joe Hisaishi · the bathhouse score.',
     sootHint: 'soot · scatter',
   },
 };
@@ -95,7 +99,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="spirited-away"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261204-sa12';
+  link.href = 'css/films/spirited-away.css?v=20261207-qa2';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);
@@ -428,6 +432,25 @@ function buildFrame(stills, lang) {
       plate.append(more);
     }
 
+    if (id === 'crew') {
+      const radio = document.createElement('div');
+      radio.className = 'sa-radio';
+      radio.dataset.saInjected = 'radio';
+      const label = document.createElement('p');
+      label.className = 'sa-radio__label';
+      label.dataset.saI18n = 'radioLabel';
+      label.textContent = copy.radioLabel;
+      const player = document.createElement('film-audio-player');
+      player.setAttribute('compact', '');
+      player.setAttribute('film-id', 'spirited-away');
+      const note = document.createElement('p');
+      note.className = 'sa-radio__note';
+      note.dataset.saI18n = 'radioNote';
+      note.textContent = copy.radioNote;
+      radio.append(label, player, note);
+      plate.append(radio);
+    }
+
     if (id === 'trailer') {
       const credit = document.createElement('span');
       credit.className = 'sa-credit';
@@ -525,7 +548,7 @@ function prepareTrailer(lang) {
     if (max <= 1) return;
     let stored = 0;
     try { stored = Number(localStorage.getItem(key)); } catch (error) { /* private */ }
-    apply(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 760));
+    apply(Number.isFinite(stored) && stored > 0 ? stored : max);
   };
   const detach = () => {
     if (active) {

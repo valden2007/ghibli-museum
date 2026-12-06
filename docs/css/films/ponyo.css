@@ -916,3 +916,5 @@ body.film-page[data-film-world="ponyo"] .ponyo-nav__panel :focus-visible { outli
   }
   body.film-page[data-film-world="ponyo"] .ponyo-hero__wake span { display: none; }
 }
+
+body.film-page[data-film-world="ponyo"] #trailer .ponyo-copy { width: min(100%, 1120px); }

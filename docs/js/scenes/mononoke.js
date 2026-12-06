@@ -22,7 +22,7 @@ const UI = {
   ru: {
     stillCredit: 'Studio Ghibli · кадр',
     slot: 'кадр: {scene} — manual drop',
-    teaserMore: 'Обитатели леса и города →',
+    teaserMore: 'Люди и боги →',
     teaserAria: 'Открыть хронику персонажей Мононоке',
     momentCaption: 'Сан · один вдох леса',
     momentAria: 'Коснуться кадра: один вдох леса и туман',
@@ -38,7 +38,7 @@ const UI = {
   en: {
     stillCredit: 'Studio Ghibli · still',
     slot: 'still: {scene} — manual drop',
-    teaserMore: 'Inhabitants of forest and town →',
+    teaserMore: 'People and gods →',
     teaserAria: 'Open the Mononoke character chronicle',
     momentCaption: 'San · one breath of the forest',
     momentAria: 'Touch the still: one breath of the forest and mist',
@@ -621,7 +621,7 @@ function prepareTrailer(lang) {
     }
     let stored = 0;
     try { stored = Number(localStorage.getItem(key)); } catch (error) { /* private */ }
-    apply(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 880));
+    apply(Number.isFinite(stored) && stored > 0 ? stored : max);
   };
   const detach = () => {
     if (active) {

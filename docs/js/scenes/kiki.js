@@ -27,7 +27,16 @@ const COPY = {
     broomLabel: 'отправить', broomAria: 'Поставить штемпель и отправить открытку: маршрут сдвинется на одну точку',
     status: 'Открытка отправлена: штемпель и одна точка маршрута.',
     artifactCaption: 'Кики · один жест',
-    codex: 'Обитатели Корико →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
+    windKicker: 'флюгер · нажми',
+    windAria: 'Повернуть флюгер и сменить ветер',
+    windStatus: 'Ветер: {name}. {note}.',
+    winds: [
+      { key: 'ne', name: 'северо-восток', note: 'попутный, к гавани' },
+      { key: 'nw', name: 'северо-запад', note: 'боковой, над черепицей' },
+      { key: 'sw', name: 'юго-запад', note: 'тянет к площади' },
+      { key: 'se', name: 'юго-восток', note: 'тихий, держит высоту' },
+    ],
+    codex: 'Люди и кот →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
     audioLabel: 'Приёмник · музыка', audioNote: 'Треки Дзэ Хисаиси — прямо в приёмнике.',
     returnLabel: 'К началу маршрута', more: 'Подробнее',
   },
@@ -53,7 +62,16 @@ const COPY = {
     broomLabel: 'send', broomAria: 'Stamp and send the postcard: the route moves one dot forward',
     status: 'Postcard sent: the stamp and one route dot.',
     artifactCaption: 'Kiki · one gesture',
-    codex: 'Inhabitants of Koriko →', hint: 'Drag a corner to resize · remembered',
+    windKicker: 'weather vane · tap',
+    windAria: 'Turn the weather vane and change the wind',
+    windStatus: 'Wind: {name}. {note}.',
+    winds: [
+      { key: 'ne', name: 'north-east', note: 'fair, toward the harbour' },
+      { key: 'nw', name: 'north-west', note: 'crosswind over the tiles' },
+      { key: 'sw', name: 'south-west', note: 'pulls to the square' },
+      { key: 'se', name: 'south-east', note: 'light, holds the height' },
+    ],
+    codex: 'People and the cat →', hint: 'Drag a corner to resize · remembered',
     audioLabel: 'Receiver · music', audioNote: 'Joe Hisaishi’s tracks live in the receiver itself.',
     returnLabel: 'Back to the start of the route', more: 'Read more',
   },
@@ -158,7 +176,7 @@ function mountTrailerResizer(route) {
     let stored = 0;
     try { stored = Number(localStorage.getItem(storageKey)); } catch (e) { /* private */ }
     const { max } = limits();
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(max, 760));
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : max);
   };
   const detach = () => {
     if (activeHandle) {
@@ -297,6 +315,26 @@ export async function mount(ctx) {
   let ringTimer = 0;
   let lifting = false;
 
+  // Weather vane: one click turns the wind; the needle and the readout answer.
+  const windRose = route.querySelector('[data-kik-windrose]');
+  const windName = route.querySelector('[data-kik-wind-name]');
+  const windNote = route.querySelector('[data-kik-wind-note]');
+  const windStatus = route.querySelector('[data-kik-wind-status]');
+  let windIndex = 0;
+
+  const applyWind = (lang = getLang()) => {
+    const copy = COPY[lang] || COPY.ru;
+    const wind = copy.winds[windIndex];
+    if (!windRose || !wind || !windName || !windNote) return;
+    windRose.dataset.wind = wind.key;
+    windRose.setAttribute('aria-label', `${copy.windAria}. ${wind.name}, ${wind.note}`);
+    windName.textContent = wind.name;
+    windNote.textContent = wind.note;
+    if (windStatus) {
+      windStatus.textContent = copy.windStatus.replace('{name}', wind.name).replace('{note}', wind.note);
+    }
+  };
+
   const applyCopy = (lang = getLang()) => {
     const copy = COPY[lang] || COPY.ru;
     const put = (selector, html) => { const el = route.querySelector(selector); if (el) el.innerHTML = html; };
@@ -333,6 +371,7 @@ export async function mount(ctx) {
     const tocToggleEl = route.querySelector('[data-kik-toc-toggle]');
     if (tocToggleEl) tocToggleEl.setAttribute('aria-label', lang === 'ru' ? 'Маршрут зала' : 'Hall route');
     renderTeaser(teaser, characters, lang);
+    applyWind(lang);
   };
 
   const lift = () => {
@@ -356,8 +395,22 @@ export async function mount(ctx) {
   const onMomentKey = (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onMoment(); } };
   const onReturn = () => root.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
 
+  const onWind = () => {
+    const copy = COPY[getLang()] || COPY.ru;
+    windIndex = (windIndex + 1) % copy.winds.length;
+    applyWind(getLang());
+  };
+  const onWindKey = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onWind();
+    }
+  };
+
   momentEl?.addEventListener('click', onMoment);
   momentEl?.addEventListener('keydown', onMomentKey);
+  windRose?.addEventListener('click', onWind);
+  windRose?.addEventListener('keydown', onWindKey);
   returnButton?.addEventListener('click', onReturn);
 
   const observers = [];
@@ -457,6 +510,7 @@ export async function mount(ctx) {
     stills: route.querySelectorAll('.kik-frame__img').length,
     slots: route.querySelectorAll('[data-kik-frame-slot]:not([hidden])').length,
     dots: dotIndex,
+    wind: windIndex + 1,
     trailerWidth: trailerResizer.width,
     trailerDragging: trailerResizer.dragging,
     audioWidgets: document.querySelectorAll('film-audio-player').length,
@@ -474,6 +528,8 @@ export async function mount(ctx) {
       trailerResizer.destroy();
       momentEl?.removeEventListener('click', onMoment);
       momentEl?.removeEventListener('keydown', onMomentKey);
+      windRose?.removeEventListener('click', onWind);
+      windRose?.removeEventListener('keydown', onWindKey);
       tocToggle?.removeEventListener('click', onTocToggle);
       document.removeEventListener('keydown', onTocDoc);
       document.removeEventListener('pointerdown', onTocDoc);

@@ -206,6 +206,7 @@ function buildDialog() {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    lockPlanScroll(false);
     if (!closeQuietly) triggerOpen.focus({ preventScroll: true });
     closeQuietly = false;
   });
@@ -233,6 +234,10 @@ function buildDialog() {
     if (strip.scrollWidth <= strip.clientWidth + 1) return;
     event.preventDefault();
     strip.scrollLeft += event.deltaY;
+  }, { passive: false });
+
+  dialog.addEventListener('wheel', (event) => {
+    if (!event.target.closest('[data-hm-strip]')) event.preventDefault();
   }, { passive: false });
 
   strip.addEventListener('click', (event) => {
@@ -383,8 +388,23 @@ function centerFrame(frame) {
   strip.scrollLeft += frameBox.left - stripBox.left - (stripBox.width - frameBox.width) / 2;
 }
 
+let planScrollY = 0;
+
+function lockPlanScroll(lock) {
+  if (lock) {
+    planScrollY = window.scrollY;
+    document.body.classList.add('hall-plan-open');
+    document.body.style.top = `-${planScrollY}px`;
+  } else {
+    document.body.classList.remove('hall-plan-open');
+    document.body.style.removeProperty('top');
+    window.scrollTo(0, planScrollY);
+  }
+}
+
 function openPlan() {
   if (!dialog) return;
+  lockPlanScroll(true);
   renderPlan();
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');

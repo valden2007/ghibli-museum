@@ -2361,3 +2361,11 @@ body.film-page[data-film-world='nausicaa'] film-audio-player:not([compact]) .fap
     display: none !important;
   }
 }
+
+/* Plan dialog: freeze the hall page underneath, keeping the scroll position. */
+body.hall-plan-open {
+  position: fixed !important;
+  inset-inline: 0;
+  width: 100%;
+  overflow: hidden !important;
+}

@@ -1176,7 +1176,7 @@ body[data-film-world="boy-heron"] .boy-trailer__credit {
 
 body[data-film-world="boy-heron"] .boy-room--trailer .boy-plaque {
   width: min(100%, 56ch);
-  margin: clamp(18px, 3vw, 28px) 0 0;
+  margin: 0 0 clamp(18px, 3vw, 28px);
 }
 
 /* ---------- Step 3/4 responsive ---------- */

@@ -615,3 +615,16 @@ body.film-page[data-film-world="porco-rosso"] .prc-resizer {
     grid-template-areas: "trailer" "radio";
   }
 }
+
+
+/* Final cockpit order: radio above, trailer almost full width. */
+body.film-page[data-film-world="porco-rosso"] .prc-cockpit__grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "radio" "trailer";
+}
+
+body.film-page[data-film-world="porco-rosso"] .prc-bay,
+body.film-page[data-film-world="porco-rosso"] .prc-resizer {
+  width: 100%;
+  max-width: 1120px;
+}

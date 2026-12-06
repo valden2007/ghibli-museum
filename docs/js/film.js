@@ -14,7 +14,7 @@ import { createMotionController } from './motion.js';
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261206-qa1';
+const SCENE_VERSION = '20261207-qa2';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
@@ -104,7 +104,7 @@ function loadFilmTheme(id) {
   }
   sceneThemeLink = document.createElement('link');
   sceneThemeLink.rel = 'stylesheet';
-  sceneThemeLink.href = `${href}${id === 'mononoke' ? '?v=20261209-mon1' : ''}`;
+  sceneThemeLink.href = `${href}?v=${SCENE_VERSION}`;
   sceneThemeLink.dataset.filmTheme = id;
   document.head.append(sceneThemeLink);
 }
@@ -132,7 +132,7 @@ async function mountLaputaVisual(film) {
   if (!styleLink) {
     styleLink = document.createElement('link');
     styleLink.rel = 'stylesheet';
-    styleLink.href = 'css/scene-laputa.css';
+    styleLink.href = `css/scene-laputa.css?v=${SCENE_VERSION}`;
     styleLink.dataset.laputaStyle = '';
     styleReady = new Promise((resolve) => {
       styleLink.addEventListener('load', resolve, { once: true });
@@ -145,7 +145,7 @@ async function mountLaputaVisual(film) {
   try {
     await styleReady;
     heroEl.after(route);
-    const module = await import('./scenes/laputa.js');
+    const module = await import(`./scenes/laputa.js?v=${SCENE_VERSION}`);
     activeSceneModule = module.default || module;
     const settings = { get: getSettings, subscribe: subscribeSettings };
     const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.get().effects;
@@ -171,7 +171,7 @@ async function mountNausicaaVisual(film) {
   if (!styleLink) {
     styleLink = document.createElement('link');
     styleLink.rel = 'stylesheet';
-    styleLink.href = 'css/scene-nausicaa.css';
+    styleLink.href = `css/scene-nausicaa.css?v=${SCENE_VERSION}`;
     styleLink.dataset.nausicaaStyle = '';
     styleReady = new Promise((resolve) => {
       styleLink.addEventListener('load', resolve, { once: true });
@@ -184,7 +184,7 @@ async function mountNausicaaVisual(film) {
   try {
     await styleReady;
     heroEl.after(route);
-    const module = await import('./scenes/nausicaa.js');
+    const module = await import(`./scenes/nausicaa.js?v=${SCENE_VERSION}`);
     activeSceneModule = module.default || module;
     const settings = { get: getSettings, subscribe: subscribeSettings };
     const effectLevel = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.get().effects;

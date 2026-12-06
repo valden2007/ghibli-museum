@@ -27,7 +27,7 @@
     (() => {
       if (new URLSearchParams(location.search).get('id') === 'laputa') {
         document.documentElement.dataset.laputaPreflight = 'true';
-        document.write('<link rel="stylesheet" href="css/scene-laputa.css" data-laputa-style>');
+        document.write('<link rel="stylesheet" href="css/scene-laputa.css?v=20261207-qa2" data-laputa-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'nausicaa') {
@@ -43,38 +43,38 @@
         document.documentElement.dataset.porcoPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
-        document.write('<link rel="stylesheet" href="css/scene-porco.css?v=20261206-qa1" data-porco-style>');
+        document.write('<link rel="stylesheet" href="css/scene-porco.css?v=20261207-qa2" data-porco-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'kiki') {
         document.documentElement.dataset.kikiPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
-        document.write('<link rel="stylesheet" href="css/scene-kiki.css?v=20261206-qa1" data-kiki-style>');
+        document.write('<link rel="stylesheet" href="css/scene-kiki.css?v=20261207-qa2" data-kiki-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'totoro') {        document.documentElement.dataset.totoroPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261206-qa1" data-totoro-style>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261207-qa2" data-totoro-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'mononoke') {
         document.documentElement.dataset.mononokePreflight = 'true';
-        document.write('<link rel="stylesheet" href="css/films/mononoke.css?v=20261209-mon1" data-mononoke-style>');
+        document.write('<link rel="stylesheet" href="css/films/mononoke.css?v=20261207-qa2" data-mononoke-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'spirited-away') {
         document.documentElement.dataset.saPreflight = 'true';
-        document.write('<link rel="stylesheet" href="css/films/spirited-away.css?v=20261204-sa12" data-sa-style>');
+        document.write('<link rel="stylesheet" href="css/films/spirited-away.css?v=20261207-qa2" data-sa-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'howl') {
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<link rel="preload" as="fetch" href="data/howl-slides.json?v=20261210-howl16" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261206-qa1" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261207-qa2" data-howl-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'boy-heron') {
@@ -82,9 +82,9 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/boy/boy-estate-bg.webp">');
-        document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261206-qa1" crossorigin>');
-        document.write('<link rel="preload" as="fetch" href="data/boy-heron-characters.json?v=20261206-qa1" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261206-qa1" data-boy-style>');
+        document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261207-qa2" crossorigin>');
+        document.write('<link rel="preload" as="fetch" href="data/boy-heron-characters.json?v=20261207-qa2" crossorigin>');
+        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261207-qa2" data-boy-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
@@ -92,7 +92,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/ponyo/hero.webp">');
-        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261205-ponyo4" data-ponyo-style>');
+        document.write('<link rel="stylesheet" href="css/films/ponyo.css?v=20261207-qa2" data-ponyo-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'wind-rises') {
@@ -100,7 +100,7 @@
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="image" href="img/scenes/wind-rises/hero.webp">');
-        document.write('<link rel="stylesheet" href="css/films/wind-rises.css?v=20261206-wind4" data-wind-style>');
+        document.write('<link rel="stylesheet" href="css/films/wind-rises.css?v=20261207-qa2" data-wind-style>');
         return;
       }
       document.write('<link rel="stylesheet" href="css/fonts.css">');
@@ -108,7 +108,7 @@
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261206-qa1">
+  <link rel="stylesheet" href="css/components.css?v=20261207-qa2">
   <link rel="stylesheet" href="css/catalog-card.css">
   <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
@@ -1075,6 +1075,22 @@
             <h2 class="kik-title" id="kik-flight-title">Небо<br>над городом</h2>
             <p class="kik-lead">Метла, ветер в плаще и город, который видно целиком. Один жест — и маршрут сдвигается на точку вперёд.</p>
             <div class="kik-slot" data-kik-slot="facts"></div>
+            <div class="kik-windrose" data-kik-windrose data-wind="ne" tabindex="0" role="button" aria-label="Повернуть флюгер и сменить ветер">
+              <span class="kik-windrose__dial" aria-hidden="true">
+                <span class="kik-windrose__card kik-windrose__card--n">С</span>
+                <span class="kik-windrose__card kik-windrose__card--e">В</span>
+                <span class="kik-windrose__card kik-windrose__card--s">Ю</span>
+                <span class="kik-windrose__card kik-windrose__card--w">З</span>
+                <span class="kik-windrose__needle"></span>
+                <span class="kik-windrose__hub"></span>
+              </span>
+              <span class="kik-windrose__read">
+                <span class="kik-windrose__kicker" data-kik-wind-kicker>флюгер · нажми</span>
+                <strong class="kik-windrose__name" data-kik-wind-name>северо-восток</strong>
+                <span class="kik-windrose__note" data-kik-wind-note>попутный, к гавани</span>
+              </span>
+              <span class="kik-sr" data-kik-wind-status aria-live="polite"></span>
+            </div>
             <p class="kik-broom__hint">нажми на открытку — штемпель и отправка</p>
             <p class="kik-sr" data-kik-status aria-live="polite"></p>
           </div>
@@ -1530,10 +1546,10 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261206-qa1"></script>
+  <script type="module" src="js/film.js?v=20261207-qa2"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>
-  <script type="module" src="js/hall-map.js?v=20261206-qa1"></script>
+  <script type="module" src="js/hall-map.js?v=20261207-qa2"></script>
 </body>
 </html>

@@ -906,3 +906,5 @@ body.film-page[data-film-world="wind-rises"] .wind-nav__panel :focus-visible { o
     animation: none !important;
   }
 }
+
+body.film-page[data-film-world="wind-rises"] #trailer .wind-copy { width: min(100%, 1120px); }

@@ -28,7 +28,7 @@ const COPY = {
     momentHint: 'нажми на кадр кабины — нырок и стрелка высотомера',
     status: 'Нырок: волна, один крен и стрелка высотомера.',
     artifactCaption: 'Порко · один нырок', diveAria: 'Нырнуть: волна от самолёта, один жест и стрелка высотомера',
-    codex: 'Обитатели неба и моря →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
+    codex: 'Люди и свинья →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
     audioLabel: 'Приёмник · джаз', audioNote: 'Треки Дзэ Хисаиси — прямо в приёмнике.',
     returnLabel: 'К началу полёта', more: 'Подробнее',
   },
@@ -54,7 +54,7 @@ const COPY = {
     momentHint: 'click the cockpit frame — a dive and the altimeter needle',
     status: 'Dive: a wave, one bank and the altimeter needle.',
     artifactCaption: 'Porco · one dive', diveAria: 'Dive: a wave from the plane, one gesture and the altimeter needle',
-    codex: 'Inhabitants of sky and sea →', hint: 'Drag a corner to resize · remembered',
+    codex: 'People and the pig →', hint: 'Drag a corner to resize · remembered',
     audioLabel: 'Receiver · jazz', audioNote: 'Joe Hisaishi’s tracks live in the receiver itself.',
     returnLabel: 'Back to the start of the flight', more: 'Read more',
   },
@@ -148,7 +148,7 @@ function mountTrailerResizer(route) {
   const restore = () => {
     if (!isDesktop()) { resizer.style.removeProperty('width'); delete resizer.dataset.width; return; }
     let stored = 0; try { stored = Number(localStorage.getItem(storageKey)); } catch (e) { /* ignore */ }
-    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : Math.min(limits().max, 760));
+    applyWidth(Number.isFinite(stored) && stored > 0 ? stored : limits().max);
   };
   const detach = () => {
     if (activeHandle) {

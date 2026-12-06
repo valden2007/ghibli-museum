@@ -89,7 +89,7 @@ const UI = {
     chapterHint: 'nine chapters',
     chapterClose: 'Close chapters',
     charactersIntro: 'Sosuke, Lisa and Koichi on the cliff, Ponyo, Fujimoto and Granmamare in the sea, Toki, Yoshie and Kayo at the care home. Full stories live in the chronicle.',
-    charactersMore: 'Inhabitants of sea and land →',
+    charactersMore: 'People of sea and land →',
     radioLabel: 'Radio by the sea',
     radioNote: 'Joe Hisaishi · the tide score.',
     posterCaption: 'Official poster',
@@ -115,7 +115,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="ponyo"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/ponyo.css?v=20261205-ponyo4';
+  link.href = 'css/films/ponyo.css?v=20261207-qa2';
   link.dataset.ponyoStyle = '';
   themed?.remove();
   document.head.append(link);
