@@ -28,6 +28,7 @@ const COPY = {
     status: 'Открытка отправлена: штемпель и одна точка маршрута.',
     artifactCaption: 'Кики · один жест',
     windKicker: 'флюгер · нажми',
+    windCards: ['С', 'В', 'Ю', 'З'],
     windAria: 'Повернуть флюгер и сменить ветер',
     windStatus: 'Ветер: {name}. {note}.',
     winds: [
@@ -63,6 +64,7 @@ const COPY = {
     status: 'Postcard sent: the stamp and one route dot.',
     artifactCaption: 'Kiki · one gesture',
     windKicker: 'weather vane · tap',
+    windCards: ['N', 'E', 'S', 'W'],
     windAria: 'Turn the weather vane and change the wind',
     windStatus: 'Wind: {name}. {note}.',
     winds: [
@@ -317,9 +319,11 @@ export async function mount(ctx) {
 
   // Weather vane: one click turns the wind; the needle and the readout answer.
   const windRose = route.querySelector('[data-kik-windrose]');
+  const windKicker = route.querySelector('[data-kik-wind-kicker]');
   const windName = route.querySelector('[data-kik-wind-name]');
   const windNote = route.querySelector('[data-kik-wind-note]');
   const windStatus = route.querySelector('[data-kik-wind-status]');
+  const windCards = [...route.querySelectorAll('[data-kik-wind-card]')];
   let windIndex = 0;
 
   const applyWind = (lang = getLang()) => {
@@ -328,6 +332,8 @@ export async function mount(ctx) {
     if (!windRose || !wind || !windName || !windNote) return;
     windRose.dataset.wind = wind.key;
     windRose.setAttribute('aria-label', `${copy.windAria}. ${wind.name}, ${wind.note}`);
+    if (windKicker) windKicker.textContent = copy.windKicker;
+    windCards.forEach((card, index) => { card.textContent = copy.windCards[index]; });
     windName.textContent = wind.name;
     windNote.textContent = wind.note;
     if (windStatus) {

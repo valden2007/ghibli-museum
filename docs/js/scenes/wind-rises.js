@@ -163,7 +163,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="wind-rises"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/wind-rises.css?v=20261207-qa2';
+  link.href = 'css/films/wind-rises.css?v=20261207-qa3';
   link.dataset.windStyle = '';
   themed?.remove();
   document.head.append(link);
