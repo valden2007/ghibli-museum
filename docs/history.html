@@ -7,9 +7,16 @@
   <title>Ghibli Museum — история</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="preload" href="fonts/cormorant-garamond-300-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-400-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/components.css?v=20261206-timeline1">
+  <link rel="stylesheet" href="css/history.css?v=20261206-history1">
   <link rel="stylesheet" href="css/catalog-card.css">
   <style>
     @view-transition { navigation: auto; }
@@ -32,19 +39,48 @@
     <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
 
-  <main>
-    <section class="container" style="padding-top: 32px;">
-      <h1 data-i18n="history.title">История студии</h1>
-      <p data-i18n="history.subtitle">Ключевые вехи Studio Ghibli.</p>
+  <main class="history-main">
+    <section class="chron-hero" id="history-hero">
+      <div class="chron-hero__media" aria-hidden="true"></div>
+      <div class="container chron-hero__inner">
+        <p class="chron-kicker" data-i18n="history.kicker">Архив студии · 1963–2026</p>
+        <h1 class="chron-title" data-i18n="history.title">История студии</h1>
+        <p class="chron-lead" data-i18n="history.heroLead">От первых телесериалов Тоси до музея, парка и новой эры. Хроника студии, собранная по эпохам, фильмам и людям, которые её создали.</p>
+        <nav class="chron-chips" aria-label="Эпохи">
+          <a href="#chapter-roots" data-i18n="history.chipRoots">Корни · 1941–1984</a>
+          <a href="#chapter-founding" data-i18n="history.chipFounding">Основание · 1985–1992</a>
+          <a href="#chapter-mononoke-world" data-i18n="history.chipRecognition">Признание · 1996–2014</a>
+          <a href="#chapter-digital-era" data-i18n="history.chipNewEra">Новая эра · 2018–2026</a>
+        </nav>
+      </div>
     </section>
-    <div id="history-list" class="container"></div>
-    <section class="container" style="padding-bottom: 48px;">
-      <a class="back-link" href="index.html#timeline">← Вернуться к таймлайну</a>
-    </section>
+
+    <div class="container chron-shell">
+      <aside class="chron-side" aria-label="Содержание">
+        <div class="chron-side__sticky">
+          <p class="chron-side__label" data-i18n="history.toc">Содержание</p>
+          <ol class="chron-toc" id="history-toc"></ol>
+          <div class="chron-progress" aria-hidden="true"><span id="history-progress-fill"></span></div>
+          <a class="chron-back" href="index.html#timeline">← <span data-i18n="history.back">К таймлайну</span></a>
+        </div>
+      </aside>
+
+      <div class="chron-content">
+        <details class="chron-mobile-toc">
+          <summary data-i18n="history.toc">Содержание</summary>
+          <ol class="chron-toc" id="history-toc-mobile"></ol>
+        </details>
+        <div id="history-list"></div>
+        <div class="chron-end">
+          <a class="chron-back" href="index.html#timeline">← <span data-i18n="history.back">К таймлайну</span></a>
+          <a class="chron-back" href="#history-hero" data-i18n="history.top">Наверх</a>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script type="module" src="js/history.js"></script>
+  <script type="module" src="js/history.js?v=20261206-history1"></script>
   <script type="module" src="js/settings-ui.js"></script>
 </body>
 </html>

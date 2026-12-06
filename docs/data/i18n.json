@@ -233,5 +233,14 @@
   "nau.lightbox.label": { "ru": "Галерея", "en": "Gallery" },
   "nau.lightbox.close": { "ru": "Закрыть", "en": "Close" },
   "nau.lightbox.prev": { "ru": "Предыдущее изображение", "en": "Previous image" },
-  "nau.lightbox.next": { "ru": "Следующее изображение", "en": "Next image" }
+  "nau.lightbox.next": { "ru": "Следующее изображение", "en": "Next image" },
+  "history.kicker": { "ru": "Архив студии · 1963–2026", "en": "Studio archive · 1963–2026" },
+  "history.heroLead": { "ru": "От первых телесериалов Тоси до музея, парка и новой эры. Хроника студии, собранная по эпохам, фильмам и людям, которые её создали.", "en": "From Toei's early series and the first Nausicaä to the museum, the park and a new era. The studio chronicle, gathered by eras, films and the people who made it." },
+  "history.toc": { "ru": "Содержание", "en": "Contents" },
+  "history.chipRoots": { "ru": "Корни · 1941–1984", "en": "Roots · 1941–1984" },
+  "history.chipFounding": { "ru": "Основание · 1985–1992", "en": "Founding · 1985–1992" },
+  "history.chipRecognition": { "ru": "Признание · 1996–2014", "en": "Recognition · 1996–2014" },
+  "history.chipNewEra": { "ru": "Новая эра · 2018–2026", "en": "New era · 2018–2026" },
+  "history.back": { "ru": "К таймлайну", "en": "Back to timeline" },
+  "history.top": { "ru": "Наверх", "en": "Back to top" }
 }

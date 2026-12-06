@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/components.css?v=20261206-timeline1">
   <link rel="stylesheet" href="css/catalog-card.css">
 </head>
 <body>
@@ -48,10 +48,20 @@
       <div class="container">
         <h2 data-reveal data-i18n="timeline.title"><span>Таймлайн студии</span></h2>
         <p data-i18n="timeline.subtitle">Ключевые вехи с 1985 года.</p>
+        <p class="timeline-prologue"><a href="history.html#roots">До студии · 1941–1984 →</a></p>
         <div class="timeline">
           <div class="timeline-sticky">
+            <figure class="timeline-frame" id="timeline-frame">
+              <img id="timeline-image" alt="" loading="eager" decoding="async">
+            </figure>
+            <p class="timeline-era" id="timeline-era">1985–1992 · Основание</p>
             <div class="timeline-year" id="timeline-year">1985</div>
             <div class="timeline-title" id="timeline-title">Основание студии</div>
+            <p class="timeline-sticky__lead" id="timeline-lead"></p>
+            <div class="timeline-sticky__links">
+              <a id="timeline-link" href="history.html#1985-founding">Читать главу →</a>
+              <a id="timeline-film-link" href="#" hidden>Смотреть зал →</a>
+            </div>
           </div>
           <div class="timeline-list" id="timeline-list"></div>
         </div>
@@ -96,7 +106,7 @@
   </footer>
 
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261206-timeline1"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
 </body>

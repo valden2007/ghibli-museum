@@ -65,9 +65,10 @@ export function initSettingsUI() {
     window.audioManager.playGlobal?.();
   });
   function syncThemeButton(playing) {
-    trackStop.textContent = playing ? 'Стоп' : 'Играть';
+    trackStop.textContent = playing ? '⏹' : '▶';
     trackStop.dataset.playing = playing ? 'true' : 'false';
     trackStop.setAttribute('aria-label', playing ? 'Остановить тему сайта' : 'Включить тему сайта');
+    trackStop.title = playing ? 'Остановить тему сайта' : 'Включить тему сайта';
   }
   window.addEventListener('ghibli:global-state', (event) => syncThemeButton(Boolean(event.detail?.playing)));
   syncThemeButton(Boolean(window.audioManager?.isGlobalPlaying?.()));
