@@ -594,3 +594,36 @@ body.film-page[data-film-world="kiki"] .kik-audio {
   width: min(100%, 500px);
   margin-inline: auto;
 }
+
+
+/* Desktop cockpit: copy left, radio top-right, wide trailer below. */
+@media (min-width: 1101px) {
+  body.film-page[data-film-world="kiki"] .kik-cockpit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    grid-template-areas:
+      "copy audio"
+      "bay bay";
+    align-items: start;
+    gap: clamp(24px, 3vw, 44px);
+  }
+
+  body.film-page[data-film-world="kiki"] .kik-copy { grid-area: copy; }
+  body.film-page[data-film-world="kiki"] .kik-cockpit__grid { display: contents; }
+  body.film-page[data-film-world="kiki"] .kik-audio {
+    grid-area: audio;
+    width: min(100%, 500px);
+    margin-inline: 0;
+    justify-self: end;
+  }
+  body.film-page[data-film-world="kiki"] .kik-bay {
+    grid-area: bay;
+    width: 100%;
+  }
+  body.film-page[data-film-world="kiki"] .kik-resizer { margin-inline: auto; }
+}
+
+@media (min-width: 1101px) {
+  body.film-page[data-film-world="kiki"] .kik-audio { z-index: 5; }
+  body.film-page[data-film-world="kiki"] .kik-bay { position: relative; z-index: 4; }
+}

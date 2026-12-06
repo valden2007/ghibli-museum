@@ -14,7 +14,7 @@ import { createMotionController } from './motion.js';
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261207-qa4';
+const SCENE_VERSION = '20261207-qa5';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');

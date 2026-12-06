@@ -4,7 +4,7 @@ const LOCATIONS = [
   { id: 'sky', target: 'film-hero', ru: 'Небо', en: 'Sky' },
   { id: 'island', target: 'lap-island', ru: 'Остров', en: 'Island', titleRu: 'Остров над облаками', titleEn: 'The island above the clouds', copyRu: 'Мы достигли острова. Ветер стих, но сад ещё молчит.', copyEn: 'We reached the island. The wind fell silent, but the garden is still asleep.' },
   { id: 'garden', target: 'lap-garden', ru: 'Сад', en: 'Garden', titleRu: 'Сад среди руин', titleEn: 'Garden among the ruins', copyRu: 'Тишина древнего сада хранит следы тех, кто жил здесь до нас.', copyEn: 'The stillness of the ancient garden keeps traces of those who lived here before us.' },
-  { id: 'tower', target: 'lap-tower', ru: 'Башня', en: 'Tower', titleRu: 'Механизмы и память', titleEn: 'Mechanisms and memory', copyRu: 'Лифт поднимается по башне. Остров просыпается.', copyEn: 'The lift climbs the tower. The island awakens.' },
+  { id: 'tower', target: 'lap-tower', ru: 'Башня', en: 'Tower', titleRu: 'Механизмы и память', titleEn: 'Mechanisms and memory', copyRu: 'Башня хранит механизмы и свет. Остров ждёт.', copyEn: 'The tower keeps its mechanisms and light. The island waits.' },
   { id: 'music', target: 'lap-music', ru: 'Борт', en: 'Airship', titleRu: 'Музыка на борту', titleEn: 'Music aboard the airship', copyRu: 'Голос неба — найденная запись путешествия.', copyEn: 'A voice from the sky, found in the flight log.' },
   { id: 'archive', target: 'lap-archive', ru: 'Архив', en: 'Archive', titleRu: 'Полевой архив', titleEn: 'Field archive' },
 ];
@@ -26,19 +26,6 @@ const DAY_LABELS = {
 };
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
-
-const LIFT_LEVELS = {
-  ru: [
-    { read: 'этаж I · корни', line: 'Лифт внизу: корни держат остров.' },
-    { read: 'этаж II · механизм', line: 'Шестерни просыпаются одна за другой.' },
-    { read: 'этаж III · кристалл', line: 'Наверху кристалл отвечает на свет.' },
-  ],
-  en: [
-    { read: 'floor I · roots', line: 'The lift is down: roots hold the island.' },
-    { read: 'floor II · mechanism', line: 'The gears wake one after another.' },
-    { read: 'floor III · crystal', line: 'At the top, the crystal answers the light.' },
-  ],
-};
 
 async function loadLaputaCharacters() {
   try {
@@ -75,6 +62,8 @@ function makeChart(route, getMotion) {
   const close = chart.querySelector('.lap-chart__close');
   const shade = chart.querySelector('.lap-chart__shade');
   const buttons = [...chart.querySelectorAll('[data-lap-goto]')];
+  const countEl = chart.querySelector('[data-lap-chart-count]');
+  const currentEl = chart.querySelector('[data-lap-chart-current]');
   let currentId = null;
   const applyScale = () => {
     const scale = Math.min(1, (window.innerWidth - 28) / 380, (window.innerHeight - 120) / 520);
@@ -92,12 +81,18 @@ function makeChart(route, getMotion) {
   const setActive = (id) => {
     if (currentId === id) return;
     currentId = id;
-    buttons.forEach((button) => {
+    let index = -1;
+    buttons.forEach((button, i) => {
       const active = button.dataset.lapGoto === id;
+      if (active) index = i;
       button.classList.toggle('is-active', active);
       if (active) button.setAttribute('aria-current', 'location');
       else button.removeAttribute('aria-current');
     });
+    if (countEl && index >= 0) {
+      countEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
+    }
+    if (currentEl) currentEl.textContent = (buttons[index]?.lastChild?.textContent || '').trim();
   };
   const onPoint = (event) => {
     const button = event.currentTarget;
@@ -127,6 +122,8 @@ function makeChart(route, getMotion) {
         const location = LOCATIONS.find((item) => item.target === button.dataset.lapGoto);
         if (location) button.lastChild.textContent = location[lang];
       });
+      const active = buttons.find((button) => button.classList.contains('is-active'));
+      if (currentEl && active) currentEl.textContent = (active.lastChild?.textContent || '').trim();
     },
     destroy() {
       toggle.removeEventListener('click', onToggle);
@@ -706,9 +703,6 @@ export async function mount(ctx) {
   const restoreSections = moveSections(route);
   const chart = makeChart(route, () => motionEnabled);
   const crew = route.querySelector('[data-lap-crew]');
-  const lift = route.querySelector('[data-lap-lift]');
-  const liftRead = route.querySelector('[data-lap-lift-read]');
-  const whisper = route.querySelector('[data-lap-whisper]');
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
   const trailerResizer = mountTrailerResizer(route);
@@ -718,7 +712,6 @@ export async function mount(ctx) {
   let effects = settings.get().effects;
   let motionEnabled = !mediaQuery.matches && effects !== 'off';
   let activeEvent = null;
-  let liftLevel = 1;
 
   root.classList.add('laputa-hero');
   route.classList.add('laputa-route');
@@ -733,29 +726,6 @@ export async function mount(ctx) {
     activeEvent = null;
     route.classList.remove('is-awake');
     body.classList.remove('lap-awake');
-  };
-
-  const setLift = (level, lang = getLang(), announce = false) => {
-    liftLevel = Math.max(1, Math.min(3, Number(level) || 1));
-    if (!lift) return;
-    const copy = (LIFT_LEVELS[lang] || LIFT_LEVELS.ru)[liftLevel - 1];
-    lift.dataset.level = String(liftLevel);
-    lift.setAttribute('aria-pressed', String(liftLevel === 3));
-    const action = liftLevel === 3
-      ? (lang === 'ru' ? 'Спустить вниз' : 'Lower it')
-      : (lang === 'ru' ? 'Поднять выше' : 'Raise it');
-    lift.setAttribute('aria-label', lang === 'ru'
-      ? `Лифт башни: ${copy.read}. ${action}`
-      : `Tower lift: ${copy.read}. ${action}`);
-    if (liftRead) liftRead.textContent = copy.read;
-    if (whisper) whisper.textContent = copy.line;
-    if (announce && liftRead) liftRead.setAttribute('aria-live', 'polite');
-    route.classList.toggle('is-awake', liftLevel === 3);
-    body.classList.toggle('lap-awake', liftLevel === 3);
-  };
-
-  const onLift = () => {
-    setLift(liftLevel >= 3 ? 1 : liftLevel + 1);
   };
 
   const revealNodes = route.querySelectorAll('[data-lap-reveal]');
@@ -839,7 +809,6 @@ export async function mount(ctx) {
     });
     const mapCaption = route.querySelector('[data-lap-map-caption]');
     if (mapCaption) mapCaption.textContent = lang === 'ru' ? 'Схема острова · лист II' : 'Island scheme · sheet II';
-    setLift(liftLevel, lang);
     const cornerLabels = {
       'top-left': ['Изменить размер трейлера за левый верхний угол', 'Resize trailer from the top-left corner'],
       'top-right': ['Изменить размер трейлера за правый верхний угол', 'Resize trailer from the top-right corner'],
@@ -873,8 +842,6 @@ export async function mount(ctx) {
     stopEvent();
   }
 
-  setLift(liftLevel);
-  lift?.addEventListener('click', onLift);
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
   mediaQuery.addEventListener?.('change', onMotionPreference);
@@ -894,7 +861,6 @@ export async function mount(ctx) {
     crew: crew?.children.length || 0,
     crewPng: crew?.querySelectorAll('.lap-person img').length || 0,
     crewMonograms: crew?.querySelectorAll('.lap-person__monogram').length || 0,
-    liftLevel,
     canvas: document.querySelectorAll('canvas').length,
     audioWidgets: document.querySelectorAll('film-audio-player').length,
     audioWidgetCollapsed: document.querySelector('film-audio-player:not([compact]) .fap-widget')?.classList.contains('laputa-collapsed') || false,
@@ -918,7 +884,6 @@ export async function mount(ctx) {
       floatingAudioUI.destroy();
       musicUI?.destroy();
       if (musicSlot) musicSlot.replaceChildren(...originalMusicChildren);
-      lift?.removeEventListener('click', onLift);
       archiveTop?.removeEventListener('click', onArchiveTop);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

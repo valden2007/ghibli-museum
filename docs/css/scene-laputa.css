@@ -356,13 +356,13 @@ body.lap-theater film-audio-player:not([compact]) .fap-widget { visibility: hidd
 .laputa-room[data-lap-motion="on"] .lap-archive__content > *.is-found { opacity: 1; transform: none; }
 
 /* Flight chart: restored map navigation in the room's own material. */
-.lap-chart { position: fixed; z-index: 999; right: clamp(14px, 2.4vw, 32px); bottom: clamp(14px, 3vh, 30px); width: 62px; height: 62px; pointer-events: none; --chart-scale: 1; }
+.lap-chart { position: fixed; z-index: 999; left: clamp(14px, 2.4vw, 32px); bottom: clamp(14px, 3vh, 30px); width: 62px; height: 62px; pointer-events: none; --chart-scale: 1; }
 .lap-chart__shade { position: fixed; z-index: 0; inset: 0; background: rgba(4, 13, 15, 0.66); opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
 .lap-chart.is-open .lap-chart__shade { opacity: 1; pointer-events: auto; }
 .lap-chart__toggle { position: relative; z-index: 3; display: grid; width: 62px; height: 62px; padding: 9px; place-items: center; border: 1px solid rgba(213, 188, 126, 0.78); border-radius: 50%; color: var(--lap-brass-light); background: linear-gradient(155deg, #17383a, #091b1e); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); pointer-events: auto; transition: border-color 180ms ease, transform 180ms ease; }
 .lap-chart__toggle:hover { border-color: #f0dfb3; transform: rotate(5deg); }
 .lap-chart__toggle img { width: 100%; height: 100%; }
-.lap-chart__panel { position: fixed; z-index: 2; right: clamp(14px, 2.4vw, 32px); bottom: calc(clamp(14px, 3vh, 30px) + 78px); box-sizing: border-box; width: min(380px, calc(100vw - 28px)); max-height: calc(100vh - 120px); padding: 22px; overflow: auto; border: 1px solid rgba(213, 188, 126, 0.62); border-radius: 12px; color: #e8ddc0; background: linear-gradient(160deg, #10292b, #0a1d20 62%, #071517); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 0 0 4px rgba(9, 22, 24, 0.5); opacity: 0; transform: translateY(8px) scale(0.96); transform-origin: bottom right; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lap-chart__panel { position: fixed; z-index: 2; left: clamp(14px, 2.4vw, 32px); bottom: calc(clamp(14px, 3vh, 30px) + 78px); box-sizing: border-box; width: min(380px, calc(100vw - 28px)); max-height: calc(100vh - 120px); padding: 22px; overflow: auto; border: 1px solid rgba(213, 188, 126, 0.62); border-radius: 12px; color: #e8ddc0; background: linear-gradient(160deg, #10292b, #0a1d20 62%, #071517); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 0 0 4px rgba(9, 22, 24, 0.5); opacity: 0; transform: translateY(8px) scale(0.96); transform-origin: bottom left; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .lap-chart__panel[hidden] { display: block; visibility: hidden; }
 .lap-chart.is-open .lap-chart__panel { opacity: 1; transform: translateY(0) scale(var(--chart-scale)); visibility: visible; pointer-events: auto; }
 .lap-chart__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
@@ -400,17 +400,6 @@ body.lap-theater film-audio-player:not([compact]) .fap-widget { visibility: hidd
   .lap-location { padding-block: 48px; }
   .lap-vitrine,
   .lap-vitrine__content { min-height: 620px; }
-  .lap-vitrine--tower { display: flex; flex-direction: column; }
-  .lap-vitrine--tower .lap-vitrine__content { order: 1; }
-  .lap-vitrine--tower .lap-tower__photos { order: 2; }
-  .lap-vitrine--tower .lap-lift-wrap {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    order: 3;
-    width: 150px;
-    margin: 6px 18px 22px auto;
-  }
   .lap-tower__photos { position: relative; top: auto; right: auto; width: 100%; padding: 0 18px 28px; transform: none; gap: 12px; }
   .lap-tower__photo--roots { width: 72%; }
   .lap-tower__seal { position: relative; right: auto; bottom: auto; width: 76px; height: 76px; margin: 16px auto 0; }
@@ -456,7 +445,7 @@ body.lap-theater film-audio-player:not([compact]) .fap-widget { visibility: hidd
   .lap-person__role { overflow: visible; text-overflow: clip; white-space: normal; }
   .lap-cockpit { gap: 18px; }
   .lap-trailer-bay { width: 100%; }
-  .lap-chart__panel { right: 14px; bottom: 86px; padding: 18px; }
+  .lap-chart__panel { left: 14px; right: auto; bottom: 86px; padding: 18px; }
   .lap-archive { padding: 54px var(--lap-gutter); }
   .lap-archive__head { padding-right: 0; }
   .lap-archive__intro { grid-template-columns: minmax(0, 1fr); gap: 30px; }
@@ -501,150 +490,60 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__co
 }
 
 
-/* Tower lift: a three-stop brass cabin instead of a crystal pulse. */
-.lap-lift-wrap {
+/* Flight chart: left-side navigation, finished brass face. */
+.lap-chart__panel::before {
   position: absolute;
-  z-index: 6;
-  right: 6%;
-  bottom: 7%;
-  display: grid;
-  width: 176px;
-  justify-items: end;
-  gap: 6px;
-}
-
-.lap-lift {
-  position: relative;
-  display: block;
-  width: 96px;
-  height: 184px;
-  margin-left: auto;
-  padding: 0;
-  border: 1px solid rgba(240, 223, 179, 0.22);
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(240, 223, 179, 0.05), rgba(3, 9, 10, 0.18) 40%, rgba(3, 9, 10, 0.3));
-  cursor: pointer;
-  transition: border-color 200ms ease, background 200ms ease;
-}
-
-.lap-lift:hover,
-.lap-lift:focus-visible {
-  border-color: rgba(240, 223, 179, 0.55);
-  background: linear-gradient(180deg, rgba(240, 223, 179, 0.08), rgba(3, 9, 10, 0.2) 40%, rgba(3, 9, 10, 0.34));
-}
-
-.lap-lift__rail {
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 50%;
-  width: 2px;
-  background: linear-gradient(180deg, rgba(240, 223, 179, 0.14), rgba(240, 223, 179, 0.7) 24%, rgba(240, 223, 179, 0.22));
-  transform: translateX(-50%);
-}
-
-.lap-lift__rail::before,
-.lap-lift__rail::after {
-  position: absolute;
-  left: 50%;
-  width: 18px;
-  height: 1px;
-  background: rgba(240, 223, 179, 0.5);
-  transform: translateX(-50%);
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, rgba(240, 223, 179, 0.68), transparent);
   content: "";
 }
 
-.lap-lift__rail::before { top: 0; }
-.lap-lift__rail::after { bottom: 0; }
+.lap-chart__head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(213, 188, 126, 0.22);
+}
 
-.lap-lift__cabin {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
+.lap-chart__head strong {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.lap-chart__steps button span {
   display: grid;
-  width: 30px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   place-items: center;
-  border: 1px solid rgba(240, 223, 179, 0.72);
-  border-radius: 3px;
-  background: linear-gradient(160deg, #253036, #0b1719 72%);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(240, 223, 179, 0.08);
-  transform: translateX(-50%);
-  transition: bottom 420ms cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 300ms ease;
-}
-
-.lap-lift[data-level="2"] .lap-lift__cabin { bottom: 82px; }
-.lap-lift[data-level="3"] .lap-lift__cabin { bottom: 150px; }
-
-.lap-lift__lamp {
-  display: block;
-  width: 6px;
-  height: 6px;
+  border: 1px solid rgba(213, 188, 126, 0.34);
   border-radius: 50%;
-  background: rgba(240, 223, 179, 0.22);
-  box-shadow: 0 0 0 1px rgba(240, 223, 179, 0.28);
-  transition: background 240ms ease, box-shadow 240ms ease;
+  background: rgba(5, 15, 17, 0.34);
+  font-size: 0.62rem;
 }
 
-.lap-lift[data-level="2"] .lap-lift__lamp { background: #b98445; box-shadow: 0 0 8px rgba(185, 132, 69, 0.6); }
-.lap-lift[data-level="3"] .lap-lift__lamp { background: #f0dfb3; box-shadow: 0 0 14px rgba(240, 223, 179, 0.9); }
+.lap-chart__steps button.is-active span {
+  border-color: rgba(240, 223, 179, 0.72);
+  background: rgba(213, 188, 126, 0.16);
+  box-shadow: 0 0 12px rgba(240, 223, 179, 0.2);
+}
 
-.lap-lift__stops {
-  position: absolute;
-  top: 12px;
-  right: 0;
-  bottom: 12px;
+.lap-chart__foot {
   display: flex;
-  flex-direction: column;
+  margin-top: 12px;
+  padding-top: 10px;
+  align-items: center;
   justify-content: space-between;
-  color: rgba(240, 223, 179, 0.62);
+  gap: 12px;
+  border-top: 1px solid rgba(213, 188, 126, 0.2);
+  color: #9d8a61;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.54rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.lap-lift__read {
-  margin: 0;
-  color: #d8c58f;
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  text-align: right;
-}
-
-.lap-lift:hover .lap-lift__cabin,
-.lap-lift:focus-visible .lap-lift__cabin {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(240, 223, 179, 0.35);
-}
-
-.lap-lift:focus-visible {
-  outline: 2px solid #f0dfb3;
-  outline-offset: 4px;
-}
-
-.laputa-route.is-awake .lap-awakening-wave {
-  animation: lap-awake-wave 1150ms ease-out 1;
-}
-
-@keyframes lap-awake-wave {
-  0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.12); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(28); }
-}
-
-@media (max-width: 600px) {
-  .lap-lift-wrap { right: 6%; bottom: 6%; width: 126px; }
-  .lap-lift { width: 72px; height: 142px; }
-  .lap-lift__cabin { width: 24px; height: 28px; bottom: 11px; }
-  .lap-lift[data-level="2"] .lap-lift__cabin { bottom: 62px; }
-  .lap-lift[data-level="3"] .lap-lift__cabin { bottom: 114px; }
-  .lap-lift__stops { font-size: 0.48rem; }
-  .lap-lift__read { font-size: 0.6rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lap-lift__cabin,
-  .lap-lift__lamp { transition: none; }
-  .laputa-route.is-awake .lap-awakening-wave { animation: none; opacity: 0; }
-}
+.lap-chart__foot [data-lap-chart-count] { color: #f0dfb3; }
+.lap-chart__foot [data-lap-chart-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
