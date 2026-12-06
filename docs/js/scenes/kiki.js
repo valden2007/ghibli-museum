@@ -27,7 +27,7 @@ const COPY = {
     broomLabel: 'отправить', broomAria: 'Поставить штемпель и отправить открытку: маршрут сдвинется на одну точку',
     status: 'Открытка отправлена: штемпель и одна точка маршрута.',
     artifactCaption: 'Кики · один жест',
-    codex: 'Люди и кот →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
+    codex: 'Обитатели Корико →', hint: 'Потяни угол, чтобы изменить размер · сохраняется',
     audioLabel: 'Приёмник · музыка', audioNote: 'Треки Дзэ Хисаиси — прямо в приёмнике.',
     returnLabel: 'К началу маршрута', more: 'Подробнее',
   },
@@ -53,7 +53,7 @@ const COPY = {
     broomLabel: 'send', broomAria: 'Stamp and send the postcard: the route moves one dot forward',
     status: 'Postcard sent: the stamp and one route dot.',
     artifactCaption: 'Kiki · one gesture',
-    codex: 'People and the cat →', hint: 'Drag a corner to resize · remembered',
+    codex: 'Inhabitants of Koriko →', hint: 'Drag a corner to resize · remembered',
     audioLabel: 'Receiver · music', audioNote: 'Joe Hisaishi’s tracks live in the receiver itself.',
     returnLabel: 'Back to the start of the route', more: 'Read more',
   },
@@ -408,6 +408,11 @@ export async function mount(ctx) {
       ['Коробка для художницы', 'Ящик с красками и холстом. Держать ровно, не переворачивать.'],
       ['Письмо без имени', 'Только улица и чернильный штемпель. Спросить у пекаря.'],
       ['Мелкий пакет', 'Специи для кухни. Пахнет так, что Дзидзи чихает.'],
+      ['Хлеб для бабушки', 'Каравай из пекарни у гавани. Отнести до полудня, пока не остыл.'],
+      ['Письмо в аптеку', 'Рецепт на синей бумаге. Печать сова, адресат — старый аптекарь.'],
+      ['Посылка с пластинкой', 'Хрупкая пластинка в картонном конверте. Не оставлять под дождём.'],
+      ['Букет для мадам', 'Полевые цветы, перевязаны лентой. Поставить в воду сразу.'],
+      ['Кот в коробке', 'Нет, не Дзидзи. Просто кот. Коробку не открывать до места.'],
     ],
     en: [
       ['Madame’s pie', 'Still warm, wrapped in paper and tied with string. Do not shake.'],
@@ -415,6 +420,11 @@ export async function mount(ctx) {
       ['A box for the artist', 'Paints and a canvas. Keep it level, do not turn it over.'],
       ['A letter without a name', 'Only a street and an ink stamp. Ask the baker.'],
       ['A small packet', 'Spices for the kitchen. It smells so much that Jiji sneezes.'],
+      ['Bread for the grandmother', 'A loaf from the harbour bakery. Deliver before noon, while it is still warm.'],
+      ['A letter to the apothecary', 'A prescription on blue paper. An owl seal, the old apothecary is the addressee.'],
+      ['A parcel with a record', 'A fragile record in a cardboard sleeve. Do not leave it in the rain.'],
+      ['Flowers for madame', 'Wildflowers tied with a ribbon. Put them in water at once.'],
+      ['A cat in a box', 'No, not Jiji. Just a cat. Do not open the box until you arrive.'],
     ],
   };
   const ordersBox = route.querySelector('[data-kik-orders]');
@@ -429,6 +439,8 @@ export async function mount(ctx) {
     if (orderTitle) orderTitle.textContent = title;
     if (orderText) orderText.textContent = text;
     if (orderStatus) orderStatus.textContent = `${title}. ${text}`;
+    const orderLabel = ordersBox?.querySelector('.kik-orders__label');
+    if (orderLabel) orderLabel.textContent = (getLang() === 'en' ? 'LETTER ' : 'ПИСЬМО ') + (orderIndex + 1) + ' / ' + list.length;
     if (ordersBox) { ordersBox.classList.remove('is-new'); void ordersBox.offsetWidth; ordersBox.classList.add('is-new'); }
   }
   const onNextOrder = () => showOrder(true);

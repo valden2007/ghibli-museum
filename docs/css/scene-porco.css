@@ -588,3 +588,30 @@ body.film-page[data-film-world="porco-rosso"] .prc-log :focus-visible {
   }
   body.film-page[data-film-world="porco-rosso"] .prc-log__button:hover { transform: none; }
 }
+
+
+/* QA: radio top-right, wide trailer, square audio panel. */
+body.film-page[data-film-world="porco-rosso"] .prc-cockpit__grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  grid-template-areas: "trailer radio";
+}
+
+body.film-page[data-film-world="porco-rosso"] .prc-audio {
+  grid-area: radio;
+  align-self: start;
+}
+
+body.film-page[data-film-world="porco-rosso"] .prc-bay {
+  grid-area: trailer;
+}
+
+body.film-page[data-film-world="porco-rosso"] .prc-resizer {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  body.film-page[data-film-world="porco-rosso"] .prc-cockpit__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "trailer" "radio";
+  }
+}

@@ -2570,3 +2570,56 @@ body.film-page[data-film-world="howl"] #trailer .howl-copy {
     linear-gradient(0deg, rgba(6, 10, 12, 0.55), transparent 40%),
     linear-gradient(160deg, var(--howl-accent-soft), transparent 58%);
 }
+
+
+/* ---------- QA pass: square plates, one uniform rule, motif between dots ---------- */
+
+body.film-page[data-film-world="howl"] .howl-copy {
+  border-radius: 0 !important;
+}
+
+body.film-page[data-film-world="howl"] .howl-copy::after {
+  height: 1px;
+  background: var(--howl-accent) !important;
+}
+
+body.film-page[data-film-world="howl"] .film-section h2 {
+  border-bottom: 1px solid var(--howl-accent) !important;
+}
+
+body.film-page[data-film-world="howl"] .film-section h2::after {
+  display: none !important;
+}
+
+body.film-page[data-film-world="howl"] .howl-vitrine {
+  border-radius: 0 !important;
+}
+
+body.film-page[data-film-world="howl"] .howl-wall {
+  background-image: linear-gradient(180deg, var(--howl-wall), #0b1013 72%, #141a1d) !important;
+}
+
+body.film-page[data-film-world="howl"] .howl-wall::before,
+body.film-page[data-film-world="howl"] .howl-wall::after {
+  top: 50%;
+  right: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--howl-accent);
+  content: "";
+  transform: translateY(-50%);
+}
+
+body.film-page[data-film-world="howl"] .howl-wall::before {
+  left: calc(50% - 84px);
+}
+
+body.film-page[data-film-world="howl"] .howl-wall::after {
+  left: calc(50% + 84px);
+}
+
+body.film-page[data-film-world="howl"] .howl-wall__motif {
+  z-index: 2;
+  background: var(--howl-wall-deep);
+}

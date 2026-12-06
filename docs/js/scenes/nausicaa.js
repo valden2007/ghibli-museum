@@ -140,7 +140,7 @@ function renderPeople(container, film, lang) {
   });
   const chronicle = document.querySelector('.nau-chronicle-link');
   if (chronicle) {
-    chronicle.textContent = lang === 'ru' ? 'Люди долины →' : 'Valley people →';
+    chronicle.textContent = lang === 'ru' ? 'Обитатели долины →' : 'Inhabitants of the valley →';
     const lead = entries[0];
     if (lead) chronicle.href = `character.html?id=nausicaa&character=${encodeURIComponent(lead.id)}#${encodeURIComponent(lead.id)}`;
   }
@@ -219,7 +219,7 @@ function applyNausicaaCopy(route, lang) {
     handle.setAttribute('aria-label', t(corners[handle.dataset.nauTrailerHandle]));
   });
   const people = route.querySelector('[data-nau-portraits]');
-  if (people) people.setAttribute('aria-label', lang === 'ru' ? 'Люди и существа долины' : 'People and creatures of the valley');
+  if (people) people.setAttribute('aria-label', lang === 'ru' ? 'Обитатели долины' : 'Inhabitants of the valley');
   const lightbox = document.querySelector('#film-lightbox');
   if (lightbox) {
     lightbox.setAttribute('aria-label', t('nau.lightbox.label'));

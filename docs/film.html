@@ -43,21 +43,21 @@
         document.documentElement.dataset.porcoPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
-        document.write('<link rel="stylesheet" href="css/scene-porco.css" data-porco-style>');
+        document.write('<link rel="stylesheet" href="css/scene-porco.css?v=20261206-qa1" data-porco-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'kiki') {
         document.documentElement.dataset.kikiPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
-        document.write('<link rel="stylesheet" href="css/scene-kiki.css" data-kiki-style>');
+        document.write('<link rel="stylesheet" href="css/scene-kiki.css?v=20261206-qa1" data-kiki-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'totoro') {        document.documentElement.dataset.totoroPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<meta name="page-kind" content="place">');
         document.write('<link rel="preload" as="fetch" href="data/films.json" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261210-tot5" data-totoro-style>');
+        document.write('<link rel="stylesheet" href="css/scene-totoro.css?v=20261206-qa1" data-totoro-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'mononoke') {
@@ -74,7 +74,7 @@
         document.documentElement.dataset.howlPreflight = 'true';
         document.documentElement.dataset.type = 'place';
         document.write('<link rel="preload" as="fetch" href="data/howl-slides.json?v=20261210-howl16" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261210-howl16" data-howl-style>');
+        document.write('<link rel="stylesheet" href="css/films/howl.css?v=20261206-qa1" data-howl-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'boy-heron') {
@@ -84,7 +84,7 @@
         document.write('<link rel="preload" as="image" href="img/scenes/boy/boy-estate-bg.webp">');
         document.write('<link rel="preload" as="fetch" href="data/boy-stills.json?v=20261213-boy68" crossorigin>');
         document.write('<link rel="preload" as="fetch" href="data/boy-heron-characters.json?v=20261213-boy68" crossorigin>');
-        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261213-boy68" data-boy-style>');
+        document.write('<link rel="stylesheet" href="css/films/boy-heron.css?v=20261206-qa1" data-boy-style>');
         return;
       }
       if (new URLSearchParams(location.search).get('id') === 'ponyo') {
@@ -108,7 +108,7 @@
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=20261210-nav3">
+  <link rel="stylesheet" href="css/components.css?v=20261206-qa1">
   <link rel="stylesheet" href="css/catalog-card.css">
   <link rel="stylesheet" href="css/hall-map.css?v=20261209-nav2">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
@@ -1530,10 +1530,10 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261213-boy68"></script>
+  <script type="module" src="js/film.js?v=20261206-qa1"></script>
   <script type="module" src="js/settings-ui.js"></script>
   <script type="module" src="js/audio-manager.js"></script>
   <script type="module" src="js/film-audio-player.js"></script>
-  <script type="module" src="js/hall-map.js?v=20261209-nav2"></script>
+  <script type="module" src="js/hall-map.js?v=20261206-qa1"></script>
 </body>
 </html>

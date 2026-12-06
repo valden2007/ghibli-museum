@@ -89,7 +89,7 @@ const UI = {
     chapterHint: 'nine chapters',
     chapterClose: 'Close chapters',
     charactersIntro: 'Sosuke, Lisa and Koichi on the cliff, Ponyo, Fujimoto and Granmamare in the sea, Toki, Yoshie and Kayo at the care home. Full stories live in the chronicle.',
-    charactersMore: 'People of sea and land →',
+    charactersMore: 'Inhabitants of sea and land →',
     radioLabel: 'Radio by the sea',
     radioNote: 'Joe Hisaishi · the tide score.',
     posterCaption: 'Official poster',

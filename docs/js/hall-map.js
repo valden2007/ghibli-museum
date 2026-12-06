@@ -228,6 +228,13 @@ function buildDialog() {
       centerFrame(edge);
     }
   });
+  strip.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (strip.scrollWidth <= strip.clientWidth + 1) return;
+    event.preventDefault();
+    strip.scrollLeft += event.deltaY;
+  }, { passive: false });
+
   strip.addEventListener('click', (event) => {
     const frame = event.target.closest('.hall-frame');
     if (!frame || isChronicle || !frame.classList.contains('is-current')) return;

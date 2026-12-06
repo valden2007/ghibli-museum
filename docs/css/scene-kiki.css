@@ -378,3 +378,63 @@ body.film-page[data-film-world="kiki"] .kik-flight.is-sending .kik-artifact::aft
 body.film-page[data-film-world="kiki"] .kik-flight.is-sending .kik-artifact { animation: kik-card-pick 0.42s ease-out 1; }
 
 body.film-page[data-film-world="kiki"] .kik-artifact.has-stamp::after { opacity: 0.8; transform: rotate(-7deg) scale(1); }
+
+
+/* ---------- QA pass: square panels, radio top-right, wide trailer ---------- */
+
+body.film-page[data-film-world="kiki"] .kik-glass,
+body.film-page[data-film-world="kiki"] .kik-audio,
+body.film-page[data-film-world="kiki"] .kik-screen,
+body.film-page[data-film-world="kiki"] .kik-orders,
+body.film-page[data-film-world="kiki"] .kik-note {
+  border-radius: 0 !important;
+}
+
+body.film-page[data-film-world="kiki"] .kik-divider {
+  background: rgba(232, 185, 106, 0.38) !important;
+}
+
+body.film-page[data-film-world="kiki"] .kik-cockpit__grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  grid-template-areas: "trailer radio";
+}
+
+body.film-page[data-film-world="kiki"] .kik-audio {
+  grid-area: radio;
+  align-self: start;
+}
+
+body.film-page[data-film-world="kiki"] .kik-bay {
+  grid-area: trailer;
+}
+
+body.film-page[data-film-world="kiki"] .kik-resizer {
+  width: 100%;
+}
+
+body.film-page[data-film-world="kiki"] .kik-orders {
+  padding: 26px 18px 16px;
+  background-color: #f2ead6;
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(58, 42, 28, 0.07) 27px 28px);
+  transform: rotate(-0.5deg);
+}
+
+body.film-page[data-film-world="kiki"] .kik-orders::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 34px;
+  background:
+    linear-gradient(135deg, transparent 49.5%, rgba(58, 42, 28, 0.16) 50%, transparent 50.5%),
+    linear-gradient(225deg, transparent 49.5%, rgba(58, 42, 28, 0.16) 50%, transparent 50.5%);
+  content: "";
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  body.film-page[data-film-world="kiki"] .kik-cockpit__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "trailer" "radio";
+  }
+}

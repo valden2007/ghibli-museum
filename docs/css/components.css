@@ -2308,3 +2308,56 @@ body.film-page[data-film-world='nausicaa'] film-audio-player:not([compact]) .fap
    the rest get the compact museum index below. */
 .film-page #film-subnav { display: none !important; }
 .film-page .film-section { scroll-margin-top: 84px; }
+
+
+/* Hall QA: square section/panel backgrounds and hidden live-region statuses. */
+.film-page .film-section,
+.film-page .mon-copy,
+.film-page .tot-glass,
+.film-page .lap-glass,
+.film-page .lap-radio,
+.film-page .lap-screen,
+.film-page .prc-glass,
+.film-page .prc-audio,
+.film-page .prc-screen,
+.film-page .prc-note {
+  border-radius: 0 !important;
+}
+
+.film-page .tot-divider {
+  background: rgba(222, 208, 173, 0.38) !important;
+}
+
+.film-page .prc-divider {
+  background: rgba(184, 115, 51, 0.42) !important;
+}
+
+/* Status paragraphs are for screen readers only; without this rule the
+   same order/fact text was also visible under the card. */
+.film-page [class$="-sr"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* One rule style for every hall heading: solid, single thickness, square. */
+.film-page .film-section h2 {
+  max-width: none !important;
+  border-bottom-style: solid !important;
+  border-bottom-width: 1px !important;
+  border-radius: 0 !important;
+}
+
+/* Film halls already have a compact player in the scene; the floating full
+   player would sit on top of the content on phones. */
+@media (max-width: 720px) {
+  film-audio-player:not([compact]) {
+    display: none !important;
+  }
+}

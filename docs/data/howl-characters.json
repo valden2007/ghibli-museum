@@ -1,12 +1,12 @@
 {
   "film": "howl",
   "title": {
-    "ru": "Люди ходячего замка",
-    "en": "People of the moving castle"
+    "ru": "Обитатели ходячего замка",
+    "en": "Inhabitants of the moving castle"
   },
   "meta": {
     "ru": {
-      "title": "Люди ходячего замка",
+      "title": "Обитатели ходячего замка",
       "kicker": "Ходячий замок · 2004",
       "intro": "Шляпница, волшебник, огонь, ученик, ведьма, королевский двор и все, кого война втягивает в чужую игру.",
       "back": "Вернуться в зал Ходячего замка",
@@ -14,7 +14,7 @@
       "footer": "Ходячий замок · 2004 · Хаяо Миядзаки"
     },
     "en": {
-      "title": "People of the moving castle",
+      "title": "Inhabitants of the moving castle",
       "kicker": "Howl's Moving Castle · 2004",
       "intro": "A hatter, a wizard, a fire, an apprentice, a witch, the royal court and everyone the war pulls into someone else's game.",
       "back": "Back to the Howl hall",

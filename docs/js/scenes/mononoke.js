@@ -22,7 +22,7 @@ const UI = {
   ru: {
     stillCredit: 'Studio Ghibli · кадр',
     slot: 'кадр: {scene} — manual drop',
-    teaserMore: 'Люди и боги →',
+    teaserMore: 'Обитатели леса и города →',
     teaserAria: 'Открыть хронику персонажей Мононоке',
     momentCaption: 'Сан · один вдох леса',
     momentAria: 'Коснуться кадра: один вдох леса и туман',
@@ -38,7 +38,7 @@ const UI = {
   en: {
     stillCredit: 'Studio Ghibli · still',
     slot: 'still: {scene} — manual drop',
-    teaserMore: 'People and gods →',
+    teaserMore: 'Inhabitants of forest and town →',
     teaserAria: 'Open the Mononoke character chronicle',
     momentCaption: 'San · one breath of the forest',
     momentAria: 'Touch the still: one breath of the forest and mist',

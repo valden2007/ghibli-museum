@@ -1703,3 +1703,9 @@ body[data-film-world="boy-heron"] .boy-floor--radio .boy-manual__text {
   border: 1px solid rgba(196, 210, 196, 0.26);
   background: rgba(8, 16, 14, 0.72);
 }
+
+
+/* QA: keep the radio plate square like the rest of the hall panels. */
+body[data-film-world="boy-heron"] .boy-radio {
+  border-radius: 0 !important;
+}
