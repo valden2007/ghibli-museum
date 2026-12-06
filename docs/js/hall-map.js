@@ -236,10 +236,6 @@ function buildDialog() {
     strip.scrollLeft += event.deltaY;
   }, { passive: false });
 
-  dialog.addEventListener('wheel', (event) => {
-    if (!event.target.closest('[data-hm-strip]')) event.preventDefault();
-  }, { passive: false });
-
   strip.addEventListener('click', (event) => {
     const frame = event.target.closest('.hall-frame');
     if (!frame || isChronicle || !frame.classList.contains('is-current')) return;
