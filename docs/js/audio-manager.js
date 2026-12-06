@@ -55,6 +55,9 @@ function ensureGlobal() {
   globalAudio.loop = audioData?.global?.loop !== false;
   globalAudio.volume = muted ? 0 : globalVolume();
   globalAudio.preload = 'auto';
+  // Drive the UI from the real media element, not only from the call sites.
+  globalAudio.addEventListener('play', () => emitGlobalState(true));
+  globalAudio.addEventListener('pause', () => emitGlobalState(false));
   return globalAudio;
 }
 
