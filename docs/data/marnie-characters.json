@@ -1,0 +1,154 @@
+{
+  "film": "marnie",
+  "noAudio": true,
+  "title": {
+    "ru": "Воспоминания о Марни",
+    "en": "When Marnie Was There"
+  },
+  "meta": {
+    "ru": {
+      "title": "Тени у моря",
+      "kicker": "Воспоминания о Марни · 2014",
+      "intro": "Шесть человек, вокруг которых память сильнее времени.",
+      "back": "Вернуться в зал «Воспоминания о Марни»",
+      "hall": "К экспозиции",
+      "footer": "Воспоминания о Марни · 2014 · Хиромаса Ёнэбаяси"
+    },
+    "en": {
+      "title": "Shadows by the sea",
+      "kicker": "When Marnie Was There · 2014",
+      "intro": "Six people around whom memory is stronger than time.",
+      "back": "Back to the When Marnie Was There hall",
+      "hall": "To the exhibition",
+      "footer": "When Marnie Was There · 2014 · Хиромаса Ёнэбаяси"
+    }
+  },
+  "characters": [
+    {
+      "id": "anna",
+      "name": {
+        "ru": "Анна",
+        "en": "Anna Sasaki"
+      },
+      "role": {
+        "ru": "девочка из приёмной семьи",
+        "en": "girl from a foster family"
+      },
+      "description": {
+        "ru": "Замкнутая и ранимая, она не верит, что её можно любить.",
+        "en": "Withdrawn and vulnerable, she does not believe she can be loved."
+      },
+      "detail": {
+        "ru": "Анна прячет чувства за вежливой маской. Встреча с Марни даёт ей место, где можно быть собой, и помогает принять свою семью.",
+        "en": "Anna hides her feelings behind a polite mask. Meeting Marnie gives her a place where she can be herself and helps her accept her family."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/anna.png"
+    },
+    {
+      "id": "marnie",
+      "name": {
+        "ru": "Марни",
+        "en": "Marnie"
+      },
+      "role": {
+        "ru": "девочка из старого дома",
+        "en": "girl from the old house"
+      },
+      "description": {
+        "ru": "Яркая и загадочная, она появляется только для Анны.",
+        "en": "Bright and mysterious, she appears only for Anna."
+      },
+      "detail": {
+        "ru": "Марни не просто подруга: она хранит память, которую Анна должна узнать. Её свобода и грусть делают финал горьким и тёплым.",
+        "en": "Marnie is not simply a friend: she holds a memory Anna must learn. Her freedom and sadness make the ending bitter and warm."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/marnie.png"
+    },
+    {
+      "id": "yoriko",
+      "name": {
+        "ru": "Ёрико",
+        "en": "Yoriko Sasaki"
+      },
+      "role": {
+        "ru": "приёмная мать",
+        "en": "foster mother"
+      },
+      "description": {
+        "ru": "Любит Анну, но не всегда умеет это показать.",
+        "en": "Loves Anna but does not always know how to show it."
+      },
+      "detail": {
+        "ru": "Ёрико боится потерять девочку и поэтому кажется холодной. Их отношения — вторая линия взросления Анны.",
+        "en": "Yoriko fears losing the girl and therefore seems cold. Their relationship is the second line of Anna’s growth."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/yoriko.png"
+    },
+    {
+      "id": "setsu",
+      "name": {
+        "ru": "Сэцу",
+        "en": "Setsu Oiwa"
+      },
+      "role": {
+        "ru": "хозяйка дома у моря",
+        "en": "hostess by the sea"
+      },
+      "description": {
+        "ru": "Добрая и наблюдательная, она даёт Анне пространство.",
+        "en": "Kind and observant, she gives Anna space."
+      },
+      "detail": {
+        "ru": "Сэцу не заставляет Анну открываться. Её дом становится убежищем, где девочка может дышать.",
+        "en": "Setsu does not force Anna to open up. Her house becomes a refuge where the girl can breathe."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/setsu.png"
+    },
+    {
+      "id": "kiyomasa",
+      "name": {
+        "ru": "Киёмаса",
+        "en": "Kiyomasa Ōiwa"
+      },
+      "role": {
+        "ru": "хозяин дома",
+        "en": "host"
+      },
+      "description": {
+        "ru": "Молчаливый и добрый, он тоже знает цену тишине.",
+        "en": "Quiet and kind, he also knows the price of silence."
+      },
+      "detail": {
+        "ru": "Киёмаса редко говорит, но его присутствие делает дом надёжным.",
+        "en": "Kiyomasa rarely speaks, but his presence makes the house reliable."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/kiyomasa.png"
+    },
+    {
+      "id": "hisako",
+      "name": {
+        "ru": "Хисако",
+        "en": "Hisako"
+      },
+      "role": {
+        "ru": "подруга семьи",
+        "en": "family friend"
+      },
+      "description": {
+        "ru": "Знает историю Марни и постепенно открывает её Анне.",
+        "en": "Knows Marnie’s story and gradually reveals it to Anna."
+      },
+      "detail": {
+        "ru": "Хисако соединяет прошлое и настоящее, но делает это осторожно, чтобы не разрушить хрупкий мир девочки.",
+        "en": "Hisako connects past and present but does so carefully, so as not to break the girl’s fragile world."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/When_Marnie_Was_There",
+      "image": "img/scenes/portraits/marnie/hisako.png"
+    }
+  ]
+}

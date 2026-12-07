@@ -1,0 +1,154 @@
+{
+  "film": "poppy-hill",
+  "noAudio": true,
+  "title": {
+    "ru": "Со склона Кокуррико",
+    "en": "From Up on Poppy Hill"
+  },
+  "meta": {
+    "ru": {
+      "title": "Люди Кокуррико",
+      "kicker": "Со склона Кокуррико · 2011",
+      "intro": "Шесть человек, которые пытаются сохранить прошлое, не потеряв будущее.",
+      "back": "Вернуться в зал «Со склона Кокуррико»",
+      "hall": "К экспозиции",
+      "footer": "Со склона Кокуррико · 2011 · Горо Миядзаки"
+    },
+    "en": {
+      "title": "People of Poppy Hill",
+      "kicker": "From Up on Poppy Hill · 2011",
+      "intro": "Six people trying to keep the past without losing the future.",
+      "back": "Back to the From Up on Poppy Hill hall",
+      "hall": "To the exhibition",
+      "footer": "From Up on Poppy Hill · 2011 · Горо Миядзаки"
+    }
+  },
+  "characters": [
+    {
+      "id": "umi",
+      "name": {
+        "ru": "Уми",
+        "en": "Umi Matsuzaki"
+      },
+      "role": {
+        "ru": "школьница",
+        "en": "schoolgirl"
+      },
+      "description": {
+        "ru": "Серьёзная и заботливая, она держит дом и память об отце.",
+        "en": "Serious and caring, she holds the house and her father’s memory together."
+      },
+      "detail": {
+        "ru": "Уми привыкла быть ответственной и не сразу разрешает себе влюбиться. Её путь — научиться говорить о собственном желании.",
+        "en": "Umi is used to being responsible and does not immediately allow herself to fall in love. Her path is learning to speak about her own desire."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/umi.png"
+    },
+    {
+      "id": "shun",
+      "name": {
+        "ru": "Сюн",
+        "en": "Shun Kazama"
+      },
+      "role": {
+        "ru": "школьник, редактор газеты",
+        "en": "student and newspaper editor"
+      },
+      "description": {
+        "ru": "Пишет, спорит и пытается спасти клубный дом.",
+        "en": "Writes, argues and tries to save the clubhouse."
+      },
+      "detail": {
+        "ru": "Сюн уверен, что прошлое можно сохранить, если дать ему место в настоящем. Его чувство к Уми осложняется семейной тайной.",
+        "en": "Shun believes the past can be preserved if given a place in the present. His feelings for Umi are complicated by a family secret."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/shun.png"
+    },
+    {
+      "id": "sora",
+      "name": {
+        "ru": "Сора",
+        "en": "Sora Matsuzaki"
+      },
+      "role": {
+        "ru": "сестра Уми",
+        "en": "Umi’s sister"
+      },
+      "description": {
+        "ru": "Современная и нетерпеливая, она хочет жить своей жизнью.",
+        "en": "Modern and impatient, she wants a life of her own."
+      },
+      "detail": {
+        "ru": "Сора спорит с семейными правилами и показывает, что у Уми есть выбор, которого не было у их матери.",
+        "en": "Sora argues with family rules and shows that Umi has a choice their mother did not."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/sora.png"
+    },
+    {
+      "id": "hana",
+      "name": {
+        "ru": "Хана",
+        "en": "Hana Matsuzaki"
+      },
+      "role": {
+        "ru": "мать Уми",
+        "en": "Umi’s mother"
+      },
+      "description": {
+        "ru": "Хранит дом и память о муже, но не хочет, чтобы дети жили только прошлым.",
+        "en": "Keeps the home and her husband’s memory but does not want her children to live only in the past."
+      },
+      "detail": {
+        "ru": "Хана — тихая сила семьи. Она знает больше, чем говорит, и её молчание тоже часть тайны.",
+        "en": "Hana is the family’s quiet strength. She knows more than she says, and her silence is part of the secret."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/hana.png"
+    },
+    {
+      "id": "shiro",
+      "name": {
+        "ru": "Сиро Мидзунума",
+        "en": "Shirou Mizunuma"
+      },
+      "role": {
+        "ru": "одноклассник",
+        "en": "classmate"
+      },
+      "description": {
+        "ru": "Друг Сюна, который помогает с газетой и клубом.",
+        "en": "Shun’s friend who helps with the newspaper and the club."
+      },
+      "detail": {
+        "ru": "Сиро приносит в фильм юмор и легкость, но и он понимает, что прошлое не всегда удобно.",
+        "en": "Shirou brings humour and lightness, but even he understands that the past is not always convenient."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/shiro.png"
+    },
+    {
+      "id": "ryoko",
+      "name": {
+        "ru": "Рёко",
+        "en": "Ryōko Matsuzaki"
+      },
+      "role": {
+        "ru": "родственница",
+        "en": "relative"
+      },
+      "description": {
+        "ru": "Знает семейную историю и помогает героям увидеть её целиком.",
+        "en": "Knows the family history and helps the heroes see it whole."
+      },
+      "detail": {
+        "ru": "Рёко появляется редко, но именно она соединяет разрозненные воспоминания в одну правду.",
+        "en": "Ryōko appears rarely, but she connects scattered memories into one truth."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/From_Up_on_Poppy_Hill",
+      "image": "img/scenes/portraits/poppy-hill/ryoko.png"
+    }
+  ]
+}

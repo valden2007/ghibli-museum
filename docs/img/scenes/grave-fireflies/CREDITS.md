@@ -9,3 +9,9 @@
 
 Assets are used for the museum hall only. The hall is an independent,
 non-commercial fan project.
+
+## Additional stills
+
+- https://www.youtube.com/watch?v=aTf_o4hEUYg
+- https://www.youtube.com/watch?v=QZbcx0WNrMU
+- https://www.youtube.com/watch?v=Vu6lvl3sDH4

@@ -1,6 +1,10 @@
 import { getLang } from '../i18n.js';
 
-const HALLS = new Set(['grave-fireflies', 'only-yesterday', 'pom-poko', 'yamadas', 'kaguya']);
+const HALLS = new Set([
+  'grave-fireflies', 'only-yesterday', 'pom-poko', 'yamadas', 'kaguya',
+  'ocean-waves', 'whisper-of-the-heart', 'the-cat-returns', 'tales-from-earthsea',
+  'arrietty', 'poppy-hill', 'the-red-turtle', 'marnie', 'earwig'
+]);
 
 // The hall shows only a teaser; the complete roster lives in character.html.
 const TEASER = {
@@ -242,6 +246,384 @@ const COPY = {
       notes: [
         'Earth smells of grass and promises to stay.',
         'The moon does not ask whether she wants to return.'
+      ]
+    }
+  },
+  'ocean-waves': {
+    ru: {
+      kicker: 'Артефакт · фотография',
+      title: 'Море и год',
+      lede: 'Один кадр — школа, другой — море. Нажми, чтобы перевернуть лето.',
+      mark: '海',
+      heroKicker: 'море · школа · память',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Перевернуть фотографию',
+      toggleOn: 'Вернуться к школе',
+      frames: [
+        { file: 'img/scenes/ocean-waves/still-1.webp', alt: 'Школьный двор у моря', caption: 'Школа' },
+        { file: 'img/scenes/ocean-waves/still-2.webp', alt: 'Море в Коти', caption: 'Море' },
+        { file: 'img/scenes/ocean-waves/still-3.webp', alt: 'Поезд в Токио', caption: 'Токио' }
+      ],
+      notes: [
+        'Лето пахнет солью и школьным мелом.',
+        'Море не объясняет, почему всё изменилось.',
+        'В Токио те же люди кажутся другими.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · photograph',
+      title: 'The sea and the year',
+      lede: 'One frame is school, the other is the sea. Press to turn the summer over.',
+      mark: '海',
+      heroKicker: 'sea · school · memory',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Turn the photograph',
+      toggleOn: 'Back to school',
+      frames: [
+        { file: 'img/scenes/ocean-waves/still-1.webp', alt: 'Schoolyard by the sea', caption: 'School' },
+        { file: 'img/scenes/ocean-waves/still-2.webp', alt: 'The sea at Kochi', caption: 'The sea' },
+        { file: 'img/scenes/ocean-waves/still-3.webp', alt: 'Train to Tokyo', caption: 'Tokyo' }
+      ],
+      notes: [
+        'Summer smells of salt and school chalk.',
+        'The sea does not explain why everything changed.',
+        'In Tokyo the same people seem different.'
+      ]
+    }
+  },
+  'whisper-of-the-heart': {
+    ru: {
+      kicker: 'Артефакт · библиотечная карточка',
+      title: 'Карточка читателя',
+      lede: 'Имя на карточке повторяется. Нажми, чтобы найти того, кто читал до тебя.',
+      mark: '本',
+      heroKicker: 'книги · скрипка · первый шаг',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Перевернуть карточку',
+      toggleOn: 'Вернуться к полке',
+      frames: [
+        { file: 'img/scenes/whisper-of-the-heart/still-1.webp', alt: 'Библиотека и книги', caption: 'Библиотека' },
+        { file: 'img/scenes/whisper-of-the-heart/still-2.webp', alt: 'Улицы Токио', caption: 'Токио' },
+        { file: 'img/scenes/whisper-of-the-heart/still-3.webp', alt: 'Мастерская скрипки', caption: 'Мастерская' }
+      ],
+      notes: [
+        'Книги хранят имена тех, кто читал до тебя.',
+        'Город шумит, но внутри библиотеки тихо.',
+        'Первая работа всегда кажется недостаточно хорошей.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · library card',
+      title: 'Reader’s card',
+      lede: 'The same name keeps appearing. Press to find who read before you.',
+      mark: '本',
+      heroKicker: 'books · violin · first step',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Turn the card',
+      toggleOn: 'Back to the shelf',
+      frames: [
+        { file: 'img/scenes/whisper-of-the-heart/still-1.webp', alt: 'Library and books', caption: 'Library' },
+        { file: 'img/scenes/whisper-of-the-heart/still-2.webp', alt: 'Tokyo streets', caption: 'Tokyo' },
+        { file: 'img/scenes/whisper-of-the-heart/still-3.webp', alt: 'Violin workshop', caption: 'Workshop' }
+      ],
+      notes: [
+        'Books keep the names of those who read before you.',
+        'The city is loud, but the library is quiet inside.',
+        'The first work always feels not good enough.'
+      ]
+    }
+  },
+  'the-cat-returns': {
+    ru: {
+      kicker: 'Артефакт · кошачья печать',
+      title: 'Дверь в королевство',
+      lede: 'Обычная улица ведёт во дворец. Нажми на печать, чтобы открыть дверь.',
+      mark: '猫',
+      heroKicker: 'коты · двор · вера в себя',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Открыть дверь',
+      toggleOn: 'Вернуться на улицу',
+      frames: [
+        { file: 'img/scenes/the-cat-returns/still-1.webp', alt: 'Улица и кот', caption: 'Улица' },
+        { file: 'img/scenes/the-cat-returns/still-2.webp', alt: 'Кошачье королевство', caption: 'Королевство' },
+        { file: 'img/scenes/the-cat-returns/still-3.webp', alt: 'Барон и Хару', caption: 'Барон' }
+      ],
+      notes: [
+        'Обычная улица может оказаться порталом.',
+        'Двор живёт по правилам, которые никто не объяснял.',
+        'Иногда достаточно сказать, что ты не согласна.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · cat seal',
+      title: 'The door to the kingdom',
+      lede: 'An ordinary street leads to a palace. Press the seal to open the door.',
+      mark: '猫',
+      heroKicker: 'cats · court · self-belief',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Open the door',
+      toggleOn: 'Back to the street',
+      frames: [
+        { file: 'img/scenes/the-cat-returns/still-1.webp', alt: 'Street and cat', caption: 'Street' },
+        { file: 'img/scenes/the-cat-returns/still-2.webp', alt: 'The Cat Kingdom', caption: 'Kingdom' },
+        { file: 'img/scenes/the-cat-returns/still-3.webp', alt: 'The Baron and Haru', caption: 'The Baron' }
+      ],
+      notes: [
+        'An ordinary street can be a portal.',
+        'The court lives by rules no one explained.',
+        'Sometimes it is enough to say you disagree.'
+      ]
+    }
+  },
+  'tales-from-earthsea': {
+    ru: {
+      kicker: 'Артефакт · драконья тень',
+      title: 'Тень дракона',
+      lede: 'Небо темнеет, когда равновесие нарушено. Нажми, чтобы увидеть тень.',
+      mark: '龍',
+      heroKicker: 'драконы · море · смерть',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Вызвать тень',
+      toggleOn: 'Вернуть свет',
+      frames: [
+        { file: 'img/scenes/tales-from-earthsea/still-1.webp', alt: 'Море и острова', caption: 'Море' },
+        { file: 'img/scenes/tales-from-earthsea/still-2.webp', alt: 'Дракон в небе', caption: 'Дракон' },
+        { file: 'img/scenes/tales-from-earthsea/still-3.webp', alt: 'Аррен и Ястреб', caption: 'Путь' }
+      ],
+      notes: [
+        'Мир держится на равновесии, которого никто не видит.',
+        'Дракон — не армия, а знак болезни мира.',
+        'Смерть делает жизнь ценной, а не бессмысленной.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · dragon shadow',
+      title: 'The dragon’s shadow',
+      lede: 'The sky darkens when the balance breaks. Press to see the shadow.',
+      mark: '龍',
+      heroKicker: 'dragons · sea · death',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Call the shadow',
+      toggleOn: 'Bring back the light',
+      frames: [
+        { file: 'img/scenes/tales-from-earthsea/still-1.webp', alt: 'Sea and islands', caption: 'Sea' },
+        { file: 'img/scenes/tales-from-earthsea/still-2.webp', alt: 'Dragon in the sky', caption: 'Dragon' },
+        { file: 'img/scenes/tales-from-earthsea/still-3.webp', alt: 'Arren and Sparrowhawk', caption: 'The road' }
+      ],
+      notes: [
+        'The world rests on a balance no one can see.',
+        'The dragon is not an army but a sign of the world’s illness.',
+        'Death makes life valuable, not meaningless.'
+      ]
+    }
+  },
+  arrietty: {
+    ru: {
+      kicker: 'Артефакт · булавка',
+      title: 'Маленькая дверь',
+      lede: 'Для лилипута булавка — целый мост. Нажми, чтобы заглянуть под пол.',
+      mark: '小',
+      heroKicker: 'дом · сад · маленький мир',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Открыть дверь',
+      toggleOn: 'Вернуться в сад',
+      frames: [
+        { file: 'img/scenes/arrietty/still-1.webp', alt: 'Ариэтти в саду', caption: 'Сад' },
+        { file: 'img/scenes/arrietty/still-2.webp', alt: 'Дом и лилипуты', caption: 'Дом' },
+        { file: 'img/scenes/arrietty/still-3.webp', alt: 'Шон и Ариэтти', caption: 'Дружба' }
+      ],
+      notes: [
+        'Капля воды здесь больше озера.',
+        'Дом людей — целая страна, если смотреть снизу.',
+        'Забота без уважения тоже может быть опасной.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · pin',
+      title: 'The small door',
+      lede: 'To a borrower a pin is a bridge. Press to look under the floor.',
+      mark: '小',
+      heroKicker: 'house · garden · small world',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Open the door',
+      toggleOn: 'Back to the garden',
+      frames: [
+        { file: 'img/scenes/arrietty/still-1.webp', alt: 'Arrietty in the garden', caption: 'Garden' },
+        { file: 'img/scenes/arrietty/still-2.webp', alt: 'House and borrowers', caption: 'House' },
+        { file: 'img/scenes/arrietty/still-3.webp', alt: 'Shawn and Arrietty', caption: 'Friendship' }
+      ],
+      notes: [
+        'A drop of water is bigger than a lake here.',
+        'A human house is a whole country seen from below.',
+        'Care without respect can be dangerous too.'
+      ]
+    }
+  },
+  'poppy-hill': {
+    ru: {
+      kicker: 'Артефакт · сигнальные флаги',
+      title: 'Флаги в гавани',
+      lede: 'Флаги поднимаются каждое утро. Нажми, чтобы ответить на сигнал.',
+      mark: '港',
+      heroKicker: 'гавань · школа · память',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Поднять флаги',
+      toggleOn: 'Опустить флаги',
+      frames: [
+        { file: 'img/scenes/poppy-hill/still-1.webp', alt: 'Гавань Иокогамы', caption: 'Гавань' },
+        { file: 'img/scenes/poppy-hill/still-2.webp', alt: 'Школьный клуб', caption: 'Клуб' },
+        { file: 'img/scenes/poppy-hill/still-3.webp', alt: 'Уми и Сюн', caption: 'Уми и Сюн' }
+      ],
+      notes: [
+        'Флаги говорят то, что не решаются сказать люди.',
+        'Старый дом помнит больше, чем школа.',
+        'Прошлое не приговор, если назвать его вслух.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · signal flags',
+      title: 'Flags in the harbour',
+      lede: 'The flags go up every morning. Press to answer the signal.',
+      mark: '港',
+      heroKicker: 'harbour · school · memory',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Raise the flags',
+      toggleOn: 'Lower the flags',
+      frames: [
+        { file: 'img/scenes/poppy-hill/still-1.webp', alt: 'Yokohama harbour', caption: 'Harbour' },
+        { file: 'img/scenes/poppy-hill/still-2.webp', alt: 'School clubhouse', caption: 'Club' },
+        { file: 'img/scenes/poppy-hill/still-3.webp', alt: 'Umi and Shun', caption: 'Umi and Shun' }
+      ],
+      notes: [
+        'Flags say what people cannot bring themselves to say.',
+        'The old house remembers more than the school.',
+        'The past is not a sentence if it is named aloud.'
+      ]
+    }
+  },
+  'the-red-turtle': {
+    ru: {
+      kicker: 'Артефакт · панцирь',
+      title: 'Красный панцирь',
+      lede: 'Остров, море и черепаха. Нажми, чтобы услышать воду.',
+      mark: '亀',
+      heroKicker: 'океан · остров · цикл',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Позвать черепаху',
+      toggleOn: 'Вернуться на берег',
+      frames: [
+        { file: 'img/scenes/the-red-turtle/still-1.webp', alt: 'Остров и море', caption: 'Остров' },
+        { file: 'img/scenes/the-red-turtle/still-2.webp', alt: 'Человек и черепаха', caption: 'Черепаха' },
+        { file: 'img/scenes/the-red-turtle/still-3.webp', alt: 'Семья на берегу', caption: 'Семья' }
+      ],
+      notes: [
+        'Море не отвечает, но меняет человека.',
+        'Ярость тоже часть пути к дому.',
+        'Жизнь продолжается без слов.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · shell',
+      title: 'The red shell',
+      lede: 'Island, sea and turtle. Press to hear the water.',
+      mark: '亀',
+      heroKicker: 'ocean · island · cycle',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Call the turtle',
+      toggleOn: 'Back to the shore',
+      frames: [
+        { file: 'img/scenes/the-red-turtle/still-1.webp', alt: 'Island and sea', caption: 'Island' },
+        { file: 'img/scenes/the-red-turtle/still-2.webp', alt: 'Man and turtle', caption: 'Turtle' },
+        { file: 'img/scenes/the-red-turtle/still-3.webp', alt: 'Family on the shore', caption: 'Family' }
+      ],
+      notes: [
+        'The sea does not answer, but it changes the man.',
+        'Rage is part of the road home too.',
+        'Life continues without words.'
+      ]
+    }
+  },
+  marnie: {
+    ru: {
+      kicker: 'Артефакт · письмо',
+      title: 'Письмо из прошлого',
+      lede: 'Конверт без адреса. Нажми, чтобы прочитать то, что помнит дом.',
+      mark: '文',
+      heroKicker: 'море · марши · память',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Открыть письмо',
+      toggleOn: 'Закрыть письмо',
+      frames: [
+        { file: 'img/scenes/marnie/still-1.webp', alt: 'Анна у моря', caption: 'Анна' },
+        { file: 'img/scenes/marnie/still-2.webp', alt: 'Старый дом на маршах', caption: 'Дом' },
+        { file: 'img/scenes/marnie/still-3.webp', alt: 'Анна и Марни', caption: 'Марни' }
+      ],
+      notes: [
+        'Некоторые письма приходят без адреса.',
+        'Дом помнит имена, которые люди забыли.',
+        'Принять любовь иногда труднее, чем потерять.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · letter',
+      title: 'A letter from the past',
+      lede: 'An envelope without an address. Press to read what the house remembers.',
+      mark: '文',
+      heroKicker: 'sea · marshes · memory',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Open the letter',
+      toggleOn: 'Close the letter',
+      frames: [
+        { file: 'img/scenes/marnie/still-1.webp', alt: 'Anna by the sea', caption: 'Anna' },
+        { file: 'img/scenes/marnie/still-2.webp', alt: 'Old house on the marshes', caption: 'House' },
+        { file: 'img/scenes/marnie/still-3.webp', alt: 'Anna and Marnie', caption: 'Marnie' }
+      ],
+      notes: [
+        'Some letters arrive without an address.',
+        'The house remembers names people have forgotten.',
+        'Accepting love can be harder than losing it.'
+      ]
+    }
+  },
+  earwig: {
+    ru: {
+      kicker: 'Артефакт · зелье',
+      title: 'Котёл и дверь',
+      lede: 'В доме ведьмы каждая дверь — правило. Нажми, чтобы заглянуть внутрь.',
+      mark: '魔',
+      heroKicker: 'ведьма · дом · характер',
+      heroCta: 'Войти в зал ↓',
+      toggle: 'Открыть дверь',
+      toggleOn: 'Закрыть дверь',
+      frames: [
+        { file: 'img/scenes/earwig/still-1.webp', alt: 'Ая в доме ведьмы', caption: 'Ая' },
+        { file: 'img/scenes/earwig/still-2.webp', alt: 'Комната с зельями', caption: 'Зелья' },
+        { file: 'img/scenes/earwig/still-3.webp', alt: 'Белла Яга', caption: 'Белла Яга' }
+      ],
+      notes: [
+        'Магия здесь начинается с мытья посуды.',
+        'У каждой комнаты свой запрет.',
+        'Ученица не обязана быть удобной.'
+      ]
+    },
+    en: {
+      kicker: 'Artifact · potion',
+      title: 'Cauldron and door',
+      lede: 'In a witch’s house every door is a rule. Press to look inside.',
+      mark: '魔',
+      heroKicker: 'witch · house · character',
+      heroCta: 'Enter the hall ↓',
+      toggle: 'Open the door',
+      toggleOn: 'Close the door',
+      frames: [
+        { file: 'img/scenes/earwig/still-1.webp', alt: 'Earwig in the witch’s house', caption: 'Earwig' },
+        { file: 'img/scenes/earwig/still-2.webp', alt: 'Room of potions', caption: 'Potions' },
+        { file: 'img/scenes/earwig/still-3.webp', alt: 'Bella Yaga', caption: 'Bella Yaga' }
+      ],
+      notes: [
+        'Magic here begins with washing the dishes.',
+        'Every room has its own prohibition.',
+        'A pupil does not have to be convenient.'
       ]
     }
   }

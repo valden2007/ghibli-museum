@@ -41,7 +41,8 @@
         "ru": "Поездка в Ямагату и воспоминания о пятом классе заставляют её услышать собственный голос. Таэко не меняет жизнь в один день — она учится разрешать себе хотеть другого.",
         "en": "A trip to Yamagata and memories of fifth grade make her hear her own voice. Taeko does not change her life in a day — she learns to allow herself to want something else."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday",
+      "image": "img/scenes/portraits/only-yesterday/taeko.png"
     },
     {
       "id": "toshio",
@@ -61,7 +62,8 @@
         "ru": "Рядом с ним Таэко впервые за долгое время не нужно торопиться и соответствовать чужому расписанию. Его спокойствие — не равнодушие, а привычка слушать.",
         "en": "Next to him Taeko does not have to hurry or match someone else’s schedule for the first time in years. His calm is not indifference but the habit of listening."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday",
+      "image": "img/scenes/portraits/only-yesterday/toshio.png"
     },
     {
       "id": "young-taeko",
@@ -81,7 +83,8 @@
         "ru": "Память возвращается к ней не как ностальгия, а как способ понять настоящее. В детских сценах видно, откуда взялись взрослые страхи и желания.",
         "en": "Memory returns to her not as nostalgia but as a way to understand the present. The childhood scenes show where the adult fears and desires came from."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday",
+      "image": "img/scenes/portraits/only-yesterday/young-taeko.png"
     },
     {
       "id": "sister",
@@ -101,7 +104,8 @@
         "ru": "Не злая, но очень уверенная в том, как должна выглядеть правильная жизнь. Её советы — часть того давления, от которого Таэко уезжает в деревню.",
         "en": "Not cruel, but very sure how a proper life should look. Her advice is part of the pressure Taeko leaves for the countryside."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday",
+      "image": "img/scenes/portraits/only-yesterday/sister.png"
     }
   ],
   "noAudio": true

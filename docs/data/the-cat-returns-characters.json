@@ -1,0 +1,154 @@
+{
+  "film": "the-cat-returns",
+  "noAudio": true,
+  "title": {
+    "ru": "Возвращение кота",
+    "en": "The Cat Returns"
+  },
+  "meta": {
+    "ru": {
+      "title": "Кошачий двор",
+      "kicker": "Возвращение кота · 2002",
+      "intro": "Шесть обитателей двух миров: школы, улицы и Кошачьего королевства.",
+      "back": "Вернуться в зал «Возвращение кота»",
+      "hall": "К экспозиции",
+      "footer": "Возвращение кота · 2002 · Хироюки Морита"
+    },
+    "en": {
+      "title": "The cat court",
+      "kicker": "The Cat Returns · 2002",
+      "intro": "Six inhabitants of two worlds: school, street and the Cat Kingdom.",
+      "back": "Back to the The Cat Returns hall",
+      "hall": "To the exhibition",
+      "footer": "The Cat Returns · 2002 · Хироюки Морита"
+    }
+  },
+  "characters": [
+    {
+      "id": "haru",
+      "name": {
+        "ru": "Хару",
+        "en": "Haru Yoshioka"
+      },
+      "role": {
+        "ru": "школьница",
+        "en": "schoolgirl"
+      },
+      "description": {
+        "ru": "Считает себя обычной и постоянно извиняется — пока не попадает в Кошачье королевство.",
+        "en": "Thinks she is ordinary and apologises constantly — until she enters the Cat Kingdom."
+      },
+      "detail": {
+        "ru": "Хару учится не ждать, что кто-то решит за неё. Её сила не в магии, а в способности сказать «нет» и поверить собственному выбору.",
+        "en": "Haru learns not to wait for someone else to decide for her. Her strength is not magic but the ability to say no and trust her own choice."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/haru.png"
+    },
+    {
+      "id": "baron",
+      "name": {
+        "ru": "Барон",
+        "en": "Humbert von Gikkingen"
+      },
+      "role": {
+        "ru": "кот-аристократ",
+        "en": "aristocratic cat"
+      },
+      "description": {
+        "ru": "Галантный и спокойный, он помогает Хару не потерять себя.",
+        "en": "Gallant and calm, he helps Haru not lose herself."
+      },
+      "detail": {
+        "ru": "Барон знает правила Кошачьего королевства, но не подчиняется им слепо. Он предлагает помощь, а не спасение.",
+        "en": "The Baron knows the Cat Kingdom’s rules but does not follow them blindly. He offers help, not rescue."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/baron.png"
+    },
+    {
+      "id": "muta",
+      "name": {
+        "ru": "Мута",
+        "en": "Muta"
+      },
+      "role": {
+        "ru": "толстый кот",
+        "en": "fat cat"
+      },
+      "description": {
+        "ru": "Ворчит, ест и ворчит снова, но оказывается надёжнее многих.",
+        "en": "Grumbles, eats and grumbles again, but proves more reliable than many."
+      },
+      "detail": {
+        "ru": "Мута — комический контраст к Барону и одновременно самый земной персонаж фильма. Его грубость скрывает привязанность.",
+        "en": "Muta is a comic contrast to the Baron and the most earthbound character in the film. His rudeness hides affection."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/muta.png"
+    },
+    {
+      "id": "toto",
+      "name": {
+        "ru": "Тото",
+        "en": "Toto"
+      },
+      "role": {
+        "ru": "каменный ворон",
+        "en": "stone raven"
+      },
+      "description": {
+        "ru": "Молчаливый проводник и страж, который знает дорогу между мирами.",
+        "en": "A silent guide and guardian who knows the road between worlds."
+      },
+      "detail": {
+        "ru": "Тото почти не говорит, но его присутствие делает Кошачье королевство опасным и настоящим.",
+        "en": "Toto barely speaks, but his presence makes the Cat Kingdom dangerous and real."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/toto.png"
+    },
+    {
+      "id": "prince-lune",
+      "name": {
+        "ru": "Принц Лун",
+        "en": "Prince Lune"
+      },
+      "role": {
+        "ru": "наследник Кошачьего королевства",
+        "en": "heir to the Cat Kingdom"
+      },
+      "description": {
+        "ru": "Добродушный кот, которого Хару спасла на улице.",
+        "en": "The good-natured cat Haru saved on the street."
+      },
+      "detail": {
+        "ru": "Лун не хочет невесты по приказу, но не умеет спорить с двором. Его смущение делает сказку человечнее.",
+        "en": "Lune does not want a bride by order but cannot argue with the court. His embarrassment makes the fairy tale more human."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/prince-lune.png"
+    },
+    {
+      "id": "cat-king",
+      "name": {
+        "ru": "Король котов",
+        "en": "Cat King"
+      },
+      "role": {
+        "ru": "правитель",
+        "en": "ruler"
+      },
+      "description": {
+        "ru": "Властный и смешной, он уверен, что делает добро.",
+        "en": "Domineering and ridiculous, he is sure he is doing good."
+      },
+      "detail": {
+        "ru": "Король котов — не злодей, а бюрократ сказки: он не слышит чужой воли, потому что привык к приказам.",
+        "en": "The Cat King is not a villain but the fairy tale’s bureaucrat: he does not hear other people’s will because he is used to orders."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
+      "image": "img/scenes/portraits/the-cat-returns/cat-king.png"
+    }
+  ]
+}

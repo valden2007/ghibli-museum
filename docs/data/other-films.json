@@ -1,0 +1,2681 @@
+[
+  {
+    "id": "ocean-waves",
+    "title": {
+      "ru": "Морские волны",
+      "en": "Ocean Waves"
+    },
+    "year": 1993,
+    "director": "Томоми Мотидзуки",
+    "cover": "img/films-covers/ocean-waves.webp",
+    "trailerId": "tfkHiHjrqa8",
+    "era": "1990s",
+    "motif": "sea",
+    "palette": [
+      "#1b3a4a",
+      "#3f7c8c",
+      "#d98a6a",
+      "#f0e6d2",
+      "#2a2a2a"
+    ],
+    "tagline": {
+      "ru": "Море помнит тот год лучше, чем мы.",
+      "en": "The sea remembers that year better than we do."
+    },
+    "synopsis": {
+      "ru": "Току возвращается в Коти после первого курса и вспоминает выпускной год: дружбу с Ютакой, появление Рикако из Токио и поездку, после которой всё изменилось.",
+      "en": "Taku returns to Kochi after his first year of college and remembers his final school year: friendship with Yutaka, the arrival of Rikako from Tokyo, and a trip that changed everything."
+    },
+    "world": {
+      "ru": "Мир фильма — нагретый солнцем портовый город, школьные коридоры и поезда, где разговоры важнее событий. Здесь нет магии: море, свет и неловкое молчание делают всю работу.",
+      "en": "The world of the film is a sun-warmed port town, school corridors and trains where conversations matter more than events. There is no magic here: the sea, the light and awkward silence do all the work."
+    },
+    "plot": {
+      "ru": "Таку и Ютака дружат с детства. Когда в класс приходит Рикако, Ютака влюбляется, а Таку оказывается между дружбой и собственным чувством. Поездка в Токио сближает Таку и Рикако, но школа отвечает слухами и обидой. Спустя год Таку понимает, что та история не закончилась.",
+      "en": "Taku and Yutaka have been friends since childhood. When Rikako joins their class, Yutaka falls for her and Taku finds himself between friendship and his own feelings. A trip to Tokyo brings Taku and Rikako closer, but school answers with rumours and hurt. A year later Taku realises the story is not over."
+    },
+    "creation": {
+      "ru": "Фильм снят для телевидения в 1993 году по роману Саэко Химуро. Это одна из первых работ студии, где Миядзаки и Такахата не были режиссёрами: постановку доверили Томоми Мотидзуки, а анимацию — Кэйити Кагаве и команде молодых авторов.\n\nСдержанная драматургия и почти документальный взгляд на школу стали экспериментом: Ghibli показала, что умеет говорить о повседневности без фантастики.",
+      "en": "The film was made for television in 1993 from Saeko Himuro’s novel. It is one of the studio’s first works not directed by Miyazaki or Takahata: Tomomi Mochizuki directed, with animation by Katsuya Kondō and a team of young artists.\n\nIts restrained drama and almost documentary view of school life were an experiment: Ghibli showed it could talk about the everyday without fantasy."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Роман Саэко Химуро",
+          "en": "Saeko Himuro’s novel"
+        },
+        "text": {
+          "ru": "Книга дала фильму честную подростковую интонацию без мелодраматических выводов.",
+          "en": "The book gave the film an honest teenage tone without melodramatic conclusions."
+        }
+      },
+      {
+        "title": {
+          "ru": "Коти и море",
+          "en": "Kochi and the sea"
+        },
+        "text": {
+          "ru": "Порт, поезда и жара становятся не фоном, а мерой расстояния между людьми.",
+          "en": "The port, trains and heat are not a backdrop but a measure of distance between people."
+        }
+      },
+      {
+        "title": {
+          "ru": "Молодая команда",
+          "en": "A young team"
+        },
+        "text": {
+          "ru": "Фильм делали молодые аниматоры, и его неровная нежность стала частью характера.",
+          "en": "The film was made by young animators, and its uneven tenderness became part of its character."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Сигэру Нагата. Мелодия не подсказывает чувства, а оставляет их в летнем воздухе.",
+        "en": "Music by Shigeru Nagata. The melody does not dictate feelings; it leaves them in the summer air."
+      },
+      "notes": {
+        "ru": "Режиссёр — Томоми Мотидзуки. Сценарий — Каори Накамура. По роману Саэко Химуро. Анимация — Кэйити Кагава.",
+        "en": "Director — Tomomi Mochizuki. Screenplay — Kaori Nakamura. Based on Saeko Himuro’s novel. Animation — Katsuya Kondō."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Фильм изначально вышел на телевидении, а не в кинотеатрах.",
+        "en": "The film premiered on television, not in cinemas."
+      },
+      {
+        "ru": "Это одна из первых картин Ghibli без режиссуры Миядзаки или Такахаты.",
+        "en": "It is one of the first Ghibli films not directed by Miyazaki or Takahata."
+      },
+      {
+        "ru": "Действие происходит в Коти на Сикоку.",
+        "en": "The story is set in Kochi on Shikoku."
+      },
+      {
+        "ru": "В 2016 году фильм впервые вышел в американский прокат в реставрации.",
+        "en": "In 2016 the film received its first US theatrical release in a restored version."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Первая любовь",
+        "en": "First love"
+      },
+      {
+        "ru": "Дружба и ревность",
+        "en": "Friendship and jealousy"
+      },
+      {
+        "ru": "Память о школе",
+        "en": "Memory of school"
+      },
+      {
+        "ru": "Взросление",
+        "en": "Growing up"
+      }
+    ],
+    "characters": [
+      {
+        "id": "taku",
+        "name": {
+          "ru": "Таку",
+          "en": "Taku Morisaki"
+        },
+        "role": {
+          "ru": "старшеклассник",
+          "en": "high-school student"
+        },
+        "description": {
+          "ru": "Спокойный наблюдатель, который слишком поздно понимает собственные чувства.",
+          "en": "A quiet observer who understands his own feelings too late."
+        },
+        "detail": {
+          "ru": "Таку пытается сохранить дружбу с Ютакой и одновременно разобраться в том, что происходит между ним и Рикако. Его сдержанность — не равнодушие, а страх сказать лишнее.",
+          "en": "Taku tries to keep his friendship with Yutaka while working out what is happening between him and Rikako. His restraint is not indifference but a fear of saying too much."
+        },
+        "image": "img/scenes/portraits/ocean-waves/taku.png"
+      },
+      {
+        "id": "rikako",
+        "name": {
+          "ru": "Рикако",
+          "en": "Rikako Muto"
+        },
+        "role": {
+          "ru": "новая ученица из Токио",
+          "en": "new student from Tokyo"
+        },
+        "description": {
+          "ru": "Городская девушка, которая злится на весь мир и не умеет просить помощи.",
+          "en": "A city girl angry at the whole world who cannot ask for help."
+        },
+        "detail": {
+          "ru": "Рикако кажется надменной, но её резкость — броня. Поездка в Токио показывает, насколько она одинока и как мало у неё осталось опоры.",
+          "en": "Rikako seems arrogant, but her sharpness is armour. The Tokyo trip shows how lonely she is and how little support she has left."
+        },
+        "image": "img/scenes/portraits/ocean-waves/rikako.png"
+      },
+      {
+        "id": "yutaka",
+        "name": {
+          "ru": "Ютака",
+          "en": "Yutaka Matsuno"
+        },
+        "role": {
+          "ru": "лучший друг Таку",
+          "en": "Taku’s best friend"
+        },
+        "description": {
+          "ru": "Открытый и влюбчивый, он первым замечает Рикако.",
+          "en": "Open and easily smitten, he notices Rikako first."
+        },
+        "detail": {
+          "ru": "Для Ютаки дружба и любовь не противоречат друг другу, пока Таку не оказывается между ними. Его обида честнее многих красивых слов.",
+          "en": "For Yutaka friendship and love do not conflict until Taku ends up between them. His hurt is more honest than many beautiful words."
+        },
+        "image": "img/scenes/portraits/ocean-waves/yutaka.png"
+      },
+      {
+        "id": "yumi",
+        "name": {
+          "ru": "Юми",
+          "en": "Yumi Kohama"
+        },
+        "role": {
+          "ru": "одноклассница",
+          "en": "classmate"
+        },
+        "description": {
+          "ru": "Замечает больше, чем говорит, и первой называет вещи своими именами.",
+          "en": "Notices more than she says and is the first to call things by their names."
+        },
+        "detail": {
+          "ru": "Юми не участвует в любовном треугольнике напрямую, но именно она видит, как слухи и гордость ломают отношения.",
+          "en": "Yumi is not part of the love triangle directly, but she sees how rumours and pride break relationships."
+        },
+        "image": "img/scenes/portraits/ocean-waves/yumi.png"
+      },
+      {
+        "id": "akiko",
+        "name": {
+          "ru": "Акико",
+          "en": "Akiko Shimizu"
+        },
+        "role": {
+          "ru": "подруга Рикако",
+          "en": "Rikako’s friend"
+        },
+        "description": {
+          "ru": "Помогает Рикако в Токио и знает о её семье больше остальных.",
+          "en": "Helps Rikako in Tokyo and knows more about her family than the others."
+        },
+        "detail": {
+          "ru": "Акико появляется ненадолго, но без неё поездка Рикако была бы совсем другой: она даёт героине место, где можно не притворяться.",
+          "en": "Akiko appears briefly, but without her Rikako’s trip would be different: she gives the heroine a place where she does not have to pretend."
+        },
+        "image": "img/scenes/portraits/ocean-waves/akiko.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/ocean-waves/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Морские волны»",
+          "en": "Frame 1 from Ocean Waves"
+        },
+        "caption": {
+          "ru": "Морские волны · кадр 1",
+          "en": "Ocean Waves · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/ocean-waves/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Морские волны»",
+          "en": "Frame 2 from Ocean Waves"
+        },
+        "caption": {
+          "ru": "Морские волны · кадр 2",
+          "en": "Ocean Waves · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/ocean-waves/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Морские волны»",
+          "en": "Frame 3 from Ocean Waves"
+        },
+        "caption": {
+          "ru": "Морские волны · кадр 3",
+          "en": "Ocean Waves · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/ocean-waves.webp",
+        "alt": {
+          "ru": "Постер «Морские волны»",
+          "en": "Poster for Ocean Waves"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый тихий фильм студии о том, что подростковая обида не проходит по расписанию.",
+      "en": "The studio’s quietest film about the fact that teenage hurt does not end on schedule."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Ocean Waves",
+        "url": "https://nausicaa.net/wiki/Ocean_Waves"
+      },
+      {
+        "label": "Wikipedia — Ocean Waves",
+        "url": "https://en.wikipedia.org/wiki/Ocean_Waves_(film)"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Море",
+      "en": "Sea"
+    }
+  },
+  {
+    "id": "whisper-of-the-heart",
+    "title": {
+      "ru": "Шёпот сердца",
+      "en": "Whisper of the Heart"
+    },
+    "year": 1995,
+    "director": "Ёсифуми Кондо",
+    "cover": "img/films-covers/whisper-of-the-heart.webp",
+    "trailerId": "0pVkiod6V0U",
+    "era": "1990s",
+    "motif": "wind",
+    "palette": [
+      "#2a211b",
+      "#8a5a3a",
+      "#d9a05a",
+      "#f0e6d2",
+      "#4a5a3a"
+    ],
+    "tagline": {
+      "ru": "Найди то, что умеешь делать только ты.",
+      "en": "Find the thing only you can do."
+    },
+    "synopsis": {
+      "ru": "Сидзуку любит книги и ещё не знает, кем хочет стать. Однажды она замечает, что все книги до неё брал мальчик по имени Сэйдзи, — и знакомство с ним меняет её лето.",
+      "en": "Shizuku loves books and does not yet know what she wants to become. One day she notices that every book before her was borrowed by a boy named Seiji — and meeting him changes her summer."
+    },
+    "world": {
+      "ru": "Мир фильма — западный Токио с библиотеками, книжными лавками, крутыми улицами и мастерской скрипичного мастера. Фантазия появляется не вместо реальности, а внутри неё: статуя Барона, страница рукописи, звук скрипки.",
+      "en": "The world is western Tokyo with libraries, bookshops, steep streets and a violin maker’s workshop. Fantasy appears not instead of reality but inside it: the Baron statue, a manuscript page, the sound of a violin."
+    },
+    "plot": {
+      "ru": "Сидзуку проводит лето за книгами и переводами песен. Загадочный читатель оказывается её одноклассником Сэйдзи, который мечтает стать скрипичным мастером. Вдохновлённая им, Сидзуку берётся за собственную повесть о Бароне. Первый опыт оказывается неудачным, но именно он помогает ей понять, что талант — это не готовый ответ, а привычка пробовать.",
+      "en": "Shizuku spends the summer reading and translating songs. The mysterious reader turns out to be her classmate Seiji, who dreams of becoming a violin maker. Inspired by him, Shizuku starts her own story about the Baron. The first attempt fails, but it helps her understand that talent is not a ready answer but the habit of trying."
+    },
+    "creation": {
+      "ru": "Фильм основан на манге Аои Хиираги, сценарий и раскадровку подготовил Хаяо Миядзаки, а режиссёром стал Ёсифуми Кондо. Это его единственная полнометражная режиссёрская работа: Кондо умер в 1998 году.\n\nКоманда сознательно сделала город и квартиру героини почти бытовыми, а фантазию — маленькой и хрупкой. Музыка Юдзи Номи и «Country Roads» стали голосом взросления.",
+      "en": "The film is based on Aoi Hiiragi’s manga, with screenplay and storyboards by Hayao Miyazaki and direction by Yoshifumi Kondō. It is his only feature as director: Kondō died in 1998.\n\nThe team deliberately made the city and Shizuku’s flat almost ordinary, and the fantasy small and fragile. Yuji Nomi’s music and “Country Roads” became the voice of growing up."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Манга Аои Хиираги",
+          "en": "Aoi Hiiragi’s manga"
+        },
+        "text": {
+          "ru": "История о девочке, которая пишет, дала фильму право на медленный творческий поиск.",
+          "en": "A story about a girl who writes gave the film the right to a slow creative search."
+        }
+      },
+      {
+        "title": {
+          "ru": "Книги и библиотеки",
+          "en": "Books and libraries"
+        },
+        "text": {
+          "ru": "Библиотечные карточки становятся способом познакомиться, не произнося ни слова.",
+          "en": "Library cards become a way to meet without saying a word."
+        }
+      },
+      {
+        "title": {
+          "ru": "Барон",
+          "en": "The Baron"
+        },
+        "text": {
+          "ru": "Статуя кота — мост между бытовым Токио и миром воображения.",
+          "en": "The cat statue is a bridge between everyday Tokyo and the world of imagination."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Юдзи Номи. Тема «Country Roads» звучит не как ностальгия, а как обещание.",
+        "en": "Music by Yuji Nomi. “Country Roads” sounds not like nostalgia but like a promise."
+      },
+      "notes": {
+        "ru": "Режиссёр — Ёсифуми Кондо. Сценарий и раскадровка — Хаяо Миядзаки. По манге Аои Хиираги. Музыка — Юдзи Номи.",
+        "en": "Director — Yoshifumi Kondō. Screenplay and storyboards — Hayao Miyazaki. Based on Aoi Hiiragi’s manga. Music — Yuji Nomi."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это единственный полнометражный фильм, снятый Ёсифуми Кондо.",
+        "en": "It is the only feature directed by Yoshifumi Kondō."
+      },
+      {
+        "ru": "Барон позже вернулся в «Возвращении кота».",
+        "en": "The Baron later returned in The Cat Returns."
+      },
+      {
+        "ru": "Сценарий написал Хаяо Миядзаки, а не автор манги.",
+        "en": "The screenplay was written by Hayao Miyazaki, not the manga author."
+      },
+      {
+        "ru": "Фильм сделал библиотеки и книжные магазины частью романтики.",
+        "en": "The film made libraries and bookshops part of romance."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Призвание",
+        "en": "Vocation"
+      },
+      {
+        "ru": "Первая любовь",
+        "en": "First love"
+      },
+      {
+        "ru": "Сомнение в себе",
+        "en": "Self-doubt"
+      },
+      {
+        "ru": "Творчество",
+        "en": "Creativity"
+      }
+    ],
+    "characters": [
+      {
+        "id": "shizuku",
+        "name": {
+          "ru": "Сидзуку",
+          "en": "Shizuku Tsukishima"
+        },
+        "role": {
+          "ru": "школьница, читательница",
+          "en": "schoolgirl and reader"
+        },
+        "description": {
+          "ru": "Живёт книгами и ещё не знает, что делать со своей любовью к историям.",
+          "en": "Lives through books and does not yet know what to do with her love of stories."
+        },
+        "detail": {
+          "ru": "Сидзуку боится оказаться «просто камнем» без таланта. Её путь — не победа, а первая честная попытка написать своё.",
+          "en": "Shizuku fears being “just a rock” without talent. Her path is not a victory but the first honest attempt to write something of her own."
+        },
+        "image": "img/scenes/portraits/whisper-of-the-heart/shizuku.png"
+      },
+      {
+        "id": "seiji",
+        "name": {
+          "ru": "Сэйдзи",
+          "en": "Seiji Amasawa"
+        },
+        "role": {
+          "ru": "будущий скрипичный мастер",
+          "en": "future violin maker"
+        },
+        "description": {
+          "ru": "Уже выбрал дело жизни и учится ему в Италии.",
+          "en": "Has already chosen his life’s work and is learning it in Italy."
+        },
+        "detail": {
+          "ru": "Сэйдзи не спасает Сидзуку от сомнений, а показывает пример: можно любить дело настолько, чтобы уехать за ним.",
+          "en": "Seiji does not save Shizuku from doubt; he sets an example: you can love a craft enough to leave for it."
+        },
+        "image": "img/scenes/portraits/whisper-of-the-heart/seiji.png"
+      },
+      {
+        "id": "baron",
+        "name": {
+          "ru": "Барон",
+          "en": "Humbert von Gikkingen"
+        },
+        "role": {
+          "ru": "статуя кота",
+          "en": "cat statue"
+        },
+        "description": {
+          "ru": "Фигурка из антикварной лавки, которая становится героем повести Сидзуку.",
+          "en": "A figure from an antique shop who becomes the hero of Shizuku’s story."
+        },
+        "detail": {
+          "ru": "Барон — не волшебный помощник, а образ достоинства и воображения. Он помогает Сидзуку увидеть, что история может быть её собственным способом думать.",
+          "en": "The Baron is not a magical helper but an image of dignity and imagination. He helps Shizuku see that a story can be her own way of thinking."
+        },
+        "image": "img/scenes/portraits/whisper-of-the-heart/baron.png"
+      },
+      {
+        "id": "yuko",
+        "name": {
+          "ru": "Юко",
+          "en": "Yuko Harada"
+        },
+        "role": {
+          "ru": "подруга Сидзуку",
+          "en": "Shizuku’s friend"
+        },
+        "description": {
+          "ru": "Практичная и весёлая, она напоминает, что дружба не обязана быть драмой.",
+          "en": "Practical and cheerful, she reminds us that friendship does not have to be a drama."
+        },
+        "detail": {
+          "ru": "Юко замечает влюблённость Сидзуку раньше самой Сидзуку и умеет говорить о ней без пафоса.",
+          "en": "Yuko notices Shizuku’s crush before Shizuku does and can talk about it without pathos."
+        },
+        "image": "img/scenes/portraits/whisper-of-the-heart/yuko.png"
+      },
+      {
+        "id": "nishi",
+        "name": {
+          "ru": "Сиро Ниси",
+          "en": "Shirō Nishi"
+        },
+        "role": {
+          "ru": "владелец антикварной лавки",
+          "en": "antique shop owner"
+        },
+        "description": {
+          "ru": "Хранитель Барона и старых вещей, у которых есть своя память.",
+          "en": "Keeper of the Baron and of old things that carry their own memory."
+        },
+        "detail": {
+          "ru": "Ниси помогает Сидзуку увидеть ценность незаконченной работы и поддерживает её первый творческий риск.",
+          "en": "Nishi helps Shizuku see the value of unfinished work and supports her first creative risk."
+        },
+        "image": "img/scenes/portraits/whisper-of-the-heart/nishi.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/whisper-of-the-heart/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Шёпот сердца»",
+          "en": "Frame 1 from Whisper of the Heart"
+        },
+        "caption": {
+          "ru": "Шёпот сердца · кадр 1",
+          "en": "Whisper of the Heart · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/whisper-of-the-heart/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Шёпот сердца»",
+          "en": "Frame 2 from Whisper of the Heart"
+        },
+        "caption": {
+          "ru": "Шёпот сердца · кадр 2",
+          "en": "Whisper of the Heart · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/whisper-of-the-heart/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Шёпот сердца»",
+          "en": "Frame 3 from Whisper of the Heart"
+        },
+        "caption": {
+          "ru": "Шёпот сердца · кадр 3",
+          "en": "Whisper of the Heart · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/whisper-of-the-heart.webp",
+        "alt": {
+          "ru": "Постер «Шёпот сердца»",
+          "en": "Poster for Whisper of the Heart"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый нежный фильм студии о том, что талант начинается с разрешения себе попробовать.",
+      "en": "The studio’s gentlest film about talent beginning with permission to try."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Whisper of the Heart",
+        "url": "https://nausicaa.net/wiki/Whisper_of_the_Heart"
+      },
+      {
+        "label": "Wikipedia — Whisper of the Heart",
+        "url": "https://en.wikipedia.org/wiki/Whisper_of_the_Heart"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Книги",
+      "en": "Books"
+    }
+  },
+  {
+    "id": "the-cat-returns",
+    "title": {
+      "ru": "Возвращение кота",
+      "en": "The Cat Returns"
+    },
+    "year": 2002,
+    "director": "Хироюки Морита",
+    "cover": "img/films-covers/the-cat-returns.webp",
+    "trailerId": "Gp-H_YOcYTM",
+    "era": "2000s",
+    "motif": "none",
+    "palette": [
+      "#1f2a2a",
+      "#c9a84a",
+      "#7a9e9e",
+      "#e8d9b0",
+      "#5a2f2a"
+    ],
+    "tagline": {
+      "ru": "Иногда нужно просто поверить в себя.",
+      "en": "Sometimes you only need to believe in yourself."
+    },
+    "synopsis": {
+      "ru": "Хару спасает кота от грузовика и узнаёт, что это принц Кошачьего королевства. В благодарность её приглашают во дворец — и почти заставляют выйти замуж за кота.",
+      "en": "Haru saves a cat from a truck and learns that he is the prince of the Cat Kingdom. As thanks she is invited to the palace — and nearly forced to marry a cat."
+    },
+    "world": {
+      "ru": "Мир фильма — Токио, который открывается с изнанки: школьные дворы, улицы, а за ними Кошачье королевство с башнями, слугами и абсурдным этикетом. Это сказка, где юмор важнее пафоса.",
+      "en": "The world is Tokyo seen from the other side: schoolyards, streets, and behind them the Cat Kingdom with towers, servants and absurd etiquette. It is a fairy tale where humour matters more than grandeur."
+    },
+    "plot": {
+      "ru": "Хару, уставшая от обычной жизни, спасает кота и получает приглашение в Кошачье королевство. Там её объявляют невестой принца. Барон, Мута и Тото помогают ей сбежать, но Хару должна сама решить, кем она хочет быть. В финале она возвращается в человеческий мир, впервые доверяя себе.",
+      "en": "Haru, tired of ordinary life, saves a cat and is invited to the Cat Kingdom. There she is announced as the prince’s bride. The Baron, Muta and Toto help her escape, but Haru must decide for herself who she wants to be. In the end she returns to the human world, trusting herself for the first time."
+    },
+    "creation": {
+      "ru": "Фильм вырос из истории Барона в «Шёпоте сердца» и манги Аои Хиираги. Режиссёром стал Хироюки Морита; Хаяо Миядзаки предложил концепцию и следил за проектом.\n\nКартина сделана быстрее и легче, чем большие эпосы студии: 75 минут, много комедии, животных и почти цирковой энергии.",
+      "en": "The film grew out of the Baron’s story in Whisper of the Heart and Aoi Hiiragi’s manga. Hiroyuki Morita directed; Hayao Miyazaki proposed the concept and oversaw the project.\n\nIt was made faster and lighter than the studio’s big epics: 75 minutes, plenty of comedy, animals and almost circus energy."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Барон из «Шёпота сердца»",
+          "en": "The Baron from Whisper of the Heart"
+        },
+        "text": {
+          "ru": "Готовый герой получил собственную сказку — редкий для Ghibli пример продолжения.",
+          "en": "An existing character got his own fairy tale — a rare Ghibli sequel of sorts."
+        }
+      },
+      {
+        "title": {
+          "ru": "Кошачье королевство",
+          "en": "The Cat Kingdom"
+        },
+        "text": {
+          "ru": "Абсурдный двор позволяет говорить о свободе без пафоса.",
+          "en": "The absurd court allows the film to talk about freedom without grandeur."
+        }
+      },
+      {
+        "title": {
+          "ru": "Манга Аои Хиираги",
+          "en": "Aoi Hiiragi’s manga"
+        },
+        "text": {
+          "ru": "Лёгкая история о девушке и коте сохранила юмор и быстроту.",
+          "en": "A light story about a girl and a cat kept the humour and speed."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Юдзи Номи. Она играет на стороне сказки: марши, вальсы и кошачьи пляски.",
+        "en": "Music by Yuji Nomi. It takes the fairy tale’s side: marches, waltzes and cat dances."
+      },
+      "notes": {
+        "ru": "Режиссёр — Хироюки Морита. Сценарий — Рэйко Ёсида. По манге Аои Хиираги. Музыка — Юдзи Номи.",
+        "en": "Director — Hiroyuki Morita. Screenplay — Reiko Yoshida. Based on Aoi Hiiragi’s manga. Music — Yuji Nomi."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Фильм — спин-офф «Шёпота сердца».",
+        "en": "The film is a spin-off of Whisper of the Heart."
+      },
+      {
+        "ru": "Барон и Мута уже появлялись в «Шёпоте сердца».",
+        "en": "The Baron and Muta already appeared in Whisper of the Heart."
+      },
+      {
+        "ru": "Хронометраж — всего 75 минут.",
+        "en": "The runtime is only 75 minutes."
+      },
+      {
+        "ru": "Режиссёром стал Хироюки Морита, для которого это была первая большая работа.",
+        "en": "It was Hiroyuki Morita’s first major directing work."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Вера в себя",
+        "en": "Self-belief"
+      },
+      {
+        "ru": "Свобода",
+        "en": "Freedom"
+      },
+      {
+        "ru": "Ответственность",
+        "en": "Responsibility"
+      },
+      {
+        "ru": "Сказка и юмор",
+        "en": "Fairy tale and humour"
+      }
+    ],
+    "characters": [
+      {
+        "id": "haru",
+        "name": {
+          "ru": "Хару",
+          "en": "Haru Yoshioka"
+        },
+        "role": {
+          "ru": "школьница",
+          "en": "schoolgirl"
+        },
+        "description": {
+          "ru": "Считает себя обычной и постоянно извиняется — пока не попадает в Кошачье королевство.",
+          "en": "Thinks she is ordinary and apologises constantly — until she enters the Cat Kingdom."
+        },
+        "detail": {
+          "ru": "Хару учится не ждать, что кто-то решит за неё. Её сила не в магии, а в способности сказать «нет» и поверить собственному выбору.",
+          "en": "Haru learns not to wait for someone else to decide for her. Her strength is not magic but the ability to say no and trust her own choice."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/haru.png"
+      },
+      {
+        "id": "baron",
+        "name": {
+          "ru": "Барон",
+          "en": "Humbert von Gikkingen"
+        },
+        "role": {
+          "ru": "кот-аристократ",
+          "en": "aristocratic cat"
+        },
+        "description": {
+          "ru": "Галантный и спокойный, он помогает Хару не потерять себя.",
+          "en": "Gallant and calm, he helps Haru not lose herself."
+        },
+        "detail": {
+          "ru": "Барон знает правила Кошачьего королевства, но не подчиняется им слепо. Он предлагает помощь, а не спасение.",
+          "en": "The Baron knows the Cat Kingdom’s rules but does not follow them blindly. He offers help, not rescue."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/baron.png"
+      },
+      {
+        "id": "muta",
+        "name": {
+          "ru": "Мута",
+          "en": "Muta"
+        },
+        "role": {
+          "ru": "толстый кот",
+          "en": "fat cat"
+        },
+        "description": {
+          "ru": "Ворчит, ест и ворчит снова, но оказывается надёжнее многих.",
+          "en": "Grumbles, eats and grumbles again, but proves more reliable than many."
+        },
+        "detail": {
+          "ru": "Мута — комический контраст к Барону и одновременно самый земной персонаж фильма. Его грубость скрывает привязанность.",
+          "en": "Muta is a comic contrast to the Baron and the most earthbound character in the film. His rudeness hides affection."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/muta.png"
+      },
+      {
+        "id": "toto",
+        "name": {
+          "ru": "Тото",
+          "en": "Toto"
+        },
+        "role": {
+          "ru": "каменный ворон",
+          "en": "stone raven"
+        },
+        "description": {
+          "ru": "Молчаливый проводник и страж, который знает дорогу между мирами.",
+          "en": "A silent guide and guardian who knows the road between worlds."
+        },
+        "detail": {
+          "ru": "Тото почти не говорит, но его присутствие делает Кошачье королевство опасным и настоящим.",
+          "en": "Toto barely speaks, but his presence makes the Cat Kingdom dangerous and real."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/toto.png"
+      },
+      {
+        "id": "prince-lune",
+        "name": {
+          "ru": "Принц Лун",
+          "en": "Prince Lune"
+        },
+        "role": {
+          "ru": "наследник Кошачьего королевства",
+          "en": "heir to the Cat Kingdom"
+        },
+        "description": {
+          "ru": "Добродушный кот, которого Хару спасла на улице.",
+          "en": "The good-natured cat Haru saved on the street."
+        },
+        "detail": {
+          "ru": "Лун не хочет невесты по приказу, но не умеет спорить с двором. Его смущение делает сказку человечнее.",
+          "en": "Lune does not want a bride by order but cannot argue with the court. His embarrassment makes the fairy tale more human."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/prince-lune.png"
+      },
+      {
+        "id": "cat-king",
+        "name": {
+          "ru": "Король котов",
+          "en": "Cat King"
+        },
+        "role": {
+          "ru": "правитель",
+          "en": "ruler"
+        },
+        "description": {
+          "ru": "Властный и смешной, он уверен, что делает добро.",
+          "en": "Domineering and ridiculous, he is sure he is doing good."
+        },
+        "detail": {
+          "ru": "Король котов — не злодей, а бюрократ сказки: он не слышит чужой воли, потому что привык к приказам.",
+          "en": "The Cat King is not a villain but the fairy tale’s bureaucrat: he does not hear other people’s will because he is used to orders."
+        },
+        "image": "img/scenes/portraits/the-cat-returns/cat-king.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/the-cat-returns/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Возвращение кота»",
+          "en": "Frame 1 from The Cat Returns"
+        },
+        "caption": {
+          "ru": "Возвращение кота · кадр 1",
+          "en": "The Cat Returns · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/the-cat-returns/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Возвращение кота»",
+          "en": "Frame 2 from The Cat Returns"
+        },
+        "caption": {
+          "ru": "Возвращение кота · кадр 2",
+          "en": "The Cat Returns · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/the-cat-returns/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Возвращение кота»",
+          "en": "Frame 3 from The Cat Returns"
+        },
+        "caption": {
+          "ru": "Возвращение кота · кадр 3",
+          "en": "The Cat Returns · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/the-cat-returns.webp",
+        "alt": {
+          "ru": "Постер «Возвращение кота»",
+          "en": "Poster for The Cat Returns"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Лёгкая сказка, которая на самом деле учит не путать вежливость с согласием.",
+      "en": "A light fairy tale that actually teaches not to confuse politeness with consent."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — The Cat Returns",
+        "url": "https://nausicaa.net/wiki/The_Cat_Returns"
+      },
+      {
+        "label": "Wikipedia — The Cat Returns",
+        "url": "https://en.wikipedia.org/wiki/The_Cat_Returns"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Кошачье золото",
+      "en": "Cat gold"
+    }
+  },
+  {
+    "id": "tales-from-earthsea",
+    "title": {
+      "ru": "Сказания Земноморья",
+      "en": "Tales from Earthsea"
+    },
+    "year": 2006,
+    "director": "Горо Миядзаки",
+    "cover": "img/films-covers/tales-from-earthsea.webp",
+    "trailerId": "mHRjl3R7YFw",
+    "era": "2000s",
+    "motif": "clouds",
+    "palette": [
+      "#0f1a1a",
+      "#2f4a3a",
+      "#8a7a4a",
+      "#c9b89a",
+      "#3a2a2a"
+    ],
+    "tagline": {
+      "ru": "Жизнь драгоценна, потому что у неё есть конец.",
+      "en": "Life is precious because it ends."
+    },
+    "synopsis": {
+      "ru": "В Земноморье нарушен равновесие: урожаи гибнут, драконы возвращаются. Принц Аррен и маг Ястреб идут по следу зла, которое сильнее любых заклинаний.",
+      "en": "The balance of Earthsea is broken: crops fail and dragons return. Prince Arren and the wizard Sparrowhawk follow the trace of an evil stronger than any spell."
+    },
+    "world": {
+      "ru": "Мир фильма — сухие острова, серые моря и крепости, где магия похожа на ремесло. Здесь мало чудес и много усталости: люди боятся смерти и потому перестают жить.",
+      "en": "The world is dry islands, grey seas and fortresses where magic looks like a craft. There are few wonders and much weariness: people fear death and therefore stop living."
+    },
+    "plot": {
+      "ru": "Аррен убивает отца и бежит из дома. Ястреб берёт его в путь, чтобы понять, что происходит с миром. Вместе с Терру они сталкиваются с Кобом, магом, который хочет победить смерть. Аррену приходится признать страх и выбрать жизнь.",
+      "en": "Arren kills his father and flees home. Sparrowhawk takes him on a journey to understand what is happening to the world. With Therru they face Cob, a wizard who wants to defeat death. Arren must admit his fear and choose life."
+    },
+    "creation": {
+      "ru": "Это первый фильм Горо Миядзаки и одна из самых спорных работ студии. Сценарий соединяет мотивы нескольких книг Урсулы К. Ле Гуин, а визуально фильм наследует сухим пейзажам и приглушённой палитре.\n\nМузыку написал Тэруюки Тэрасима; за анимацию отвечали Акихико Ямасита и команда студии. Книги Ле Гуин сами по себе важны для Миядзаки-старшего, но здесь материал был доверен сыну.",
+      "en": "It is Gorō Miyazaki’s first film and one of the studio’s most debated works. The screenplay combines motifs from several Ursula K. Le Guin books, while the visuals inherit dry landscapes and a muted palette.\n\nTamiya Terashima wrote the music; Akihiko Yamashita and the studio team handled animation. Le Guin’s books mattered to Hayao Miyazaki, but here the material was entrusted to his son."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Урсула К. Ле Гуин",
+          "en": "Ursula K. Le Guin"
+        },
+        "text": {
+          "ru": "Земноморье даёт фильму язык равновесия, имени и смерти.",
+          "en": "Earthsea gives the film a language of balance, names and death."
+        }
+      },
+      {
+        "title": {
+          "ru": "Страх смерти",
+          "en": "Fear of death"
+        },
+        "text": {
+          "ru": "Главный конфликт — не битва, а нежелание жить, зная о конце.",
+          "en": "The main conflict is not a battle but the refusal to live knowing there is an end."
+        }
+      },
+      {
+        "title": {
+          "ru": "Драконы",
+          "en": "Dragons"
+        },
+        "text": {
+          "ru": "Драконы здесь не армия, а знак того, что мир потерял меру.",
+          "en": "Dragons here are not an army but a sign that the world has lost its measure."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Тэруюки Тэрасима. Она держится на низких струнах и долгом дыхании.",
+        "en": "Music by Tamiya Terashima. It rests on low strings and long breaths."
+      },
+      "notes": {
+        "ru": "Режиссёр — Горо Миядзаки. Сценарий — Горо Миядзаки и Кэйко Нива. По мотивам Урсулы К. Ле Гуин. Музыка — Тэруюки Тэрасима.",
+        "en": "Director — Gorō Miyazaki. Screenplay — Gorō Miyazaki and Keiko Niwa. Based on Ursula K. Le Guin. Music — Tamiya Terashima."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это режиссёрский дебют Горо Миядзаки.",
+        "en": "It is Gorō Miyazaki’s directorial debut."
+      },
+      {
+        "ru": "Фильм соединяет сюжеты нескольких книг Земноморья.",
+        "en": "The film combines plots from several Earthsea books."
+      },
+      {
+        "ru": "Премьера состоялась в 2006 году.",
+        "en": "It premiered in 2006."
+      },
+      {
+        "ru": "Картина стала одной из самых обсуждаемых работ студии.",
+        "en": "It became one of the studio’s most discussed works."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Равновесие",
+        "en": "Balance"
+      },
+      {
+        "ru": "Смерть и жизнь",
+        "en": "Death and life"
+      },
+      {
+        "ru": "Имя и судьба",
+        "en": "Name and fate"
+      },
+      {
+        "ru": "Отцы и дети",
+        "en": "Fathers and sons"
+      }
+    ],
+    "characters": [
+      {
+        "id": "arren",
+        "name": {
+          "ru": "Аррен",
+          "en": "Arren"
+        },
+        "role": {
+          "ru": "принц",
+          "en": "prince"
+        },
+        "description": {
+          "ru": "Юный принц, который бежит от собственного поступка.",
+          "en": "A young prince running from his own deed."
+        },
+        "detail": {
+          "ru": "Аррен кажется холодным, но его сдержанность — страх. Путь с Ястребом учит его не отрицать смерть и не отказываться от жизни.",
+          "en": "Arren seems cold, but his restraint is fear. The journey with Sparrowhawk teaches him not to deny death and not to refuse life."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/arren.png"
+      },
+      {
+        "id": "sparrowhawk",
+        "name": {
+          "ru": "Ястреб",
+          "en": "Ged"
+        },
+        "role": {
+          "ru": "архимаг",
+          "en": "archmage"
+        },
+        "description": {
+          "ru": "Мудрый маг, который знает цену силы и устал от неё.",
+          "en": "A wise wizard who knows the price of power and is tired of it."
+        },
+        "detail": {
+          "ru": "Ястреб не решает проблемы за Аррена. Он рядом, задаёт вопросы и позволяет юноше самому увидеть, чего он боится.",
+          "en": "Sparrowhawk does not solve Arren’s problems for him. He stays close, asks questions and lets the boy see for himself what he fears."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/sparrowhawk.png"
+      },
+      {
+        "id": "therru",
+        "name": {
+          "ru": "Терру",
+          "en": "Therru"
+        },
+        "role": {
+          "ru": "девушка с обожжённым лицом",
+          "en": "girl with a burned face"
+        },
+        "description": {
+          "ru": "Замкнутая и сильная, она знает больше, чем говорит.",
+          "en": "Withdrawn and strong, she knows more than she says."
+        },
+        "detail": {
+          "ru": "Терру пережила насилие и не хочет, чтобы её жалели. Её песня и связь с драконом становятся одной из главных надежд фильма.",
+          "en": "Therru survived violence and does not want pity. Her song and connection to the dragon become one of the film’s main hopes."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/therru.png"
+      },
+      {
+        "id": "cob",
+        "name": {
+          "ru": "Коб",
+          "en": "Cob"
+        },
+        "role": {
+          "ru": "маг",
+          "en": "wizard"
+        },
+        "description": {
+          "ru": "Хочет победить смерть и потерял меру.",
+          "en": "Wants to defeat death and has lost all measure."
+        },
+        "detail": {
+          "ru": "Коб не просто злодей: он воплощает страх, который есть в Аррене. Его сила растёт из отказа принять конечность жизни.",
+          "en": "Cob is not simply a villain: he embodies the fear inside Arren. His power grows from refusing to accept life’s finitude."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/cob.png"
+      },
+      {
+        "id": "tenar",
+        "name": {
+          "ru": "Тенар",
+          "en": "Tenar"
+        },
+        "role": {
+          "ru": "хранительница дома",
+          "en": "keeper of the house"
+        },
+        "description": {
+          "ru": "Женщина, которая знает Ястреба и Терру лучше всех.",
+          "en": "A woman who knows Sparrowhawk and Therru better than anyone."
+        },
+        "detail": {
+          "ru": "Тенар даёт героям дом, где можно остановиться. Её спокойствие — противовес магии и страху.",
+          "en": "Tenar gives the heroes a home where they can stop. Her calm is a counterweight to magic and fear."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/tenar.png"
+      },
+      {
+        "id": "hare",
+        "name": {
+          "ru": "Хар",
+          "en": "Hare"
+        },
+        "role": {
+          "ru": "слуга",
+          "en": "servant"
+        },
+        "description": {
+          "ru": "Сплетник и мелкий интриган, который знает все ходы.",
+          "en": "A gossip and small schemer who knows every passage."
+        },
+        "detail": {
+          "ru": "Хар добавляет фильму тени бытовой политики: зло начинается не с дракона, а с мелкой зависти.",
+          "en": "Hare adds a shadow of everyday politics: evil begins not with a dragon but with petty envy."
+        },
+        "image": "img/scenes/portraits/tales-from-earthsea/hare.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/tales-from-earthsea/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Сказания Земноморья»",
+          "en": "Frame 1 from Tales from Earthsea"
+        },
+        "caption": {
+          "ru": "Сказания Земноморья · кадр 1",
+          "en": "Tales from Earthsea · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/tales-from-earthsea/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Сказания Земноморья»",
+          "en": "Frame 2 from Tales from Earthsea"
+        },
+        "caption": {
+          "ru": "Сказания Земноморья · кадр 2",
+          "en": "Tales from Earthsea · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/tales-from-earthsea/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Сказания Земноморья»",
+          "en": "Frame 3 from Tales from Earthsea"
+        },
+        "caption": {
+          "ru": "Сказания Земноморья · кадр 3",
+          "en": "Tales from Earthsea · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/tales-from-earthsea.webp",
+        "alt": {
+          "ru": "Постер «Сказания Земноморья»",
+          "en": "Poster for Tales from Earthsea"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Несовершенный, но честный фильм о том, что страх смерти — это страх не жить.",
+      "en": "An imperfect but honest film about the fear of death being the fear of not living."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Tales from Earthsea",
+        "url": "https://nausicaa.net/wiki/Tales_from_Earthsea"
+      },
+      {
+        "label": "Wikipedia — Tales from Earthsea",
+        "url": "https://en.wikipedia.org/wiki/Tales_from_Earthsea"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Соль",
+      "en": "Salt"
+    }
+  },
+  {
+    "id": "arrietty",
+    "title": {
+      "ru": "Ариэтти из страны лилипутов",
+      "en": "Arrietty"
+    },
+    "year": 2010,
+    "director": "Хиромаса Ёнэбаяси",
+    "cover": "img/films-covers/arrietty.webp",
+    "trailerId": "DskjJGeaRQA",
+    "era": "2010s",
+    "motif": "leaves",
+    "palette": [
+      "#1f2e1a",
+      "#4a6b3a",
+      "#8aa85a",
+      "#e8dcc0",
+      "#7a5a3a"
+    ],
+    "tagline": {
+      "ru": "Маленький мир больше, чем кажется.",
+      "en": "The small world is bigger than it looks."
+    },
+    "synopsis": {
+      "ru": "Ариэтти живёт с родителями под полом старого дома. Однажды её замечает мальчик Шон — и хрупкое равновесие двух миров нарушается.",
+      "en": "Arrietty lives with her parents under the floor of an old house. One day a boy named Shawn sees her — and the fragile balance of two worlds is broken."
+    },
+    "world": {
+      "ru": "Мир фильма — дом и сад, увиденные с высоты десяти сантиметров. Капля воды становится озером, булавка — оружием, а человеческий шкаф — горой. Фантастика здесь строится на масштабе, а не на магии.",
+      "en": "The world is a house and garden seen from ten centimetres high. A drop of water becomes a lake, a pin a weapon, a human cupboard a mountain. The fantasy is built on scale, not magic."
+    },
+    "plot": {
+      "ru": "Ариэтти учится брать вещи у людей, не попадаясь им на глаза. Шон, приехавший в дом на лето, замечает её и хочет помочь. Его вмешательство и любопытство служанки Хару ставят семью лилипутов под угрозу. В финале Ариэтти и её родители уходят искать новый дом.",
+      "en": "Arrietty learns to borrow things from humans without being seen. Shawn, staying at the house for the summer, notices her and wants to help. His interference and the housekeeper Haru’s curiosity put the borrowers in danger. In the end Arrietty and her parents leave to find a new home."
+    },
+    "creation": {
+      "ru": "Фильм основан на повести Мэри Нортон «Мещенцы» (The Borrowers). Режиссёром стал Хиромаса Ёнэбаяси, сценарий подготовили Хаяо Миядзаки и Кэйко Нива.\n\nМузыку написала Сесиль Корбель, а её арфа и бретонские мотивы стали характером фильма. Для студии это был первый опыт работы с иностранной исполнительницей в таком масштабе.",
+      "en": "The film is based on Mary Norton’s The Borrowers. Hiromasa Yonebayashi directed, with a screenplay by Hayao Miyazaki and Keiko Niwa.\n\nCécile Corbel wrote the music, and her harp and Breton motifs became the film’s character. It was the studio’s first experience working with a foreign performer on this scale."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Мэри Нортон",
+          "en": "Mary Norton"
+        },
+        "text": {
+          "ru": "История о маленьких людях дала фильму взгляд на обычный дом как на целый мир.",
+          "en": "The story of tiny people gave the film a view of an ordinary house as a whole world."
+        }
+      },
+      {
+        "title": {
+          "ru": "Масштаб",
+          "en": "Scale"
+        },
+        "text": {
+          "ru": "Каждый кадр строится вокруг разницы размеров, а не вокруг волшебства.",
+          "en": "Every frame is built around the difference in scale, not around magic."
+        }
+      },
+      {
+        "title": {
+          "ru": "Сад и вода",
+          "en": "Garden and water"
+        },
+        "text": {
+          "ru": "Природа вблизи становится опасной и прекрасной одновременно.",
+          "en": "Nature up close becomes dangerous and beautiful at once."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Сесиль Корбель. Арфа и голос звучат как колыбельная для маленького мира.",
+        "en": "Music by Cécile Corbel. Harp and voice sound like a lullaby for a small world."
+      },
+      "notes": {
+        "ru": "Режиссёр — Хиромаса Ёнэбаяси. Сценарий — Хаяо Миядзаки, Кэйко Нива. По повести Мэри Нортон. Музыка — Сесиль Корбель.",
+        "en": "Director — Hiromasa Yonebayashi. Screenplay — Hayao Miyazaki, Keiko Niwa. Based on Mary Norton. Music — Cécile Corbel."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это первая режиссёрская работа Хиромасы Ёнэбаяси.",
+        "en": "It is Hiromasa Yonebayashi’s directorial debut."
+      },
+      {
+        "ru": "Музыку написала французская арфистка Сесиль Корбель.",
+        "en": "The music was written by French harpist Cécile Corbel."
+      },
+      {
+        "ru": "Фильм основан на повести «Мещенцы» Мэри Нортон.",
+        "en": "The film is based on Mary Norton’s The Borrowers."
+      },
+      {
+        "ru": "В японской версии Шона зовут Сё.",
+        "en": "In the Japanese version Shawn is called Shō."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Дружба",
+        "en": "Friendship"
+      },
+      {
+        "ru": "Маленький мир",
+        "en": "The small world"
+      },
+      {
+        "ru": "Смелость",
+        "en": "Courage"
+      },
+      {
+        "ru": "Дом и утрата",
+        "en": "Home and loss"
+      }
+    ],
+    "characters": [
+      {
+        "id": "arrietty",
+        "name": {
+          "ru": "Ариэтти",
+          "en": "Arrietty"
+        },
+        "role": {
+          "ru": "девочка-лилипутка",
+          "en": "borrower girl"
+        },
+        "description": {
+          "ru": "Любопытная и смелая, она хочет увидеть мир за пределами пола.",
+          "en": "Curious and brave, she wants to see the world beyond the floorboards."
+        },
+        "detail": {
+          "ru": "Ариэтти учится быть осторожной, но не перестаёт мечтать. Встреча с Шоном даёт ей друга и показывает, что мир больше её семьи.",
+          "en": "Arrietty learns to be careful without ceasing to dream. Meeting Shawn gives her a friend and shows that the world is bigger than her family."
+        },
+        "image": "img/scenes/portraits/arrietty/arrietty.png"
+      },
+      {
+        "id": "shawn",
+        "name": {
+          "ru": "Шон",
+          "en": "Shō"
+        },
+        "role": {
+          "ru": "мальчик, приехавший на лето",
+          "en": "boy staying for the summer"
+        },
+        "description": {
+          "ru": "Тихий и больной ребёнок, который видит в Ариэтти чудо.",
+          "en": "A quiet, sickly child who sees a wonder in Arrietty."
+        },
+        "detail": {
+          "ru": "Шон хочет защитить Ариэтти, но его помощь может разрушить её мир. Он учится уважать чужую свободу.",
+          "en": "Shawn wants to protect Arrietty, but his help may destroy her world. He learns to respect another’s freedom."
+        },
+        "image": "img/scenes/portraits/arrietty/shawn.png"
+      },
+      {
+        "id": "pod",
+        "name": {
+          "ru": "Под",
+          "en": "Pod Clock"
+        },
+        "role": {
+          "ru": "отец Ариэтти",
+          "en": "Arrietty’s father"
+        },
+        "description": {
+          "ru": "Спокойный и осторожный, он знает цену каждому шагу.",
+          "en": "Calm and cautious, he knows the price of every step."
+        },
+        "detail": {
+          "ru": "Под учит Ариэтти ремеслу и правилам выживания, но не может защитить её от всего.",
+          "en": "Pod teaches Arrietty the craft and rules of survival, but cannot protect her from everything."
+        },
+        "image": "img/scenes/portraits/arrietty/pod.png"
+      },
+      {
+        "id": "homily",
+        "name": {
+          "ru": "Хомили",
+          "en": "Homily Clock"
+        },
+        "role": {
+          "ru": "мать Ариэтти",
+          "en": "Arrietty’s mother"
+        },
+        "description": {
+          "ru": "Тревожная и любящая, она боится людей больше всех.",
+          "en": "Anxious and loving, she fears humans more than anyone."
+        },
+        "detail": {
+          "ru": "Хомили держит дом и пытается сохранить нормальность, когда мир вокруг рушится.",
+          "en": "Homily holds the home together and tries to keep normality when the world around them collapses."
+        },
+        "image": "img/scenes/portraits/arrietty/homily.png"
+      },
+      {
+        "id": "spiller",
+        "name": {
+          "ru": "Спиллер",
+          "en": "Spiller"
+        },
+        "role": {
+          "ru": "дикий лилипут",
+          "en": "wild borrower"
+        },
+        "description": {
+          "ru": "Живёт один и не любит объяснять свои правила.",
+          "en": "Lives alone and does not like explaining his rules."
+        },
+        "detail": {
+          "ru": "Спиллер показывает, что лилипуты бывают разными и что помощь не всегда выглядит вежливо.",
+          "en": "Spiller shows that borrowers can be different and that help does not always look polite."
+        },
+        "image": "img/scenes/portraits/arrietty/spiller.png"
+      },
+      {
+        "id": "hara",
+        "name": {
+          "ru": "Хару",
+          "en": "Haru"
+        },
+        "role": {
+          "ru": "служанка",
+          "en": "housekeeper"
+        },
+        "description": {
+          "ru": "Любопытная и подозрительная, она хочет поймать лилипутов.",
+          "en": "Curious and suspicious, she wants to catch the borrowers."
+        },
+        "detail": {
+          "ru": "Хару не злодейка, а человек, который боится непонятного и хочет доказать свою правоту.",
+          "en": "Haru is not a villain but a person who fears the unknown and wants to prove she is right."
+        },
+        "image": "img/scenes/portraits/arrietty/hara.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/arrietty/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Ариэтти из страны лилипутов»",
+          "en": "Frame 1 from Arrietty"
+        },
+        "caption": {
+          "ru": "Ариэтти из страны лилипутов · кадр 1",
+          "en": "Arrietty · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/arrietty/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Ариэтти из страны лилипутов»",
+          "en": "Frame 2 from Arrietty"
+        },
+        "caption": {
+          "ru": "Ариэтти из страны лилипутов · кадр 2",
+          "en": "Arrietty · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/arrietty/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Ариэтти из страны лилипутов»",
+          "en": "Frame 3 from Arrietty"
+        },
+        "caption": {
+          "ru": "Ариэтти из страны лилипутов · кадр 3",
+          "en": "Arrietty · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/arrietty.webp",
+        "alt": {
+          "ru": "Постер «Ариэтти из страны лилипутов»",
+          "en": "Poster for Arrietty"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Фильм о том, что забота без уважения может быть опаснее равнодушия.",
+      "en": "A film about how care without respect can be more dangerous than indifference."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Arrietty",
+        "url": "https://nausicaa.net/wiki/Arrietty"
+      },
+      {
+        "label": "Wikipedia — Arrietty",
+        "url": "https://en.wikipedia.org/wiki/Arrietty"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Сад",
+      "en": "Garden"
+    }
+  },
+  {
+    "id": "poppy-hill",
+    "title": {
+      "ru": "Со склона Кокуррико",
+      "en": "From Up on Poppy Hill"
+    },
+    "year": 2011,
+    "director": "Горо Миядзаки",
+    "cover": "img/films-covers/poppy-hill.webp",
+    "trailerId": "a0DIxdy8CZA",
+    "era": "2010s",
+    "motif": "sea",
+    "palette": [
+      "#1a2a3a",
+      "#3a6a8a",
+      "#c94a3a",
+      "#f0e6d2",
+      "#6a8a7a"
+    ],
+    "tagline": {
+      "ru": "Прошлое не отпускает, пока мы не назовём его.",
+      "en": "The past does not let go until we name it."
+    },
+    "synopsis": {
+      "ru": "Иокогама, 1963 год. Уми поднимает сигнальные флаги в память об отце, погибшем в море. В школе она знакомится с Сюном, и вместе они пытаются спасти старый клубный дом.",
+      "en": "Yokohama, 1963. Umi raises signal flags in memory of her father, lost at sea. At school she meets Shun, and together they try to save the old clubhouse."
+    },
+    "world": {
+      "ru": "Мир фильма — порт, школьные крыши, узкие улицы и дом на холме. Послевоенная Япония здесь одновременно хочет забыть прошлое и боится потерять его.",
+      "en": "The world is a port, school roofs, narrow streets and a house on a hill. Postwar Japan here wants to forget the past and fears losing it at the same time."
+    },
+    "plot": {
+      "ru": "Уми и Сюн влюбляются, но узнают, что их семьи связаны тайной. Пока школа борется за старый клуб, герои пытаются понять, кто они друг другу. В финале тайна раскрывается, и прошлое перестаёт быть приговором.",
+      "en": "Umi and Shun fall in love but learn that their families are tied by a secret. While the school fights for the old clubhouse, the two try to understand who they are to each other. In the end the secret is revealed and the past stops being a sentence."
+    },
+    "creation": {
+      "ru": "Фильм основан на манге Тиэдзуру Такахаси и Тэцуро Саямы. Режиссёром стал Горо Миядзаки, сценарий написал Хаяо Миядзаки вместе с Кэйко Нива.\n\nКартина сознательно сделана тёплой и ностальгической: много света, моря и музыки, а конфликт строится вокруг памяти, а не злодея.",
+      "en": "The film is based on Chizuru Takahashi and Tetsurō Sayama’s manga. Gorō Miyazaki directed, with a screenplay by Hayao Miyazaki and Keiko Niwa.\n\nThe film is deliberately warm and nostalgic: plenty of light, sea and music, with conflict built around memory rather than a villain."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Иокогама 1963 года",
+          "en": "Yokohama 1963"
+        },
+        "text": {
+          "ru": "Город на пороге Олимпиады стал точкой между старой и новой Японией.",
+          "en": "The city on the eve of the Olympics became a point between old and new Japan."
+        }
+      },
+      {
+        "title": {
+          "ru": "Манга",
+          "en": "The manga"
+        },
+        "text": {
+          "ru": "Школьная история дала фильму бытовую интонацию и право на маленькие радости.",
+          "en": "The school story gave the film an everyday tone and the right to small joys."
+        }
+      },
+      {
+        "title": {
+          "ru": "Сигнальные флаги",
+          "en": "Signal flags"
+        },
+        "text": {
+          "ru": "Флаги становятся языком памяти, который не требует слов.",
+          "en": "The flags become a language of memory that needs no words."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Сатоси Такэбэ. Она звучит как старый радиоприёмник, который помнит больше, чем говорит.",
+        "en": "Music by Satoshi Takebe. It sounds like an old radio that remembers more than it says."
+      },
+      "notes": {
+        "ru": "Режиссёр — Горо Миядзаки. Сценарий — Хаяо Миядзаки, Кэйко Нива. По манге Тиэдзуру Такахаси и Тэцуро Саямы. Музыка — Сатоси Такэбэ.",
+        "en": "Director — Gorō Miyazaki. Screenplay — Hayao Miyazaki, Keiko Niwa. Based on Chizuru Takahashi and Tetsurō Sayama. Music — Satoshi Takebe."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это второй фильм Горо Миядзаки.",
+        "en": "It is Gorō Miyazaki’s second film."
+      },
+      {
+        "ru": "Сценарий написал Хаяо Миядзаки.",
+        "en": "The screenplay was written by Hayao Miyazaki."
+      },
+      {
+        "ru": "Действие происходит в 1963 году, перед Олимпиадой в Токио.",
+        "en": "The story is set in 1963, before the Tokyo Olympics."
+      },
+      {
+        "ru": "Фильм стал самым кассовым японским фильмом 2011 года.",
+        "en": "It became the highest-grossing Japanese film of 2011."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Память",
+        "en": "Memory"
+      },
+      {
+        "ru": "Первая любовь",
+        "en": "First love"
+      },
+      {
+        "ru": "Послевоенная Япония",
+        "en": "Postwar Japan"
+      },
+      {
+        "ru": "Сохранение прошлого",
+        "en": "Preserving the past"
+      }
+    ],
+    "characters": [
+      {
+        "id": "umi",
+        "name": {
+          "ru": "Уми",
+          "en": "Umi Matsuzaki"
+        },
+        "role": {
+          "ru": "школьница",
+          "en": "schoolgirl"
+        },
+        "description": {
+          "ru": "Серьёзная и заботливая, она держит дом и память об отце.",
+          "en": "Serious and caring, she holds the house and her father’s memory together."
+        },
+        "detail": {
+          "ru": "Уми привыкла быть ответственной и не сразу разрешает себе влюбиться. Её путь — научиться говорить о собственном желании.",
+          "en": "Umi is used to being responsible and does not immediately allow herself to fall in love. Her path is learning to speak about her own desire."
+        },
+        "image": "img/scenes/portraits/poppy-hill/umi.png"
+      },
+      {
+        "id": "shun",
+        "name": {
+          "ru": "Сюн",
+          "en": "Shun Kazama"
+        },
+        "role": {
+          "ru": "школьник, редактор газеты",
+          "en": "student and newspaper editor"
+        },
+        "description": {
+          "ru": "Пишет, спорит и пытается спасти клубный дом.",
+          "en": "Writes, argues and tries to save the clubhouse."
+        },
+        "detail": {
+          "ru": "Сюн уверен, что прошлое можно сохранить, если дать ему место в настоящем. Его чувство к Уми осложняется семейной тайной.",
+          "en": "Shun believes the past can be preserved if given a place in the present. His feelings for Umi are complicated by a family secret."
+        },
+        "image": "img/scenes/portraits/poppy-hill/shun.png"
+      },
+      {
+        "id": "sora",
+        "name": {
+          "ru": "Сора",
+          "en": "Sora Matsuzaki"
+        },
+        "role": {
+          "ru": "сестра Уми",
+          "en": "Umi’s sister"
+        },
+        "description": {
+          "ru": "Современная и нетерпеливая, она хочет жить своей жизнью.",
+          "en": "Modern and impatient, she wants a life of her own."
+        },
+        "detail": {
+          "ru": "Сора спорит с семейными правилами и показывает, что у Уми есть выбор, которого не было у их матери.",
+          "en": "Sora argues with family rules and shows that Umi has a choice their mother did not."
+        },
+        "image": "img/scenes/portraits/poppy-hill/sora.png"
+      },
+      {
+        "id": "hana",
+        "name": {
+          "ru": "Хана",
+          "en": "Hana Matsuzaki"
+        },
+        "role": {
+          "ru": "мать Уми",
+          "en": "Umi’s mother"
+        },
+        "description": {
+          "ru": "Хранит дом и память о муже, но не хочет, чтобы дети жили только прошлым.",
+          "en": "Keeps the home and her husband’s memory but does not want her children to live only in the past."
+        },
+        "detail": {
+          "ru": "Хана — тихая сила семьи. Она знает больше, чем говорит, и её молчание тоже часть тайны.",
+          "en": "Hana is the family’s quiet strength. She knows more than she says, and her silence is part of the secret."
+        },
+        "image": "img/scenes/portraits/poppy-hill/hana.png"
+      },
+      {
+        "id": "shiro",
+        "name": {
+          "ru": "Сиро Мидзунума",
+          "en": "Shirou Mizunuma"
+        },
+        "role": {
+          "ru": "одноклассник",
+          "en": "classmate"
+        },
+        "description": {
+          "ru": "Друг Сюна, который помогает с газетой и клубом.",
+          "en": "Shun’s friend who helps with the newspaper and the club."
+        },
+        "detail": {
+          "ru": "Сиро приносит в фильм юмор и легкость, но и он понимает, что прошлое не всегда удобно.",
+          "en": "Shirou brings humour and lightness, but even he understands that the past is not always convenient."
+        },
+        "image": "img/scenes/portraits/poppy-hill/shiro.png"
+      },
+      {
+        "id": "ryoko",
+        "name": {
+          "ru": "Рёко",
+          "en": "Ryōko Matsuzaki"
+        },
+        "role": {
+          "ru": "родственница",
+          "en": "relative"
+        },
+        "description": {
+          "ru": "Знает семейную историю и помогает героям увидеть её целиком.",
+          "en": "Knows the family history and helps the heroes see it whole."
+        },
+        "detail": {
+          "ru": "Рёко появляется редко, но именно она соединяет разрозненные воспоминания в одну правду.",
+          "en": "Ryōko appears rarely, but she connects scattered memories into one truth."
+        },
+        "image": "img/scenes/portraits/poppy-hill/ryoko.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/poppy-hill/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Со склона Кокуррико»",
+          "en": "Frame 1 from From Up on Poppy Hill"
+        },
+        "caption": {
+          "ru": "Со склона Кокуррико · кадр 1",
+          "en": "From Up on Poppy Hill · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/poppy-hill/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Со склона Кокуррико»",
+          "en": "Frame 2 from From Up on Poppy Hill"
+        },
+        "caption": {
+          "ru": "Со склона Кокуррико · кадр 2",
+          "en": "From Up on Poppy Hill · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/poppy-hill/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Со склона Кокуррико»",
+          "en": "Frame 3 from From Up on Poppy Hill"
+        },
+        "caption": {
+          "ru": "Со склона Кокуррико · кадр 3",
+          "en": "From Up on Poppy Hill · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/poppy-hill.webp",
+        "alt": {
+          "ru": "Постер «Со склона Кокуррико»",
+          "en": "Poster for From Up on Poppy Hill"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Тёплый фильм о том, что правда о прошлом освобождает, а не разрушает.",
+      "en": "A warm film about the truth of the past freeing rather than destroying."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — From Up on Poppy Hill",
+        "url": "https://nausicaa.net/wiki/From_Up_on_Poppy_Hill"
+      },
+      {
+        "label": "Wikipedia — From Up on Poppy Hill",
+        "url": "https://en.wikipedia.org/wiki/From_Up_on_Poppy_Hill"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Гавань",
+      "en": "Harbour"
+    }
+  },
+  {
+    "id": "the-red-turtle",
+    "title": {
+      "ru": "Красная черепаха",
+      "en": "The Red Turtle"
+    },
+    "year": 2016,
+    "director": "Михаэль Дудок де Вит",
+    "cover": "img/films-covers/red-turtle.webp",
+    "trailerId": "4lwrzNqEUOM",
+    "era": "2010s",
+    "motif": "sea",
+    "palette": [
+      "#0d1a1f",
+      "#1f4a5a",
+      "#c94a3a",
+      "#e8dcc0",
+      "#2a2a2a"
+    ],
+    "tagline": {
+      "ru": "Человек, море и черепаха.",
+      "en": "A man, the sea and a turtle."
+    },
+    "synopsis": {
+      "ru": "Человек терпит кораблекрушение и оказывается на необитаемом острове. Он пытается уплыть, но каждый раз ему мешает огромная красная черепаха. Постепенно остров становится его домом.",
+      "en": "A man is shipwrecked on a deserted island. He tries to leave, but every attempt is stopped by a giant red turtle. Gradually the island becomes his home."
+    },
+    "world": {
+      "ru": "В фильме нет диалогов: мир собран из воды, песка, бамбука и неба. Природа здесь не декорация, а равноправный герой, который не объясняет своих правил.",
+      "en": "There is no dialogue: the world is made of water, sand, bamboo and sky. Nature is not scenery but an equal character that does not explain its rules."
+    },
+    "plot": {
+      "ru": "Мужчина пытается построить плот и уплыть, но красная черепаха разрушает его попытки. Когда он в ярости убивает её, остров меняется: черепаха превращается в женщину. Вместе они создают семью, растят сына и учатся жить в цикле природы.",
+      "en": "The man builds a raft and tries to leave, but the red turtle destroys his attempts. When he kills it in rage, the island changes: the turtle becomes a woman. Together they make a family, raise a son and learn to live in nature’s cycle."
+    },
+    "creation": {
+      "ru": "Фильм снял нидерландский аниматор Михаэль Дудок де Вит, для которого это первый полнометражный фильм. Studio Ghibli участвовала в производстве, а Исао Такахата был одним из художественных ориентиров проекта.\n\nКартина сделана без слов и почти без крупных планов лиц; язык фильма — движение, цвет и время.",
+      "en": "Dutch animator Michael Dudok de Wit directed the film, his first feature. Studio Ghibli co-produced it, and Isao Takahata was one of the project’s artistic references.\n\nThe film is made without words and almost without close-ups of faces; its language is movement, colour and time."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Природа без слов",
+          "en": "Nature without words"
+        },
+        "text": {
+          "ru": "Отсутствие диалогов заставляет смотреть на жесты и погоду.",
+          "en": "The absence of dialogue forces attention to gestures and weather."
+        }
+      },
+      {
+        "title": {
+          "ru": "Цикл жизни",
+          "en": "The cycle of life"
+        },
+        "text": {
+          "ru": "Рождение, семья и смерть показаны как часть одного движения.",
+          "en": "Birth, family and death are shown as part of one movement."
+        }
+      },
+      {
+        "title": {
+          "ru": "Ghibli и Европа",
+          "en": "Ghibli and Europe"
+        },
+        "text": {
+          "ru": "Фильм стал редким примером совместной работы студии с европейским автором.",
+          "en": "The film is a rare example of the studio working with a European author."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Лоран Перес дель Мар. Она почти не иллюстрирует события, а держит дыхание моря.",
+        "en": "Music by Laurent Perez del Mar. It barely illustrates events; it holds the sea’s breathing."
+      },
+      "notes": {
+        "ru": "Режиссёр — Михаэль Дудок де Вит. Производство — Studio Ghibli и Wild Bunch. Музыка — Лоран Перес дель Мар.",
+        "en": "Director — Michael Dudok de Wit. Production — Studio Ghibli and Wild Bunch. Music — Laurent Perez del Mar."
+      }
+    },
+    "facts": [
+      {
+        "ru": "В фильме нет ни одного слова.",
+        "en": "There is not a single word of dialogue in the film."
+      },
+      {
+        "ru": "Это первый полнометражный фильм Михаэля Дудока де Вита.",
+        "en": "It is Michael Dudok de Wit’s first feature film."
+      },
+      {
+        "ru": "Studio Ghibli участвовала в производстве.",
+        "en": "Studio Ghibli co-produced the film."
+      },
+      {
+        "ru": "Фильм номинировался на «Оскар».",
+        "en": "The film was nominated for an Academy Award."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      {
+        "ru": "Семья",
+        "en": "Family"
+      },
+      {
+        "ru": "Цикл жизни",
+        "en": "The cycle of life"
+      },
+      {
+        "ru": "Принятие",
+        "en": "Acceptance"
+      }
+    ],
+    "characters": [
+      {
+        "id": "castaway",
+        "name": {
+          "ru": "Потерпевший",
+          "en": "Castaway"
+        },
+        "role": {
+          "ru": "человек на острове",
+          "en": "man on the island"
+        },
+        "description": {
+          "ru": "Сначала хочет только уплыть, потом учится жить.",
+          "en": "First wants only to leave, then learns to live."
+        },
+        "detail": {
+          "ru": "Его ярость и нежность показаны без слов. Через него фильм говорит о том, как человек становится частью места.",
+          "en": "His rage and tenderness are shown without words. Through him the film speaks about how a person becomes part of a place."
+        },
+        "image": "img/scenes/portraits/the-red-turtle/castaway.png"
+      },
+      {
+        "id": "turtle",
+        "name": {
+          "ru": "Черепаха",
+          "en": "Giant turtle"
+        },
+        "role": {
+          "ru": "хранительница острова",
+          "en": "guardian of the island"
+        },
+        "description": {
+          "ru": "Огромная красная черепаха, которая не даёт герою уплыть.",
+          "en": "A giant red turtle that prevents the hero from leaving."
+        },
+        "detail": {
+          "ru": "Черепаха — не враг, а сила, которая возвращает человека к жизни. Её превращение меняет смысл всего фильма.",
+          "en": "The turtle is not an enemy but a force that returns the man to life. Its transformation changes the meaning of the whole film."
+        },
+        "image": "img/scenes/portraits/the-red-turtle/turtle.png"
+      },
+      {
+        "id": "woman",
+        "name": {
+          "ru": "Женщина",
+          "en": "Woman"
+        },
+        "role": {
+          "ru": "спутница героя",
+          "en": "the man’s companion"
+        },
+        "description": {
+          "ru": "Появляется после встречи с черепахой и становится частью острова.",
+          "en": "Appears after the encounter with the turtle and becomes part of the island."
+        },
+        "detail": {
+          "ru": "Она не объясняет своего прошлого. Её присутствие делает остров домом, а не тюрьмой.",
+          "en": "She does not explain her past. Her presence makes the island a home rather than a prison."
+        },
+        "image": "img/scenes/portraits/the-red-turtle/woman.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/the-red-turtle/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Красная черепаха»",
+          "en": "Frame 1 from The Red Turtle"
+        },
+        "caption": {
+          "ru": "Красная черепаха · кадр 1",
+          "en": "The Red Turtle · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/the-red-turtle/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Красная черепаха»",
+          "en": "Frame 2 from The Red Turtle"
+        },
+        "caption": {
+          "ru": "Красная черепаха · кадр 2",
+          "en": "The Red Turtle · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/the-red-turtle/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Красная черепаха»",
+          "en": "Frame 3 from The Red Turtle"
+        },
+        "caption": {
+          "ru": "Красная черепаха · кадр 3",
+          "en": "The Red Turtle · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/red-turtle.webp",
+        "alt": {
+          "ru": "Постер «Красная черепаха»",
+          "en": "Poster for The Red Turtle"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый тихий фильм студии — и один из самых сильных разговоров о смертности.",
+      "en": "The studio’s quietest film — and one of its strongest conversations about mortality."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — The Red Turtle",
+        "url": "https://nausicaa.net/wiki/The_Red_Turtle"
+      },
+      {
+        "label": "Wikipedia — The Red Turtle",
+        "url": "https://en.wikipedia.org/wiki/The_Red_Turtle"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Океан",
+      "en": "Ocean"
+    }
+  },
+  {
+    "id": "marnie",
+    "title": {
+      "ru": "Воспоминания о Марни",
+      "en": "When Marnie Was There"
+    },
+    "year": 2014,
+    "director": "Хиромаса Ёнэбаяси",
+    "cover": "img/films-covers/marnie.webp",
+    "trailerId": "P-sixU3ZrXg",
+    "era": "2010s",
+    "motif": "sea",
+    "palette": [
+      "#0d1a1f",
+      "#2a4a4a",
+      "#6a8a8a",
+      "#e8dcc0",
+      "#8a4a3a"
+    ],
+    "tagline": {
+      "ru": "Дружба, которую никто не должен узнать.",
+      "en": "A friendship no one must know about."
+    },
+    "synopsis": {
+      "ru": "Анна чувствует себя чужой в приёмной семье и в собственной жизни. На лето её отправляют к морю, где она встречает Марни — девочку из заброшенного дома, которая понимает её без слов.",
+      "en": "Anna feels a stranger in her foster family and in her own life. Sent to the seaside for the summer, she meets Marnie — a girl from an abandoned house who understands her without words."
+    },
+    "world": {
+      "ru": "Мир фильма — северное море, марши, старый дом и сад, который помнит больше, чем люди. Реальность и воспоминание здесь не разделены: Марни может быть и подругой, и частью прошлого.",
+      "en": "The world is a northern sea, marshes, an old house and a garden that remembers more than people do. Reality and memory are not separated here: Marnie can be both a friend and part of the past."
+    },
+    "plot": {
+      "ru": "Анна знакомится с Марни в заброшенном доме на болоте. Они проводят вместе лето, но Марни исчезает так же внезапно, как появилась. Постепенно Анна узнаёт историю семьи и понимает, кем была её подруга. В финале она принимает прошлое и возвращается к людям.",
+      "en": "Anna meets Marnie in an abandoned house on the marsh. They spend the summer together, but Marnie disappears as suddenly as she appeared. Gradually Anna learns the family history and understands who her friend was. In the end she accepts the past and returns to people."
+    },
+    "creation": {
+      "ru": "Фильм основан на романе Джоан Г. Робинсон. Режиссёр — Хиромаса Ёнэбаяси, сценарий — Кэйко Нива и Масаси Андо.\n\nЭто последняя работа студии перед паузой 2014–2016 годов. Музыку написал Такацугу Мурамацу, а тихая палитра и морские пейзажи стали её главным настроением.",
+      "en": "The film is based on Joan G. Robinson’s novel. Hiromasa Yonebayashi directed, with a screenplay by Keiko Niwa and Masashi Ando.\n\nIt was the studio’s last film before the 2014–2016 pause. Takatsugu Muramatsu wrote the music, and the muted palette and seascapes became its main mood."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Роман Джоан Г. Робинсон",
+          "en": "Joan G. Robinson’s novel"
+        },
+        "text": {
+          "ru": "История о девочке и её воображаемой подруге дала фильму право на тишину.",
+          "en": "A story about a girl and her imagined friend gave the film the right to silence."
+        }
+      },
+      {
+        "title": {
+          "ru": "Северное море",
+          "en": "The northern sea"
+        },
+        "text": {
+          "ru": "Марши и ветер становятся пространством памяти.",
+          "en": "Marshes and wind become the space of memory."
+        }
+      },
+      {
+        "title": {
+          "ru": "Семейная тайна",
+          "en": "Family secret"
+        },
+        "text": {
+          "ru": "Фильм говорит о том, что прошлое можно принять, а не только пережить.",
+          "en": "The film says the past can be accepted, not only endured."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Такацугу Мурамацу. Она звучит как далёкая колыбельная, которую слышит только Анна.",
+        "en": "Music by Takatsugu Muramatsu. It sounds like a distant lullaby only Anna can hear."
+      },
+      "notes": {
+        "ru": "Режиссёр — Хиромаса Ёнэбаяси. Сценарий — Кэйко Нива, Масаси Андо. По роману Джоан Г. Робинсон. Музыка — Такацугу Мурамацу.",
+        "en": "Director — Hiromasa Yonebayashi. Screenplay — Keiko Niwa, Masashi Ando. Based on Joan G. Robinson. Music — Takatsugu Muramatsu."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это последний фильм Ghibli перед перерывом 2014–2016 годов.",
+        "en": "It was Ghibli’s last film before the 2014–2016 break."
+      },
+      {
+        "ru": "Фильм основан на романе Джоан Г. Робинсон.",
+        "en": "It is based on Joan G. Robinson’s novel."
+      },
+      {
+        "ru": "Действие происходит в Хоккайдо.",
+        "en": "The story is set in Hokkaido."
+      },
+      {
+        "ru": "Фильм номинировался на «Оскар».",
+        "en": "The film was nominated for an Academy Award."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Одиночество",
+        "en": "Loneliness"
+      },
+      {
+        "ru": "Дружба",
+        "en": "Friendship"
+      },
+      {
+        "ru": "Память",
+        "en": "Memory"
+      },
+      {
+        "ru": "Семья",
+        "en": "Family"
+      }
+    ],
+    "characters": [
+      {
+        "id": "anna",
+        "name": {
+          "ru": "Анна",
+          "en": "Anna Sasaki"
+        },
+        "role": {
+          "ru": "девочка из приёмной семьи",
+          "en": "girl from a foster family"
+        },
+        "description": {
+          "ru": "Замкнутая и ранимая, она не верит, что её можно любить.",
+          "en": "Withdrawn and vulnerable, she does not believe she can be loved."
+        },
+        "detail": {
+          "ru": "Анна прячет чувства за вежливой маской. Встреча с Марни даёт ей место, где можно быть собой, и помогает принять свою семью.",
+          "en": "Anna hides her feelings behind a polite mask. Meeting Marnie gives her a place where she can be herself and helps her accept her family."
+        },
+        "image": "img/scenes/portraits/marnie/anna.png"
+      },
+      {
+        "id": "marnie",
+        "name": {
+          "ru": "Марни",
+          "en": "Marnie"
+        },
+        "role": {
+          "ru": "девочка из старого дома",
+          "en": "girl from the old house"
+        },
+        "description": {
+          "ru": "Яркая и загадочная, она появляется только для Анны.",
+          "en": "Bright and mysterious, she appears only for Anna."
+        },
+        "detail": {
+          "ru": "Марни не просто подруга: она хранит память, которую Анна должна узнать. Её свобода и грусть делают финал горьким и тёплым.",
+          "en": "Marnie is not simply a friend: she holds a memory Anna must learn. Her freedom and sadness make the ending bitter and warm."
+        },
+        "image": "img/scenes/portraits/marnie/marnie.png"
+      },
+      {
+        "id": "yoriko",
+        "name": {
+          "ru": "Ёрико",
+          "en": "Yoriko Sasaki"
+        },
+        "role": {
+          "ru": "приёмная мать",
+          "en": "foster mother"
+        },
+        "description": {
+          "ru": "Любит Анну, но не всегда умеет это показать.",
+          "en": "Loves Anna but does not always know how to show it."
+        },
+        "detail": {
+          "ru": "Ёрико боится потерять девочку и поэтому кажется холодной. Их отношения — вторая линия взросления Анны.",
+          "en": "Yoriko fears losing the girl and therefore seems cold. Their relationship is the second line of Anna’s growth."
+        },
+        "image": "img/scenes/portraits/marnie/yoriko.png"
+      },
+      {
+        "id": "setsu",
+        "name": {
+          "ru": "Сэцу",
+          "en": "Setsu Oiwa"
+        },
+        "role": {
+          "ru": "хозяйка дома у моря",
+          "en": "hostess by the sea"
+        },
+        "description": {
+          "ru": "Добрая и наблюдательная, она даёт Анне пространство.",
+          "en": "Kind and observant, she gives Anna space."
+        },
+        "detail": {
+          "ru": "Сэцу не заставляет Анну открываться. Её дом становится убежищем, где девочка может дышать.",
+          "en": "Setsu does not force Anna to open up. Her house becomes a refuge where the girl can breathe."
+        },
+        "image": "img/scenes/portraits/marnie/setsu.png"
+      },
+      {
+        "id": "kiyomasa",
+        "name": {
+          "ru": "Киёмаса",
+          "en": "Kiyomasa Ōiwa"
+        },
+        "role": {
+          "ru": "хозяин дома",
+          "en": "host"
+        },
+        "description": {
+          "ru": "Молчаливый и добрый, он тоже знает цену тишине.",
+          "en": "Quiet and kind, he also knows the price of silence."
+        },
+        "detail": {
+          "ru": "Киёмаса редко говорит, но его присутствие делает дом надёжным.",
+          "en": "Kiyomasa rarely speaks, but his presence makes the house reliable."
+        },
+        "image": "img/scenes/portraits/marnie/kiyomasa.png"
+      },
+      {
+        "id": "hisako",
+        "name": {
+          "ru": "Хисако",
+          "en": "Hisako"
+        },
+        "role": {
+          "ru": "подруга семьи",
+          "en": "family friend"
+        },
+        "description": {
+          "ru": "Знает историю Марни и постепенно открывает её Анне.",
+          "en": "Knows Marnie’s story and gradually reveals it to Anna."
+        },
+        "detail": {
+          "ru": "Хисако соединяет прошлое и настоящее, но делает это осторожно, чтобы не разрушить хрупкий мир девочки.",
+          "en": "Hisako connects past and present but does so carefully, so as not to break the girl’s fragile world."
+        },
+        "image": "img/scenes/portraits/marnie/hisako.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/marnie/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Воспоминания о Марни»",
+          "en": "Frame 1 from When Marnie Was There"
+        },
+        "caption": {
+          "ru": "Воспоминания о Марни · кадр 1",
+          "en": "When Marnie Was There · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/marnie/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Воспоминания о Марни»",
+          "en": "Frame 2 from When Marnie Was There"
+        },
+        "caption": {
+          "ru": "Воспоминания о Марни · кадр 2",
+          "en": "When Marnie Was There · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/marnie/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Воспоминания о Марни»",
+          "en": "Frame 3 from When Marnie Was There"
+        },
+        "caption": {
+          "ru": "Воспоминания о Марни · кадр 3",
+          "en": "When Marnie Was There · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/marnie.webp",
+        "alt": {
+          "ru": "Постер «Воспоминания о Марни»",
+          "en": "Poster for When Marnie Was There"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Тихая история о том, что принять любовь иногда труднее, чем пережить потерю.",
+      "en": "A quiet story about how accepting love can be harder than surviving loss."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — When Marnie Was There",
+        "url": "https://nausicaa.net/wiki/When_Marnie_Was_There"
+      },
+      {
+        "label": "Wikipedia — When Marnie Was There",
+        "url": "https://en.wikipedia.org/wiki/When_Marnie_Was_There_(film)"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Марши",
+      "en": "Marshes"
+    }
+  },
+  {
+    "id": "earwig",
+    "title": {
+      "ru": "Ая и ведьма",
+      "en": "Earwig and the Witch"
+    },
+    "year": 2020,
+    "director": "Горо Миядзаки",
+    "cover": "img/films-covers/earwig.webp",
+    "trailerId": "Lk5YWIbwzRE",
+    "era": "2020s",
+    "motif": "none",
+    "palette": [
+      "#1a1220",
+      "#4a2a5a",
+      "#8a4a8a",
+      "#c9d96a",
+      "#e8dcc0"
+    ],
+    "tagline": {
+      "ru": "Ведьма нашла себе ученицу. Ученица — себе путь.",
+      "en": "The witch found a pupil. The pupil found her own way."
+    },
+    "synopsis": {
+      "ru": "Ая выросла в приюте и не знала, что её мать была ведьмой. Однажды за ней приходят Белла Яга и Мандрагор, и девочка оказывается в доме, где магия — это работа, а не чудо.",
+      "en": "Earwig grew up in an orphanage and did not know her mother was a witch. One day Bella Yaga and Mandrake come for her, and the girl ends up in a house where magic is work, not wonder."
+    },
+    "world": {
+      "ru": "Мир фильма — дом ведьмы с комнатами, зельями и запретной дверью. Это первый полностью 3D-фильм студии, поэтому пространство здесь ощущается иначе: больше глубины, меньше рисунка.",
+      "en": "The world is a witch’s house with rooms, potions and a forbidden door. It is the studio’s first fully 3D film, so the space feels different: more depth, less line."
+    },
+    "plot": {
+      "ru": "Ая попадает в дом Беллы Яги, которая берёт её в помощницы. Девочка хочет учиться магии, но вместо этого варит зелья и убирает. Она находит друга в Томасе и пытается понять, что скрывает Мандрагор. В финале Ая заявляет о своём желании и начинает учиться по-настоящему.",
+      "en": "Earwig enters Bella Yaga’s house, where she is taken on as an assistant. She wants to learn magic but instead brews potions and cleans. She finds a friend in Thomas and tries to understand what Mandrake is hiding. In the end Earwig states her wish and begins to learn for real."
+    },
+    "creation": {
+      "ru": "Фильм основан на повести Дианы Уинн Джонс «Ая и ведьма». Горо Миядзаки поставил его как первый полностью 3DCG-проект студии; планирование курировал Хаяо Миядзаки.\n\nПремьера прошла на телевидении NHK в 2020 году, а международный релиз состоялся в 2021-м. Музыку написал Сатоси Такэбэ.",
+      "en": "The film is based on Diana Wynne Jones’s Earwig and the Witch. Gorō Miyazaki directed it as the studio’s first fully 3DCG project; Hayao Miyazaki oversaw planning.\n\nIt premiered on NHK television in 2020, with an international release in 2021. Satoshi Takebe wrote the music."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Диана Уинн Джонс",
+          "en": "Diana Wynne Jones"
+        },
+        "text": {
+          "ru": "Автор «Ходячего замка» снова дал студии историю о ведьмах и характере.",
+          "en": "The author of Howl’s Moving Castle again gave the studio a story about witches and character."
+        }
+      },
+      {
+        "title": {
+          "ru": "3D-эксперимент",
+          "en": "The 3D experiment"
+        },
+        "text": {
+          "ru": "Студия попробовала новый способ движения и света.",
+          "en": "The studio tried a new way of moving and lighting."
+        }
+      },
+      {
+        "title": {
+          "ru": "Дом как мастерская",
+          "en": "The house as a workshop"
+        },
+        "text": {
+          "ru": "Магия здесь — ремесло, требующее терпения.",
+          "en": "Magic here is a craft that requires patience."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Сатоси Такэбэ. Она поддерживает сказочный ритм и не пытается сделать дом слишком страшным.",
+        "en": "Music by Satoshi Takebe. It supports the fairy-tale rhythm and does not try to make the house too frightening."
+      },
+      "notes": {
+        "ru": "Режиссёр — Горо Миядзаки. Сценарий — Кэйко Нива. По повести Дианы Уинн Джонс. Музыка — Сатоси Такэбэ.",
+        "en": "Director — Gorō Miyazaki. Screenplay — Keiko Niwa. Based on Diana Wynne Jones. Music — Satoshi Takebe."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это первый полностью 3DCG-фильм Studio Ghibli.",
+        "en": "It is Studio Ghibli’s first fully 3DCG film."
+      },
+      {
+        "ru": "Фильм вышел на телевидении NHK в 2020 году.",
+        "en": "The film premiered on NHK television in 2020."
+      },
+      {
+        "ru": "Источник — повесть Дианы Уинн Джонс.",
+        "en": "It is based on Diana Wynne Jones’s novel."
+      },
+      {
+        "ru": "Международный релиз состоялся в 2021 году.",
+        "en": "The international release came in 2021."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Семья",
+        "en": "Family"
+      },
+      {
+        "ru": "Магия",
+        "en": "Magic"
+      },
+      {
+        "ru": "Самостоятельность",
+        "en": "Independence"
+      },
+      {
+        "ru": "Упорство",
+        "en": "Persistence"
+      }
+    ],
+    "characters": [
+      {
+        "id": "earwig",
+        "name": {
+          "ru": "Ая",
+          "en": "Earwig"
+        },
+        "role": {
+          "ru": "девочка из приюта",
+          "en": "girl from the orphanage"
+        },
+        "description": {
+          "ru": "Упрямая и сообразительная, она не собирается быть удобной.",
+          "en": "Stubborn and clever, she has no intention of being convenient."
+        },
+        "detail": {
+          "ru": "Ая привыкла выживать в приюте и не боится ведьм. Она хочет не власти, а права выбирать, чему учиться.",
+          "en": "Earwig is used to surviving in the orphanage and is not afraid of witches. She wants not power but the right to choose what to learn."
+        },
+        "image": "img/scenes/portraits/earwig/earwig.png"
+      },
+      {
+        "id": "bella",
+        "name": {
+          "ru": "Белла Яга",
+          "en": "Bella Yaga"
+        },
+        "role": {
+          "ru": "ведьма",
+          "en": "witch"
+        },
+        "description": {
+          "ru": "Берёт Аю в помощницы и не собирается быть доброй наставницей.",
+          "en": "Takes Earwig as an assistant and has no intention of being a kind mentor."
+        },
+        "detail": {
+          "ru": "Белла Яга — не сказочная злодейка, а уставшая женщина с работой. Её магия держится на рецептах и дисциплине.",
+          "en": "Bella Yaga is not a fairy-tale villain but a tired woman with a job. Her magic rests on recipes and discipline."
+        },
+        "image": "img/scenes/portraits/earwig/bella.png"
+      },
+      {
+        "id": "mandrake",
+        "name": {
+          "ru": "Мандрагор",
+          "en": "Mandrake"
+        },
+        "role": {
+          "ru": "колдун",
+          "en": "sorcerer"
+        },
+        "description": {
+          "ru": "Молчаливый и опасный, он редко выходит из своей комнаты.",
+          "en": "Silent and dangerous, he rarely leaves his room."
+        },
+        "detail": {
+          "ru": "Мандрагор внушает страх, но его сила тоже связана с прошлым Аи. Он — часть тайны, которую девочка должна раскрыть.",
+          "en": "Mandrake inspires fear, but his power is also tied to Earwig’s past. He is part of the mystery she must uncover."
+        },
+        "image": "img/scenes/portraits/earwig/mandrake.png"
+      },
+      {
+        "id": "thomas",
+        "name": {
+          "ru": "Томас",
+          "en": "Thomas"
+        },
+        "role": {
+          "ru": "кот",
+          "en": "cat"
+        },
+        "description": {
+          "ru": "Говорящий кот, который становится первым союзником Аи.",
+          "en": "A talking cat who becomes Earwig’s first ally."
+        },
+        "detail": {
+          "ru": "Томас знает дом и его правила. Через него Ая понимает, что помощь можно найти в неожиданном месте.",
+          "en": "Thomas knows the house and its rules. Through him Earwig learns that help can come from unexpected places."
+        },
+        "image": "img/scenes/portraits/earwig/thomas.png"
+      },
+      {
+        "id": "matron",
+        "name": {
+          "ru": "Матрона",
+          "en": "Matron"
+        },
+        "role": {
+          "ru": "воспитательница приюта",
+          "en": "orphanage matron"
+        },
+        "description": {
+          "ru": "Пытается устроить будущее Аи по-своему.",
+          "en": "Tries to arrange Earwig’s future her own way."
+        },
+        "detail": {
+          "ru": "Матрона не злая, но её забота — это контроль. Она показывает, от чего Ая убегает.",
+          "en": "The matron is not cruel, but her care is control. She shows what Earwig is running from."
+        },
+        "image": "img/scenes/portraits/earwig/matron.png"
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/earwig/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 1 из фильма «Ая и ведьма»",
+          "en": "Frame 1 from Earwig and the Witch"
+        },
+        "caption": {
+          "ru": "Ая и ведьма · кадр 1",
+          "en": "Earwig and the Witch · frame 1"
+        }
+      },
+      {
+        "file": "img/scenes/earwig/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 2 из фильма «Ая и ведьма»",
+          "en": "Frame 2 from Earwig and the Witch"
+        },
+        "caption": {
+          "ru": "Ая и ведьма · кадр 2",
+          "en": "Earwig and the Witch · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/earwig/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Ая и ведьма»",
+          "en": "Frame 3 from Earwig and the Witch"
+        },
+        "caption": {
+          "ru": "Ая и ведьма · кадр 3",
+          "en": "Earwig and the Witch · frame 3"
+        }
+      },
+      {
+        "file": "img/films-covers/earwig.webp",
+        "alt": {
+          "ru": "Постер «Ая и ведьма»",
+          "en": "Poster for Earwig and the Witch"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Не самый ровный фильм студии, но честный разговор о праве ребёнка выбрать свою магию.",
+      "en": "Not the studio’s most even film, but an honest conversation about a child’s right to choose her own magic."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Earwig and the Witch",
+        "url": "https://nausicaa.net/wiki/Earwig_and_the_Witch"
+      },
+      {
+        "label": "Wikipedia — Earwig and the Witch",
+        "url": "https://en.wikipedia.org/wiki/Earwig_and_the_Witch"
+      }
+    ],
+    "noAudio": true,
+    "atmosphere": {
+      "ru": "Дым",
+      "en": "Smoke"
+    }
+  }
+]

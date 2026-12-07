@@ -1,0 +1,91 @@
+{
+  "film": "the-red-turtle",
+  "noAudio": true,
+  "title": {
+    "ru": "Красная черепаха",
+    "en": "The Red Turtle"
+  },
+  "meta": {
+    "ru": {
+      "title": "Остров",
+      "kicker": "Красная черепаха · 2016",
+      "intro": "Три фигуры на острове без слов: человек, черепаха и женщина.",
+      "back": "Вернуться в зал «Красная черепаха»",
+      "hall": "К экспозиции",
+      "footer": "Красная черепаха · 2016 · Михаэль Дудок де Вит"
+    },
+    "en": {
+      "title": "The island",
+      "kicker": "The Red Turtle · 2016",
+      "intro": "Three figures on an island without words: a man, a turtle and a woman.",
+      "back": "Back to the The Red Turtle hall",
+      "hall": "To the exhibition",
+      "footer": "The Red Turtle · 2016 · Михаэль Дудок де Вит"
+    }
+  },
+  "characters": [
+    {
+      "id": "castaway",
+      "name": {
+        "ru": "Потерпевший",
+        "en": "Castaway"
+      },
+      "role": {
+        "ru": "человек на острове",
+        "en": "man on the island"
+      },
+      "description": {
+        "ru": "Сначала хочет только уплыть, потом учится жить.",
+        "en": "First wants only to leave, then learns to live."
+      },
+      "detail": {
+        "ru": "Его ярость и нежность показаны без слов. Через него фильм говорит о том, как человек становится частью места.",
+        "en": "His rage and tenderness are shown without words. Through him the film speaks about how a person becomes part of a place."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Red_Turtle",
+      "image": "img/scenes/portraits/the-red-turtle/castaway.png"
+    },
+    {
+      "id": "turtle",
+      "name": {
+        "ru": "Черепаха",
+        "en": "Giant turtle"
+      },
+      "role": {
+        "ru": "хранительница острова",
+        "en": "guardian of the island"
+      },
+      "description": {
+        "ru": "Огромная красная черепаха, которая не даёт герою уплыть.",
+        "en": "A giant red turtle that prevents the hero from leaving."
+      },
+      "detail": {
+        "ru": "Черепаха — не враг, а сила, которая возвращает человека к жизни. Её превращение меняет смысл всего фильма.",
+        "en": "The turtle is not an enemy but a force that returns the man to life. Its transformation changes the meaning of the whole film."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Red_Turtle",
+      "image": "img/scenes/portraits/the-red-turtle/turtle.png"
+    },
+    {
+      "id": "woman",
+      "name": {
+        "ru": "Женщина",
+        "en": "Woman"
+      },
+      "role": {
+        "ru": "спутница героя",
+        "en": "the man’s companion"
+      },
+      "description": {
+        "ru": "Появляется после встречи с черепахой и становится частью острова.",
+        "en": "Appears after the encounter with the turtle and becomes part of the island."
+      },
+      "detail": {
+        "ru": "Она не объясняет своего прошлого. Её присутствие делает остров домом, а не тюрьмой.",
+        "en": "She does not explain her past. Her presence makes the island a home rather than a prison."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Red_Turtle",
+      "image": "img/scenes/portraits/the-red-turtle/woman.png"
+    }
+  ]
+}

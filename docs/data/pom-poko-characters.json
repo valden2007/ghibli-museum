@@ -41,7 +41,8 @@
         "ru": "Его энергия задаёт фильму праздничный ритм, но не отменяет цену поражения. Сёкити взрослеет быстрее, чем хотел бы, и учится жить с тем, что лес не удалось спасти целиком.",
         "en": "His energy gives the film its festive rhythm but does not cancel the cost of defeat. Shoukichi grows up faster than he would like and learns to live with the fact that the forest was not saved whole."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko",
+      "image": "img/scenes/portraits/pom-poko/shoukichi.png"
     },
     {
       "id": "ogin",
@@ -61,7 +62,8 @@
         "ru": "В мире, где все учатся превращаться, она старается не потерять себя. Огин часто оказывается тем голосом, который говорит о последствиях, когда остальные увлечены планом.",
         "en": "In a world where everyone learns to transform, she tries not to lose herself. Ogin is often the voice that speaks of consequences while the others are absorbed in the plan."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko",
+      "image": "img/scenes/portraits/pom-poko/ogin.png"
     },
     {
       "id": "gonta",
@@ -81,7 +83,8 @@
         "ru": "Его ярость понятна, но именно она показывает, что одних трюков недостаточно. Гонта хочет напугать людей и не сразу видит, что страх не возвращает лес.",
         "en": "His rage is understandable, but it shows that tricks alone are not enough. Gonta wants to frighten the humans and does not immediately see that fear does not bring the forest back."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko",
+      "image": "img/scenes/portraits/pom-poko/gonta.png"
     },
     {
       "id": "seizaemon",
@@ -101,7 +104,8 @@
         "ru": "Он пытается удержать тануки вместе, пока город наступает. Его опыт не спасает лес, но помогает общине пережить поражение и сохранить память о нём.",
         "en": "He tries to hold the tanuki together while the city advances. His experience does not save the forest, but it helps the community survive defeat and keep its memory."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko",
+      "image": "img/scenes/portraits/pom-poko/seizaemon.png"
     }
   ],
   "noAudio": true

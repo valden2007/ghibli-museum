@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js?v=20261207-th3';
+import { createCatalogCard } from './catalog-card.js?v=20261207-studio3';
 
 function filmCount(count, lang) {
   if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;
@@ -12,6 +12,10 @@ function filmCount(count, lang) {
 
 function directorName(director, lang) {
   return director.name[lang] || director.name.ru;
+}
+
+function titleName(director, lang) {
+  return director.genitive?.[lang] || directorName(director, lang);
 }
 
 export function renderDirectorWings({ root, directors, films, imagesData, lang, era = 'all', onCard }) {
@@ -29,6 +33,13 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
     section.className = `director-wing director-wing--${director.id}`;
     section.id = `director-${director.id}`;
     section.dataset.director = director.id;
+    if (director.theme && !['miyazaki', 'takahata'].includes(director.id)) {
+      section.classList.add('director-wing--theme');
+      section.style.setProperty('--wing-accent', director.theme.accent);
+      section.style.setProperty('--wing-paper', director.theme.paper);
+      section.style.setProperty('--wing-ink', director.theme.ink);
+      section.style.setProperty('--wing-muted', director.theme.muted);
+    }
 
     const head = document.createElement('header');
     head.className = 'director-wing__head';
@@ -40,8 +51,8 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
     const title = document.createElement('h3');
     title.className = 'director-wing__title';
     title.textContent = lang === 'en'
-      ? `${directorName(director, lang)} filmography`
-      : `Фильмография ${directorName(director, lang)}`;
+      ? `${titleName(director, lang)} filmography`
+      : `Фильмография ${titleName(director, lang)}`;
 
     const meta = document.createElement('p');
     meta.className = 'director-wing__meta';
@@ -56,11 +67,12 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
       head.append(status);
     }
 
-    if (director.id === 'takahata') {
+    if (director.theme?.seal) {
       const seal = document.createElement('span');
       seal.className = 'director-wing__seal';
       seal.setAttribute('aria-hidden', 'true');
-      seal.textContent = '高畑';
+      seal.dataset.label = (director.wing?.[lang] || director.wing?.ru || '').toUpperCase();
+      seal.textContent = director.theme.seal;
       head.append(seal);
     }
 
@@ -114,8 +126,8 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
         link.className = 'director-wing__jump';
         link.href = `#director-${previous.id}`;
         link.textContent = lang === 'en'
-          ? `← ${directorName(previous, lang)} filmography`
-          : `← Фильмография ${directorName(previous, lang)}`;
+          ? `← ${titleName(previous, lang)} filmography`
+          : `← Фильмография ${titleName(previous, lang)}`;
         foot.append(link);
       }
     }
@@ -127,8 +139,8 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
         link.className = 'director-wing__jump director-wing__jump--next';
         link.href = `#director-${next.id}`;
         link.textContent = lang === 'en'
-          ? `${directorName(next, lang)} filmography →`
-          : `Фильмография ${directorName(next, lang)} →`;
+          ? `${titleName(next, lang)} filmography →`
+          : `Фильмография ${titleName(next, lang)} →`;
         foot.append(link);
       }
     } else {
@@ -140,6 +152,59 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
 
     section.append(head, grid, foot);
     root.append(section);
+
+    // A full-width bridge makes the move from one director's wing to the next
+    // visible instead of hiding it in a small footer link.
+    if (director.next) {
+      const next = byId.get(director.next);
+      if (next) {
+        const bridge = document.createElement('a');
+        bridge.className = 'director-bridge';
+        bridge.href = `#director-${next.id}`;
+        bridge.style.setProperty('--bridge-accent', next.theme?.accent || 'var(--color-accent)');
+        bridge.style.setProperty('--bridge-paper', next.theme?.paper || 'var(--color-surface)');
+        bridge.style.setProperty('--bridge-ink', next.theme?.ink || 'var(--color-text)');
+        const copy = document.createElement('span');
+        copy.className = 'director-bridge__copy';
+        const kicker = document.createElement('span');
+        kicker.className = 'director-bridge__kicker';
+        kicker.textContent = lang === 'en' ? 'Next wing' : 'Следующее крыло';
+        const title = document.createElement('strong');
+        title.className = 'director-bridge__title';
+        title.textContent = lang === 'en'
+          ? `${titleName(next, lang)} filmography`
+          : `Фильмография ${titleName(next, lang)}`;
+        const meta = document.createElement('span');
+        meta.className = 'director-bridge__meta';
+        meta.textContent = `${next.years} · ${filmCount(next.filmIds?.length || next.films?.length || 0, lang)}`;
+        copy.append(kicker, title, meta);
+        const arrow = document.createElement('span');
+        arrow.className = 'director-bridge__arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        bridge.append(copy, arrow);
+        root.append(bridge);
+      }
+    } else {
+      const end = document.createElement('div');
+      end.className = 'director-bridge director-bridge--end';
+      const copy = document.createElement('span');
+      copy.className = 'director-bridge__copy';
+      const kicker = document.createElement('span');
+      kicker.className = 'director-bridge__kicker';
+      kicker.textContent = lang === 'en' ? 'All wings' : 'Все крылья';
+      const title = document.createElement('strong');
+      title.className = 'director-bridge__title';
+      title.textContent = lang === 'en' ? 'Back to the filmography' : 'В начало фильмографии';
+      copy.append(kicker, title);
+      const link = document.createElement('a');
+      link.className = 'director-bridge__arrow';
+      link.href = '#director-miyazaki';
+      link.textContent = '↑';
+      link.setAttribute('aria-label', lang === 'en' ? 'Back to the filmography' : 'В начало фильмографии');
+      end.append(copy, link);
+      root.append(end);
+    }
   });
 
   return instances;

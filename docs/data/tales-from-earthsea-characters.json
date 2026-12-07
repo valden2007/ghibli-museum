@@ -1,0 +1,154 @@
+{
+  "film": "tales-from-earthsea",
+  "noAudio": true,
+  "title": {
+    "ru": "Сказания Земноморья",
+    "en": "Tales from Earthsea"
+  },
+  "meta": {
+    "ru": {
+      "title": "Люди Земноморья",
+      "kicker": "Сказания Земноморья · 2006",
+      "intro": "Шесть человек, которые ищут равновесие между жизнью и страхом смерти.",
+      "back": "Вернуться в зал «Сказания Земноморья»",
+      "hall": "К экспозиции",
+      "footer": "Сказания Земноморья · 2006 · Горо Миядзаки"
+    },
+    "en": {
+      "title": "People of Earthsea",
+      "kicker": "Tales from Earthsea · 2006",
+      "intro": "Six people seeking balance between life and the fear of death.",
+      "back": "Back to the Tales from Earthsea hall",
+      "hall": "To the exhibition",
+      "footer": "Tales from Earthsea · 2006 · Горо Миядзаки"
+    }
+  },
+  "characters": [
+    {
+      "id": "arren",
+      "name": {
+        "ru": "Аррен",
+        "en": "Arren"
+      },
+      "role": {
+        "ru": "принц",
+        "en": "prince"
+      },
+      "description": {
+        "ru": "Юный принц, который бежит от собственного поступка.",
+        "en": "A young prince running from his own deed."
+      },
+      "detail": {
+        "ru": "Аррен кажется холодным, но его сдержанность — страх. Путь с Ястребом учит его не отрицать смерть и не отказываться от жизни.",
+        "en": "Arren seems cold, but his restraint is fear. The journey with Sparrowhawk teaches him not to deny death and not to refuse life."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/arren.png"
+    },
+    {
+      "id": "sparrowhawk",
+      "name": {
+        "ru": "Ястреб",
+        "en": "Ged"
+      },
+      "role": {
+        "ru": "архимаг",
+        "en": "archmage"
+      },
+      "description": {
+        "ru": "Мудрый маг, который знает цену силы и устал от неё.",
+        "en": "A wise wizard who knows the price of power and is tired of it."
+      },
+      "detail": {
+        "ru": "Ястреб не решает проблемы за Аррена. Он рядом, задаёт вопросы и позволяет юноше самому увидеть, чего он боится.",
+        "en": "Sparrowhawk does not solve Arren’s problems for him. He stays close, asks questions and lets the boy see for himself what he fears."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/sparrowhawk.png"
+    },
+    {
+      "id": "therru",
+      "name": {
+        "ru": "Терру",
+        "en": "Therru"
+      },
+      "role": {
+        "ru": "девушка с обожжённым лицом",
+        "en": "girl with a burned face"
+      },
+      "description": {
+        "ru": "Замкнутая и сильная, она знает больше, чем говорит.",
+        "en": "Withdrawn and strong, she knows more than she says."
+      },
+      "detail": {
+        "ru": "Терру пережила насилие и не хочет, чтобы её жалели. Её песня и связь с драконом становятся одной из главных надежд фильма.",
+        "en": "Therru survived violence and does not want pity. Her song and connection to the dragon become one of the film’s main hopes."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/therru.png"
+    },
+    {
+      "id": "cob",
+      "name": {
+        "ru": "Коб",
+        "en": "Cob"
+      },
+      "role": {
+        "ru": "маг",
+        "en": "wizard"
+      },
+      "description": {
+        "ru": "Хочет победить смерть и потерял меру.",
+        "en": "Wants to defeat death and has lost all measure."
+      },
+      "detail": {
+        "ru": "Коб не просто злодей: он воплощает страх, который есть в Аррене. Его сила растёт из отказа принять конечность жизни.",
+        "en": "Cob is not simply a villain: he embodies the fear inside Arren. His power grows from refusing to accept life’s finitude."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/cob.png"
+    },
+    {
+      "id": "tenar",
+      "name": {
+        "ru": "Тенар",
+        "en": "Tenar"
+      },
+      "role": {
+        "ru": "хранительница дома",
+        "en": "keeper of the house"
+      },
+      "description": {
+        "ru": "Женщина, которая знает Ястреба и Терру лучше всех.",
+        "en": "A woman who knows Sparrowhawk and Therru better than anyone."
+      },
+      "detail": {
+        "ru": "Тенар даёт героям дом, где можно остановиться. Её спокойствие — противовес магии и страху.",
+        "en": "Tenar gives the heroes a home where they can stop. Her calm is a counterweight to magic and fear."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/tenar.png"
+    },
+    {
+      "id": "hare",
+      "name": {
+        "ru": "Хар",
+        "en": "Hare"
+      },
+      "role": {
+        "ru": "слуга",
+        "en": "servant"
+      },
+      "description": {
+        "ru": "Сплетник и мелкий интриган, который знает все ходы.",
+        "en": "A gossip and small schemer who knows every passage."
+      },
+      "detail": {
+        "ru": "Хар добавляет фильму тени бытовой политики: зло начинается не с дракона, а с мелкой зависти.",
+        "en": "Hare adds a shadow of everyday politics: evil begins not with a dragon but with petty envy."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tales_from_Earthsea",
+      "image": "img/scenes/portraits/tales-from-earthsea/hare.png"
+    }
+  ]
+}

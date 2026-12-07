@@ -22,6 +22,15 @@ const COVERS = {
   'pom-poko': 'img/films-covers/pom-poko.webp',
   yamadas: 'img/films-covers/yamadas.webp',
   kaguya: 'img/films-covers/kaguya.webp',
+  'ocean-waves': 'img/films-covers/ocean-waves.webp',
+  'whisper-of-the-heart': 'img/films-covers/whisper-of-the-heart.webp',
+  'the-cat-returns': 'img/films-covers/the-cat-returns.webp',
+  'tales-from-earthsea': 'img/films-covers/tales-from-earthsea.webp',
+  arrietty: 'img/films-covers/arrietty.webp',
+  'poppy-hill': 'img/films-covers/poppy-hill.webp',
+  'the-red-turtle': 'img/films-covers/red-turtle.webp',
+  marnie: 'img/films-covers/marnie.webp',
+  earwig: 'img/films-covers/earwig.webp',
 };
 
 const SHORT = {
@@ -41,6 +50,15 @@ const SHORT = {
   'pom-poko': { ru: 'Тануки', en: 'Tanuki' },
   yamadas: { ru: 'Дом', en: 'Home' },
   kaguya: { ru: 'Луна', en: 'Moon' },
+  'ocean-waves': { ru: 'Море', en: 'Sea' },
+  'whisper-of-the-heart': { ru: 'Книги', en: 'Books' },
+  'the-cat-returns': { ru: 'Коты', en: 'Cats' },
+  'tales-from-earthsea': { ru: 'Драконы', en: 'Dragons' },
+  arrietty: { ru: 'Сад', en: 'Garden' },
+  'poppy-hill': { ru: 'Гавань', en: 'Harbour' },
+  'the-red-turtle': { ru: 'Остров', en: 'Island' },
+  marnie: { ru: 'Марши', en: 'Marshes' },
+  earwig: { ru: 'Ведьма', en: 'Witch' },
 };
 
 const UI = {
@@ -466,14 +484,18 @@ function trackAudioWidget() {
 async function boot() {
   if (!currentId || document.querySelector('[data-hall-map]')) return;
   try {
-    const [baseResponse, extraResponse] = await Promise.all([
+    const [baseResponse, takahataResponse, otherResponse] = await Promise.all([
       fetch('data/films.json', { cache: 'no-cache' }),
       fetch('data/takahata-films.json', { cache: 'no-cache' }),
+      fetch('data/other-films.json', { cache: 'no-cache' }),
     ]);
     if (!baseResponse.ok) return;
     const base = await baseResponse.json();
-    const extra = extraResponse.ok ? await extraResponse.json() : [];
-    const allFilms = [...(Array.isArray(base) ? base : base.films || []), ...(Array.isArray(extra) ? extra : [])]
+    const extras = [];
+    for (const response of [takahataResponse, otherResponse]) {
+      if (response.ok) extras.push(...(await response.json()));
+    }
+    const allFilms = [...(Array.isArray(base) ? base : base.films || []), ...extras]
       .sort((a, b) => (a.year || 0) - (b.year || 0));
     const currentFilm = allFilms.find((film) => film.id === currentId);
     if (!currentFilm) return;

@@ -1,0 +1,186 @@
+@import url("./takahata-common.css?v=20261207-studio3");
+
+/* Ая и ведьма — generated hall palette; art direction can be refined later. */
+
+html[data-takahata-preflight="earwig"] body {
+  background:
+    radial-gradient(80% 50% at 16% 8%, rgba(201, 217, 106, 0.18), transparent 62%),
+    #130d18;
+  color: #efe6d0;
+}
+
+html[data-takahata-preflight="earwig"] #film-hero,
+body[data-film-world="earwig"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(19, 13, 24, 0.86) 0%, rgba(19, 13, 24, 0.64) 42%, rgba(19, 13, 24, 0.16) 78%), linear-gradient(0deg, #130d18 0%, rgba(19, 13, 24, 0.2) 44%, transparent 72%), url("../../img/scenes/earwig/hero.webp?v=20261207-studio3") center 34% / cover no-repeat !important;
+}
+
+body[data-film-world="earwig"] {
+  --th-nav-bg: rgba(19, 13, 24, 0.95);
+  --th-nav-line: rgba(201, 217, 106, 0.3);
+  --th-nav-ink: #efe6d0;
+  --th-nav-muted: rgba(239, 230, 208, 0.68);
+  --th-nav-accent: #c9d96a;
+  background:
+    radial-gradient(80% 50% at 16% 8%, rgba(201, 217, 106, 0.18), transparent 62%),
+    radial-gradient(60% 40% at 84% 78%, rgba(106, 58, 122, 0.12), transparent 60%),
+    #130d18;
+  color: #efe6d0;
+}
+
+body[data-film-world="earwig"] #film-hero .film-hero-content {
+  max-width: 720px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid rgba(106, 58, 122, 0.44);
+  border-left: 4px solid #c9d96a;
+  background: linear-gradient(90deg, rgba(33, 21, 40, 0.78), rgba(33, 21, 40, 0.28));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(3px);
+}
+
+body[data-film-world="earwig"] .film-title {
+  max-width: 13ch;
+  color: #efe6d0;
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 7.2vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+body[data-film-world="earwig"] .film-title span { color: #efe6d0; }
+
+body[data-film-world="earwig"] .film-meta {
+  color: #c9d96a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="earwig"] .film-tagline {
+  max-width: 40ch;
+  color: #efe6d0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="earwig"] .th-hero__kicker { color: #c9d96a; }
+body[data-film-world="earwig"] .th-hero__mark { color: #c9d96a; }
+body[data-film-world="earwig"] .th-hero__cta {
+  border-color: rgba(201, 217, 106, 0.7);
+  color: #efe6d0;
+}
+
+body[data-film-world="earwig"] #film-subnav {
+  border-top-color: rgba(201, 217, 106, 0.2);
+  border-bottom-color: rgba(201, 217, 106, 0.3);
+  background: rgba(19, 13, 24, 0.95);
+  color: #efe6d0;
+}
+
+body[data-film-world="earwig"] #film-subnav a.is-active {
+  border-color: #c9d96a;
+  color: #efe6d0;
+  background: rgba(201, 217, 106, 0.13);
+}
+
+body[data-film-world="earwig"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="earwig"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(106, 58, 122, 0.26);
+  border-left: 4px solid rgba(201, 217, 106, 0.7);
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(0deg, rgba(239, 230, 208, 0.018) 0 1px, transparent 1px 5px),
+    rgba(33, 21, 40, 0.82);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.14);
+}
+
+body[data-film-world="earwig"] .film-section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 217, 106, 0.32);
+  color: #efe6d0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+body[data-film-world="earwig"] .film-section p,
+body[data-film-world="earwig"] .film-section li,
+body[data-film-world="earwig"] .film-section blockquote {
+  color: #efe6d0;
+  line-height: 1.7;
+}
+
+body[data-film-world="earwig"] .film-character {
+  border-color: rgba(106, 58, 122, 0.34);
+  background: rgba(33, 21, 40, 0.78);
+}
+
+body[data-film-world="earwig"] .film-character-silhouette {
+  border-color: rgba(201, 217, 106, 0.56);
+  color: #c9d96a;
+  background: rgba(201, 217, 106, 0.08);
+}
+
+body[data-film-world="earwig"] .film-character strong { color: #efe6d0; }
+body[data-film-world="earwig"] .film-character p { color: #c5b8a2; }
+
+body[data-film-world="earwig"] .film-gallery-item {
+  border-color: rgba(106, 58, 122, 0.34);
+  background: rgba(33, 21, 40, 0.78);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+body[data-film-world="earwig"] .film-gallery-item figcaption { color: #c5b8a2; }
+body[data-film-world="earwig"] .theme-pill {
+  border-color: rgba(201, 217, 106, 0.46);
+  color: #efe6d0;
+}
+
+body[data-film-world="earwig"] .th-moment {
+  background:
+    radial-gradient(70% 60% at 50% 38%, rgba(201, 217, 106, 0.12), transparent 66%),
+    rgba(19, 13, 24, 0.98);
+  border-top: 1px solid rgba(106, 58, 122, 0.28);
+  border-bottom: 1px solid rgba(106, 58, 122, 0.28);
+}
+
+body[data-film-world="earwig"] .th-moment__kicker { color: #c9d96a; }
+body[data-film-world="earwig"] .th-moment__title {
+  color: #efe6d0;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+body[data-film-world="earwig"] .th-moment__lede { color: #efe6d0; }
+
+body[data-film-world="earwig"] .th-stage__frames {
+  border: 1px solid rgba(201, 217, 106, 0.48);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+body[data-film-world="earwig"] .th-stage__note {
+  color: #c5b8a2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="earwig"] .th-stage__seal,
+body[data-film-world="earwig"] .th-stage__moon {
+  border: 2px solid #c9d96a;
+  color: #efe6d0;
+  background: rgba(19, 13, 24, 0.76);
+}
+
+body[data-film-world="earwig"] .player-slot { border-color: rgba(106, 58, 122, 0.4); }

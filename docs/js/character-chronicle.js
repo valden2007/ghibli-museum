@@ -11,7 +11,7 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261207-th3';
+const DATA_VERSION = '20261207-studio3';
 const CHARACTER_ANCHORS = {
   nausicaa: 'nau-people',
   totoro: 'tot-people',
@@ -24,6 +24,15 @@ const CHARACTER_ANCHORS = {
   'pom-poko': 'characters',
   yamadas: 'characters',
   kaguya: 'characters',
+  'ocean-waves': 'characters',
+  'whisper-of-the-heart': 'characters',
+  'the-cat-returns': 'characters',
+  'tales-from-earthsea': 'characters',
+  arrietty: 'characters',
+  'poppy-hill': 'characters',
+  'the-red-turtle': 'characters',
+  marnie: 'characters',
+  earwig: 'characters',
 };
 const characterAnchor = CHARACTER_ANCHORS[filmId] || 'characters';
 let meta = null;

@@ -1,6 +1,6 @@
-import { loadTimeline, loadFilms, loadHistory } from './data.js?v=20261207-th3';
+import { loadTimeline, loadFilms, loadHistory } from './data.js?v=20261207-studio3';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
-import { initNav } from './nav.js?v=20261207-th3';
+import { initNav } from './nav.js?v=20261207-studio3';
 import { initReveal } from './reveal.js';
 
 const listEl = document.querySelector('#history-list');
@@ -40,7 +40,7 @@ const CHAPTER_FILMS = {
   'mononoke-world': ['mononoke'],
   'golden-age': ['spirited-away', 'the-cat-returns', 'howl', 'tales-from-earthsea', 'ponyo'],
   generations: ['arrietty', 'poppy-hill', 'wind-rises', 'kaguya'],
-  'pause-loss': ['marnie', 'red-turtle'],
+  'pause-loss': ['marnie', 'the-red-turtle'],
   'digital-era': ['earwig', 'boy-heron'],
   'boy-heron-new-era': ['boy-heron'],
   '2026': ['boy-heron'],
@@ -52,7 +52,7 @@ const FILMOGRAPHY_ORDER = [
   'porco-rosso', 'ocean-waves', 'pom-poko', 'whisper-of-the-heart', 'mononoke',
   'yamadas', 'spirited-away', 'the-cat-returns', 'howl', 'tales-from-earthsea',
   'ponyo', 'arrietty', 'poppy-hill', 'wind-rises', 'kaguya', 'marnie',
-  'red-turtle', 'earwig', 'boy-heron',
+  'the-red-turtle', 'earwig', 'boy-heron',
 ];
 
 function filmEntry(id) {

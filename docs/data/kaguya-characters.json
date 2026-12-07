@@ -41,7 +41,8 @@
         "ru": "Чем больше её пытаются сделать «настоящей» принцессой, тем сильнее она тоскует по полю и свободе. Кагуя учится быть человеком, зная, что однажды должна уйти.",
         "en": "The more they try to make her a “proper” princess, the more she longs for the field and freedom. Kaguya learns to be human while knowing she must one day leave."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
+      "image": "img/scenes/portraits/kaguya/kaguya.png"
     },
     {
       "id": "sanuki",
@@ -61,7 +62,8 @@
         "ru": "Его любовь и тщеславие неразделимы. Он искренне верит, что счастье — это дворец и титул, и слишком поздно замечает, что Кагуе нужнее ветер и трава.",
         "en": "His love and vanity are inseparable. He sincerely believes happiness means a palace and a title, and notices too late that Kaguya needs the wind and the grass more."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
+      "image": "img/scenes/portraits/kaguya/sanuki.png"
     },
     {
       "id": "sutemaru",
@@ -81,7 +83,8 @@
         "ru": "Их дружба — напоминание о жизни, которую она могла бы выбрать. Сутэмару остаётся на земле, и именно поэтому рядом с ним Кагуя вспоминает, кем была до дворца.",
         "en": "Their friendship is a reminder of the life she could have chosen. Sutemaru stays on the earth, and that is why next to him Kaguya remembers who she was before the court."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
+      "image": "img/scenes/portraits/kaguya/sutemaru.png"
     },
     {
       "id": "sagami",
@@ -101,7 +104,8 @@
         "ru": "Она знает правила двора и следует им без иллюзий. Сагами не злая — она просто живёт в мире, где манеры важнее свободы, и честно передаёт этот мир Кагуе.",
         "en": "She knows the rules of the court and follows them without illusions. Sagami is not cruel — she simply lives in a world where manners matter more than freedom and honestly passes that world on to Kaguya."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
+      "image": "img/scenes/portraits/kaguya/sagami.png"
     },
     {
       "id": "emperor",
@@ -121,7 +125,8 @@
         "ru": "Его власть не может удержать то, что принадлежит луне. Император привык, что ему подчиняются, и впервые сталкивается с отказом, который невозможно отменить приказом.",
         "en": "His power cannot hold what belongs to the moon. The Emperor is used to obedience and meets, for the first time, a refusal that no order can undo."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
+      "image": "img/scenes/portraits/kaguya/emperor.png"
     }
   ],
   "noAudio": true

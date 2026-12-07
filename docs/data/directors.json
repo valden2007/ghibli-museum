@@ -53,6 +53,194 @@
       "pom-poko",
       "yamadas",
       "kaguya"
-    ]
+    ],
+    "next": "mochizuki",
+    "theme": {
+      "accent": "#8a2f23",
+      "paper": "#f4edda",
+      "ink": "#1f1c16",
+      "muted": "#6b5f4a",
+      "seal": "高畑"
+    }
+  },
+  {
+    "id": "mochizuki",
+    "name": {
+      "ru": "Томоми Мотидзуки",
+      "en": "Tomomi Mochizuki"
+    },
+    "wing": {
+      "ru": "Крыло III",
+      "en": "Wing III"
+    },
+    "years": "1993",
+    "status": "ready",
+    "statusText": {
+      "ru": "Зал открыт: один фильм, одно лето у моря.",
+      "en": "Hall open: one film, one summer by the sea."
+    },
+    "filmIds": [
+      "ocean-waves"
+    ],
+    "theme": {
+      "accent": "#3f7c8c",
+      "paper": "#e9eef0",
+      "ink": "#14262e",
+      "muted": "#4a6570",
+      "seal": "望"
+    },
+    "prev": "takahata",
+    "next": "kondo"
+  },
+  {
+    "id": "kondo",
+    "name": {
+      "ru": "Ёсифуми Кондо",
+      "en": "Yoshifumi Kondō"
+    },
+    "wing": {
+      "ru": "Крыло IV",
+      "en": "Wing IV"
+    },
+    "years": "1995",
+    "status": "ready",
+    "statusText": {
+      "ru": "Зал открыт: один фильм, одна книга и один летний Токио.",
+      "en": "Hall open: one film, one book and one summer in Tokyo."
+    },
+    "filmIds": [
+      "whisper-of-the-heart"
+    ],
+    "theme": {
+      "accent": "#b06a3a",
+      "paper": "#f3e8d4",
+      "ink": "#2a211b",
+      "muted": "#6b5a46",
+      "seal": "近"
+    },
+    "prev": "mochizuki",
+    "next": "morita"
+  },
+  {
+    "id": "morita",
+    "name": {
+      "ru": "Хироюки Морита",
+      "en": "Hiroyuki Morita"
+    },
+    "wing": {
+      "ru": "Крыло V",
+      "en": "Wing V"
+    },
+    "years": "2002",
+    "status": "ready",
+    "statusText": {
+      "ru": "Зал открыт: один фильм, одно Кошачье королевство.",
+      "en": "Hall open: one film, one Cat Kingdom."
+    },
+    "filmIds": [
+      "the-cat-returns"
+    ],
+    "theme": {
+      "accent": "#c9a84a",
+      "paper": "#f2ead2",
+      "ink": "#2a2418",
+      "muted": "#6b5f42",
+      "seal": "森"
+    },
+    "prev": "kondo",
+    "next": "goro"
+  },
+  {
+    "id": "goro",
+    "name": {
+      "ru": "Горо Миядзаки",
+      "en": "Gorō Miyazaki"
+    },
+    "wing": {
+      "ru": "Крыло VI",
+      "en": "Wing VI"
+    },
+    "years": "2006–2020",
+    "status": "ready",
+    "statusText": {
+      "ru": "Залы открыты: три фильма, три разных мира.",
+      "en": "Halls open: three films, three different worlds."
+    },
+    "filmIds": [
+      "tales-from-earthsea",
+      "poppy-hill",
+      "earwig"
+    ],
+    "theme": {
+      "accent": "#5a8a7a",
+      "paper": "#e7e3d5",
+      "ink": "#1a2a2a",
+      "muted": "#5a6a5e",
+      "seal": "吾"
+    },
+    "prev": "morita",
+    "next": "yonebayashi"
+  },
+  {
+    "id": "yonebayashi",
+    "name": {
+      "ru": "Хиромаса Ёнэбаяси",
+      "en": "Hiromasa Yonebayashi"
+    },
+    "wing": {
+      "ru": "Крыло VII",
+      "en": "Wing VII"
+    },
+    "years": "2010–2014",
+    "status": "ready",
+    "statusText": {
+      "ru": "Залы открыты: два фильма, два тихих мира.",
+      "en": "Halls open: two films, two quiet worlds."
+    },
+    "filmIds": [
+      "arrietty",
+      "marnie"
+    ],
+    "theme": {
+      "accent": "#6a8a4a",
+      "paper": "#edf0df",
+      "ink": "#1f2e1a",
+      "muted": "#5d6b4a",
+      "seal": "米"
+    },
+    "prev": "goro",
+    "next": "de-wit"
+  },
+  {
+    "id": "de-wit",
+    "name": {
+      "ru": "Михаэль Дудок де Вит",
+      "en": "Michael Dudok de Wit"
+    },
+    "wing": {
+      "ru": "Крыло VIII",
+      "en": "Wing VIII"
+    },
+    "years": "2016",
+    "status": "ready",
+    "statusText": {
+      "ru": "Зал открыт: один фильм, один остров без слов.",
+      "en": "Hall open: one film, one island without words."
+    },
+    "filmIds": [
+      "the-red-turtle"
+    ],
+    "theme": {
+      "accent": "#3a7a8a",
+      "paper": "#e6edf0",
+      "ink": "#0d1a1f",
+      "muted": "#4a6570",
+      "seal": "亀"
+    },
+    "prev": "yonebayashi",
+    "genitive": {
+      "ru": "Михаэля Дудока де Вита",
+      "en": "Michael Dudok de Wit"
+    }
   }
 ]

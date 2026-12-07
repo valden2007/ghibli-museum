@@ -1,26 +1,25 @@
 export async function loadFilms() {
-  const [baseResponse, extraResponse] = await Promise.all([
-    fetch('data/films.json?v=20261207-th3'),
-    fetch('data/takahata-films.json?v=20261207-th3'),
+  const [baseResponse, takahataResponse, otherResponse] = await Promise.all([
+    fetch('data/films.json?v=20261207-studio3'),
+    fetch('data/takahata-films.json?v=20261207-studio3'),
+    fetch('data/other-films.json?v=20261207-studio3'),
   ]);
   if (!baseResponse.ok) {
     throw new Error('Не удалось загрузить films.json');
   }
   const base = await baseResponse.json();
-  let extra = [];
-  if (extraResponse.ok) {
-    extra = await extraResponse.json();
-  } else {
-    console.warn('Takahata film data is not available');
+  const extras = [];
+  for (const [label, response] of [['Takahata', takahataResponse], ['directors', otherResponse]]) {
+    if (response.ok) extras.push(...(await response.json()));
+    else console.warn(`${label} film data is not available`);
   }
   // Wings keep their own order; the shared film list is chronological so the
-  // hall plan and history cards stay in release order across both directors.
-  return [...base, ...(Array.isArray(extra) ? extra : [])]
-    .sort((a, b) => (a.year || 0) - (b.year || 0));
+  // hall plan and history cards stay in release order across all directors.
+  return [...base, ...extras].sort((a, b) => (a.year || 0) - (b.year || 0));
 }
 
 export async function loadDirectors() {
-  const response = await fetch('data/directors.json?v=20261207-th3');
+  const response = await fetch('data/directors.json?v=20261207-studio3');
   if (!response.ok) {
     throw new Error('Не удалось загрузить directors.json');
   }
@@ -28,7 +27,7 @@ export async function loadDirectors() {
 }
 
 export async function loadTimeline() {
-  const response = await fetch('data/timeline.json?v=20261207-th3');
+  const response = await fetch('data/timeline.json?v=20261207-studio3');
   if (!response.ok) {
     throw new Error('Не удалось загрузить timeline.json');
   }

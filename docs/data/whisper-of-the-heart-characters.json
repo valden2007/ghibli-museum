@@ -1,0 +1,133 @@
+{
+  "film": "whisper-of-the-heart",
+  "noAudio": true,
+  "title": {
+    "ru": "Шёпот сердца",
+    "en": "Whisper of the Heart"
+  },
+  "meta": {
+    "ru": {
+      "title": "Читатели и мечтатели",
+      "kicker": "Шёпот сердца · 1995",
+      "intro": "Пять человек, которые учатся слышать собственный голос.",
+      "back": "Вернуться в зал «Шёпот сердца»",
+      "hall": "К экспозиции",
+      "footer": "Шёпот сердца · 1995 · Ёсифуми Кондо"
+    },
+    "en": {
+      "title": "Readers and dreamers",
+      "kicker": "Whisper of the Heart · 1995",
+      "intro": "Five people learning to hear their own voice.",
+      "back": "Back to the Whisper of the Heart hall",
+      "hall": "To the exhibition",
+      "footer": "Whisper of the Heart · 1995 · Ёсифуми Кондо"
+    }
+  },
+  "characters": [
+    {
+      "id": "shizuku",
+      "name": {
+        "ru": "Сидзуку",
+        "en": "Shizuku Tsukishima"
+      },
+      "role": {
+        "ru": "школьница, читательница",
+        "en": "schoolgirl and reader"
+      },
+      "description": {
+        "ru": "Живёт книгами и ещё не знает, что делать со своей любовью к историям.",
+        "en": "Lives through books and does not yet know what to do with her love of stories."
+      },
+      "detail": {
+        "ru": "Сидзуку боится оказаться «просто камнем» без таланта. Её путь — не победа, а первая честная попытка написать своё.",
+        "en": "Shizuku fears being “just a rock” without talent. Her path is not a victory but the first honest attempt to write something of her own."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
+      "image": "img/scenes/portraits/whisper-of-the-heart/shizuku.png"
+    },
+    {
+      "id": "seiji",
+      "name": {
+        "ru": "Сэйдзи",
+        "en": "Seiji Amasawa"
+      },
+      "role": {
+        "ru": "будущий скрипичный мастер",
+        "en": "future violin maker"
+      },
+      "description": {
+        "ru": "Уже выбрал дело жизни и учится ему в Италии.",
+        "en": "Has already chosen his life’s work and is learning it in Italy."
+      },
+      "detail": {
+        "ru": "Сэйдзи не спасает Сидзуку от сомнений, а показывает пример: можно любить дело настолько, чтобы уехать за ним.",
+        "en": "Seiji does not save Shizuku from doubt; he sets an example: you can love a craft enough to leave for it."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
+      "image": "img/scenes/portraits/whisper-of-the-heart/seiji.png"
+    },
+    {
+      "id": "baron",
+      "name": {
+        "ru": "Барон",
+        "en": "Humbert von Gikkingen"
+      },
+      "role": {
+        "ru": "статуя кота",
+        "en": "cat statue"
+      },
+      "description": {
+        "ru": "Фигурка из антикварной лавки, которая становится героем повести Сидзуку.",
+        "en": "A figure from an antique shop who becomes the hero of Shizuku’s story."
+      },
+      "detail": {
+        "ru": "Барон — не волшебный помощник, а образ достоинства и воображения. Он помогает Сидзуку увидеть, что история может быть её собственным способом думать.",
+        "en": "The Baron is not a magical helper but an image of dignity and imagination. He helps Shizuku see that a story can be her own way of thinking."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
+      "image": "img/scenes/portraits/whisper-of-the-heart/baron.png"
+    },
+    {
+      "id": "yuko",
+      "name": {
+        "ru": "Юко",
+        "en": "Yuko Harada"
+      },
+      "role": {
+        "ru": "подруга Сидзуку",
+        "en": "Shizuku’s friend"
+      },
+      "description": {
+        "ru": "Практичная и весёлая, она напоминает, что дружба не обязана быть драмой.",
+        "en": "Practical and cheerful, she reminds us that friendship does not have to be a drama."
+      },
+      "detail": {
+        "ru": "Юко замечает влюблённость Сидзуку раньше самой Сидзуку и умеет говорить о ней без пафоса.",
+        "en": "Yuko notices Shizuku’s crush before Shizuku does and can talk about it without pathos."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
+      "image": "img/scenes/portraits/whisper-of-the-heart/yuko.png"
+    },
+    {
+      "id": "nishi",
+      "name": {
+        "ru": "Сиро Ниси",
+        "en": "Shirō Nishi"
+      },
+      "role": {
+        "ru": "владелец антикварной лавки",
+        "en": "antique shop owner"
+      },
+      "description": {
+        "ru": "Хранитель Барона и старых вещей, у которых есть своя память.",
+        "en": "Keeper of the Baron and of old things that carry their own memory."
+      },
+      "detail": {
+        "ru": "Ниси помогает Сидзуку увидеть ценность незаконченной работы и поддерживает её первый творческий риск.",
+        "en": "Nishi helps Shizuku see the value of unfinished work and supports her first creative risk."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
+      "image": "img/scenes/portraits/whisper-of-the-heart/nishi.png"
+    }
+  ]
+}

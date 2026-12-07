@@ -348,3 +348,199 @@
     text-decoration: none;
   }
 }
+
+/* New director wings: one card system, a distinct palette per wing. */
+.director-wing--theme {
+  padding: clamp(24px, 4vw, 46px);
+  border: 1px solid color-mix(in srgb, var(--wing-accent) 34%, transparent);
+  border-radius: 2px;
+  color: var(--wing-ink);
+  background:
+    radial-gradient(110% 80% at 90% 0%, color-mix(in srgb, var(--wing-accent) 17%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--wing-paper), color-mix(in srgb, var(--wing-paper) 84%, #ffffff));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+}
+
+.director-wing--theme .director-wing__head {
+  padding-right: clamp(62px, 8vw, 92px);
+  border-bottom-color: color-mix(in srgb, var(--wing-ink) 24%, transparent);
+}
+
+.director-wing--theme .director-wing__kicker {
+  color: var(--wing-accent);
+}
+
+.director-wing--theme .director-wing__title {
+  color: var(--wing-ink);
+}
+
+.director-wing--theme .director-wing__meta,
+.director-wing--theme .director-wing__status,
+.director-wing--theme .director-wing__empty {
+  color: var(--wing-muted);
+}
+
+.director-wing--theme .director-wing__status.is-building {
+  color: var(--wing-accent);
+}
+
+.director-wing--theme .director-wing__grid {
+  padding-top: 28px;
+}
+
+.director-wing--theme .catalog-prototype {
+  --paper: var(--wing-paper);
+  --ink: var(--wing-ink);
+  --muted-ink: var(--wing-muted);
+}
+
+.director-wing--theme .catalog-prototype__frame {
+  border-color: color-mix(in srgb, var(--wing-ink) 34%, transparent);
+}
+
+.director-wing--theme .catalog-prototype__title,
+.director-wing--theme .catalog-prototype__year {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+.director-wing--theme .catalog-prototype__passport dt {
+  color: var(--wing-muted);
+}
+
+.director-wing--theme .director-wing__foot {
+  border-top-color: color-mix(in srgb, var(--wing-ink) 22%, transparent);
+}
+
+.director-wing--theme .director-wing__jump {
+  color: var(--wing-accent);
+}
+
+.director-wing--theme .director-wing__next-note {
+  color: var(--wing-muted);
+}
+
+.director-wing__seal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: clamp(48px, 6vw, 68px);
+  height: clamp(48px, 6vw, 68px);
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  color: var(--wing-accent, #8a2f23);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+  font-size: clamp(1.1rem, 2.6vw, 1.8rem);
+  line-height: 1;
+  opacity: 0.86;
+  transform: rotate(-3deg);
+}
+
+/* Full-width transition between director wings. */
+.director-bridge {
+  display: flex;
+  min-height: 108px;
+  padding: clamp(18px, 3vw, 30px) clamp(20px, 4vw, 44px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border: 1px solid color-mix(in srgb, var(--bridge-accent) 42%, transparent);
+  border-left: 6px solid var(--bridge-accent);
+  border-radius: 2px;
+  color: var(--bridge-ink);
+  background:
+    radial-gradient(90% 100% at 88% 0%, color-mix(in srgb, var(--bridge-accent) 18%, transparent), transparent 62%),
+    var(--bridge-paper);
+  text-decoration: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+}
+
+.director-bridge:hover,
+.director-bridge:focus-visible {
+  border-color: var(--bridge-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.director-bridge__copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.director-bridge__kicker {
+  color: var(--bridge-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.director-bridge__title {
+  color: var(--bridge-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.director-bridge__meta {
+  color: color-mix(in srgb, var(--bridge-ink) 66%, transparent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.director-bridge__arrow {
+  display: grid;
+  width: clamp(52px, 6vw, 72px);
+  height: clamp(52px, 6vw, 72px);
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--bridge-accent);
+  border-radius: 50%;
+  color: var(--bridge-accent);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.director-bridge--end {
+  border-left-color: color-mix(in srgb, var(--bridge-accent) 42%, transparent);
+}
+
+@media (max-width: 760px) {
+  .director-wing--theme {
+    padding: 22px 16px;
+  }
+
+  .director-bridge {
+    min-height: 88px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .director-bridge__arrow {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.director-wing--theme .director-wing__seal::after {
+  content: attr(data-label);
+  font-size: 0.34rem;
+  letter-spacing: 0.12em;
+}
+
+.director-wing__seal {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", "SimSun", serif;
+}
+
+.director-bridge--end {
+  --bridge-accent: var(--color-accent);
+  --bridge-paper: var(--color-surface);
+  --bridge-ink: var(--color-text);
+}

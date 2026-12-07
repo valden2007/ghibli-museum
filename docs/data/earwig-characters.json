@@ -1,0 +1,133 @@
+{
+  "film": "earwig",
+  "noAudio": true,
+  "title": {
+    "ru": "Ая и ведьма",
+    "en": "Earwig and the Witch"
+  },
+  "meta": {
+    "ru": {
+      "title": "Дом ведьмы",
+      "kicker": "Ая и ведьма · 2020",
+      "intro": "Пять человек и один кот в доме, где магия — это работа.",
+      "back": "Вернуться в зал «Ая и ведьма»",
+      "hall": "К экспозиции",
+      "footer": "Ая и ведьма · 2020 · Горо Миядзаки"
+    },
+    "en": {
+      "title": "The witch’s house",
+      "kicker": "Earwig and the Witch · 2020",
+      "intro": "Five people and one cat in a house where magic is work.",
+      "back": "Back to the Earwig and the Witch hall",
+      "hall": "To the exhibition",
+      "footer": "Earwig and the Witch · 2020 · Горо Миядзаки"
+    }
+  },
+  "characters": [
+    {
+      "id": "earwig",
+      "name": {
+        "ru": "Ая",
+        "en": "Earwig"
+      },
+      "role": {
+        "ru": "девочка из приюта",
+        "en": "girl from the orphanage"
+      },
+      "description": {
+        "ru": "Упрямая и сообразительная, она не собирается быть удобной.",
+        "en": "Stubborn and clever, she has no intention of being convenient."
+      },
+      "detail": {
+        "ru": "Ая привыкла выживать в приюте и не боится ведьм. Она хочет не власти, а права выбирать, чему учиться.",
+        "en": "Earwig is used to surviving in the orphanage and is not afraid of witches. She wants not power but the right to choose what to learn."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Earwig_and_the_Witch",
+      "image": "img/scenes/portraits/earwig/earwig.png"
+    },
+    {
+      "id": "bella",
+      "name": {
+        "ru": "Белла Яга",
+        "en": "Bella Yaga"
+      },
+      "role": {
+        "ru": "ведьма",
+        "en": "witch"
+      },
+      "description": {
+        "ru": "Берёт Аю в помощницы и не собирается быть доброй наставницей.",
+        "en": "Takes Earwig as an assistant and has no intention of being a kind mentor."
+      },
+      "detail": {
+        "ru": "Белла Яга — не сказочная злодейка, а уставшая женщина с работой. Её магия держится на рецептах и дисциплине.",
+        "en": "Bella Yaga is not a fairy-tale villain but a tired woman with a job. Her magic rests on recipes and discipline."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Earwig_and_the_Witch",
+      "image": "img/scenes/portraits/earwig/bella.png"
+    },
+    {
+      "id": "mandrake",
+      "name": {
+        "ru": "Мандрагор",
+        "en": "Mandrake"
+      },
+      "role": {
+        "ru": "колдун",
+        "en": "sorcerer"
+      },
+      "description": {
+        "ru": "Молчаливый и опасный, он редко выходит из своей комнаты.",
+        "en": "Silent and dangerous, he rarely leaves his room."
+      },
+      "detail": {
+        "ru": "Мандрагор внушает страх, но его сила тоже связана с прошлым Аи. Он — часть тайны, которую девочка должна раскрыть.",
+        "en": "Mandrake inspires fear, but his power is also tied to Earwig’s past. He is part of the mystery she must uncover."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Earwig_and_the_Witch",
+      "image": "img/scenes/portraits/earwig/mandrake.png"
+    },
+    {
+      "id": "thomas",
+      "name": {
+        "ru": "Томас",
+        "en": "Thomas"
+      },
+      "role": {
+        "ru": "кот",
+        "en": "cat"
+      },
+      "description": {
+        "ru": "Говорящий кот, который становится первым союзником Аи.",
+        "en": "A talking cat who becomes Earwig’s first ally."
+      },
+      "detail": {
+        "ru": "Томас знает дом и его правила. Через него Ая понимает, что помощь можно найти в неожиданном месте.",
+        "en": "Thomas knows the house and its rules. Through him Earwig learns that help can come from unexpected places."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Earwig_and_the_Witch",
+      "image": "img/scenes/portraits/earwig/thomas.png"
+    },
+    {
+      "id": "matron",
+      "name": {
+        "ru": "Матрона",
+        "en": "Matron"
+      },
+      "role": {
+        "ru": "воспитательница приюта",
+        "en": "orphanage matron"
+      },
+      "description": {
+        "ru": "Пытается устроить будущее Аи по-своему.",
+        "en": "Tries to arrange Earwig’s future her own way."
+      },
+      "detail": {
+        "ru": "Матрона не злая, но её забота — это контроль. Она показывает, от чего Ая убегает.",
+        "en": "The matron is not cruel, but her care is control. She shows what Earwig is running from."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Earwig_and_the_Witch",
+      "image": "img/scenes/portraits/earwig/matron.png"
+    }
+  ]
+}

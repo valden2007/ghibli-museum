@@ -1,0 +1,186 @@
+@import url("./takahata-common.css?v=20261207-studio3");
+
+/* Со склона Кокуррико — generated hall palette; art direction can be refined later. */
+
+html[data-takahata-preflight="poppy-hill"] body {
+  background:
+    radial-gradient(80% 50% at 16% 8%, rgba(163, 58, 42, 0.18), transparent 62%),
+    #e9eef0;
+  color: #1a2a3a;
+}
+
+html[data-takahata-preflight="poppy-hill"] #film-hero,
+body[data-film-world="poppy-hill"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(233, 238, 240, 0.94) 0%, rgba(233, 238, 240, 0.72) 38%, rgba(233, 238, 240, 0.14) 74%), linear-gradient(0deg, #e9eef0 0%, rgba(233, 238, 240, 0.12) 44%, transparent 72%), url("../../img/scenes/poppy-hill/hero.webp?v=20261207-studio3") center 32% / cover no-repeat !important;
+}
+
+body[data-film-world="poppy-hill"] {
+  --th-nav-bg: rgba(233, 238, 240, 0.95);
+  --th-nav-line: rgba(163, 58, 42, 0.3);
+  --th-nav-ink: #1a2a3a;
+  --th-nav-muted: rgba(26, 42, 58, 0.68);
+  --th-nav-accent: #a33a2a;
+  background:
+    radial-gradient(80% 50% at 16% 8%, rgba(163, 58, 42, 0.18), transparent 62%),
+    radial-gradient(60% 40% at 84% 78%, rgba(58, 106, 138, 0.12), transparent 60%),
+    #e9eef0;
+  color: #1a2a3a;
+}
+
+body[data-film-world="poppy-hill"] #film-hero .film-hero-content {
+  max-width: 720px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid rgba(58, 106, 138, 0.44);
+  border-left: 4px solid #a33a2a;
+  background: linear-gradient(90deg, rgba(244, 245, 239, 0.82), rgba(244, 245, 239, 0.46));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(3px);
+}
+
+body[data-film-world="poppy-hill"] .film-title {
+  max-width: 13ch;
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7.2vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+
+  text-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+body[data-film-world="poppy-hill"] .film-title span { color: #1a2a3a; }
+
+body[data-film-world="poppy-hill"] .film-meta {
+  color: #a33a2a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="poppy-hill"] .film-tagline {
+  max-width: 40ch;
+  color: #4a5f6b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="poppy-hill"] .th-hero__kicker { color: #a33a2a; }
+body[data-film-world="poppy-hill"] .th-hero__mark { color: #a33a2a; }
+body[data-film-world="poppy-hill"] .th-hero__cta {
+  border-color: rgba(163, 58, 42, 0.7);
+  color: #1a2a3a;
+}
+
+body[data-film-world="poppy-hill"] #film-subnav {
+  border-top-color: rgba(163, 58, 42, 0.2);
+  border-bottom-color: rgba(163, 58, 42, 0.3);
+  background: rgba(233, 238, 240, 0.95);
+  color: #1a2a3a;
+}
+
+body[data-film-world="poppy-hill"] #film-subnav a.is-active {
+  border-color: #a33a2a;
+  color: #1a2a3a;
+  background: rgba(163, 58, 42, 0.13);
+}
+
+body[data-film-world="poppy-hill"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="poppy-hill"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(58, 106, 138, 0.26);
+  border-left: 4px solid rgba(163, 58, 42, 0.7);
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(0deg, rgba(26, 42, 58, 0.018) 0 1px, transparent 1px 5px),
+    rgba(244, 245, 239, 0.82);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.14);
+}
+
+body[data-film-world="poppy-hill"] .film-section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(163, 58, 42, 0.32);
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+
+}
+
+body[data-film-world="poppy-hill"] .film-section p,
+body[data-film-world="poppy-hill"] .film-section li,
+body[data-film-world="poppy-hill"] .film-section blockquote {
+  color: #1a2a3a;
+  line-height: 1.7;
+}
+
+body[data-film-world="poppy-hill"] .film-character {
+  border-color: rgba(58, 106, 138, 0.34);
+  background: rgba(244, 245, 239, 0.78);
+}
+
+body[data-film-world="poppy-hill"] .film-character-silhouette {
+  border-color: rgba(163, 58, 42, 0.56);
+  color: #a33a2a;
+  background: rgba(163, 58, 42, 0.08);
+}
+
+body[data-film-world="poppy-hill"] .film-character strong { color: #1a2a3a; }
+body[data-film-world="poppy-hill"] .film-character p { color: #4a5f6b; }
+
+body[data-film-world="poppy-hill"] .film-gallery-item {
+  border-color: rgba(58, 106, 138, 0.34);
+  background: rgba(244, 245, 239, 0.78);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+body[data-film-world="poppy-hill"] .film-gallery-item figcaption { color: #4a5f6b; }
+body[data-film-world="poppy-hill"] .theme-pill {
+  border-color: rgba(163, 58, 42, 0.46);
+  color: #1a2a3a;
+}
+
+body[data-film-world="poppy-hill"] .th-moment {
+  background:
+    radial-gradient(70% 60% at 50% 38%, rgba(163, 58, 42, 0.12), transparent 66%),
+    rgba(233, 238, 240, 0.98);
+  border-top: 1px solid rgba(58, 106, 138, 0.28);
+  border-bottom: 1px solid rgba(58, 106, 138, 0.28);
+}
+
+body[data-film-world="poppy-hill"] .th-moment__kicker { color: #a33a2a; }
+body[data-film-world="poppy-hill"] .th-moment__title {
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+body[data-film-world="poppy-hill"] .th-moment__lede { color: #1a2a3a; }
+
+body[data-film-world="poppy-hill"] .th-stage__frames {
+  border: 1px solid rgba(163, 58, 42, 0.48);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+body[data-film-world="poppy-hill"] .th-stage__note {
+  color: #4a5f6b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="poppy-hill"] .th-stage__seal,
+body[data-film-world="poppy-hill"] .th-stage__moon {
+  border: 2px solid #a33a2a;
+  color: #1a2a3a;
+  background: rgba(233, 238, 240, 0.76);
+}
+
+body[data-film-world="poppy-hill"] .player-slot { border-color: rgba(58, 106, 138, 0.4); }

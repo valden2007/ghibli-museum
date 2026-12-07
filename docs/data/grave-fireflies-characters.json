@@ -41,7 +41,8 @@
         "ru": "Сайта пытается делать всё, что делал бы взрослый: добывать еду, находить ночлег, развлекать Сэцуко. Его гордость и упрямство одновременно спасают и мешают принять помощь.",
         "en": "Seita tries to do everything an adult would: find food, find shelter, keep Setsuko entertained. His pride and stubbornness both save him and keep him from accepting help."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies",
+      "image": "img/scenes/portraits/grave-fireflies/seita.png"
     },
     {
       "id": "setsuko",
@@ -61,7 +62,8 @@
         "ru": "Сэцуко держится за брата и за маленькие вещи: банку, конфеты, светлячков. В её глазах война страшна не масштабом, а тем, что рядом больше нет мамы.",
         "en": "Setsuko holds on to her brother and to small things: a tin, sweets, fireflies. In her eyes war is frightening not for its scale but because her mother is no longer there."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies",
+      "image": "img/scenes/portraits/grave-fireflies/setsuko.png"
     },
     {
       "id": "aunt",
@@ -81,7 +83,8 @@
         "ru": "Её жестокость — не злодейство, а усталость и страх за собственную семью. Чем дольше дети живут в доме, тем яснее становится, что милосердие здесь тоже имеет предел.",
         "en": "Her cruelty is not villainy but exhaustion and fear for her own family. The longer the children stay, the clearer it becomes that mercy here has a limit too."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies",
+      "image": "img/scenes/portraits/grave-fireflies/aunt.png"
     },
     {
       "id": "mother",
@@ -101,7 +104,8 @@
         "ru": "Её смерть — точка, после которой дети остаются без взрослого мира. Больше никто не решает за них, что делать дальше.",
         "en": "Her death is the point after which the children are left without an adult world. No one decides for them what to do next."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies",
+      "image": "img/scenes/portraits/grave-fireflies/mother.png"
     },
     {
       "id": "father",
@@ -121,7 +125,8 @@
         "ru": "Сайта ждёт его до конца, и это ожидание становится одной из главных пустот фильма. Отцовский дом существует только в надежде мальчика.",
         "en": "Seita waits for him to the end, and that waiting becomes one of the film’s central voids. The father’s home exists only in the boy’s hope."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies",
+      "image": "img/scenes/portraits/grave-fireflies/father.png"
     }
   ],
   "noAudio": true

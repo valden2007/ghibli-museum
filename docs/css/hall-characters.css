@@ -1,0 +1,349 @@
+/* Full character roster for every hall: a horizontal, wheel-scrollable strip
+   and one detail dialog. Colour is inherited from the hall palette. */
+
+.hall-people {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-width: 0;
+  margin: 24px 0 0;
+}
+
+.hall-people__bar {
+  display: flex;
+  margin-bottom: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hall-people__hint {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  opacity: 0.76;
+  text-transform: uppercase;
+}
+
+.hall-people__nav {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.hall-people__nav button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 1px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hall-people__nav button:hover,
+.hall-people__nav button:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.hall-people__rail {
+  display: flex;
+  padding: 4px 2px 14px;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 36%, transparent) transparent;
+}
+
+.hall-people__rail:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hall-person {
+  display: flex;
+  flex: 0 0 clamp(164px, 20vw, 206px);
+  min-width: 0;
+  padding: 8px;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 1px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hall-person:hover,
+.hall-person:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.hall-person__media {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  margin-bottom: 9px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.hall-person__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.hall-person__monogram {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  opacity: 0.82;
+}
+
+.hall-person__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.hall-person__role {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  opacity: 0.78;
+  text-transform: uppercase;
+}
+
+.hall-person__more {
+  display: inline-block;
+  margin-top: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hall-person-dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-height: min(86vh, 760px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  border-radius: 2px;
+  color: #f2ead9;
+  background: #161210;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+.hall-person-dialog::backdrop {
+  background: rgba(4, 4, 4, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.hall-person-dialog__inner {
+  position: relative;
+  display: grid;
+  padding: clamp(18px, 3vw, 30px);
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.hall-person-dialog__portrait {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(242, 234, 217, 0.28);
+  background: rgba(242, 234, 217, 0.06);
+}
+
+.hall-person-dialog__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.hall-person-dialog__monogram {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  opacity: 0.8;
+}
+
+.hall-person-dialog__body {
+  min-width: 0;
+}
+
+.hall-person-dialog__kicker {
+  margin: 0 0 7px;
+  color: #d6b06a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hall-person-dialog__name {
+  margin: 0;
+  color: #f6eedc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.hall-person-dialog__role {
+  margin: 8px 0 0;
+  color: #d6b06a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hall-person-dialog__description {
+  margin: 16px 0 0;
+  color: #f0e8d8;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.hall-person-dialog__detail {
+  margin: 10px 0 0;
+  color: #cfc5b4;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.hall-person-dialog__actions {
+  display: flex;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.hall-person-dialog__actions a,
+.hall-person-dialog__actions button {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 6px 2px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid rgba(242, 234, 217, 0.42);
+  color: #d6b06a;
+  background: transparent;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hall-person-dialog__close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(242, 234, 217, 0.3);
+  border-radius: 50%;
+  color: #f2ead9;
+  background: rgba(12, 10, 8, 0.72);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hall-person-dialog__step {
+  display: flex;
+  margin-top: 18px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hall-person-dialog__step button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid rgba(242, 234, 217, 0.32);
+  border-radius: 1px;
+  color: #f2ead9;
+  background: transparent;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.hall-person-dialog__step button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .hall-people__rail {
+    gap: 9px;
+  }
+
+  .hall-person {
+    flex-basis: 150px;
+    padding: 6px;
+  }
+
+  .hall-person-dialog__inner {
+    grid-template-columns: 112px minmax(0, 1fr);
+    padding: 44px 16px 18px;
+    gap: 14px;
+  }
+
+  .hall-person-dialog__description {
+    font-size: 0.94rem;
+  }
+
+  .hall-person-dialog__detail {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+  }
+
+  .hall-person-dialog__actions,
+  .hall-person-dialog__step {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-people__rail {
+    scroll-behavior: auto;
+  }
+}

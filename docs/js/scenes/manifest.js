@@ -18,4 +18,13 @@ export const sceneModules = Object.freeze({
   'pom-poko': './scenes/takahata.js',
   yamadas: './scenes/takahata.js',
   kaguya: './scenes/takahata.js',
+  'ocean-waves': './scenes/takahata.js',
+  'whisper-of-the-heart': './scenes/takahata.js',
+  'the-cat-returns': './scenes/takahata.js',
+  'tales-from-earthsea': './scenes/takahata.js',
+  arrietty: './scenes/takahata.js',
+  'poppy-hill': './scenes/takahata.js',
+  'the-red-turtle': './scenes/takahata.js',
+  marnie: './scenes/takahata.js',
+  earwig: './scenes/takahata.js',
 });

@@ -1,0 +1,133 @@
+{
+  "film": "ocean-waves",
+  "noAudio": true,
+  "title": {
+    "ru": "Морские волны",
+    "en": "Ocean Waves"
+  },
+  "meta": {
+    "ru": {
+      "title": "Люди у моря",
+      "kicker": "Морские волны · 1993",
+      "intro": "Пять человек, между которыми море и один выпускной год.",
+      "back": "Вернуться в зал «Морские волны»",
+      "hall": "К экспозиции",
+      "footer": "Морские волны · 1993 · Томоми Мотидзуки"
+    },
+    "en": {
+      "title": "People by the sea",
+      "kicker": "Ocean Waves · 1993",
+      "intro": "Five people separated by the sea and one final school year.",
+      "back": "Back to the Ocean Waves hall",
+      "hall": "To the exhibition",
+      "footer": "Ocean Waves · 1993 · Томоми Мотидзуки"
+    }
+  },
+  "characters": [
+    {
+      "id": "taku",
+      "name": {
+        "ru": "Таку",
+        "en": "Taku Morisaki"
+      },
+      "role": {
+        "ru": "старшеклассник",
+        "en": "high-school student"
+      },
+      "description": {
+        "ru": "Спокойный наблюдатель, который слишком поздно понимает собственные чувства.",
+        "en": "A quiet observer who understands his own feelings too late."
+      },
+      "detail": {
+        "ru": "Таку пытается сохранить дружбу с Ютакой и одновременно разобраться в том, что происходит между ним и Рикако. Его сдержанность — не равнодушие, а страх сказать лишнее.",
+        "en": "Taku tries to keep his friendship with Yutaka while working out what is happening between him and Rikako. His restraint is not indifference but a fear of saying too much."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ocean_Waves",
+      "image": "img/scenes/portraits/ocean-waves/taku.png"
+    },
+    {
+      "id": "rikako",
+      "name": {
+        "ru": "Рикако",
+        "en": "Rikako Muto"
+      },
+      "role": {
+        "ru": "новая ученица из Токио",
+        "en": "new student from Tokyo"
+      },
+      "description": {
+        "ru": "Городская девушка, которая злится на весь мир и не умеет просить помощи.",
+        "en": "A city girl angry at the whole world who cannot ask for help."
+      },
+      "detail": {
+        "ru": "Рикако кажется надменной, но её резкость — броня. Поездка в Токио показывает, насколько она одинока и как мало у неё осталось опоры.",
+        "en": "Rikako seems arrogant, but her sharpness is armour. The Tokyo trip shows how lonely she is and how little support she has left."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ocean_Waves",
+      "image": "img/scenes/portraits/ocean-waves/rikako.png"
+    },
+    {
+      "id": "yutaka",
+      "name": {
+        "ru": "Ютака",
+        "en": "Yutaka Matsuno"
+      },
+      "role": {
+        "ru": "лучший друг Таку",
+        "en": "Taku’s best friend"
+      },
+      "description": {
+        "ru": "Открытый и влюбчивый, он первым замечает Рикако.",
+        "en": "Open and easily smitten, he notices Rikako first."
+      },
+      "detail": {
+        "ru": "Для Ютаки дружба и любовь не противоречат друг другу, пока Таку не оказывается между ними. Его обида честнее многих красивых слов.",
+        "en": "For Yutaka friendship and love do not conflict until Taku ends up between them. His hurt is more honest than many beautiful words."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ocean_Waves",
+      "image": "img/scenes/portraits/ocean-waves/yutaka.png"
+    },
+    {
+      "id": "yumi",
+      "name": {
+        "ru": "Юми",
+        "en": "Yumi Kohama"
+      },
+      "role": {
+        "ru": "одноклассница",
+        "en": "classmate"
+      },
+      "description": {
+        "ru": "Замечает больше, чем говорит, и первой называет вещи своими именами.",
+        "en": "Notices more than she says and is the first to call things by their names."
+      },
+      "detail": {
+        "ru": "Юми не участвует в любовном треугольнике напрямую, но именно она видит, как слухи и гордость ломают отношения.",
+        "en": "Yumi is not part of the love triangle directly, but she sees how rumours and pride break relationships."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ocean_Waves",
+      "image": "img/scenes/portraits/ocean-waves/yumi.png"
+    },
+    {
+      "id": "akiko",
+      "name": {
+        "ru": "Акико",
+        "en": "Akiko Shimizu"
+      },
+      "role": {
+        "ru": "подруга Рикако",
+        "en": "Rikako’s friend"
+      },
+      "description": {
+        "ru": "Помогает Рикако в Токио и знает о её семье больше остальных.",
+        "en": "Helps Rikako in Tokyo and knows more about her family than the others."
+      },
+      "detail": {
+        "ru": "Акико появляется ненадолго, но без неё поездка Рикако была бы совсем другой: она даёт героине место, где можно не притворяться.",
+        "en": "Akiko appears briefly, but without her Rikako’s trip would be different: she gives the heroine a place where she does not have to pretend."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ocean_Waves",
+      "image": "img/scenes/portraits/ocean-waves/akiko.png"
+    }
+  ]
+}

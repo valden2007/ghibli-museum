@@ -130,7 +130,8 @@
         "description": {
           "ru": "Четырнадцатилетний мальчик, который пытается заменить сестре весь мир.",
           "en": "A fourteen-year-old boy trying to replace the whole world for his sister."
-        }
+        },
+        "image": "img/scenes/portraits/grave-fireflies/seita.png"
       },
       {
         "id": "setsuko",
@@ -145,7 +146,8 @@
         "description": {
           "ru": "Четырёхлетняя девочка, для которой война — сначала просто шум, потом голод и потеря.",
           "en": "A four-year-old girl for whom war is first noise, then hunger and loss."
-        }
+        },
+        "image": "img/scenes/portraits/grave-fireflies/setsuko.png"
       },
       {
         "id": "aunt",
@@ -160,7 +162,8 @@
         "description": {
           "ru": "Принимает детей, но быстро начинает считать каждый кусок риса.",
           "en": "Takes the children in, but soon begins counting every grain of rice."
-        }
+        },
+        "image": "img/scenes/portraits/grave-fireflies/aunt.png"
       },
       {
         "id": "mother",
@@ -175,7 +178,8 @@
         "description": {
           "ru": "Тяжело ранена при бомбардировке; её смерть запускает путь детей.",
           "en": "Badly wounded in the bombing; her death sets the children on their road."
-        }
+        },
+        "image": "img/scenes/portraits/grave-fireflies/mother.png"
       },
       {
         "id": "father",
@@ -190,37 +194,55 @@
         "description": {
           "ru": "Служит на флоте и не возвращается; его отсутствие — одна из главных пустот фильма.",
           "en": "Serves in the navy and never returns; his absence is one of the film's central voids."
-        }
+        },
+        "image": "img/scenes/portraits/grave-fireflies/father.png"
       }
     ],
     "images": [
       {
-        "file": "img/scenes/grave-fireflies/still-1.webp",
+        "file": "img/scenes/grave-fireflies/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Сайта и Сэцуко",
-          "en": "Seita and Setsuko"
+          "ru": "Кадр 1 из фильма «Могила светлячков»",
+          "en": "Frame 1 from Grave of the Fireflies"
         },
         "caption": {
-          "ru": "Двое остаются вдвоём.",
-          "en": "Two are left together."
+          "ru": "Могила светлячков · кадр 1",
+          "en": "Grave of the Fireflies · frame 1"
         }
       },
       {
-        "file": "img/scenes/grave-fireflies/still-2.webp",
+        "file": "img/scenes/grave-fireflies/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Светлячки в темноте",
-          "en": "Fireflies in the dark"
+          "ru": "Кадр 2 из фильма «Могила светлячков»",
+          "en": "Frame 2 from Grave of the Fireflies"
         },
         "caption": {
-          "ru": "Свет, который гаснет быстрее, чем хочется.",
-          "en": "A light that goes out too soon."
+          "ru": "Могила светлячков · кадр 2",
+          "en": "Grave of the Fireflies · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/grave-fireflies/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Могила светлячков»",
+          "en": "Frame 3 from Grave of the Fireflies"
+        },
+        "caption": {
+          "ru": "Могила светлячков · кадр 3",
+          "en": "Grave of the Fireflies · frame 3"
         }
       },
       {
         "file": "img/films-covers/grave-fireflies.webp",
         "alt": {
           "ru": "Постер «Могила светлячков»",
-          "en": "Grave of the Fireflies poster"
+          "en": "Poster for Grave of the Fireflies"
         },
         "caption": {
           "ru": "Архивный постер.",
@@ -379,7 +401,8 @@
         "description": {
           "ru": "Устала от Токио и от чужих ожиданий; учится слышать собственный голос.",
           "en": "Tired of Tokyo and other people's expectations; learning to hear her own voice."
-        }
+        },
+        "image": "img/scenes/portraits/only-yesterday/taeko.png"
       },
       {
         "id": "toshio",
@@ -394,7 +417,8 @@
         "description": {
           "ru": "Живёт в Ямагате, говорит мало и точно; рядом с ним Таэко не нужно спешить.",
           "en": "Lives in Yamagata, speaks little and precisely; next to him Taeko does not have to hurry."
-        }
+        },
+        "image": "img/scenes/portraits/only-yesterday/toshio.png"
       },
       {
         "id": "young-taeko",
@@ -409,7 +433,8 @@
         "description": {
           "ru": "Её детские обиды и мечты продолжают звучать в взрослой жизни.",
           "en": "Her childhood hurts and dreams keep sounding through adult life."
-        }
+        },
+        "image": "img/scenes/portraits/only-yesterday/young-taeko.png"
       },
       {
         "id": "sister",
@@ -424,37 +449,55 @@
         "description": {
           "ru": "Голос семьи и её ожиданий; не злая, но очень уверенная в том, как надо.",
           "en": "The voice of family and its expectations; not cruel, but very sure how things should be."
-        }
+        },
+        "image": "img/scenes/portraits/only-yesterday/sister.png"
       }
     ],
     "images": [
       {
-        "file": "img/scenes/only-yesterday/still-1.webp",
+        "file": "img/scenes/only-yesterday/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Таэко и деревенский дом",
-          "en": "Taeko and the country house"
+          "ru": "Кадр 1 из фильма «Только вчера»",
+          "en": "Frame 1 from Only Yesterday"
         },
         "caption": {
-          "ru": "Память приходит без предупреждения.",
-          "en": "Memory arrives without warning."
+          "ru": "Только вчера · кадр 1",
+          "en": "Only Yesterday · frame 1"
         }
       },
       {
-        "file": "img/scenes/only-yesterday/still-2.webp",
+        "file": "img/scenes/only-yesterday/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Школьные подруги",
-          "en": "School friends"
+          "ru": "Кадр 2 из фильма «Только вчера»",
+          "en": "Frame 2 from Only Yesterday"
         },
         "caption": {
-          "ru": "1966-й, пятый класс.",
-          "en": "1966, fifth grade."
+          "ru": "Только вчера · кадр 2",
+          "en": "Only Yesterday · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/only-yesterday/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Только вчера»",
+          "en": "Frame 3 from Only Yesterday"
+        },
+        "caption": {
+          "ru": "Только вчера · кадр 3",
+          "en": "Only Yesterday · frame 3"
         }
       },
       {
         "file": "img/films-covers/only-yesterday.webp",
         "alt": {
           "ru": "Постер «Только вчера»",
-          "en": "Only Yesterday poster"
+          "en": "Poster for Only Yesterday"
         },
         "caption": {
           "ru": "Архивный постер.",
@@ -613,7 +656,8 @@
         "description": {
           "ru": "Берёт на себя организацию сопротивления и учится говорить с людьми.",
           "en": "Takes on the organisation of the resistance and learns to speak with humans."
-        }
+        },
+        "image": "img/scenes/portraits/pom-poko/shoukichi.png"
       },
       {
         "id": "ogin",
@@ -628,7 +672,8 @@
         "description": {
           "ru": "Смотрит на происходящее трезвее многих и напоминает о цене игры.",
           "en": "Sees what is happening more soberly than many and reminds them of the price."
-        }
+        },
+        "image": "img/scenes/portraits/pom-poko/ogin.png"
       },
       {
         "id": "gonta",
@@ -643,7 +688,8 @@
         "description": {
           "ru": "Готов решать конфликт кулаками и превращением в чудовище.",
           "en": "Ready to solve the conflict with fists and a monstrous transformation."
-        }
+        },
+        "image": "img/scenes/portraits/pom-poko/gonta.png"
       },
       {
         "id": "seizaemon",
@@ -658,41 +704,59 @@
         "description": {
           "ru": "Помнит старые законы леса и понимает, что одних трюков не хватит.",
           "en": "Remembers the old laws of the forest and knows tricks alone will not be enough."
-        }
+        },
+        "image": "img/scenes/portraits/pom-poko/seizaemon.png"
       }
     ],
     "images": [
       {
-        "file": "img/scenes/pom-poko/still-1.webp",
+        "file": "img/scenes/pom-poko/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Тануки в лесу",
-          "en": "Tanuki in the forest"
+          "ru": "Кадр 1 из фильма «Помпоко»",
+          "en": "Frame 1 from Pom Poko"
         },
         "caption": {
-          "ru": "Лес, который ещё можно защитить.",
-          "en": "A forest that can still be defended."
+          "ru": "Помпоко · кадр 1",
+          "en": "Pom Poko · frame 1"
         }
       },
       {
-        "file": "img/scenes/pom-poko/still-2.webp",
+        "file": "img/scenes/pom-poko/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Тануки в траве",
-          "en": "Tanuki in the grass"
+          "ru": "Кадр 2 из фильма «Помпоко»",
+          "en": "Frame 2 from Pom Poko"
         },
         "caption": {
-          "ru": "Смотреть на людей снизу.",
-          "en": "Watching humans from below."
+          "ru": "Помпоко · кадр 2",
+          "en": "Pom Poko · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/pom-poko/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Помпоко»",
+          "en": "Frame 3 from Pom Poko"
+        },
+        "caption": {
+          "ru": "Помпоко · кадр 3",
+          "en": "Pom Poko · frame 3"
         }
       },
       {
         "file": "img/films-covers/pom-poko.webp",
         "alt": {
           "ru": "Постер «Помпоко»",
-          "en": "Pom Poko poster"
+          "en": "Poster for Pom Poko"
         },
         "caption": {
-          "ru": "Праздничная афиша превращений.",
-          "en": "A festival bill of transformations."
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
         }
       }
     ],
@@ -847,7 +911,8 @@
         "description": {
           "ru": "Устаёт, ворчит, но остаётся опорой семьи.",
           "en": "Gets tired, grumbles, but remains the family's support."
-        }
+        },
+        "image": "img/scenes/portraits/yamadas/takashi.png"
       },
       {
         "id": "matsuko",
@@ -862,7 +927,8 @@
         "description": {
           "ru": "Держит дом на себе и умеет ответить одним взглядом.",
           "en": "Holds the house together and can answer with one look."
-        }
+        },
+        "image": "img/scenes/portraits/yamadas/matsuko.png"
       },
       {
         "id": "shige",
@@ -877,7 +943,8 @@
         "description": {
           "ru": "Говорит афоризмами и знает, когда лучше промолчать.",
           "en": "Speaks in aphorisms and knows when to stay silent."
-        }
+        },
+        "image": "img/scenes/portraits/yamadas/shige.png"
       },
       {
         "id": "noboru",
@@ -892,7 +959,8 @@
         "description": {
           "ru": "Стесняется родителей и всё равно возвращается домой.",
           "en": "Is embarrassed by his parents and still comes home."
-        }
+        },
+        "image": "img/scenes/portraits/yamadas/noboru.png"
       },
       {
         "id": "nonoko",
@@ -907,41 +975,59 @@
         "description": {
           "ru": "Громкая, любопытная и абсолютно уверенная в себе.",
           "en": "Loud, curious and completely sure of herself."
-        }
+        },
+        "image": "img/scenes/portraits/yamadas/nonoko.png"
       }
     ],
     "images": [
       {
-        "file": "img/scenes/yamadas/still-1.webp",
+        "file": "img/scenes/yamadas/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Семья Ямада",
-          "en": "The Yamada family"
+          "ru": "Кадр 1 из фильма «Мои соседи Ямада»",
+          "en": "Frame 1 from My Neighbors the Yamadas"
         },
         "caption": {
-          "ru": "Все вместе — уже сюжет.",
-          "en": "Together is already a plot."
+          "ru": "Мои соседи Ямада · кадр 1",
+          "en": "My Neighbors the Yamadas · frame 1"
         }
       },
       {
-        "file": "img/scenes/yamadas/still-2.webp",
+        "file": "img/scenes/yamadas/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Бабушка и семья",
-          "en": "Grandmother and family"
+          "ru": "Кадр 2 из фильма «Мои соседи Ямада»",
+          "en": "Frame 2 from My Neighbors the Yamadas"
         },
         "caption": {
-          "ru": "Тишина, в которой слышно дом.",
-          "en": "A silence in which the house can be heard."
+          "ru": "Мои соседи Ямада · кадр 2",
+          "en": "My Neighbors the Yamadas · frame 2"
+        }
+      },
+      {
+        "file": "img/scenes/yamadas/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 3 из фильма «Мои соседи Ямада»",
+          "en": "Frame 3 from My Neighbors the Yamadas"
+        },
+        "caption": {
+          "ru": "Мои соседи Ямада · кадр 3",
+          "en": "My Neighbors the Yamadas · frame 3"
         }
       },
       {
         "file": "img/films-covers/yamadas.webp",
         "alt": {
           "ru": "Постер «Мои соседи Ямада»",
-          "en": "My Neighbors the Yamadas poster"
+          "en": "Poster for My Neighbors the Yamadas"
         },
         "caption": {
-          "ru": "Четыре панели, одна семья.",
-          "en": "Four panels, one family."
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
         }
       }
     ],
@@ -1096,7 +1182,8 @@
         "description": {
           "ru": "Растёт быстрее людей и помнит дом, которого нет на земле.",
           "en": "Grows faster than people and remembers a home not on earth."
-        }
+        },
+        "image": "img/scenes/portraits/kaguya/kaguya.png"
       },
       {
         "id": "sanuki",
@@ -1111,7 +1198,8 @@
         "description": {
           "ru": "Хочет для Кагуи знатной жизни и не сразу понимает, что делает её несчастной.",
           "en": "Wants a noble life for Kaguya and does not immediately see that it makes her unhappy."
-        }
+        },
+        "image": "img/scenes/portraits/kaguya/sanuki.png"
       },
       {
         "id": "sutemaru",
@@ -1126,7 +1214,8 @@
         "description": {
           "ru": "Связывает Кагую с землёй, полем и свободой.",
           "en": "Connects Kaguya to the earth, the field and freedom."
-        }
+        },
+        "image": "img/scenes/portraits/kaguya/sutemaru.png"
       },
       {
         "id": "sagami",
@@ -1141,7 +1230,8 @@
         "description": {
           "ru": "Учит Кагую быть принцессой и не скрывает, что это работа.",
           "en": "Teaches Kaguya to be a princess and does not hide that it is work."
-        }
+        },
+        "image": "img/scenes/portraits/kaguya/sagami.png"
       },
       {
         "id": "emperor",
@@ -1156,48 +1246,68 @@
         "description": {
           "ru": "Видит в Кагуе не человека, а чудо, которое хочет присвоить.",
           "en": "Sees Kaguya not as a person but as a wonder to possess."
-        }
+        },
+        "image": "img/scenes/portraits/kaguya/emperor.png"
       }
     ],
     "images": [
       {
-        "file": "img/scenes/kaguya/still-1.webp",
+        "file": "img/scenes/kaguya/still-1.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Бамбукоруб и Кагуя",
-          "en": "The bamboo cutter and Kaguya"
+          "ru": "Кадр 1 из фильма «Сказание о принцессе Кагуя»",
+          "en": "Frame 1 from The Tale of the Princess Kaguya"
         },
         "caption": {
-          "ru": "Начало пути.",
-          "en": "The beginning of the road."
+          "ru": "Сказание о принцессе Кагуя · кадр 1",
+          "en": "The Tale of the Princess Kaguya · frame 1"
         }
       },
       {
-        "file": "img/scenes/kaguya/still-2.webp",
+        "file": "img/scenes/kaguya/still-2.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Праздник под цветами",
-          "en": "A festival under blossoms"
+          "ru": "Кадр 2 из фильма «Сказание о принцессе Кагуя»",
+          "en": "Frame 2 from The Tale of the Princess Kaguya"
         },
         "caption": {
-          "ru": "Земля, которую хочется запомнить.",
-          "en": "An earth worth remembering."
+          "ru": "Сказание о принцессе Кагуя · кадр 2",
+          "en": "The Tale of the Princess Kaguya · frame 2"
         }
       },
       {
-        "file": "img/scenes/kaguya/still-3.webp",
+        "file": "img/scenes/kaguya/still-3.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
         "alt": {
-          "ru": "Кагуя",
-          "en": "Kaguya"
+          "ru": "Кадр 3 из фильма «Сказание о принцессе Кагуя»",
+          "en": "Frame 3 from The Tale of the Princess Kaguya"
         },
         "caption": {
-          "ru": "Луна уже рядом.",
-          "en": "The moon is already near."
+          "ru": "Сказание о принцессе Кагуя · кадр 3",
+          "en": "The Tale of the Princess Kaguya · frame 3"
+        }
+      },
+      {
+        "file": "img/scenes/kaguya/still-4.webp?v=20261207-studio3",
+        "w": 720,
+        "h": 405,
+        "alt": {
+          "ru": "Кадр 4 из фильма «Сказание о принцессе Кагуя»",
+          "en": "Frame 4 from The Tale of the Princess Kaguya"
+        },
+        "caption": {
+          "ru": "Сказание о принцессе Кагуя · кадр 4",
+          "en": "The Tale of the Princess Kaguya · frame 4"
         }
       },
       {
         "file": "img/films-covers/kaguya.webp",
         "alt": {
           "ru": "Постер «Сказание о принцессе Кагуя»",
-          "en": "The Tale of the Princess Kaguya poster"
+          "en": "Poster for The Tale of the Princess Kaguya"
         },
         "caption": {
           "ru": "Архивный постер.",

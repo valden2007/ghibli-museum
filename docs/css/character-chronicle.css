@@ -333,6 +333,87 @@ html[data-chronicle-world="kaguya"] body.character-page {
   --char-header: rgb(248 243 232 / 97%);
 }
 
+html[data-chronicle-world="ocean-waves"] body.character-page {
+  --char-bg: #10262f; --char-bg-deep: #08161c; --char-surface: #17323d; --char-surface-rgb: 23 50 61;
+  --char-wall: #1d3b46;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(127 182 196 / 10%) 0 1px, transparent 1px 84px), repeating-linear-gradient(0deg, rgb(231 226 212 / 5%) 0 1px, transparent 1px 16px);
+  --char-paper: #e7e2d4; --char-heading: #f2ead9; --char-muted: #b7c4c4;
+  --char-accent: #7fb6c4; --char-accent-rgb: 127 182 196; --char-accent-strong: #b9dfe8;
+  --char-header: rgb(16 38 47 / 97%);
+}
+
+html[data-chronicle-world="whisper-of-the-heart"] body.character-page {
+  --char-bg: #f0e6d2; --char-bg-deep: #e2d4b8; --char-surface: #f6efdf; --char-surface-rgb: 246 239 223;
+  --char-wall: #d8c6a4;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(138 67 38 / 10%) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgb(107 90 70 / 8%) 0 1px, transparent 1px 16px);
+  --char-paper: #2a211b; --char-heading: #221a14; --char-muted: #6b5a46;
+  --char-accent: #8a4326; --char-accent-rgb: 138 67 38; --char-accent-strong: #6e2f18;
+  --char-header: rgb(240 230 210 / 97%);
+}
+
+html[data-chronicle-world="the-cat-returns"] body.character-page {
+  --char-bg: #141c1b; --char-bg-deep: #0b1110; --char-surface: #1d2a28; --char-surface-rgb: 29 42 40;
+  --char-wall: #243532;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(215 182 90 / 10%) 0 1px, transparent 1px 86px), repeating-linear-gradient(0deg, rgb(240 227 190 / 5%) 0 1px, transparent 1px 16px);
+  --char-paper: #f0e3be; --char-heading: #f7eccd; --char-muted: #c0b38d;
+  --char-accent: #d7b65a; --char-accent-rgb: 215 182 90; --char-accent-strong: #f2d88a;
+  --char-header: rgb(20 28 27 / 97%);
+}
+
+html[data-chronicle-world="tales-from-earthsea"] body.character-page {
+  --char-bg: #0c1515; --char-bg-deep: #060c0c; --char-surface: #152222; --char-surface-rgb: 21 34 34;
+  --char-wall: #1c2e2c;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(176 154 98 / 10%) 0 1px, transparent 1px 92px), repeating-linear-gradient(0deg, rgb(226 220 203 / 5%) 0 1px, transparent 1px 16px);
+  --char-paper: #e2dccb; --char-heading: #eee8d8; --char-muted: #b3ac97;
+  --char-accent: #b09a62; --char-accent-rgb: 176 154 98; --char-accent-strong: #d6c18a;
+  --char-header: rgb(12 21 21 / 97%);
+}
+
+html[data-chronicle-world="arrietty"] body.character-page {
+  --char-bg: #edf0df; --char-bg-deep: #dfe5c9; --char-surface: #f5f6e9; --char-surface-rgb: 245 246 233;
+  --char-wall: #d2dab8;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(79 107 47 / 10%) 0 1px, transparent 1px 80px), repeating-linear-gradient(0deg, rgb(93 107 74 / 7%) 0 1px, transparent 1px 15px);
+  --char-paper: #1f2e1a; --char-heading: #172412; --char-muted: #5d6b4a;
+  --char-accent: #4f6b2f; --char-accent-rgb: 79 107 47; --char-accent-strong: #3a5222;
+  --char-header: rgb(237 240 223 / 97%);
+}
+
+html[data-chronicle-world="poppy-hill"] body.character-page {
+  --char-bg: #e9eef0; --char-bg-deep: #d8e2e6; --char-surface: #f4f5ef; --char-surface-rgb: 244 245 239;
+  --char-wall: #ccd9dc;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(58 106 138 / 10%) 0 1px, transparent 1px 84px), repeating-linear-gradient(0deg, rgb(74 95 107 / 7%) 0 1px, transparent 1px 15px);
+  --char-paper: #1a2a3a; --char-heading: #13212e; --char-muted: #4a5f6b;
+  --char-accent: #a33a2a; --char-accent-rgb: 163 58 42; --char-accent-strong: #7e2a1e;
+  --char-header: rgb(233 238 240 / 97%);
+}
+
+html[data-chronicle-world="the-red-turtle"] body.character-page {
+  --char-bg: #081418; --char-bg-deep: #040b0e; --char-surface: #10232a; --char-surface-rgb: 16 35 42;
+  --char-wall: #17333a;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(208 106 82 / 10%) 0 1px, transparent 1px 96px), repeating-linear-gradient(0deg, rgb(232 226 210 / 5%) 0 1px, transparent 1px 18px);
+  --char-paper: #e8e2d2; --char-heading: #f2ecdc; --char-muted: #b8bdae;
+  --char-accent: #d06a52; --char-accent-rgb: 208 106 82; --char-accent-strong: #f08a70;
+  --char-header: rgb(8 20 24 / 97%);
+}
+
+html[data-chronicle-world="marnie"] body.character-page {
+  --char-bg: #e6edef; --char-bg-deep: #d5e0e2; --char-surface: #f1f4f0; --char-surface-rgb: 241 244 240;
+  --char-wall: #c9d8d8;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(106 138 138 / 10%) 0 1px, transparent 1px 88px), repeating-linear-gradient(0deg, rgb(74 95 95 / 7%) 0 1px, transparent 1px 16px);
+  --char-paper: #14262a; --char-heading: #0e1d20; --char-muted: #4a5f5f;
+  --char-accent: #8a4a3a; --char-accent-rgb: 138 74 58; --char-accent-strong: #6e3428;
+  --char-header: rgb(230 237 239 / 97%);
+}
+
+html[data-chronicle-world="earwig"] body.character-page {
+  --char-bg: #130d18; --char-bg-deep: #0a0610; --char-surface: #211528; --char-surface-rgb: 33 21 40;
+  --char-wall: #2c1b36;
+  --char-wall-tex: repeating-linear-gradient(90deg, rgb(201 217 106 / 9%) 0 1px, transparent 1px 82px), repeating-linear-gradient(0deg, rgb(239 230 208 / 5%) 0 1px, transparent 1px 16px);
+  --char-paper: #efe6d0; --char-heading: #f6edd8; --char-muted: #c5b8a2;
+  --char-accent: #c9d96a; --char-accent-rgb: 201 217 106; --char-accent-strong: #e2ef92;
+  --char-header: rgb(19 13 24 / 97%);
+}
+
 /* ---------- Shell chrome ---------- */
 
 body.character-page a,

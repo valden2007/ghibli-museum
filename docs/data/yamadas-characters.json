@@ -41,7 +41,8 @@
         "ru": "Его раздражение и нежность существуют в одной и той же сцене. Такаси не произносит больших слов о любви, но именно он чаще всего оказывается рядом, когда нужно решить бытовую проблему.",
         "en": "His irritation and tenderness exist in the same scene. Takashi does not make big speeches about love, but he is most often there when a domestic problem needs solving."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas",
+      "image": "img/scenes/portraits/yamadas/takashi.png"
     },
     {
       "id": "matsuko",
@@ -61,7 +62,8 @@
         "ru": "В её бытовых решениях больше любви, чем в любых громких словах. Мацуко знает привычки каждого в семье и умеет напомнить о них без нотаций.",
         "en": "There is more love in her everyday decisions than in any grand words. Matsuko knows everyone’s habits and can remind them without a lecture."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas",
+      "image": "img/scenes/portraits/yamadas/matsuko.png"
     },
     {
       "id": "shige",
@@ -81,7 +83,8 @@
         "ru": "Её спокойствие — фон, на котором слышны все семейные бури. Иногда одного её замечания хватает, чтобы взрослые вспомнили, о чём вообще спорят.",
         "en": "Her calm is the background against which all the family storms are heard. Sometimes one remark from her is enough for the adults to remember what they are actually arguing about."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas",
+      "image": "img/scenes/portraits/yamadas/shige.png"
     },
     {
       "id": "noboru",
@@ -101,7 +104,8 @@
         "ru": "Его мир — школа, друзья и попытка понять, кем он хочет быть. Нобору редко говорит о чувствах, но его присутствие связывает поколения семьи.",
         "en": "His world is school, friends and the attempt to understand who he wants to be. Noboru rarely speaks about feelings, but his presence links the generations of the family."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas",
+      "image": "img/scenes/portraits/yamadas/noboru.png"
     },
     {
       "id": "nonoko",
@@ -121,7 +125,8 @@
         "ru": "Она задаёт вопросы, на которые взрослым не всегда есть ответ. Ноноко — тот человек, который превращает обычный день в событие, даже если никто этого не планировал.",
         "en": "She asks questions the adults do not always have answers to. Nonoko is the one who turns an ordinary day into an event, even when no one planned it."
       },
-      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas",
+      "image": "img/scenes/portraits/yamadas/nonoko.png"
     }
   ],
   "noAudio": true

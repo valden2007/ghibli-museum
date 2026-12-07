@@ -19,10 +19,22 @@
     "ru": "О проекте",
     "en": "About"
   },
-  "lost.label": { "ru": "Потерянная тропа", "en": "A lost path" },
-  "lost.title": { "ru": "Эта тропа никуда не ведёт", "en": "This path leads nowhere" },
-  "lost.text": { "ru": "Кажется, лес повернул не туда. Вернись в музей или выбери знакомый мир.", "en": "It seems the forest took a wrong turn. Return to the museum or choose a familiar world." },
-  "lost.home": { "ru": "Вернуться в музей", "en": "Return to the museum" },
+  "lost.label": {
+    "ru": "Потерянная тропа",
+    "en": "A lost path"
+  },
+  "lost.title": {
+    "ru": "Эта тропа никуда не ведёт",
+    "en": "This path leads nowhere"
+  },
+  "lost.text": {
+    "ru": "Кажется, лес повернул не туда. Вернись в музей или выбери знакомый мир.",
+    "en": "It seems the forest took a wrong turn. Return to the museum or choose a familiar world."
+  },
+  "lost.home": {
+    "ru": "Вернуться в музей",
+    "en": "Return to the museum"
+  },
   "hero.title": {
     "ru": "Музей студии Гибли",
     "en": "Ghibli Museum"
@@ -44,8 +56,8 @@
     "en": "Filmography"
   },
   "films.subtitle": {
-    "ru": "Два крыла студии: Хаяо Миядзаки и Исао Такахата.",
-    "en": "Two wings of the studio: Hayao Miyazaki and Isao Takahata."
+    "ru": "Восемь крыльев студии: от Миядзаки и Такахаты до новых режиссёров.",
+    "en": "Eight wings of the studio: from Miyazaki and Takahata to newer directors."
   },
   "player.title": {
     "ru": "Плеер",
@@ -155,14 +167,38 @@
     "ru": "Музыка",
     "en": "Music"
   },
-  "film.music.play": { "ru": "Воспроизвести", "en": "Play" },
-  "film.music.pause": { "ru": "Пауза", "en": "Pause" },
-  "film.music.previous": { "ru": "Предыдущий трек", "en": "Previous track" },
-  "film.music.next": { "ru": "Следующий трек", "en": "Next track" },
-  "film.music.seek": { "ru": "Перемотка", "en": "Seek" },
-  "film.music.volume": { "ru": "Громкость", "en": "Volume" },
-  "film.music.theme": { "ru": "Сделать темой сайта", "en": "Make site theme" },
-  "film.music.continue": { "ru": "Продолжить прослушивание", "en": "Continue listening" },
+  "film.music.play": {
+    "ru": "Воспроизвести",
+    "en": "Play"
+  },
+  "film.music.pause": {
+    "ru": "Пауза",
+    "en": "Pause"
+  },
+  "film.music.previous": {
+    "ru": "Предыдущий трек",
+    "en": "Previous track"
+  },
+  "film.music.next": {
+    "ru": "Следующий трек",
+    "en": "Next track"
+  },
+  "film.music.seek": {
+    "ru": "Перемотка",
+    "en": "Seek"
+  },
+  "film.music.volume": {
+    "ru": "Громкость",
+    "en": "Volume"
+  },
+  "film.music.theme": {
+    "ru": "Сделать темой сайта",
+    "en": "Make site theme"
+  },
+  "film.music.continue": {
+    "ru": "Продолжить прослушивание",
+    "en": "Continue listening"
+  },
   "film.themes": {
     "ru": "Темы",
     "en": "Themes"
@@ -183,64 +219,244 @@
     "ru": "Источники",
     "en": "Sources"
   },
-  "nau.toc.open": { "ru": "Открыть навигацию по странице", "en": "Open page navigation" },
-  "nau.toc.close": { "ru": "Закрыть навигацию по странице", "en": "Close page navigation" },
-  "nau.toc.nav": { "ru": "Оглавление страницы", "en": "Page contents" },
-  "nau.toc.kicker": { "ru": "Компас долины", "en": "Valley compass" },
-  "nau.toc.title": { "ru": "Карта ветра", "en": "Wind map" },
-  "nau.toc.hint": { "ru": "Выбери точку", "en": "Choose a point" },
-  "nau.toc.forest": { "ru": "Лес", "en": "Forest" },
-  "nau.toc.ohmu": { "ru": "Ом", "en": "Ohmu" },
-  "nau.toc.path": { "ru": "Путь", "en": "Path" },
-  "nau.toc.people": { "ru": "Люди", "en": "People" },
-  "nau.toc.voice": { "ru": "Голос", "en": "Voice" },
-  "nau.toc.archive": { "ru": "Записки", "en": "Field notes" },
-  "nau.cta.enter": { "ru": "Войти в долину", "en": "Enter the valley" },
-  "nau.cta.back": { "ru": "К началу долины", "en": "Back to the valley" },
-  "nau.forest.overline": { "ru": "Глава I · лес", "en": "Chapter I · forest" },
-  "nau.forest.title": { "ru": "Лес,<br>который дышит", "en": "The forest<br>that breathes" },
-  "nau.forest.lead": { "ru": "Под кронами пахнет смолой и тёплой землёй. Здесь не идут против ветра — его слушают.", "en": "Under the canopy, resin and warm earth fill the air. Here, people do not walk against the wind — they listen to it." },
-  "nau.forest.note": { "ru": "Споры поднимаются медленно, как дыхание.", "en": "Spores rise slowly, like breath." },
-  "nau.threshold.copy": { "ru": "Меве ныряет вниз.<br>Охму стережёт границу.", "en": "Mehve dives downward.<br>The Ohmu guard the border." },
-  "nau.threshold.aria": { "ru": "Переход от леса к крипте", "en": "Passage from forest to crypt" },
-  "nau.crypt.overline": { "ru": "Глава II · крипта", "en": "Chapter II · crypt" },
-  "nau.crypt.title": { "ru": "Комната<br>очищения", "en": "The purification<br>chamber" },
-  "nau.crypt.lead": { "ru": "Влажный воздух, тёплый свет и тишина, в которой слышно дыхание леса. Здесь Навсикая учится слушать то, чего не видит.", "en": "Damp air, warm light and a silence filled with the forest’s breath. Here Nausicaä learns to listen to what she cannot see." },
-  "nau.crypt.artifacts": { "ru": "Артефакты крипты", "en": "Crypt artifacts" },
-  "nau.crypt.caption": { "ru": "Комната очищения", "en": "Purification chamber" },
-  "nau.crypt.ohmuCaption": { "ru": "Охму · глаза границы", "en": "Ohmu · eyes of the border" },
-  "nau.crypt.beacon": { "ru": "Разбудить семя", "en": "Wake the seed" },
-  "nau.crypt.seed": { "ru": "семя", "en": "seed" },
-  "nau.plot.overline": { "ru": "Глава III · путь", "en": "Chapter III · path" },
-  "nau.plot.title": { "ru": "Между людьми<br>и лесом", "en": "Between people<br>and forest" },
-  "nau.plot.lead": { "ru": "Не быстрый маршрут к развязке, а медленное обучение видеть мир целиком.", "en": "Not a quick route to the climax, but a slow lesson in seeing the world as a whole." },
-  "nau.people.overline": { "ru": "Глава IV · люди долины", "en": "Chapter IV · people of the valley" },
-  "nau.people.title": { "ru": "Навсикая", "en": "Nausicaä" },
-  "nau.people.lead": { "ru": "Они спорят, боятся и мирятся. Каждый по-своему отвечает за этот мир.", "en": "They argue, fear and reconcile. Each answers for this world in their own way." },
-  "nau.music.overline": { "ru": "Глава V · голос", "en": "Chapter V · voice" },
-  "nau.music.title": { "ru": "Голос<br>долины", "en": "Voice of<br>the valley" },
-  "nau.music.lead": { "ru": "Музыка здесь — не сопровождение, а ещё один слой воздуха.", "en": "Here, music is not accompaniment but another layer of air." },
-  "nau.archive.overline": { "ru": "Приложение · полевые записи", "en": "Appendix · field notes" },
-  "nau.archive.title": { "ru": "Долина<br>после ветра", "en": "The valley<br>after the wind" },
-  "nau.archive.credits": { "ru": "Материалы и права", "en": "Materials and rights" },
-  "nau.trailer.resize.topLeft": { "ru": "Изменить размер трейлера за левый верхний угол", "en": "Resize trailer from top-left corner" },
-  "nau.trailer.resize.topRight": { "ru": "Изменить размер трейлера за правый верхний угол", "en": "Resize trailer from top-right corner" },
-  "nau.trailer.resize.bottomLeft": { "ru": "Изменить размер трейлера за левый нижний угол", "en": "Resize trailer from bottom-left corner" },
-  "nau.trailer.resize.bottomRight": { "ru": "Изменить размер трейлера за правый нижний угол", "en": "Resize trailer from bottom-right corner" },
-  "nau.audio.showTracks": { "ru": "Показать список треков", "en": "Show track list" },
-  "nau.audio.hideTracks": { "ru": "Скрыть список треков", "en": "Hide track list" },
-  "nau.gallery.open": { "ru": "Открыть изображение", "en": "Open image" },
-  "nau.lightbox.label": { "ru": "Галерея", "en": "Gallery" },
-  "nau.lightbox.close": { "ru": "Закрыть", "en": "Close" },
-  "nau.lightbox.prev": { "ru": "Предыдущее изображение", "en": "Previous image" },
-  "nau.lightbox.next": { "ru": "Следующее изображение", "en": "Next image" },
-  "history.kicker": { "ru": "Архив студии · 1963–2026", "en": "Studio archive · 1963–2026" },
-  "history.heroLead": { "ru": "От первых телесериалов Тоси до музея, парка и новой эры. Хроника студии, собранная по эпохам, фильмам и людям, которые её создали.", "en": "From Toei's early series and the first Nausicaä to the museum, the park and a new era. The studio chronicle, gathered by eras, films and the people who made it." },
-  "history.toc": { "ru": "Содержание", "en": "Contents" },
-  "history.chipRoots": { "ru": "Корни · 1941–1984", "en": "Roots · 1941–1984" },
-  "history.chipFounding": { "ru": "Основание · 1985–1992", "en": "Founding · 1985–1992" },
-  "history.chipRecognition": { "ru": "Признание · 1996–2014", "en": "Recognition · 1996–2014" },
-  "history.chipNewEra": { "ru": "Новая эра · 2018–2026", "en": "New era · 2018–2026" },
-  "history.back": { "ru": "К таймлайну", "en": "Back to timeline" },
-  "history.top": { "ru": "Наверх", "en": "Back to top" }
+  "nau.toc.open": {
+    "ru": "Открыть навигацию по странице",
+    "en": "Open page navigation"
+  },
+  "nau.toc.close": {
+    "ru": "Закрыть навигацию по странице",
+    "en": "Close page navigation"
+  },
+  "nau.toc.nav": {
+    "ru": "Оглавление страницы",
+    "en": "Page contents"
+  },
+  "nau.toc.kicker": {
+    "ru": "Компас долины",
+    "en": "Valley compass"
+  },
+  "nau.toc.title": {
+    "ru": "Карта ветра",
+    "en": "Wind map"
+  },
+  "nau.toc.hint": {
+    "ru": "Выбери точку",
+    "en": "Choose a point"
+  },
+  "nau.toc.forest": {
+    "ru": "Лес",
+    "en": "Forest"
+  },
+  "nau.toc.ohmu": {
+    "ru": "Ом",
+    "en": "Ohmu"
+  },
+  "nau.toc.path": {
+    "ru": "Путь",
+    "en": "Path"
+  },
+  "nau.toc.people": {
+    "ru": "Люди",
+    "en": "People"
+  },
+  "nau.toc.voice": {
+    "ru": "Голос",
+    "en": "Voice"
+  },
+  "nau.toc.archive": {
+    "ru": "Записки",
+    "en": "Field notes"
+  },
+  "nau.cta.enter": {
+    "ru": "Войти в долину",
+    "en": "Enter the valley"
+  },
+  "nau.cta.back": {
+    "ru": "К началу долины",
+    "en": "Back to the valley"
+  },
+  "nau.forest.overline": {
+    "ru": "Глава I · лес",
+    "en": "Chapter I · forest"
+  },
+  "nau.forest.title": {
+    "ru": "Лес,<br>который дышит",
+    "en": "The forest<br>that breathes"
+  },
+  "nau.forest.lead": {
+    "ru": "Под кронами пахнет смолой и тёплой землёй. Здесь не идут против ветра — его слушают.",
+    "en": "Under the canopy, resin and warm earth fill the air. Here, people do not walk against the wind — they listen to it."
+  },
+  "nau.forest.note": {
+    "ru": "Споры поднимаются медленно, как дыхание.",
+    "en": "Spores rise slowly, like breath."
+  },
+  "nau.threshold.copy": {
+    "ru": "Меве ныряет вниз.<br>Охму стережёт границу.",
+    "en": "Mehve dives downward.<br>The Ohmu guard the border."
+  },
+  "nau.threshold.aria": {
+    "ru": "Переход от леса к крипте",
+    "en": "Passage from forest to crypt"
+  },
+  "nau.crypt.overline": {
+    "ru": "Глава II · крипта",
+    "en": "Chapter II · crypt"
+  },
+  "nau.crypt.title": {
+    "ru": "Комната<br>очищения",
+    "en": "The purification<br>chamber"
+  },
+  "nau.crypt.lead": {
+    "ru": "Влажный воздух, тёплый свет и тишина, в которой слышно дыхание леса. Здесь Навсикая учится слушать то, чего не видит.",
+    "en": "Damp air, warm light and a silence filled with the forest’s breath. Here Nausicaä learns to listen to what she cannot see."
+  },
+  "nau.crypt.artifacts": {
+    "ru": "Артефакты крипты",
+    "en": "Crypt artifacts"
+  },
+  "nau.crypt.caption": {
+    "ru": "Комната очищения",
+    "en": "Purification chamber"
+  },
+  "nau.crypt.ohmuCaption": {
+    "ru": "Охму · глаза границы",
+    "en": "Ohmu · eyes of the border"
+  },
+  "nau.crypt.beacon": {
+    "ru": "Разбудить семя",
+    "en": "Wake the seed"
+  },
+  "nau.crypt.seed": {
+    "ru": "семя",
+    "en": "seed"
+  },
+  "nau.plot.overline": {
+    "ru": "Глава III · путь",
+    "en": "Chapter III · path"
+  },
+  "nau.plot.title": {
+    "ru": "Между людьми<br>и лесом",
+    "en": "Between people<br>and forest"
+  },
+  "nau.plot.lead": {
+    "ru": "Не быстрый маршрут к развязке, а медленное обучение видеть мир целиком.",
+    "en": "Not a quick route to the climax, but a slow lesson in seeing the world as a whole."
+  },
+  "nau.people.overline": {
+    "ru": "Глава IV · люди долины",
+    "en": "Chapter IV · people of the valley"
+  },
+  "nau.people.title": {
+    "ru": "Навсикая",
+    "en": "Nausicaä"
+  },
+  "nau.people.lead": {
+    "ru": "Они спорят, боятся и мирятся. Каждый по-своему отвечает за этот мир.",
+    "en": "They argue, fear and reconcile. Each answers for this world in their own way."
+  },
+  "nau.music.overline": {
+    "ru": "Глава V · голос",
+    "en": "Chapter V · voice"
+  },
+  "nau.music.title": {
+    "ru": "Голос<br>долины",
+    "en": "Voice of<br>the valley"
+  },
+  "nau.music.lead": {
+    "ru": "Музыка здесь — не сопровождение, а ещё один слой воздуха.",
+    "en": "Here, music is not accompaniment but another layer of air."
+  },
+  "nau.archive.overline": {
+    "ru": "Приложение · полевые записи",
+    "en": "Appendix · field notes"
+  },
+  "nau.archive.title": {
+    "ru": "Долина<br>после ветра",
+    "en": "The valley<br>after the wind"
+  },
+  "nau.archive.credits": {
+    "ru": "Материалы и права",
+    "en": "Materials and rights"
+  },
+  "nau.trailer.resize.topLeft": {
+    "ru": "Изменить размер трейлера за левый верхний угол",
+    "en": "Resize trailer from top-left corner"
+  },
+  "nau.trailer.resize.topRight": {
+    "ru": "Изменить размер трейлера за правый верхний угол",
+    "en": "Resize trailer from top-right corner"
+  },
+  "nau.trailer.resize.bottomLeft": {
+    "ru": "Изменить размер трейлера за левый нижний угол",
+    "en": "Resize trailer from bottom-left corner"
+  },
+  "nau.trailer.resize.bottomRight": {
+    "ru": "Изменить размер трейлера за правый нижний угол",
+    "en": "Resize trailer from bottom-right corner"
+  },
+  "nau.audio.showTracks": {
+    "ru": "Показать список треков",
+    "en": "Show track list"
+  },
+  "nau.audio.hideTracks": {
+    "ru": "Скрыть список треков",
+    "en": "Hide track list"
+  },
+  "nau.gallery.open": {
+    "ru": "Открыть изображение",
+    "en": "Open image"
+  },
+  "nau.lightbox.label": {
+    "ru": "Галерея",
+    "en": "Gallery"
+  },
+  "nau.lightbox.close": {
+    "ru": "Закрыть",
+    "en": "Close"
+  },
+  "nau.lightbox.prev": {
+    "ru": "Предыдущее изображение",
+    "en": "Previous image"
+  },
+  "nau.lightbox.next": {
+    "ru": "Следующее изображение",
+    "en": "Next image"
+  },
+  "history.kicker": {
+    "ru": "Архив студии · 1963–2026",
+    "en": "Studio archive · 1963–2026"
+  },
+  "history.heroLead": {
+    "ru": "От первых телесериалов Тоси до музея, парка и новой эры. Хроника студии, собранная по эпохам, фильмам и людям, которые её создали.",
+    "en": "From Toei's early series and the first Nausicaä to the museum, the park and a new era. The studio chronicle, gathered by eras, films and the people who made it."
+  },
+  "history.toc": {
+    "ru": "Содержание",
+    "en": "Contents"
+  },
+  "history.chipRoots": {
+    "ru": "Корни · 1941–1984",
+    "en": "Roots · 1941–1984"
+  },
+  "history.chipFounding": {
+    "ru": "Основание · 1985–1992",
+    "en": "Founding · 1985–1992"
+  },
+  "history.chipRecognition": {
+    "ru": "Признание · 1996–2014",
+    "en": "Recognition · 1996–2014"
+  },
+  "history.chipNewEra": {
+    "ru": "Новая эра · 2018–2026",
+    "en": "New era · 2018–2026"
+  },
+  "history.back": {
+    "ru": "К таймлайну",
+    "en": "Back to timeline"
+  },
+  "history.top": {
+    "ru": "Наверх",
+    "en": "Back to top"
+  }
 }

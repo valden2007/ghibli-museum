@@ -1,15 +1,15 @@
-import { loadFilms, loadImages, loadDirectors } from './data.js?v=20261207-th3';
+import { loadFilms, loadImages, loadDirectors } from './data.js?v=20261207-studio3';
 import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { get as getSettings, set as setSettings, subscribe as subscribeSettings } from './settings.js';
 import { createMotionController } from './motion.js';
-import { initNav } from './nav.js?v=20261207-th3';
-import { initHero } from './hero.js?v=20261207-th3';
+import { initNav } from './nav.js?v=20261207-studio3';
+import { initHero } from './hero.js?v=20261207-studio3';
 import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
-import { initTimeline } from './timeline.js?v=20261207-th3';
+import { initTimeline } from './timeline.js?v=20261207-studio3';
 
-import { renderDirectorWings } from './director-wings.js?v=20261207-th3';
-import './film-audio-player.js?v=20261207-th3';
+import { renderDirectorWings } from './director-wings.js?v=20261207-studio3';
+import './film-audio-player.js?v=20261207-studio3';
 
 const wingsEl = document.querySelector('#director-wings');
 const filtersEl = document.querySelector('#film-filters');

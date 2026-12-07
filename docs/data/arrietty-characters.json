@@ -1,0 +1,154 @@
+{
+  "film": "arrietty",
+  "noAudio": true,
+  "title": {
+    "ru": "Ариэтти из страны лилипутов",
+    "en": "Arrietty"
+  },
+  "meta": {
+    "ru": {
+      "title": "Маленький мир",
+      "kicker": "Ариэтти из страны лилипутов · 2010",
+      "intro": "Шесть человек и лилипутов, живущих под одним полом.",
+      "back": "Вернуться в зал «Ариэтти из страны лилипутов»",
+      "hall": "К экспозиции",
+      "footer": "Ариэтти из страны лилипутов · 2010 · Хиромаса Ёнэбаяси"
+    },
+    "en": {
+      "title": "The small world",
+      "kicker": "Arrietty · 2010",
+      "intro": "Six people and borrowers living under one floor.",
+      "back": "Back to the Arrietty hall",
+      "hall": "To the exhibition",
+      "footer": "Arrietty · 2010 · Хиромаса Ёнэбаяси"
+    }
+  },
+  "characters": [
+    {
+      "id": "arrietty",
+      "name": {
+        "ru": "Ариэтти",
+        "en": "Arrietty"
+      },
+      "role": {
+        "ru": "девочка-лилипутка",
+        "en": "borrower girl"
+      },
+      "description": {
+        "ru": "Любопытная и смелая, она хочет увидеть мир за пределами пола.",
+        "en": "Curious and brave, she wants to see the world beyond the floorboards."
+      },
+      "detail": {
+        "ru": "Ариэтти учится быть осторожной, но не перестаёт мечтать. Встреча с Шоном даёт ей друга и показывает, что мир больше её семьи.",
+        "en": "Arrietty learns to be careful without ceasing to dream. Meeting Shawn gives her a friend and shows that the world is bigger than her family."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/arrietty.png"
+    },
+    {
+      "id": "shawn",
+      "name": {
+        "ru": "Шон",
+        "en": "Shō"
+      },
+      "role": {
+        "ru": "мальчик, приехавший на лето",
+        "en": "boy staying for the summer"
+      },
+      "description": {
+        "ru": "Тихий и больной ребёнок, который видит в Ариэтти чудо.",
+        "en": "A quiet, sickly child who sees a wonder in Arrietty."
+      },
+      "detail": {
+        "ru": "Шон хочет защитить Ариэтти, но его помощь может разрушить её мир. Он учится уважать чужую свободу.",
+        "en": "Shawn wants to protect Arrietty, but his help may destroy her world. He learns to respect another’s freedom."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/shawn.png"
+    },
+    {
+      "id": "pod",
+      "name": {
+        "ru": "Под",
+        "en": "Pod Clock"
+      },
+      "role": {
+        "ru": "отец Ариэтти",
+        "en": "Arrietty’s father"
+      },
+      "description": {
+        "ru": "Спокойный и осторожный, он знает цену каждому шагу.",
+        "en": "Calm and cautious, he knows the price of every step."
+      },
+      "detail": {
+        "ru": "Под учит Ариэтти ремеслу и правилам выживания, но не может защитить её от всего.",
+        "en": "Pod teaches Arrietty the craft and rules of survival, but cannot protect her from everything."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/pod.png"
+    },
+    {
+      "id": "homily",
+      "name": {
+        "ru": "Хомили",
+        "en": "Homily Clock"
+      },
+      "role": {
+        "ru": "мать Ариэтти",
+        "en": "Arrietty’s mother"
+      },
+      "description": {
+        "ru": "Тревожная и любящая, она боится людей больше всех.",
+        "en": "Anxious and loving, she fears humans more than anyone."
+      },
+      "detail": {
+        "ru": "Хомили держит дом и пытается сохранить нормальность, когда мир вокруг рушится.",
+        "en": "Homily holds the home together and tries to keep normality when the world around them collapses."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/homily.png"
+    },
+    {
+      "id": "spiller",
+      "name": {
+        "ru": "Спиллер",
+        "en": "Spiller"
+      },
+      "role": {
+        "ru": "дикий лилипут",
+        "en": "wild borrower"
+      },
+      "description": {
+        "ru": "Живёт один и не любит объяснять свои правила.",
+        "en": "Lives alone and does not like explaining his rules."
+      },
+      "detail": {
+        "ru": "Спиллер показывает, что лилипуты бывают разными и что помощь не всегда выглядит вежливо.",
+        "en": "Spiller shows that borrowers can be different and that help does not always look polite."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/spiller.png"
+    },
+    {
+      "id": "hara",
+      "name": {
+        "ru": "Хару",
+        "en": "Haru"
+      },
+      "role": {
+        "ru": "служанка",
+        "en": "housekeeper"
+      },
+      "description": {
+        "ru": "Любопытная и подозрительная, она хочет поймать лилипутов.",
+        "en": "Curious and suspicious, she wants to catch the borrowers."
+      },
+      "detail": {
+        "ru": "Хару не злодейка, а человек, который боится непонятного и хочет доказать свою правоту.",
+        "en": "Haru is not a villain but a person who fears the unknown and wants to prove she is right."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
+      "image": "img/scenes/portraits/arrietty/hara.png"
+    }
+  ]
+}
