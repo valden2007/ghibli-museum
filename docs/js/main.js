@@ -3,13 +3,13 @@ import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { get as getSettings, set as setSettings, subscribe as subscribeSettings } from './settings.js';
 import { createMotionController } from './motion.js';
 import { initNav } from './nav.js';
-import { initHero } from './hero.js';
+import { initHero } from './hero.js?v=20261207-qa11';
 import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
-import { initTimeline } from './timeline.js?v=20261207-qa9';
+import { initTimeline } from './timeline.js?v=20261207-qa11';
 
-import { createCatalogCard } from './catalog-card.js';
-import './film-audio-player.js?v=20261207-qa9';
+import { createCatalogCard } from './catalog-card.js?v=20261207-qa11';
+import './film-audio-player.js?v=20261207-qa11';
 
 const grid = document.querySelector('#film-grid');
 const filtersEl = document.querySelector('#film-filters');

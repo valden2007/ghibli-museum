@@ -63,8 +63,10 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
     img.src = imageInfo.file;
     if (imageInfo?.crop && typeof imageInfo.crop === 'object') {
       const c = imageInfo.crop;
-      if (c.scale && c.scale !== 1) img.style.transform = `scale(${c.scale})`;
-      img.style.objectPosition = `${c.positionX || 'center'} ${c.positionY || 'center'}`;
+      // The card frame is 4:5 while the source posters are 2:3. Align the
+      // poster to the top and skip the old zoom: a zoomed crop sliced the
+      // film title printed along the bottom of every poster.
+      img.style.objectPosition = `${c.positionX || 'center'} top`;
       img.style.transformOrigin = 'center center';
     }
     img.addEventListener('error', () => {

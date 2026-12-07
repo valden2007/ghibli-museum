@@ -21,7 +21,6 @@ body {
   color: var(--color-text);
   background: radial-gradient(ellipse at 20% 10%, #0d2a2a 0%, #0a1420 45%, #050a12 100%);
   -webkit-font-smoothing: antialiased;
-  min-width: 360px;
   overflow-x: hidden;
 }
 

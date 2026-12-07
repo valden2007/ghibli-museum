@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js';
+import { createCatalogCard } from './catalog-card.js?v=20261207-qa11';
 
 const mount = document.querySelector('#catalog-prototype');
 const status = document.querySelector('#catalog-status');

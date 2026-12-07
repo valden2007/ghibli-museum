@@ -2383,6 +2383,13 @@ body.film-page[data-film-world="howl"].is-howl-shifting .howl-shift { opacity: 1
   }
   body.film-page[data-film-world="howl"] .site-header .lang-switch { gap: 4px; }
   body.film-page[data-film-world="howl"] .site-header .lang-switch button { padding-inline: 8px; }
+  body.film-page[data-film-world="howl"] .howl-hero__kicker {
+    position: static;
+    top: auto;
+    left: auto;
+    max-width: 50%;
+    margin: 0 0 0.8rem;
+  }
 }
 
 @media (max-width: 980px) {

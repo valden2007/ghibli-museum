@@ -538,6 +538,20 @@
   .hall-plan__codex { order: 3; width: 100%; justify-content: center; }
 }
 
+@media (max-height: 520px) {
+  /* Landscape phones: a full-width ticket sits on top of the hero copy. */
+  .hall-map {
+    right: 10px;
+    bottom: var(--hall-map-bottom, 8px);
+    left: auto;
+    transform: none;
+  }
+  .hall-map__open { min-width: 112px; padding: 6px 10px 10px; }
+  .hall-map__name,
+  .hall-map__step { display: none; }
+  .hall-map__count { font-size: 0.6rem; }
+}
+
 @media (max-width: 430px) {
   .hall-map__open { min-width: 104px; }
   .hall-map__count { font-size: 0; letter-spacing: 0; }

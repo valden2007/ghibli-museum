@@ -1196,3 +1196,10 @@ body.film-page[data-film-world="totoro"] film-audio-player:not([compact]) .fap-w
   bottom: 16px;
   width: min(320px, calc(100vw - 32px));
 }
+
+/* Portrait screens: keep all three riders readable in the still. */
+@media (max-width: 900px) and (orientation: portrait) {
+  body.film-page[data-film-world="totoro"] .film-hero {
+    background-position: 0 0, 0 0, 54% 50% !important;
+  }
+}

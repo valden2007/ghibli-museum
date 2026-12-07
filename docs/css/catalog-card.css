@@ -33,6 +33,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* 2:3 posters inside a 4:5 frame: keep the title block intact. */
+  object-position: center top;
   filter: saturate(0.68) contrast(0.9) brightness(0.96);
 }
 

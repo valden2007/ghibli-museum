@@ -182,9 +182,10 @@ class FilmAudioPlayer extends HTMLElement {
       try {
         const storedMin = localStorage.getItem('fap-min');
         if (storedMin === '1') this.setMin(true);
-        // On phones the full floating panel is too large for the first paint:
-        // start as the small bubble so it cannot cause a large layout shift.
-        else if (storedMin === null && window.matchMedia('(max-width: 720px)').matches) {
+        // On phones and short landscape screens the full floating panel is
+        // too large for the first paint: start as the small bubble so it
+        // cannot cover the hero copy or cause a large layout shift.
+        else if (storedMin === null && window.matchMedia('(max-width: 720px), (max-height: 520px)').matches) {
           this.setMin(true);
           // Park it above the hall map / trail instead of on top of them.
           if (this.bubbleBtn) {

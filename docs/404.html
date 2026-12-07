@@ -11,7 +11,7 @@
       const first = location.pathname.split('/').filter(Boolean)[0];
       const basePath = githubPages && first ? `/${first}/` : '/';
       document.write(`<base href="${location.origin}${basePath}">`);
-      const styles = ['css/tokens.css', 'css/base.css', 'css/components.css?v=20261207-qa9'];
+      const styles = ['css/tokens.css', 'css/base.css?v=20261207-qa11', 'css/components.css?v=20261207-qa11'];
       styles.forEach((href) => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -20,7 +20,7 @@
       });
       const module = document.createElement('script');
       module.type = 'module';
-      module.src = `${basePath}js/404.js?v=20261207-qa9`;
+      module.src = `${basePath}js/404.js?v=20261207-qa11`;
       document.head.append(module);
     })();
   </script>

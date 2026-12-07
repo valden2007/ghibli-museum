@@ -627,3 +627,19 @@ body.film-page[data-film-world="kiki"] .kik-audio {
   body.film-page[data-film-world="kiki"] .kik-audio { z-index: 5; }
   body.film-page[data-film-world="kiki"] .kik-bay { position: relative; z-index: 4; }
 }
+
+/* Portrait screens: keep Kiki and Jiji in frame instead of cropping into a
+   random slice of the crowd. */
+@media (max-width: 900px) and (orientation: portrait) {
+  body.film-page[data-film-world="kiki"] .film-hero {
+    background-position: 0 0, 0 0, 22% 50% !important;
+  }
+}
+
+/* Short landscape phones crop the still vertically; keep Kiki's face and
+   Jiji inside the band instead of cutting them at the top edge. */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.film-page[data-film-world="kiki"] .film-hero {
+    background-position: 0 0, 0 0, 22% 0% !important;
+  }
+}

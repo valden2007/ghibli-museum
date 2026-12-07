@@ -874,3 +874,13 @@
   .chron-plate { padding: 8px 8px 0; }
   .chron-stamp { bottom: 52px; right: 10px; }
 }
+
+/* On a phone the hero copy spans the whole bright valley, not just the dark
+   left edge; deepen the scrim so the lead keeps its contrast. */
+@media (max-width: 600px) {
+  .chron-hero__media::after {
+    background:
+      linear-gradient(90deg, rgba(4, 9, 11, 0.92) 0%, rgba(4, 9, 11, 0.72) 62%, rgba(4, 9, 11, 0.5) 100%),
+      linear-gradient(0deg, #080c0f 0%, rgba(8, 12, 15, 0.42) 46%, rgba(8, 12, 15, 0.34) 100%);
+  }
+}

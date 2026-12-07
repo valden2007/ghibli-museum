@@ -26,7 +26,7 @@ body.film-page[data-film-world="laputa"] #film-hero,
 body.film-page[data-film-world="laputa"] .lap-location,
 body.film-page[data-film-world="laputa"] .lap-archive { scroll-margin-top: var(--lap-nav-height, 69px); }
 
-body.film-page[data-film-world="laputa"] .site-header { position: fixed; top: 0; right: 0; left: 0; z-index: 80; }
+body.film-page[data-film-world="laputa"] .site-header { position: fixed; top: 0; right: 0; left: 0; z-index: 80; padding-right: 84px; }
 body.film-page[data-film-world="laputa"] .site-header .logo { white-space: nowrap; color: var(--lap-paper); background: none; -webkit-background-clip: initial; background-clip: initial; text-shadow: none; font-size: clamp(0.86rem, 1.3vw, 1.1rem); }
 body.film-page[data-film-world="laputa"] .site-header .lang-switch button { box-shadow: none; }
 body.film-page[data-film-world="laputa"] .site-header .settings-btn { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
@@ -454,6 +454,25 @@ body.lap-theater film-audio-player:not([compact]) .fap-widget { visibility: hidd
   .lap-archive__map { transform: none; }
   .lap-archive__stamp { position: relative; top: auto; right: auto; width: 58px; height: 58px; margin-bottom: 18px; }
   .lap-archive__content { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* Archive themes: the four chips were inline and ran together as one word. */
+body.film-page[data-film-world="laputa"] #themes .film-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+body.film-page[data-film-world="laputa"] #themes .theme-pill {
+  padding: 4px 10px;
+  border: 1px solid rgba(213, 188, 126, 0.42);
+  border-radius: 999px;
+  color: #e6dfca;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
