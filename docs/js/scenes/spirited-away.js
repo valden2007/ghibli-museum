@@ -99,7 +99,7 @@ function ensureTheme() {
   const themed = document.querySelector('link[data-film-theme="spirited-away"]');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/films/spirited-away.css?v=20261207-qa8';
+  link.href = 'css/films/spirited-away.css?v=20261207-qa9';
   link.dataset.saStyle = '';
   themed?.remove();
   document.head.append(link);

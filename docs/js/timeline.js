@@ -22,6 +22,7 @@ export async function initTimeline() {
   const imageEl = document.querySelector('#timeline-image');
   const linkEl = document.querySelector('#timeline-link');
   const filmLinkEl = document.querySelector('#timeline-film-link');
+  const reelEl = document.querySelector('#timeline-reel');
   const section = document.querySelector('#timeline');
   const timeline = document.querySelector('.timeline');
   if (!container || !timeline) return;
@@ -86,15 +87,31 @@ export async function initTimeline() {
     }
   }
 
+  const pad = (value) => String(value).padStart(2, '0');
   items.forEach((item, index) => {
     const el = document.createElement('article');
     el.className = 'timeline-item';
     el.dataset.index = String(index);
+    const title = item.title[lang] || item.title.ru;
+    const filmId = item.relatedFilms && item.relatedFilms[0];
+    const image = item.image || item.still || '';
+    const era = eraFor(item.year);
+    const eraText = era[lang] || era.ru;
     el.innerHTML = `
-      <div class="timeline-item-year">${item.year}</div>
-      <h3 class="timeline-item-title">${item.title[lang] || item.title.ru}</h3>
-      <p class="timeline-item-text">${item.text[lang] || item.text.ru}</p>
-      <a class="timeline-item-more" href="history.html#${encodeURIComponent(item.slug)}">${lang === 'en' ? 'Details →' : 'Подробнее →'}</a>
+      <div class="timeline-item-media">
+        ${image ? `<img src="${image}" alt="${title}" loading="lazy" decoding="async">` : '<span class="timeline-item-media__empty" aria-hidden="true"></span>'}
+        <span class="timeline-item-frame">${pad(index + 1)}</span>
+      </div>
+      <div class="timeline-item-body">
+        <p class="timeline-item-era">${eraText}</p>
+        <div class="timeline-item-year">${item.year}</div>
+        <h3 class="timeline-item-title">${title}</h3>
+        <p class="timeline-item-text">${item.text[lang] || item.text.ru}</p>
+        <div class="timeline-item-links">
+          <a class="timeline-item-more" href="history.html#${encodeURIComponent(item.slug)}">${lang === 'en' ? 'Details →' : 'Подробнее →'}</a>
+          ${filmId ? `<a class="timeline-item-hall" href="film.html?id=${encodeURIComponent(filmId)}">${lang === 'en' ? 'Enter the hall →' : 'Смотреть зал →'}</a>` : ''}
+        </div>
+      </div>
     `;
     container.append(el);
   });
@@ -152,6 +169,10 @@ export async function initTimeline() {
     container.querySelectorAll('.timeline-item').forEach((el, i) => {
       el.classList.toggle('is-active', i === index);
     });
+    if (reelEl) {
+      const langNow = getLang();
+      reelEl.textContent = `${langNow === 'en' ? 'frame' : 'кадр'} ${pad(index + 1)} / ${pad(items.length)}`;
+    }
   }
 
   function computeActive() {

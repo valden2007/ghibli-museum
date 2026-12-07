@@ -27,28 +27,26 @@ const DAY_LABELS = {
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
 
-const EXPERIMENTS = {
+const PRISM_COPY = {
   ru: {
-    portholeLabel: 'иллюминатор',
-    portholeClosed: 'потяни крышку',
-    portholeOpen: 'сад смотрит в ответ',
-    portholeAriaOpen: 'Открыть иллюминатор',
-    portholeAriaClose: 'Закрыть иллюминатор',
-    prismLabel: 'призма',
-    prismAria: 'Повернуть призму',
-    prismSteps: ['поверни призму', 'механизм', 'сад', 'луч собран'],
+    label: 'призма',
+    aria: 'Повернуть призму',
+    hint: 'потяни призму',
+    targets: ['механизм', 'сад', 'небо'],
+    complete: 'луч собран',
+    reset: 'сбросить',
   },
   en: {
-    portholeLabel: 'porthole',
-    portholeClosed: 'pull the cover',
-    portholeOpen: 'the garden looks back',
-    portholeAriaOpen: 'Open the porthole',
-    portholeAriaClose: 'Close the porthole',
-    prismLabel: 'prism',
-    prismAria: 'Turn the prism',
-    prismSteps: ['turn the prism', 'mechanism', 'garden', 'beam aligned'],
+    label: 'prism',
+    aria: 'Turn the prism',
+    hint: 'drag the prism',
+    targets: ['mechanism', 'garden', 'sky'],
+    complete: 'beam aligned',
+    reset: 'reset',
   },
 };
+
+const PRISM_TARGETS = [0, 120, 240];
 
 async function loadLaputaCharacters() {
   try {
@@ -78,12 +76,32 @@ function makeHeroLink(root) {
 }
 
 function makeChart(route, getMotion) {
-  const nav = route.querySelector('.lap-route-nav');
-  if (!nav) return { setActive() {}, setLanguage() {}, destroy() {} };
-  const buttons = [...nav.querySelectorAll('[data-lap-goto]')];
-  const count = nav.querySelector('[data-lap-chart-count]');
-  const kicker = nav.querySelector('.lap-route-nav__kicker');
+  const chart = route.querySelector('.lap-chart');
+  if (!chart) return { setActive() {}, setLanguage() {}, destroy() {} };
+  const panel = chart.querySelector('.lap-chart__panel');
+  const toggle = chart.querySelector('.lap-chart__toggle');
+  const close = chart.querySelector('.lap-chart__close');
+  const buttons = [...chart.querySelectorAll('[data-lap-goto]')];
+  const count = chart.querySelector('[data-lap-chart-count]');
+  const current = chart.querySelector('[data-lap-chart-current]');
   let currentId = null;
+
+  const setOpen = (open) => {
+    chart.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open) close.focus({ preventScroll: true });
+    else toggle.focus({ preventScroll: true });
+  };
+
+  const onToggle = () => setOpen(!chart.classList.contains('is-open'));
+  const onClose = () => setOpen(false);
+  const onKeyDown = (event) => {
+    if (event.key === 'Escape' && chart.classList.contains('is-open')) setOpen(false);
+  };
+  const onOutside = (event) => {
+    if (chart.classList.contains('is-open') && !chart.contains(event.target)) setOpen(false);
+  };
 
   const setActive = (id) => {
     if (currentId === id) return;
@@ -99,11 +117,8 @@ function makeChart(route, getMotion) {
     if (count && index >= 0) {
       count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
     }
-    const list = nav.querySelector('.lap-route-nav__list');
-    const active = buttons[index];
-    if (list && active) {
-      const left = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
-      list.scrollTo({ left: Math.max(0, left), behavior: getMotion() ? 'smooth' : 'auto' });
+    if (current && index >= 0) {
+      current.textContent = (buttons[index].lastChild?.textContent || '').trim();
     }
   };
 
@@ -113,28 +128,45 @@ function makeChart(route, getMotion) {
     const target = document.getElementById(id);
     if (!target) return;
     const header = document.querySelector('.site-header');
-    const offset = (header?.getBoundingClientRect().height || 0) + nav.getBoundingClientRect().height + 14;
+    const offset = (header?.getBoundingClientRect().height || 0) + 14;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: getMotion() ? 'smooth' : 'auto' });
     setActive(id);
+    setOpen(false);
   };
 
   buttons.forEach((button) => button.addEventListener('click', onPoint));
+  toggle.addEventListener('click', onToggle);
+  close.addEventListener('click', onClose);
+  document.addEventListener('keydown', onKeyDown);
+  document.addEventListener('pointerdown', onOutside);
   setActive('film-hero');
 
   return {
     setActive,
     setLanguage(lang) {
-      nav.setAttribute('aria-label', lang === 'ru' ? 'Небесный маршрут' : 'Sky route');
-      if (kicker) kicker.textContent = lang === 'ru' ? 'Небесный маршрут' : 'Sky route';
+      chart.setAttribute('aria-label', lang === 'ru' ? 'Бортовой журнал' : 'Flight log');
+      toggle.setAttribute('aria-label', lang === 'ru' ? 'Открыть бортовой журнал' : 'Open the flight log');
+      close.setAttribute('aria-label', lang === 'ru' ? 'Закрыть журнал' : 'Close the log');
+      const heading = chart.querySelector('[data-lap-chart-heading]');
+      const subtitle = chart.querySelector('[data-lap-chart-subtitle]');
+      if (heading) heading.textContent = lang === 'ru' ? 'Бортовой журнал' : 'Flight log';
+      if (subtitle) subtitle.textContent = lang === 'ru' ? 'Лапута · маршрут' : 'Laputa · route';
       buttons.forEach((button) => {
         const location = LOCATIONS.find((item) => item.target === button.dataset.lapGoto);
-        const name = button.querySelector('em');
-        if (location && name) name.textContent = location[lang];
+        if (location) button.lastChild.textContent = location[lang];
       });
+      if (current && currentId) {
+        const active = buttons.find((button) => button.dataset.lapGoto === currentId);
+        if (active) current.textContent = (active.lastChild?.textContent || '').trim();
+      }
     },
     destroy() {
       buttons.forEach((button) => button.removeEventListener('click', onPoint));
+      toggle.removeEventListener('click', onToggle);
+      close.removeEventListener('click', onClose);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onOutside);
     },
   };
 }
@@ -708,46 +740,98 @@ export async function mount(ctx) {
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
   const trailerResizer = mountTrailerResizer(route);
-  const porthole = route.querySelector('[data-lap-porthole]');
-  const portholeLabel = route.querySelector('[data-lap-porthole-label]');
-  const portholeRead = route.querySelector('[data-lap-porthole-read]');
   const prism = route.querySelector('[data-lap-prism]');
   const prismLabel = route.querySelector('[data-lap-prism-label]');
   const prismRead = route.querySelector('[data-lap-prism-read]');
-  let portholeOpen = false;
-  let prismStep = 0;
+  const prismReset = route.querySelector('[data-lap-prism-reset]');
+  const prismLegend = [...route.querySelectorAll('[data-lap-prism-target]')];
+  let prismAngle = 0;
+  let prismDragging = false;
+  const prismLit = new Set();
 
-  const setPorthole = (open, lang = getLang()) => {
-    portholeOpen = Boolean(open);
-    if (!porthole) return;
-    const copy = EXPERIMENTS[lang] || EXPERIMENTS.ru;
-    porthole.dataset.open = String(portholeOpen);
-    porthole.setAttribute('aria-pressed', String(portholeOpen));
-    porthole.setAttribute('aria-label', portholeOpen ? copy.portholeAriaClose : copy.portholeAriaOpen);
-    if (portholeLabel) portholeLabel.textContent = copy.portholeLabel;
-    if (portholeRead) portholeRead.textContent = portholeOpen ? copy.portholeOpen : copy.portholeClosed;
+  const applyPrismCopy = (lang = getLang()) => {
+    const copy = PRISM_COPY[lang] || PRISM_COPY.ru;
+    if (prismLabel) prismLabel.textContent = copy.label;
+    if (prismRead) prismRead.textContent = prismLit.size === 3 ? copy.complete : copy.hint;
+    if (prismReset) prismReset.textContent = copy.reset;
+    if (prism) {
+      prism.setAttribute('aria-label', copy.aria);
+      prism.dataset.complete = String(prismLit.size === 3);
+    }
+    prismLegend.forEach((item, index) => {
+      const name = copy.targets[index] || '';
+      item.textContent = name;
+      item.classList.toggle('is-lit', prismLit.has(index));
+    });
+    route.classList.toggle('is-awake', prismLit.size === 3);
+    body.classList.toggle('lap-awake', prismLit.size === 3);
   };
 
-  const setPrism = (step, lang = getLang()) => {
-    prismStep = Math.max(0, Math.min(3, Number(step) || 0));
+  const setPrismAngle = (angle, check = true, lang = getLang()) => {
     if (!prism) return;
-    const copy = EXPERIMENTS[lang] || EXPERIMENTS.ru;
-    prism.dataset.step = String(prismStep);
-    prism.setAttribute('aria-pressed', String(prismStep === 3));
-    prism.setAttribute('aria-label', copy.prismAria);
-    if (prismLabel) prismLabel.textContent = copy.prismLabel;
-    if (prismRead) prismRead.textContent = copy.prismSteps[prismStep];
+    prismAngle = ((Number(angle) % 360) + 360) % 360;
+    prism.style.setProperty('--prism-angle', `${prismAngle}deg`);
+    prism.setAttribute('aria-valuenow', String(Math.round(prismAngle)));
+    if (check) {
+      PRISM_TARGETS.forEach((target, index) => {
+        if (prismLit.has(index)) return;
+        const diff = Math.abs(((prismAngle - target + 540) % 360) - 180);
+        if (diff <= 10) prismLit.add(index);
+      });
+    }
+    applyPrismCopy(lang);
   };
 
-  const updateExperiments = (lang = getLang()) => {
-    setPorthole(portholeOpen, lang);
-    setPrism(prismStep, lang);
+  const angleFromPointer = (event) => {
+    const rect = prism.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    return (Math.atan2(dx, -dy) * 180) / Math.PI;
   };
-  const onPorthole = () => setPorthole(!portholeOpen);
-  const onPrism = () => setPrism(prismStep >= 3 ? 0 : prismStep + 1);
-  porthole?.addEventListener('click', onPorthole);
-  prism?.addEventListener('click', onPrism);
-  updateExperiments();
+
+  const onPrismDown = (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    prismDragging = true;
+    prism.classList.add('is-dragging');
+    try { prism.setPointerCapture(event.pointerId); } catch (error) { /* touch */ }
+    setPrismAngle(angleFromPointer(event));
+  };
+  const onPrismMove = (event) => {
+    if (!prismDragging) return;
+    event.preventDefault();
+    setPrismAngle(angleFromPointer(event));
+  };
+  const onPrismUp = (event) => {
+    if (!prismDragging) return;
+    prismDragging = false;
+    prism.classList.remove('is-dragging');
+    try { prism.releasePointerCapture(event.pointerId); } catch (error) { /* already released */ }
+  };
+  const onPrismKey = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      setPrismAngle(prismAngle + (event.key === 'ArrowRight' ? 8 : -8));
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setPrismAngle(0, false);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setPrismAngle(180, false);
+    }
+  };
+  const onPrismReset = () => {
+    prismLit.clear();
+    setPrismAngle(0, false);
+  };
+
+  prism?.addEventListener('pointerdown', onPrismDown);
+  prism?.addEventListener('pointermove', onPrismMove);
+  prism?.addEventListener('pointerup', onPrismUp);
+  prism?.addEventListener('pointercancel', onPrismUp);
+  prism?.addEventListener('keydown', onPrismKey);
+  prismReset?.addEventListener('click', onPrismReset);
+  setPrismAngle(0, false);
   const crewKeyboard = bindCrewKeyboard(crew, mediaQuery);
   const characterData = await loadLaputaCharacters();
 
@@ -850,7 +934,7 @@ export async function mount(ctx) {
       entry.querySelector('[data-lap-ledger-label]').textContent = lang === 'ru' ? item.labelRu : item.labelEn;
       entry.querySelector('[data-lap-ledger-copy]').textContent = lang === 'ru' ? item.copyRu : item.copyEn;
     });
-    updateExperiments(lang);
+    applyPrismCopy(lang);
     const mapCaption = route.querySelector('[data-lap-map-caption]');
     if (mapCaption) mapCaption.textContent = lang === 'ru' ? 'Схема острова · лист II' : 'Island scheme · sheet II';
     const cornerLabels = {
@@ -928,8 +1012,12 @@ export async function mount(ctx) {
       floatingAudioUI.destroy();
       musicUI?.destroy();
       if (musicSlot) musicSlot.replaceChildren(...originalMusicChildren);
-      porthole?.removeEventListener('click', onPorthole);
-      prism?.removeEventListener('click', onPrism);
+      prism?.removeEventListener('pointerdown', onPrismDown);
+      prism?.removeEventListener('pointermove', onPrismMove);
+      prism?.removeEventListener('pointerup', onPrismUp);
+      prism?.removeEventListener('pointercancel', onPrismUp);
+      prism?.removeEventListener('keydown', onPrismKey);
+      prismReset?.removeEventListener('click', onPrismReset);
       archiveTop?.removeEventListener('click', onArchiveTop);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

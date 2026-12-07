@@ -920,3 +920,194 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__co
   .lap-prism__beam,
   .lap-prism__lamp { transition: none; }
 }
+
+
+/* Compact crystal flight log: same floating-nav pattern as the other halls. */
+.lap-chart__panel {
+  width: min(340px, calc(100vw - 28px));
+  padding: 20px;
+}
+.lap-chart__steps button {
+  grid-template-columns: 30px 1fr;
+}
+.lap-chart__head strong { font-size: 1.2rem; }
+
+
+/* Prism trial: a large draggable prism with three beam targets. */
+.lap-experiments--prism {
+  display: grid;
+  width: 228px;
+  padding: 10px 12px 8px;
+  justify-items: center;
+  gap: 5px;
+}
+
+.lap-prism-dial {
+  position: relative;
+  width: 154px;
+  height: 154px;
+  border: 1px solid rgba(213, 188, 126, 0.55);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(213, 188, 126, 0.16), transparent 54%),
+    radial-gradient(circle at 50% 45%, #17383a, #071619 72%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.55), 0 12px 26px rgba(0, 0, 0, 0.34);
+  cursor: grab;
+  touch-action: none;
+}
+
+.lap-prism-dial:focus-visible {
+  outline: 2px solid #f0dfb3;
+  outline-offset: 3px;
+}
+
+.lap-prism-dial.is-dragging { cursor: grabbing; }
+
+.lap-prism-dial::before {
+  position: absolute;
+  inset: 11px;
+  border: 1px dashed rgba(213, 188, 126, 0.24);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.lap-prism__beam {
+  position: absolute;
+  z-index: 1;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 66px;
+  width: 3px;
+  background: linear-gradient(0deg, rgba(240, 223, 179, 0.3), #fff0c4);
+  box-shadow: 0 0 12px rgba(240, 223, 179, 0.8);
+  opacity: 1;
+  transform: translateX(-50%) rotate(var(--prism-angle, 0deg));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.lap-prism__beam::after {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff0c4;
+  box-shadow: 0 0 10px rgba(255, 240, 196, 0.9);
+  transform: translateX(-50%);
+  content: "";
+}
+
+.lap-prism__triangle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 50px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(155deg, rgba(240, 223, 179, 0.95), rgba(120, 180, 190, 0.42) 62%, rgba(120, 180, 190, 0.12));
+  filter: drop-shadow(0 0 14px rgba(240, 223, 179, 0.34));
+  transform: translate(-50%, -50%);
+  transition: filter 240ms ease;
+  pointer-events: none;
+}
+
+.lap-prism-dial[data-complete="true"] .lap-prism__triangle {
+  filter: drop-shadow(0 0 22px rgba(240, 223, 179, 0.8));
+}
+
+.lap-prism__lamp {
+  position: absolute;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(240, 223, 179, 0.42);
+  border-radius: 50%;
+  background: rgba(240, 223, 179, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  transition: background 220ms ease, box-shadow 220ms ease;
+  pointer-events: none;
+}
+
+.lap-prism__lamp--1 { top: 8px; left: 50%; transform: translateX(-50%); }
+.lap-prism__lamp--2 { right: 12px; bottom: 22px; }
+.lap-prism__lamp--3 { bottom: 22px; left: 12px; }
+
+.lap-prism__legend {
+  display: flex;
+  margin: 2px 0 0;
+  padding: 0;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  color: #9d8a61;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lap-prism__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 220ms ease;
+}
+
+.lap-prism__legend li::before {
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(240, 223, 179, 0.34);
+  border-radius: 50%;
+  background: transparent;
+  content: "";
+  transition: background 220ms ease, box-shadow 220ms ease;
+}
+
+.lap-prism__legend li.is-lit { color: #f0dfb3; }
+.lap-prism__legend li.is-lit::before {
+  background: #f0dfb3;
+  box-shadow: 0 0 8px rgba(240, 223, 179, 0.8);
+}
+
+.lap-prism__reset {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(240, 223, 179, 0.34);
+  color: #bdb194;
+  background: transparent;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lap-prism__reset:hover,
+.lap-prism__reset:focus-visible { color: #f0dfb3; border-color: #f0dfb3; }
+
+@media (max-width: 900px) {
+  .lap-experiments--prism {
+    width: min(100%, 300px);
+    margin: 6px 18px 24px auto;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 360px) {
+  .lap-experiments--prism { width: 250px; }
+  .lap-prism-dial { width: 150px; height: 150px; }
+  .lap-prism__beam { height: 62px; }
+  .lap-prism__triangle { width: 50px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lap-prism__triangle,
+  .lap-prism__lamp,
+  .lap-prism__legend li,
+  .lap-prism__legend li::before { transition: none; }
+}

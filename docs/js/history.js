@@ -524,6 +524,11 @@ function render() {
     title.textContent = ch.title[lang] || ch.title.ru;
     headBody.append(title);
     head.append(headBody);
+    const file = document.createElement('span');
+    file.className = 'chron-file';
+    file.textContent = `${lang === 'en' ? 'FILE' : 'ДОСЬЕ'} ${String(index + 1).padStart(2, '0')}`;
+    file.title = meta.years || '';
+    head.append(file);
 
     const grid = document.createElement('div');
     grid.className = `chron-grid${index % 2 ? ' is-flip' : ''}`;
@@ -543,6 +548,11 @@ function render() {
         cap.textContent = meta.caption[lang] || meta.caption.ru;
         figure.append(cap);
       }
+      const stamp = document.createElement('span');
+      stamp.className = 'chron-stamp';
+      stamp.textContent = lang === 'en' ? 'ARCHIVE' : 'АРХИВ';
+      stamp.setAttribute('aria-hidden', 'true');
+      figure.append(stamp);
       grid.append(figure);
     }
 

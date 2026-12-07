@@ -731,3 +731,146 @@
     transition: none;
   }
 }
+
+
+/* Archive dossiers: paper file cards on the dark museum wall. */
+.chron-head {
+  position: relative;
+  padding-right: 118px;
+}
+
+.chron-file {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 9px;
+  border: 1px solid #c8b98f;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  color: #3a3428;
+  background: #efe6d0;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+.chron-body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 62ch;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #c8b98f;
+  border-left: 3px solid rgba(150, 62, 48, 0.42);
+  border-radius: 2px;
+  color: #2d2b24;
+  background:
+    linear-gradient(0deg, rgba(120, 96, 54, 0.035), transparent 28%),
+    repeating-linear-gradient(0deg, rgba(92, 72, 42, 0.028) 0 1px, transparent 1px 4px),
+    #f1e8d2;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28);
+}
+
+.chron-body::before {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  width: 94px;
+  height: 14px;
+  border: 1px solid #c8b98f;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: #efe6d0;
+  content: "";
+  transform: rotate(-1.5deg);
+}
+
+.chron-body p {
+  color: #2d2b24;
+}
+
+.chron-body a {
+  color: #6b4e2a;
+}
+
+.chron-plate {
+  padding: 10px 10px 0;
+  border: 1px solid #c8b98f;
+  border-radius: 2px;
+  background: #f1e8d2;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.3);
+}
+
+.chron-plate img {
+  border: 1px solid #7e735a;
+}
+
+.chron-plate::before {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 50%;
+  width: 64px;
+  height: 15px;
+  background: rgba(230, 220, 190, 0.72);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  content: "";
+  transform: translateX(-50%) rotate(-2deg);
+  pointer-events: none;
+}
+
+.chron-caption {
+  border-top-color: #c8b98f;
+  color: #5a4f3a;
+  background: #f1e8d2;
+}
+
+.chron-stamp {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 58px;
+  padding: 3px 7px;
+  border: 2px solid rgba(150, 54, 44, 0.5);
+  border-radius: 2px;
+  color: rgba(150, 54, 44, 0.68);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.chron-chips a {
+  border-color: #b8a882;
+  border-radius: 5px 5px 0 0;
+  color: #2c2a22;
+  background: rgba(238, 228, 202, 0.94);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.chron-chips a:hover,
+.chron-chips a:focus-visible {
+  border-color: #8f7a50;
+  color: #1f2a1e;
+  background: #f5ecd7;
+}
+
+@media (max-width: 800px) {
+  .chron-head { padding-right: 0; }
+  .chron-file {
+    position: static;
+    display: inline-block;
+    margin-top: 10px;
+    transform: none;
+  }
+  .chron-body { padding: 20px 18px; }
+  .chron-plate { padding: 8px 8px 0; }
+  .chron-stamp { bottom: 52px; right: 10px; }
+}

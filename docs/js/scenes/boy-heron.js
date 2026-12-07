@@ -3,7 +3,7 @@
 // Real stills only: no procedural scenery; one rAF impulse for the heron call.
 import { getLang, onLangChange } from '../i18n.js';
 
-const DATA_URL = 'data/boy-stills.json?v=20261207-qa8';
+const DATA_URL = 'data/boy-stills.json?v=20261207-qa9';
 const FALLBACK_HERO = 'img/scenes/boy/boy-estate-bg.webp';
 const NAV_LABEL = { ru: 'Этажи', en: 'Floors' };
 const MANUAL_FALLBACK = {
@@ -27,7 +27,7 @@ const HERON_REVEAL = {
   hint: { ru: 'Коснись цапли · истинный облик', en: 'Touch the heron · true form' },
   trueHint: { ru: 'Вернуть облик птицы', en: 'Return to the bird' },
 };
-const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261207-qa8';
+const CHARACTERS_URL = 'data/boy-heron-characters.json?v=20261207-qa9';
 const TEASER_IDS = ['mahito', 'heron', 'natsuko', 'great-granduncle'];
 const INHABITANTS = {
   kicker: { ru: 'Врезка · между этажами', en: 'Inset · between floors' },
@@ -578,7 +578,7 @@ export async function mount(ctx) {
   const room09 = tag('div', 'boy-room boy-room--radio');
   const manual09 = tag('div', 'boy-manual boy-manual--hearth');
   const hearth09 = tag('img', 'boy-manual__img');
-  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261207-qa8';
+  hearth09.src = 'img/scenes/boy/boy-hearth.webp?v=20261207-qa9';
   hearth09.alt = '';
   hearth09.loading = 'lazy';
   hearth09.decoding = 'async';
