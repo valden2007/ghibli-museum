@@ -3,7 +3,7 @@ import { setLang, getLang } from './i18n.js';
 import * as audio from './audio.js';
 // Ensures the global-track selector is populated on pages that do not load
 // the audio manager themselves (history, milestone).
-import './audio-manager.js?v=20261207-qa6';
+import './audio-manager.js?v=20261207-qa8';
 
 export function initSettingsUI() {
   const header = document.querySelector('.site-header');

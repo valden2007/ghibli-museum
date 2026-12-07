@@ -661,3 +661,262 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__co
   .lap-route-nav { top: var(--lap-nav-height, 72px); padding-inline: 12px; }
   .lap-route-nav__list button { min-height: 40px; }
 }
+
+
+/* Laputa route strip: a flight log rather than a generic tab bar. */
+.lap-route-nav {
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(213, 188, 126, 0.09), transparent 60%),
+    linear-gradient(180deg, rgba(10, 28, 30, 0.97), rgba(6, 16, 19, 0.95));
+  box-shadow:
+    inset 0 1px 0 rgba(240, 223, 179, 0.1),
+    0 14px 30px rgba(0, 0, 0, 0.26);
+}
+
+.lap-route-nav__list {
+  position: relative;
+  isolation: isolate;
+}
+
+.lap-route-nav__list::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 14px;
+  left: 14px;
+  border-top: 1px dashed rgba(213, 188, 126, 0.34);
+  content: "";
+  pointer-events: none;
+}
+
+.lap-route-nav__list li,
+.lap-route-nav__list button {
+  position: relative;
+  z-index: 1;
+}
+
+.lap-route-nav__list button.is-active::after {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid #f0dfb3;
+  border-left: 5px solid transparent;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 5px rgba(240, 223, 179, 0.55));
+  content: "";
+}
+
+.lap-route-nav__list button.is-active span {
+  background: rgba(213, 188, 126, 0.14);
+}
+
+
+/* Tower experiments: porthole + prism, shown together for comparison. */
+.lap-experiments {
+  position: absolute;
+  z-index: 6;
+  right: 6%;
+  bottom: 7%;
+  display: flex;
+  padding: 12px 12px 10px;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid rgba(213, 188, 126, 0.44);
+  border-radius: 9px;
+  background: rgba(7, 17, 19, 0.68);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(240, 223, 179, 0.08);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.lap-experiment {
+  display: grid;
+  width: 116px;
+  justify-items: center;
+  gap: 4px;
+}
+
+.lap-experiment__label {
+  margin: 2px 0 0;
+  color: #e6cf9a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lap-experiment__read {
+  margin: 0;
+  min-height: 2.4em;
+  color: #bdb194;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.lap-porthole,
+.lap-prism {
+  position: relative;
+  display: block;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(213, 188, 126, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #17383a, #071619 72%);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6), 0 10px 22px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.lap-porthole:focus-visible,
+.lap-prism:focus-visible {
+  outline: 2px solid #f0dfb3;
+  outline-offset: 3px;
+}
+
+.lap-porthole__glass {
+  position: absolute;
+  inset: 8px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #071015;
+}
+
+.lap-porthole__glass img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82) brightness(0.9);
+}
+
+.lap-porthole__ring {
+  position: absolute;
+  inset: 0;
+  border: 7px solid rgba(213, 188, 126, 0.66);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #0c1b1d, inset 0 0 18px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.lap-porthole__lid {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(240, 223, 179, 0.62);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 7px),
+    radial-gradient(circle at 35% 30%, #a4874e, #3a382a 54%, #171b18 82%);
+  box-shadow: inset 0 0 0 3px rgba(7, 17, 19, 0.45), 0 8px 16px rgba(0, 0, 0, 0.4);
+  transform: translateX(0) rotate(0);
+  transition: transform 520ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lap-porthole[data-open="true"] .lap-porthole__lid {
+  transform: translateX(-76%) rotate(-22deg);
+}
+
+.lap-prism {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(213, 188, 126, 0.14), transparent 58%),
+    radial-gradient(circle at 50% 42%, #17383a, #071619 72%);
+}
+
+.lap-prism__triangle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 38px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(155deg, rgba(240, 223, 179, 0.92), rgba(120, 180, 190, 0.34) 62%, rgba(120, 180, 190, 0.1));
+  filter: drop-shadow(0 0 10px rgba(240, 223, 179, 0.28));
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lap-prism__beam {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 38px;
+  background: linear-gradient(0deg, rgba(240, 223, 179, 0.12), #f0dfb3);
+  box-shadow: 0 0 8px rgba(240, 223, 179, 0.5);
+  opacity: 0;
+  transform: translateX(-50%) rotate(0deg);
+  transform-origin: 50% 100%;
+  transition: opacity 220ms ease, transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lap-prism__lamp {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(240, 223, 179, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(240, 223, 179, 0.24);
+  transition: background 240ms ease, box-shadow 240ms ease;
+}
+
+.lap-prism__lamp--1 { top: 9px; left: 50%; transform: translateX(-50%); }
+.lap-prism__lamp--2 { bottom: 13px; left: 13px; }
+.lap-prism__lamp--3 { right: 13px; bottom: 13px; }
+
+.lap-prism[data-step="1"] .lap-prism__beam {
+  opacity: 0.85;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.lap-prism[data-step="2"] .lap-prism__beam {
+  opacity: 0.85;
+  transform: translateX(-50%) rotate(-122deg);
+}
+
+.lap-prism[data-step="3"] .lap-prism__beam {
+  opacity: 0.32;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.lap-prism[data-step="1"] .lap-prism__lamp--1,
+.lap-prism[data-step="2"] .lap-prism__lamp--1,
+.lap-prism[data-step="2"] .lap-prism__lamp--2,
+.lap-prism[data-step="3"] .lap-prism__lamp {
+  background: #f0dfb3;
+  box-shadow: 0 0 12px rgba(240, 223, 179, 0.8);
+}
+
+.lap-prism[data-step="2"] .lap-prism__triangle { transform: translate(-50%, -50%) rotate(-36deg); }
+.lap-prism[data-step="3"] .lap-prism__triangle {
+  transform: translate(-50%, -50%) rotate(0deg);
+  filter: drop-shadow(0 0 16px rgba(240, 223, 179, 0.62));
+}
+
+@media (max-width: 900px) {
+  .lap-experiments {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 310px);
+    margin: 6px 18px 24px auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .lap-experiment { width: 102px; }
+  .lap-porthole,
+  .lap-prism { width: 94px; height: 94px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lap-porthole__lid,
+  .lap-prism__triangle,
+  .lap-prism__beam,
+  .lap-prism__lamp { transition: none; }
+}

@@ -27,6 +27,29 @@ const DAY_LABELS = {
 
 const PRIMARY_CREW_IDS = ['pazu', 'sheeta', 'muska', 'dola'];
 
+const EXPERIMENTS = {
+  ru: {
+    portholeLabel: 'иллюминатор',
+    portholeClosed: 'потяни крышку',
+    portholeOpen: 'сад смотрит в ответ',
+    portholeAriaOpen: 'Открыть иллюминатор',
+    portholeAriaClose: 'Закрыть иллюминатор',
+    prismLabel: 'призма',
+    prismAria: 'Повернуть призму',
+    prismSteps: ['поверни призму', 'механизм', 'сад', 'луч собран'],
+  },
+  en: {
+    portholeLabel: 'porthole',
+    portholeClosed: 'pull the cover',
+    portholeOpen: 'the garden looks back',
+    portholeAriaOpen: 'Open the porthole',
+    portholeAriaClose: 'Close the porthole',
+    prismLabel: 'prism',
+    prismAria: 'Turn the prism',
+    prismSteps: ['turn the prism', 'mechanism', 'garden', 'beam aligned'],
+  },
+};
+
 async function loadLaputaCharacters() {
   try {
     const response = await fetch('data/laputa-characters.json');
@@ -685,6 +708,46 @@ export async function mount(ctx) {
   const locations = [...route.querySelectorAll('[data-lap-location]')];
   const archive = route.querySelector('#lap-archive');
   const trailerResizer = mountTrailerResizer(route);
+  const porthole = route.querySelector('[data-lap-porthole]');
+  const portholeLabel = route.querySelector('[data-lap-porthole-label]');
+  const portholeRead = route.querySelector('[data-lap-porthole-read]');
+  const prism = route.querySelector('[data-lap-prism]');
+  const prismLabel = route.querySelector('[data-lap-prism-label]');
+  const prismRead = route.querySelector('[data-lap-prism-read]');
+  let portholeOpen = false;
+  let prismStep = 0;
+
+  const setPorthole = (open, lang = getLang()) => {
+    portholeOpen = Boolean(open);
+    if (!porthole) return;
+    const copy = EXPERIMENTS[lang] || EXPERIMENTS.ru;
+    porthole.dataset.open = String(portholeOpen);
+    porthole.setAttribute('aria-pressed', String(portholeOpen));
+    porthole.setAttribute('aria-label', portholeOpen ? copy.portholeAriaClose : copy.portholeAriaOpen);
+    if (portholeLabel) portholeLabel.textContent = copy.portholeLabel;
+    if (portholeRead) portholeRead.textContent = portholeOpen ? copy.portholeOpen : copy.portholeClosed;
+  };
+
+  const setPrism = (step, lang = getLang()) => {
+    prismStep = Math.max(0, Math.min(3, Number(step) || 0));
+    if (!prism) return;
+    const copy = EXPERIMENTS[lang] || EXPERIMENTS.ru;
+    prism.dataset.step = String(prismStep);
+    prism.setAttribute('aria-pressed', String(prismStep === 3));
+    prism.setAttribute('aria-label', copy.prismAria);
+    if (prismLabel) prismLabel.textContent = copy.prismLabel;
+    if (prismRead) prismRead.textContent = copy.prismSteps[prismStep];
+  };
+
+  const updateExperiments = (lang = getLang()) => {
+    setPorthole(portholeOpen, lang);
+    setPrism(prismStep, lang);
+  };
+  const onPorthole = () => setPorthole(!portholeOpen);
+  const onPrism = () => setPrism(prismStep >= 3 ? 0 : prismStep + 1);
+  porthole?.addEventListener('click', onPorthole);
+  prism?.addEventListener('click', onPrism);
+  updateExperiments();
   const crewKeyboard = bindCrewKeyboard(crew, mediaQuery);
   const characterData = await loadLaputaCharacters();
 
@@ -787,6 +850,7 @@ export async function mount(ctx) {
       entry.querySelector('[data-lap-ledger-label]').textContent = lang === 'ru' ? item.labelRu : item.labelEn;
       entry.querySelector('[data-lap-ledger-copy]').textContent = lang === 'ru' ? item.copyRu : item.copyEn;
     });
+    updateExperiments(lang);
     const mapCaption = route.querySelector('[data-lap-map-caption]');
     if (mapCaption) mapCaption.textContent = lang === 'ru' ? 'Схема острова · лист II' : 'Island scheme · sheet II';
     const cornerLabels = {
@@ -864,6 +928,8 @@ export async function mount(ctx) {
       floatingAudioUI.destroy();
       musicUI?.destroy();
       if (musicSlot) musicSlot.replaceChildren(...originalMusicChildren);
+      porthole?.removeEventListener('click', onPorthole);
+      prism?.removeEventListener('click', onPrism);
       archiveTop?.removeEventListener('click', onArchiveTop);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);

@@ -52,7 +52,7 @@ class FilmAudioPlayer extends HTMLElement {
   connectedCallback() {
     this.filmId = this.getAttribute('film-id') || filmIdFromUrl();
     this.compact = this.hasAttribute('compact');
-    this.resume = this.hasAttribute('resume');
+    this.resume = this.hasAttribute('resume') || (this.compact && /film\.html$/.test(location.pathname));
     if (!this.compact && this.parentElement && this.parentElement !== document.body) {
       document.body.append(this);
       return;
