@@ -1,0 +1,197 @@
+/* A card without a hall: an honest paper label in the museum corridor. */
+
+.queued-main {
+  min-height: calc(100svh - 64px);
+  padding: clamp(92px, 12vh, 150px) 0 clamp(64px, 9vw, 110px);
+  background:
+    radial-gradient(80% 58% at 18% 12%, rgba(38, 68, 55, 0.32), transparent 62%),
+    radial-gradient(70% 52% at 82% 86%, rgba(120, 76, 44, 0.18), transparent 60%),
+    #080c0f;
+}
+
+.queued-shell {
+  max-width: 1000px;
+}
+
+.queued-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--color-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.queued-back:hover,
+.queued-back:focus-visible {
+  color: var(--color-accent);
+}
+
+.queued-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 46px);
+  color: #24211a;
+  background:
+    radial-gradient(110% 80% at 6% 0%, rgba(255, 255, 255, 0.56), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(88, 68, 38, 0.035) 0 1px, transparent 1px 4px),
+    #e7dcc4;
+  border: 1px solid #b9a77e;
+  box-shadow: 0 30px 74px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+.queued-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #9c3226 0 34%, #c9a84a 34% 66%, #3a3428 66% 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.queued-card__cover {
+  align-self: start;
+  padding: 8px;
+  border: 1px solid rgba(42, 34, 22, 0.4);
+  background: #f4edda;
+  box-shadow: 0 14px 30px rgba(45, 35, 18, 0.18);
+}
+
+.queued-card__cover[hidden] {
+  display: none;
+}
+
+.queued-card__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.8) sepia(0.05) contrast(0.98);
+}
+
+.queued-kicker {
+  margin: 0 0 10px;
+  color: #8a2f23;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.queued-title {
+  max-width: 18ch;
+  margin: 0 0 12px;
+  color: #1f1c16;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.queued-meta {
+  margin: 0 0 18px;
+  color: #6b5f4a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.queued-status {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 5px 9px 6px;
+  border: 1px solid rgba(156, 50, 38, 0.52);
+  color: #9c3226;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+.queued-text {
+  max-width: 54ch;
+  margin: 0 0 24px;
+  color: #383229;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.queued-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+}
+
+.queued-link {
+  color: #8a2f23;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.queued-link:hover,
+.queued-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.queued-link--main {
+  padding: 9px 13px;
+  border: 1px solid rgba(138, 47, 35, 0.5);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.queued-link[hidden] {
+  display: none;
+}
+
+.queued-foot {
+  margin: 20px 0 0;
+  color: var(--color-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .queued-main {
+    padding-top: 84px;
+  }
+
+  .queued-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 18px 24px;
+  }
+
+  .queued-card__cover {
+    width: min(62vw, 240px);
+    justify-self: start;
+  }
+
+  .queued-title {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queued-card,
+  .queued-link {
+    transition: none;
+  }
+}

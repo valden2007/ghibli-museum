@@ -768,7 +768,7 @@ body.film-page[data-film-world="totoro"] .tot-archive__seal::before { position: 
 }
 @media (max-width: 620px) {
   body.film-page[data-film-world="totoro"] { --tot-gutter: 22px; }
-  body.film-page[data-film-world="totoro"] .site-header { min-height: 64px; gap: 8px; padding: 8px 60px 8px 16px; }
+  body.film-page[data-film-world="totoro"] .site-header { min-height: 64px; gap: 8px; padding: 8px 12px; }
   body.film-page[data-film-world="totoro"] .site-header .logo { display: inline-flex; min-height: 44px; align-items: center; font-size: 1rem; }
   body.film-page[data-film-world="totoro"] .film-title { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   body.film-page[data-film-world="totoro"] .tot-chapter { padding-block: 66px; }

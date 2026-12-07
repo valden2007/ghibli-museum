@@ -1130,3 +1130,10 @@ body.film-page[data-film-world="laputa"][data-lap-motion="off"] .lap-archive__co
   .lap-prism__legend li,
   .lap-prism__legend li::before { transition: none; }
 }
+
+
+/* On touch widths the settings button is in the header flow, so the wide
+   desktop reservation would leave a dead strip on the right. */
+@media (max-width: 720px) {
+  body.film-page[data-film-world="laputa"] .site-header { padding-right: 12px; }
+}

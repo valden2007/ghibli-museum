@@ -476,6 +476,15 @@
     padding-inline: 0;
   }
 }
+
+/* Some halls still carry the old 60px/56px right reservation for an absolutely
+   positioned settings icon. The icon now sits in the flow on touch layouts, so
+   the reservation would leave a dead strip on the right. */
+@media (max-width: 720px) {
+  body.film-page .site-header {
+    padding: 8px 12px !important;
+  }
+}
 .filters {
   display: flex;
   flex-wrap: wrap;

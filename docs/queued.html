@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Карточка фильма Исао Такахаты: зал ещё собирается.">
+  <meta name="robots" content="noindex">
+  <title>Ghibli Museum — зал собирается</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css?v=20261207-qa12">
+  <link rel="stylesheet" href="css/components.css?v=20261207-qa12">
+  <link rel="stylesheet" href="css/queued.css?v=20261207-qa12">
+  <style>
+    @view-transition { navigation: auto; }
+  </style>
+</head>
+<body class="queued-page">
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="logo" href="index.html">Ghibli Museum</a>
+    <nav id="main-nav" aria-label="Main">
+      <a href="index.html#hero" data-i18n="nav.home">Главная</a>
+      <a href="index.html#timeline" data-i18n="nav.timeline">Таймлайн</a>
+      <a href="index.html#films" data-i18n="nav.films">Фильмы</a>
+      <a href="index.html#about" data-i18n="nav.about">О проекте</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="queued-main">
+    <div class="container queued-shell">
+      <a class="queued-back" id="queued-back" href="index.html#director-takahata">← К фильмографии</a>
+
+      <article class="queued-card">
+        <div class="queued-card__cover">
+          <img id="queued-cover" src="" alt="" width="250" height="350" decoding="async">
+        </div>
+        <div class="queued-card__body">
+          <p class="queued-kicker" id="queued-kicker">Исао Такахата</p>
+          <h1 class="queued-title" id="queued-title">Зал собирается</h1>
+          <p class="queued-meta" id="queued-meta"></p>
+          <p class="queued-status" id="queued-status">Зал собирается</p>
+          <p class="queued-text" id="queued-text">Карточка фильма уже стоит в фильмографии, но экспозиция зала ещё не собрана.</p>
+          <div class="queued-links">
+            <a class="queued-link queued-link--main" id="queued-director" href="index.html#director-takahata">← К фильмографии Исао Такахаты</a>
+            <a class="queued-link" id="queued-source" href="#" target="_blank" rel="noopener">Источник карточки</a>
+          </div>
+        </div>
+      </article>
+
+      <p class="queued-foot" id="queued-foot">Фильмография студии · карточка без оформленного зала</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/queued.js?v=20261207-qa12"></script>
+  <script type="module" src="js/settings-ui.js?v=20261207-qa12"></script>
+</body>
+</html>

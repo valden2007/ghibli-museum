@@ -1,0 +1,136 @@
+import { createCatalogCard } from './catalog-card.js?v=20261207-qa12';
+
+function filmCount(count, lang) {
+  if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  let noun = 'фильмов';
+  if (mod10 === 1 && mod100 !== 11) noun = 'фильм';
+  else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) noun = 'фильма';
+  return `${count} ${noun}`;
+}
+
+function directorName(director, lang) {
+  return director.name[lang] || director.name.ru;
+}
+
+export function renderDirectorWings({ root, directors, films, imagesData, lang, era = 'all', onCard }) {
+  if (!root) return [];
+  root.replaceChildren();
+  const instances = [];
+  const filmById = new Map((films || []).map((film) => [film.id, film]));
+  const byId = new Map((directors || []).map((director) => [director.id, director]));
+
+  directors.forEach((director) => {
+    const source = director.films || (director.filmIds || []).map((id) => filmById.get(id)).filter(Boolean);
+    const visible = era === 'all' ? source : source.filter((film) => film.era === era);
+
+    const section = document.createElement('section');
+    section.className = `director-wing director-wing--${director.id}`;
+    section.id = `director-${director.id}`;
+    section.dataset.director = director.id;
+
+    const head = document.createElement('header');
+    head.className = 'director-wing__head';
+
+    const kicker = document.createElement('p');
+    kicker.className = 'director-wing__kicker';
+    kicker.textContent = (director.wing && (director.wing[lang] || director.wing.ru)) || '';
+
+    const title = document.createElement('h3');
+    title.className = 'director-wing__title';
+    title.textContent = lang === 'en'
+      ? `${directorName(director, lang)} filmography`
+      : `Фильмография ${directorName(director, lang)}`;
+
+    const meta = document.createElement('p');
+    meta.className = 'director-wing__meta';
+    meta.textContent = `${director.years} · ${filmCount(visible.length, lang)}`;
+
+    head.append(kicker, title, meta);
+
+    if (director.statusText) {
+      const status = document.createElement('p');
+      status.className = `director-wing__status${director.status === 'building' ? ' is-building' : ''}`;
+      status.textContent = director.statusText[lang] || director.statusText.ru;
+      head.append(status);
+    }
+
+    if (director.id === 'takahata') {
+      const seal = document.createElement('span');
+      seal.className = 'director-wing__seal';
+      seal.setAttribute('aria-hidden', 'true');
+      seal.textContent = '高畑';
+      head.append(seal);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'director-wing__grid';
+
+    if (!visible.length) {
+      const empty = document.createElement('p');
+      empty.className = 'director-wing__empty';
+      empty.textContent = lang === 'en'
+        ? 'No films in this era.'
+        : 'В этой эпохе фильмов нет.';
+      grid.append(empty);
+    }
+
+    visible.forEach((film) => {
+      const imageInfo = film.queued
+        ? {
+          file: film.cover,
+          altRu: `Постер «${film.title.ru}»`,
+          altEn: `Poster for ${film.title.en}`,
+        }
+        : imagesData[film.id];
+      const instance = createCatalogCard(film, imageInfo, lang);
+      instances.push(instance);
+      const element = instance.element;
+      element.addEventListener('mouseenter', () => onCard?.(film));
+      element.addEventListener('mouseleave', () => onCard?.(null));
+      element.addEventListener('focusin', () => onCard?.(film));
+      element.addEventListener('focusout', () => onCard?.(null));
+      grid.append(element);
+    });
+
+    const foot = document.createElement('footer');
+    foot.className = 'director-wing__foot';
+
+    if (director.prev) {
+      const previous = byId.get(director.prev);
+      if (previous) {
+        const link = document.createElement('a');
+        link.className = 'director-wing__jump';
+        link.href = `#director-${previous.id}`;
+        link.textContent = lang === 'en'
+          ? `← ${directorName(previous, lang)} filmography`
+          : `← Фильмография ${directorName(previous, lang)}`;
+        foot.append(link);
+      }
+    }
+
+    if (director.next) {
+      const next = byId.get(director.next);
+      if (next) {
+        const link = document.createElement('a');
+        link.className = 'director-wing__jump director-wing__jump--next';
+        link.href = `#director-${next.id}`;
+        link.textContent = lang === 'en'
+          ? `${directorName(next, lang)} filmography →`
+          : `Фильмография ${directorName(next, lang)} →`;
+        foot.append(link);
+      }
+    } else {
+      const note = document.createElement('span');
+      note.className = 'director-wing__next-note';
+      note.textContent = lang === 'en' ? 'Next wing is being prepared' : 'Следующее крыло ещё собирается';
+      foot.append(note);
+    }
+
+    section.append(head, grid, foot);
+    root.append(section);
+  });
+
+  return instances;
+}

@@ -1,13 +1,21 @@
 export async function loadFilms() {
-  const response = await fetch('data/films.json?v=20261207-qa11');
+  const response = await fetch('data/films.json?v=20261207-qa12');
   if (!response.ok) {
     throw new Error('Не удалось загрузить films.json');
   }
   return response.json();
 }
 
+export async function loadDirectors() {
+  const response = await fetch('data/directors.json?v=20261207-qa12');
+  if (!response.ok) {
+    throw new Error('Не удалось загрузить directors.json');
+  }
+  return response.json();
+}
+
 export async function loadTimeline() {
-  const response = await fetch('data/timeline.json?v=20261207-qa11');
+  const response = await fetch('data/timeline.json?v=20261207-qa12');
   if (!response.ok) {
     throw new Error('Не удалось загрузить timeline.json');
   }

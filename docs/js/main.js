@@ -1,17 +1,17 @@
-import { loadFilms, loadImages } from './data.js';
+import { loadFilms, loadImages, loadDirectors } from './data.js?v=20261207-qa12';
 import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { get as getSettings, set as setSettings, subscribe as subscribeSettings } from './settings.js';
 import { createMotionController } from './motion.js';
 import { initNav } from './nav.js';
-import { initHero } from './hero.js?v=20261207-qa11';
+import { initHero } from './hero.js?v=20261207-qa12';
 import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
-import { initTimeline } from './timeline.js?v=20261207-qa11';
+import { initTimeline } from './timeline.js?v=20261207-qa12';
 
-import { createCatalogCard } from './catalog-card.js?v=20261207-qa11';
-import './film-audio-player.js?v=20261207-qa11';
+import { renderDirectorWings } from './director-wings.js?v=20261207-qa12';
+import './film-audio-player.js?v=20261207-qa12';
 
-const grid = document.querySelector('#film-grid');
+const wingsEl = document.querySelector('#director-wings');
 const filtersEl = document.querySelector('#film-filters');
 const filmsSection = document.querySelector('.films-section');
 
@@ -74,13 +74,14 @@ function applyWorld(detail) {
   }
 }
 
-grid?.addEventListener('card:activate', (event) => {
+wingsEl?.addEventListener('card:activate', (event) => {
   applyWorld(event.detail);
 });
-grid?.addEventListener('card:deactivate', (event) => {
+wingsEl?.addEventListener('card:deactivate', (event) => {
   applyIdle();
 });
 let allFilms = [];
+let allDirectors = [];
 let activeEra = 'all';
 
 function eras(films) {
@@ -118,21 +119,21 @@ function morphSection(film) {
 }
 
 function renderFilms() {
-  if (!grid) return;
+  if (!wingsEl) return;
   cardInstances.forEach((instance) => instance?.destroy?.());
   cardInstances = [];
-  grid.innerHTML = '';
   const lang = getLang();
-  const list = activeEra === 'all' ? allFilms : allFilms.filter((f) => f.era === activeEra);
-  list.forEach((film) => {
-    const instance = createCatalogCard(film, imagesData[film.id], lang);
-    cardInstances.push(instance);
-    const el = instance.element;
-    el.addEventListener('mouseenter', () => morphSection(film));
-    el.addEventListener('mouseleave', () => filmsSection?.classList.remove('morphed'));
-    el.addEventListener('focusin', () => morphSection(film));
-    el.addEventListener('focusout', () => filmsSection?.classList.remove('morphed'));
-    grid.append(el);
+  cardInstances = renderDirectorWings({
+    root: wingsEl,
+    directors: allDirectors,
+    films: allFilms,
+    imagesData,
+    lang,
+    era: activeEra,
+    onCard: (film) => {
+      if (film) morphSection(film);
+      else filmsSection?.classList.remove('morphed');
+    },
   });
 }
 
@@ -182,12 +183,15 @@ async function init() {
   });
 
   try {
-    allFilms = await loadFilms();
-    imagesData = await loadImages();
+    [allFilms, imagesData, allDirectors] = await Promise.all([
+      loadFilms(),
+      loadImages(),
+      loadDirectors(),
+    ]);
     renderFilters();
     renderFilms();
   } catch (error) {
-    if (grid) grid.textContent = 'Не удалось загрузить фильмы.';
+    if (wingsEl) wingsEl.textContent = 'Не удалось загрузить фильмы.';
     console.error(error);
   }
   onLangChange(() => renderFilms());

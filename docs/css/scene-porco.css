@@ -194,7 +194,7 @@ body.film-page[data-film-world="porco-rosso"] .prc-return svg { width: 16px; hei
 }
 @media (max-width: 620px) {
   body.film-page[data-film-world="porco-rosso"] { --prc-gutter: 22px; }
-  body.film-page[data-film-world="porco-rosso"] .site-header { min-height: 64px; gap: 8px; padding: 8px 60px 8px 16px; }
+  body.film-page[data-film-world="porco-rosso"] .site-header { min-height: 64px; gap: 8px; padding: 8px 12px; }
   body.film-page[data-film-world="porco-rosso"] .film-title { font-size: clamp(2.4rem, 11vw, 3.3rem); }
   body.film-page[data-film-world="porco-rosso"] .prc-chapter { padding-block: 66px; }
   body.film-page[data-film-world="porco-rosso"] .prc-title { font-size: clamp(1.9rem, 8.6vw, 2.6rem); }

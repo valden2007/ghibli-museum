@@ -35,8 +35,10 @@ function motifBlendMode(palette) {
 
 export function createCatalogCard(film, imageInfo, lang = 'ru') {
   const card = document.createElement('a');
-  card.className = 'catalog-prototype';
-  card.href = `film.html?id=${encodeURIComponent(film.id)}`;
+  card.className = `catalog-prototype${film.queued ? ' is-queued' : ''}`;
+  card.href = film.queued
+    ? `queued.html?id=${encodeURIComponent(film.id)}`
+    : `film.html?id=${encodeURIComponent(film.id)}`;
   card.dataset.filmId = film.id;
 
   const tones = Array.isArray(film.palette) ? film.palette : [];
@@ -94,6 +96,13 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
   print.setAttribute('aria-hidden', 'true');
   frame.append(duotone, print);
 
+  if (film.queued) {
+    const status = document.createElement('span');
+    status.className = 'catalog-prototype__status';
+    status.textContent = lang === 'en' ? 'hall in preparation' : 'зал собирается';
+    frame.append(status);
+  }
+
   const heading = document.createElement('div');
   heading.className = 'catalog-prototype__heading';
   const title = document.createElement('h2');
@@ -108,15 +117,20 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
   passport.className = 'catalog-prototype__passport';
   appendField(passport, lang === 'en' ? 'Director' : 'Режиссёр', film.director);
   appendField(passport, lang === 'en' ? 'Era' : 'Период', film.era);
-  appendField(passport, lang === 'en' ? 'Atmosphere' : 'Атмосфера', atmosphereLabels[film.motif]?.[lang] || film.motif);
+  const atmosphere = film.atmosphere
+    ? (film.atmosphere[lang] || film.atmosphere.ru)
+    : (atmosphereLabels[film.motif]?.[lang] || film.motif);
+  appendField(passport, lang === 'en' ? 'Atmosphere' : 'Атмосфера', atmosphere);
 
 
   card.append(frame, heading, passport);
 
-  const audioPlayer = document.createElement('film-audio-player');
-  audioPlayer.setAttribute('film-id', film.id);
-  audioPlayer.setAttribute('compact', '');
-  card.append(audioPlayer);
+  if (!film.queued) {
+    const audioPlayer = document.createElement('film-audio-player');
+    audioPlayer.setAttribute('film-id', film.id);
+    audioPlayer.setAttribute('compact', '');
+    card.append(audioPlayer);
+  }
 
   let intersecting = true;
   let hovered = false;
