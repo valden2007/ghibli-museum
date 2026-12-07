@@ -76,7 +76,7 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
       grid.append(empty);
     }
 
-    visible.forEach((film) => {
+    visible.forEach((film, index) => {
       const imageInfo = film.queued
         ? {
           file: film.cover,
@@ -87,6 +87,13 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
       const instance = createCatalogCard(film, imageInfo, lang);
       instances.push(instance);
       const element = instance.element;
+      // The first row and the short queued wing should never greet the reader
+      // with empty colour frames while lazy loading waits for a scroll event.
+      const image = element.querySelector('.catalog-prototype__image');
+      if (image && (index < 4 || film.queued)) {
+        image.loading = 'eager';
+        image.fetchPriority = 'high';
+      }
       element.addEventListener('mouseenter', () => onCard?.(film));
       element.addEventListener('mouseleave', () => onCard?.(null));
       element.addEventListener('focusin', () => onCard?.(film));

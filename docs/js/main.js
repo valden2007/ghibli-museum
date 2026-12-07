@@ -8,7 +8,7 @@ import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
 import { initTimeline } from './timeline.js?v=20261207-qa12';
 
-import { renderDirectorWings } from './director-wings.js?v=20261207-qa12';
+import { renderDirectorWings } from './director-wings.js?v=20261207-qa13';
 import './film-audio-player.js?v=20261207-qa12';
 
 const wingsEl = document.querySelector('#director-wings');
