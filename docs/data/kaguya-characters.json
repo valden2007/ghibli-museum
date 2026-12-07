@@ -1,0 +1,128 @@
+{
+  "film": "kaguya",
+  "title": {
+    "ru": "Сказание о принцессе Кагуя",
+    "en": "The Tale of the Princess Kaguya"
+  },
+  "meta": {
+    "ru": {
+      "title": "Пять человек вокруг Кагуи",
+      "kicker": "Сказание о принцессе Кагуя · 2013",
+      "intro": "Пять человек вокруг Кагуи: приёмный отец, друг, наставница, император — и она сама.",
+      "back": "Вернуться в зал «Сказание о принцессе Кагуя»",
+      "hall": "К экспозиции",
+      "footer": "Сказание о принцессе Кагуя · 2013 · Исао Такахата"
+    },
+    "en": {
+      "title": "Five people around Kaguya",
+      "kicker": "The Tale of the Princess Kaguya · 2013",
+      "intro": "Five people around Kaguya: her adoptive father, a friend, a tutor, the Emperor — and herself.",
+      "back": "Back to the The Tale of the Princess Kaguya hall",
+      "hall": "To the exhibition",
+      "footer": "The Tale of the Princess Kaguya · 2013 · Isao Takahata"
+    }
+  },
+  "characters": [
+    {
+      "id": "kaguya",
+      "name": {
+        "ru": "Кагуя",
+        "en": "Kaguya"
+      },
+      "role": {
+        "ru": "принцесса из бамбука",
+        "en": "princess from the bamboo"
+      },
+      "description": {
+        "ru": "Растёт быстрее людей и помнит дом, которого нет на земле.",
+        "en": "Grows faster than people and remembers a home not on earth."
+      },
+      "detail": {
+        "ru": "Чем больше её пытаются сделать «настоящей» принцессой, тем сильнее она тоскует по полю и свободе. Кагуя учится быть человеком, зная, что однажды должна уйти.",
+        "en": "The more they try to make her a “proper” princess, the more she longs for the field and freedom. Kaguya learns to be human while knowing she must one day leave."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    },
+    {
+      "id": "sanuki",
+      "name": {
+        "ru": "Сануки-но Мияцуко",
+        "en": "Sanuki no Miyatsuko"
+      },
+      "role": {
+        "ru": "бамбукоруб, приёмный отец",
+        "en": "bamboo cutter, adoptive father"
+      },
+      "description": {
+        "ru": "Хочет для Кагуи знатной жизни и не сразу понимает, что делает её несчастной.",
+        "en": "Wants a noble life for Kaguya and does not immediately see that it makes her unhappy."
+      },
+      "detail": {
+        "ru": "Его любовь и тщеславие неразделимы. Он искренне верит, что счастье — это дворец и титул, и слишком поздно замечает, что Кагуе нужнее ветер и трава.",
+        "en": "His love and vanity are inseparable. He sincerely believes happiness means a palace and a title, and notices too late that Kaguya needs the wind and the grass more."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    },
+    {
+      "id": "sutemaru",
+      "name": {
+        "ru": "Сутэмару",
+        "en": "Sutemaru"
+      },
+      "role": {
+        "ru": "друг детства",
+        "en": "childhood friend"
+      },
+      "description": {
+        "ru": "Связывает Кагую с землёй, полем и свободой.",
+        "en": "Connects Kaguya to the earth, the field and freedom."
+      },
+      "detail": {
+        "ru": "Их дружба — напоминание о жизни, которую она могла бы выбрать. Сутэмару остаётся на земле, и именно поэтому рядом с ним Кагуя вспоминает, кем была до дворца.",
+        "en": "Their friendship is a reminder of the life she could have chosen. Sutemaru stays on the earth, and that is why next to him Kaguya remembers who she was before the court."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    },
+    {
+      "id": "sagami",
+      "name": {
+        "ru": "Госпожа Сагами",
+        "en": "Lady Sagami"
+      },
+      "role": {
+        "ru": "наставница при дворе",
+        "en": "court tutor"
+      },
+      "description": {
+        "ru": "Учит Кагую быть принцессой и не скрывает, что это работа.",
+        "en": "Teaches Kaguya to be a princess and does not hide that it is work."
+      },
+      "detail": {
+        "ru": "Она знает правила двора и следует им без иллюзий. Сагами не злая — она просто живёт в мире, где манеры важнее свободы, и честно передаёт этот мир Кагуе.",
+        "en": "She knows the rules of the court and follows them without illusions. Sagami is not cruel — she simply lives in a world where manners matter more than freedom and honestly passes that world on to Kaguya."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    },
+    {
+      "id": "emperor",
+      "name": {
+        "ru": "Император",
+        "en": "The Emperor"
+      },
+      "role": {
+        "ru": "правитель",
+        "en": "ruler"
+      },
+      "description": {
+        "ru": "Видит в Кагуе не человека, а чудо, которое хочет присвоить.",
+        "en": "Sees Kaguya not as a person but as a wonder to possess."
+      },
+      "detail": {
+        "ru": "Его власть не может удержать то, что принадлежит луне. Император привык, что ему подчиняются, и впервые сталкивается с отказом, который невозможно отменить приказом.",
+        "en": "His power cannot hold what belongs to the moon. The Emperor is used to obedience and meets, for the first time, a refusal that no order can undo."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    }
+  ],
+  "noAudio": true
+}

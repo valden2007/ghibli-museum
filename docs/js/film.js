@@ -1,6 +1,6 @@
-import { loadFilms, loadImages } from './data.js';
+import { loadFilms, loadImages } from './data.js?v=20261207-th3';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
-import { initNav } from './nav.js';
+import { initNav } from './nav.js?v=20261207-th3';
 import { mountCombined } from './motifs/index.js';
 import { initReveal } from './reveal.js';
 import { mountPlayer } from './player/index.js';
@@ -8,13 +8,13 @@ import { mountMusicPlayer } from './music-player.js';
 import { get as getSettings, subscribe as subscribeSettings } from './settings.js';
 import * as sceneAudio from './audio.js';
 import * as sceneKit from './scenes/kit.js';
-import { sceneModules } from './scenes/manifest.js';
+import { sceneModules } from './scenes/manifest.js?v=20261207-th3';
 import { createMotionController } from './motion.js';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261207-qa12';
+const SCENE_VERSION = '20261207-th3';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');
@@ -628,8 +628,11 @@ async function init() {
     const target = document.getElementById(id);
     if (!target) return;
     const header = document.querySelector('.site-header');
-    const top = target.getBoundingClientRect().top + window.scrollY
-      - (header ? header.getBoundingClientRect().height : 0) - 14;
+    const subnav = document.querySelector('#film-subnav');
+    const subnavVisible = subnav && getComputedStyle(subnav).display !== 'none';
+    const offset = (header ? header.getBoundingClientRect().height : 0)
+      + (subnavVisible ? subnav.getBoundingClientRect().height : 0);
+    const top = target.getBoundingClientRect().top + window.scrollY - offset - 14;
     window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
   }, 80);
   if (currentFilm?.id === 'nausicaa') document.body.classList.add('nau-ready');

@@ -1,0 +1,208 @@
+@import url("./takahata-common.css?v=20261207-th3");
+
+/* My Neighbors the Yamadas — ink, paper, four panels, one family. */
+
+html[data-takahata-preflight="yamadas"] #film-hero,
+body[data-film-world="yamadas"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(244, 238, 225, 0.97) 0%, rgba(244, 238, 225, 0.8) 38%, rgba(244, 238, 225, 0.18) 74%),
+    linear-gradient(0deg, #f1eadb 0%, rgba(241, 234, 219, 0.12) 42%, transparent 70%),
+    url("../../img/scenes/yamadas/hero.webp") center 34% / cover no-repeat !important;
+}
+
+html[data-takahata-preflight="yamadas"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(60, 52, 38, 0.024) 0 1px, transparent 1px 6px),
+    radial-gradient(60% 44% at 88% 8%, rgba(201, 74, 58, 0.1), transparent 62%),
+    #f1eadb;
+  color: #24211c;
+}
+
+body[data-film-world="yamadas"] {
+  --th-nav-bg: rgba(248, 242, 228, 0.98);
+  --th-nav-line: rgba(36, 33, 28, 0.28);
+  --th-nav-ink: #24211c;
+  --th-nav-muted: rgba(36, 33, 28, 0.7);
+  --th-nav-accent: #b03428;
+  background:
+    repeating-linear-gradient(0deg, rgba(60, 52, 38, 0.024) 0 1px, transparent 1px 6px),
+    radial-gradient(60% 44% at 88% 8%, rgba(201, 74, 58, 0.1), transparent 62%),
+    #f1eadb;
+  color: #24211c;
+}
+
+body[data-film-world="yamadas"] #film-hero .film-hero-content {
+  max-width: 690px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(22px, 3.2vw, 36px);
+  border: 2px solid #24211c;
+  background: rgba(250, 246, 235, 0.64);
+  box-shadow: 8px 8px 0 rgba(36, 33, 28, 0.14);
+}
+
+body[data-film-world="yamadas"] .film-title {
+  max-width: 14ch;
+  color: #24211c;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.4vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+body[data-film-world="yamadas"] .film-title span { color: #24211c; }
+
+body[data-film-world="yamadas"] .film-meta {
+  color: #c94a3a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="yamadas"] .film-tagline {
+  max-width: 38ch;
+  color: #4b463c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="yamadas"] .th-hero__kicker { color: #c94a3a; }
+body[data-film-world="yamadas"] .th-hero__mark { color: #c94a3a; }
+body[data-film-world="yamadas"] .th-hero__cta {
+  border-color: rgba(201, 74, 58, 0.64);
+  color: #24211c;
+}
+
+body[data-film-world="yamadas"] #film-subnav {
+  border-top-color: rgba(36, 33, 28, 0.18);
+  border-bottom-color: rgba(36, 33, 28, 0.28);
+  background: rgba(248, 242, 228, 0.97);
+  color: #24211c;
+}
+
+body[data-film-world="yamadas"] #film-subnav a.is-active {
+  border-color: #c94a3a;
+  color: #24211c;
+  background: rgba(201, 74, 58, 0.1);
+}
+
+body[data-film-world="yamadas"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="yamadas"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 2px solid #24211c;
+  background: rgba(250, 246, 235, 0.82);
+  box-shadow: 6px 6px 0 rgba(36, 33, 28, 0.12);
+}
+
+body[data-film-world="yamadas"] .film-section h2 {
+  padding-bottom: 9px;
+  border-bottom: 2px solid #24211c;
+  color: #24211c;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+}
+
+body[data-film-world="yamadas"] .film-section p,
+body[data-film-world="yamadas"] .film-section li,
+body[data-film-world="yamadas"] .film-section blockquote {
+  color: #363229;
+  line-height: 1.7;
+}
+
+body[data-film-world="yamadas"] .film-character {
+  border: 2px solid #24211c;
+  background: rgba(250, 246, 235, 0.82);
+  box-shadow: 4px 4px 0 rgba(36, 33, 28, 0.1);
+}
+
+body[data-film-world="yamadas"] .film-character-silhouette {
+  border: 2px solid #24211c;
+  color: #c94a3a;
+  background: #f1eadb;
+}
+
+body[data-film-world="yamadas"] .film-character strong { color: #24211c; }
+body[data-film-world="yamadas"] .film-character p { color: #4b463c; }
+
+body[data-film-world="yamadas"] .film-gallery-item {
+  border: 2px solid #24211c;
+  background: rgba(250, 246, 235, 0.82);
+  box-shadow: 4px 4px 0 rgba(36, 33, 28, 0.1);
+}
+
+body[data-film-world="yamadas"] .film-gallery-item figcaption { color: #4b463c; }
+body[data-film-world="yamadas"] .theme-pill {
+  border-color: #24211c;
+  color: #24211c;
+}
+
+body[data-film-world="yamadas"] .th-moment {
+  background:
+    radial-gradient(60% 48% at 82% 18%, rgba(201, 74, 58, 0.1), transparent 62%),
+    #e9dfca;
+  border-top: 2px solid #24211c;
+  border-bottom: 2px solid #24211c;
+}
+
+body[data-film-world="yamadas"] .th-moment__kicker { color: #c94a3a; }
+body[data-film-world="yamadas"] .th-moment__title {
+  color: #24211c;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+body[data-film-world="yamadas"] .th-moment__lede { color: #4b463c; }
+
+body[data-film-world="yamadas"] .th-stage__toggle {
+  padding: 6px;
+  border: 2px solid #24211c;
+  background: rgba(250, 246, 235, 0.82);
+  box-shadow: 6px 6px 0 rgba(36, 33, 28, 0.12);
+}
+
+body[data-film-world="yamadas"] .th-stage__frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  aspect-ratio: auto;
+  gap: 6px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+body[data-film-world="yamadas"] .th-stage__frame {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #24211c;
+  opacity: 0.58;
+  transition: opacity 220ms ease, border-color 220ms ease;
+}
+
+body[data-film-world="yamadas"] .th-stage__frame.is-active {
+  border: 2px solid #c94a3a;
+  opacity: 1;
+}
+
+body[data-film-world="yamadas"] .th-stage__caption {
+  position: static;
+  grid-column: 1 / -1;
+  padding: 8px 2px 2px;
+  color: #24211c;
+  background: transparent;
+}
+
+body[data-film-world="yamadas"] .th-stage__note {
+  color: #4b463c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="yamadas"] .player-slot { border-color: #24211c; }

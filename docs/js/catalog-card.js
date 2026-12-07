@@ -125,7 +125,7 @@ export function createCatalogCard(film, imageInfo, lang = 'ru') {
 
   card.append(frame, heading, passport);
 
-  if (!film.queued) {
+  if (!film.queued && !film.noAudio) {
     const audioPlayer = document.createElement('film-audio-player');
     audioPlayer.setAttribute('film-id', film.id);
     audioPlayer.setAttribute('compact', '');

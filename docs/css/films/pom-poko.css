@@ -1,0 +1,180 @@
+@import url("./takahata-common.css?v=20261207-th3");
+
+/* Pom Poko — a forest festival poster, wood, moss and vermilion. */
+
+html[data-takahata-preflight="pom-poko"] #film-hero,
+body[data-film-world="pom-poko"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(7, 18, 12, 0.96) 0%, rgba(7, 18, 12, 0.78) 42%, rgba(7, 18, 12, 0.16) 78%),
+    linear-gradient(0deg, #0b1510 0%, rgba(11, 21, 16, 0.18) 42%, transparent 70%),
+    url("../../img/scenes/pom-poko/hero.webp") center 34% / cover no-repeat !important;
+}
+
+body[data-film-world="pom-poko"] {
+  --th-nav-bg: rgba(9, 22, 15, 0.95);
+  --th-nav-line: rgba(201, 119, 42, 0.3);
+  --th-nav-ink: #f0e6c9;
+  --th-nav-muted: rgba(240, 230, 201, 0.68);
+  --th-nav-accent: #c9772a;
+  background:
+    radial-gradient(70% 50% at 12% 8%, rgba(47, 93, 58, 0.3), transparent 62%),
+    radial-gradient(50% 36% at 86% 84%, rgba(201, 119, 42, 0.16), transparent 60%),
+    #0b1510;
+  color: #d9d2b9;
+}
+
+body[data-film-world="pom-poko"] #film-hero .film-hero-content {
+  max-width: 720px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid rgba(201, 119, 42, 0.42);
+  border-top: 5px solid #c9772a;
+  background: linear-gradient(90deg, rgba(9, 22, 15, 0.7), rgba(9, 22, 15, 0.3));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+body[data-film-world="pom-poko"] .film-title {
+  max-width: 12ch;
+  color: #f0e6c9;
+  font-family: "Arial Narrow", "Helvetica Neue", Impact, sans-serif;
+  font-size: clamp(3rem, 7.6vw, 6.6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-shadow: 0 18px 50px rgba(0, 0, 0, 0.56);
+}
+
+body[data-film-world="pom-poko"] .film-title span { color: #f0e6c9; }
+
+body[data-film-world="pom-poko"] .film-meta {
+  color: #c9772a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="pom-poko"] .film-tagline {
+  max-width: 38ch;
+  color: #d9d2b9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="pom-poko"] .th-hero__kicker { color: #c9772a; }
+body[data-film-world="pom-poko"] .th-hero__mark { color: #c9772a; }
+body[data-film-world="pom-poko"] .th-hero__cta {
+  border-color: rgba(201, 119, 42, 0.68);
+  color: #f0e6c9;
+}
+
+body[data-film-world="pom-poko"] #film-subnav {
+  border-top-color: rgba(201, 119, 42, 0.24);
+  border-bottom-color: rgba(201, 119, 42, 0.3);
+  background: rgba(9, 22, 15, 0.94);
+  color: #d9d2b9;
+}
+
+body[data-film-world="pom-poko"] #film-subnav a.is-active {
+  border-color: #c9772a;
+  color: #f0e6c9;
+  background: rgba(201, 119, 42, 0.15);
+}
+
+body[data-film-world="pom-poko"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="pom-poko"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(201, 119, 42, 0.22);
+  border-top: 3px solid rgba(201, 119, 42, 0.62);
+  background:
+    repeating-linear-gradient(90deg, rgba(240, 230, 201, 0.018) 0 1px, transparent 1px 7px),
+    rgba(14, 31, 21, 0.8);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+body[data-film-world="pom-poko"] .film-section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 119, 42, 0.3);
+  color: #f0e6c9;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="pom-poko"] .film-section p,
+body[data-film-world="pom-poko"] .film-section li,
+body[data-film-world="pom-poko"] .film-section blockquote {
+  color: #d9d2b9;
+  line-height: 1.68;
+}
+
+body[data-film-world="pom-poko"] .film-character {
+  border-color: rgba(201, 119, 42, 0.28);
+  background: rgba(27, 47, 32, 0.58);
+}
+
+body[data-film-world="pom-poko"] .film-character-silhouette {
+  border-color: rgba(201, 119, 42, 0.54);
+  color: #e0a25a;
+  background: rgba(201, 119, 42, 0.08);
+}
+
+body[data-film-world="pom-poko"] .film-character strong { color: #f0e6c9; }
+body[data-film-world="pom-poko"] .film-character p { color: #cfc6a9; }
+
+body[data-film-world="pom-poko"] .film-gallery-item {
+  border-color: rgba(201, 119, 42, 0.3);
+  background: rgba(13, 29, 20, 0.78);
+}
+
+body[data-film-world="pom-poko"] .film-gallery-item figcaption { color: #cfc6a9; }
+body[data-film-world="pom-poko"] .theme-pill {
+  border-color: rgba(201, 119, 42, 0.44);
+  color: #e8dcc0;
+}
+
+body[data-film-world="pom-poko"] .th-moment {
+  background:
+    radial-gradient(70% 58% at 50% 38%, rgba(201, 119, 42, 0.13), transparent 66%),
+    #0d1c13;
+  border-top: 1px solid rgba(201, 119, 42, 0.24);
+  border-bottom: 1px solid rgba(201, 119, 42, 0.24);
+}
+
+body[data-film-world="pom-poko"] .th-moment__kicker { color: #c9772a; }
+body[data-film-world="pom-poko"] .th-moment__title {
+  color: #f0e6c9;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+body[data-film-world="pom-poko"] .th-moment__lede { color: #d9d2b9; }
+
+body[data-film-world="pom-poko"] .th-stage__frames {
+  border: 2px solid #c9772a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+}
+
+body[data-film-world="pom-poko"] .th-stage__note {
+  color: #cfc6a9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="pom-poko"] .th-stage__seal {
+  border: 2px solid #c9772a;
+  color: #f0e6c9;
+  background: #7a2f1e;
+}
+
+body[data-film-world="pom-poko"] .player-slot { border-color: rgba(201, 119, 42, 0.32); }

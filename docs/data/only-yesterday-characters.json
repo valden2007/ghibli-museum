@@ -1,0 +1,108 @@
+{
+  "film": "only-yesterday",
+  "title": {
+    "ru": "Только вчера",
+    "en": "Only Yesterday"
+  },
+  "meta": {
+    "ru": {
+      "title": "Голоса памяти",
+      "kicker": "Только вчера · 1991",
+      "intro": "Четыре голоса вокруг одной памяти: взрослая Таэко, её детство, деревня и сестра.",
+      "back": "Вернуться в зал «Только вчера»",
+      "hall": "К экспозиции",
+      "footer": "Только вчера · 1991 · Исао Такахата"
+    },
+    "en": {
+      "title": "Voices of memory",
+      "kicker": "Only Yesterday · 1991",
+      "intro": "Four voices around one memory: adult Taeko, her childhood, the countryside and her sister.",
+      "back": "Back to the Only Yesterday hall",
+      "hall": "To the exhibition",
+      "footer": "Only Yesterday · 1991 · Isao Takahata"
+    }
+  },
+  "characters": [
+    {
+      "id": "taeko",
+      "name": {
+        "ru": "Таэко",
+        "en": "Taeko"
+      },
+      "role": {
+        "ru": "27 лет, служащая из Токио",
+        "en": "27, office worker from Tokyo"
+      },
+      "description": {
+        "ru": "Устала от города и от чужих ожиданий.",
+        "en": "Tired of the city and other people’s expectations."
+      },
+      "detail": {
+        "ru": "Поездка в Ямагату и воспоминания о пятом классе заставляют её услышать собственный голос. Таэко не меняет жизнь в один день — она учится разрешать себе хотеть другого.",
+        "en": "A trip to Yamagata and memories of fifth grade make her hear her own voice. Taeko does not change her life in a day — she learns to allow herself to want something else."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "toshio",
+      "name": {
+        "ru": "Тосио",
+        "en": "Toshio"
+      },
+      "role": {
+        "ru": "фермер из Ямагаты",
+        "en": "farmer from Yamagata"
+      },
+      "description": {
+        "ru": "Говорит мало и точно, работает руками.",
+        "en": "Speaks little and precisely, works with his hands."
+      },
+      "detail": {
+        "ru": "Рядом с ним Таэко впервые за долгое время не нужно торопиться и соответствовать чужому расписанию. Его спокойствие — не равнодушие, а привычка слушать.",
+        "en": "Next to him Taeko does not have to hurry or match someone else’s schedule for the first time in years. His calm is not indifference but the habit of listening."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "young-taeko",
+      "name": {
+        "ru": "Таэко в 1966",
+        "en": "Taeko in 1966"
+      },
+      "role": {
+        "ru": "пятиклассница",
+        "en": "fifth-grader"
+      },
+      "description": {
+        "ru": "Девочка, чьи обиды и мечты продолжают звучать во взрослой жизни.",
+        "en": "A girl whose hurts and dreams keep sounding through adult life."
+      },
+      "detail": {
+        "ru": "Память возвращается к ней не как ностальгия, а как способ понять настоящее. В детских сценах видно, откуда взялись взрослые страхи и желания.",
+        "en": "Memory returns to her not as nostalgia but as a way to understand the present. The childhood scenes show where the adult fears and desires came from."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "sister",
+      "name": {
+        "ru": "Старшая сестра",
+        "en": "Older sister"
+      },
+      "role": {
+        "ru": "сестра Таэко",
+        "en": "Taeko’s sister"
+      },
+      "description": {
+        "ru": "Голос семьи и её ожиданий.",
+        "en": "The voice of family and its expectations."
+      },
+      "detail": {
+        "ru": "Не злая, но очень уверенная в том, как должна выглядеть правильная жизнь. Её советы — часть того давления, от которого Таэко уезжает в деревню.",
+        "en": "Not cruel, but very sure how a proper life should look. Her advice is part of the pressure Taeko leaves for the countryside."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    }
+  ],
+  "noAudio": true
+}

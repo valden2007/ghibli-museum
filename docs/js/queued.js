@@ -2,7 +2,7 @@ import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { initNav } from './nav.js';
 import { createMotionController } from './motion.js';
 import { get as getSettings } from './settings.js';
-import { loadDirectors } from './data.js?v=20261207-qa12';
+import { loadDirectors, loadFilms } from './data.js?v=20261207-th3';
 
 const COPY = {
   ru: {
@@ -45,6 +45,7 @@ const sourceEl = document.querySelector('#queued-source');
 const footEl = document.querySelector('#queued-foot');
 
 let directors = [];
+let allFilms = [];
 let director = null;
 let film = null;
 
@@ -132,15 +133,23 @@ async function init() {
   initLangSwitch();
 
   try {
-    directors = await loadDirectors();
+    const [directorData, filmData] = await Promise.all([loadDirectors(), loadFilms()]);
+    directors = directorData;
+    allFilms = filmData;
     for (const item of directors) {
-      if (Array.isArray(item.films)) {
-        const found = item.films.find((entry) => entry.id === filmId);
-        if (found) {
-          director = item;
-          film = found;
-          break;
+      const entries = Array.isArray(item.films)
+        ? item.films
+        : (item.filmIds || []).map((id) => allFilms.find((entry) => entry.id === id)).filter(Boolean);
+      const found = entries.find((entry) => entry.id === filmId);
+      if (found) {
+        // A finished hall owns this URL now; old cards should land in the hall.
+        if (item.status === 'ready') {
+          location.replace(`film.html?id=${encodeURIComponent(filmId)}`);
+          return;
         }
+        director = item;
+        film = found;
+        break;
       }
     }
   } catch (error) {

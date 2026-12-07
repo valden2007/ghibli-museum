@@ -1,0 +1,108 @@
+{
+  "film": "pom-poko",
+  "title": {
+    "ru": "Помпоко",
+    "en": "Pom Poko"
+  },
+  "meta": {
+    "ru": {
+      "title": "Тануки холмов Тама",
+      "kicker": "Помпоко · 1994",
+      "intro": "Четыре тануки, которые пытаются сохранить лес, пока город наступает.",
+      "back": "Вернуться в зал «Помпоко»",
+      "hall": "К экспозиции",
+      "footer": "Помпоко · 1994 · Исао Такахата"
+    },
+    "en": {
+      "title": "The tanuki of Tama Hills",
+      "kicker": "Pom Poko · 1994",
+      "intro": "Four tanuki trying to keep their forest while the city advances.",
+      "back": "Back to the Pom Poko hall",
+      "hall": "To the exhibition",
+      "footer": "Pom Poko · 1994 · Isao Takahata"
+    }
+  },
+  "characters": [
+    {
+      "id": "shoukichi",
+      "name": {
+        "ru": "Сёкити",
+        "en": "Shoukichi"
+      },
+      "role": {
+        "ru": "молодой тануки",
+        "en": "young tanuki"
+      },
+      "description": {
+        "ru": "Берёт на себя организацию сопротивления и учится говорить с людьми.",
+        "en": "Takes on the organisation of the resistance and learns to speak with humans."
+      },
+      "detail": {
+        "ru": "Его энергия задаёт фильму праздничный ритм, но не отменяет цену поражения. Сёкити взрослеет быстрее, чем хотел бы, и учится жить с тем, что лес не удалось спасти целиком.",
+        "en": "His energy gives the film its festive rhythm but does not cancel the cost of defeat. Shoukichi grows up faster than he would like and learns to live with the fact that the forest was not saved whole."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+    },
+    {
+      "id": "ogin",
+      "name": {
+        "ru": "Огин",
+        "en": "Ogin"
+      },
+      "role": {
+        "ru": "тануки, спутница Сёкити",
+        "en": "tanuki, Shoukichi’s companion"
+      },
+      "description": {
+        "ru": "Смотрит на происходящее трезвее многих и напоминает о цене игры.",
+        "en": "Sees what is happening more soberly than many and reminds them of the price."
+      },
+      "detail": {
+        "ru": "В мире, где все учатся превращаться, она старается не потерять себя. Огин часто оказывается тем голосом, который говорит о последствиях, когда остальные увлечены планом.",
+        "en": "In a world where everyone learns to transform, she tries not to lose herself. Ogin is often the voice that speaks of consequences while the others are absorbed in the plan."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+    },
+    {
+      "id": "gonta",
+      "name": {
+        "ru": "Гонта",
+        "en": "Gonta"
+      },
+      "role": {
+        "ru": "тануки-силач",
+        "en": "strong tanuki"
+      },
+      "description": {
+        "ru": "Готов решать конфликт кулаками и превращением в чудовище.",
+        "en": "Ready to solve the conflict with fists and a monstrous transformation."
+      },
+      "detail": {
+        "ru": "Его ярость понятна, но именно она показывает, что одних трюков недостаточно. Гонта хочет напугать людей и не сразу видит, что страх не возвращает лес.",
+        "en": "His rage is understandable, but it shows that tricks alone are not enough. Gonta wants to frighten the humans and does not immediately see that fear does not bring the forest back."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+    },
+    {
+      "id": "seizaemon",
+      "name": {
+        "ru": "Сэйдзаэмон",
+        "en": "Seizaemon"
+      },
+      "role": {
+        "ru": "старейшина",
+        "en": "elder"
+      },
+      "description": {
+        "ru": "Помнит старые законы леса и понимает, что одних превращений не хватит.",
+        "en": "Remembers the old laws of the forest and knows tricks alone will not be enough."
+      },
+      "detail": {
+        "ru": "Он пытается удержать тануки вместе, пока город наступает. Его опыт не спасает лес, но помогает общине пережить поражение и сохранить память о нём.",
+        "en": "He tries to hold the tanuki together while the city advances. His experience does not save the forest, but it helps the community survive defeat and keep its memory."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko"
+    }
+  ],
+  "noAudio": true
+}

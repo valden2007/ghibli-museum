@@ -1,8 +1,14 @@
 [
   {
     "id": "miyazaki",
-    "name": { "ru": "Хаяо Миядзаки", "en": "Hayao Miyazaki" },
-    "wing": { "ru": "Крыло I", "en": "Wing I" },
+    "name": {
+      "ru": "Хаяо Миядзаки",
+      "en": "Hayao Miyazaki"
+    },
+    "wing": {
+      "ru": "Крыло I",
+      "en": "Wing I"
+    },
     "years": "1984–2023",
     "status": "ready",
     "statusText": {
@@ -26,81 +32,27 @@
   },
   {
     "id": "takahata",
-    "name": { "ru": "Исао Такахата", "en": "Isao Takahata" },
-    "wing": { "ru": "Крыло II", "en": "Wing II" },
+    "name": {
+      "ru": "Исао Такахата",
+      "en": "Isao Takahata"
+    },
+    "wing": {
+      "ru": "Крыло II",
+      "en": "Wing II"
+    },
     "years": "1988–2013",
-    "status": "building",
+    "status": "ready",
     "statusText": {
-      "ru": "Крыло собирается: карточки уже стоят, залы фильмов — в работе.",
-      "en": "Wing in preparation: cards are here, the film halls are being built."
+      "ru": "Залы открыты: пять фильмов, пять миров.",
+      "en": "Halls open: five films, five worlds."
     },
     "prev": "miyazaki",
-    "films": [
-      {
-        "id": "grave-fireflies",
-        "title": { "ru": "Могила светлячков", "en": "Grave of the Fireflies" },
-        "year": 1988,
-        "director": "Исао Такахата",
-        "era": "1980s",
-        "motif": "none",
-        "atmosphere": { "ru": "Пепел", "en": "Ash" },
-        "palette": ["#171514", "#5a2d22", "#c96a3a", "#d9c7a3", "#2a1a1a"],
-        "cover": "img/films-covers/grave-fireflies.webp",
-        "queued": true,
-        "source": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
-      },
-      {
-        "id": "only-yesterday",
-        "title": { "ru": "Только вчера", "en": "Only Yesterday" },
-        "year": 1991,
-        "director": "Исао Такахата",
-        "era": "1990s",
-        "motif": "none",
-        "atmosphere": { "ru": "Спелая пшеница", "en": "Ripe wheat" },
-        "palette": ["#6f7f4a", "#c9a84a", "#e8dcc0", "#8a5a3a", "#3f4a2a"],
-        "cover": "img/films-covers/only-yesterday.webp",
-        "queued": true,
-        "source": "https://ghibli.fandom.com/wiki/Only_Yesterday"
-      },
-      {
-        "id": "pom-poko",
-        "title": { "ru": "Помпоко", "en": "Pom Poko" },
-        "year": 1994,
-        "director": "Исао Такахата",
-        "era": "1990s",
-        "motif": "none",
-        "atmosphere": { "ru": "Бамбук", "en": "Bamboo" },
-        "palette": ["#2f5d3a", "#c97a2a", "#e8d9b0", "#6b8f4e", "#3a2a1a"],
-        "cover": "img/films-covers/pom-poko.webp",
-        "queued": true,
-        "source": "https://ghibli.fandom.com/wiki/Pom_Poko"
-      },
-      {
-        "id": "yamadas",
-        "title": { "ru": "Мои соседи Ямада", "en": "My Neighbors the Yamadas" },
-        "year": 1999,
-        "director": "Исао Такахата",
-        "era": "1990s",
-        "motif": "none",
-        "atmosphere": { "ru": "Тушь", "en": "Ink" },
-        "palette": ["#f0e6d2", "#2a2a2a", "#c94a3a", "#8a7a5a", "#d9c9a3"],
-        "cover": "img/films-covers/yamadas.webp",
-        "queued": true,
-        "source": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
-      },
-      {
-        "id": "kaguya",
-        "title": { "ru": "Сказание о принцессе Кагуя", "en": "The Tale of the Princess Kaguya" },
-        "year": 2013,
-        "director": "Исао Такахата",
-        "era": "2010s",
-        "motif": "none",
-        "atmosphere": { "ru": "Луна", "en": "Moon" },
-        "palette": ["#1a1a1a", "#c9a84a", "#e8dcc0", "#5a4a3a", "#8a6a4a"],
-        "cover": "img/films-covers/kaguya.webp",
-        "queued": true,
-        "source": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
-      }
+    "filmIds": [
+      "grave-fireflies",
+      "only-yesterday",
+      "pom-poko",
+      "yamadas",
+      "kaguya"
     ]
   }
 ]

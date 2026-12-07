@@ -1,13 +1,26 @@
 export async function loadFilms() {
-  const response = await fetch('data/films.json?v=20261207-qa12');
-  if (!response.ok) {
+  const [baseResponse, extraResponse] = await Promise.all([
+    fetch('data/films.json?v=20261207-th3'),
+    fetch('data/takahata-films.json?v=20261207-th3'),
+  ]);
+  if (!baseResponse.ok) {
     throw new Error('Не удалось загрузить films.json');
   }
-  return response.json();
+  const base = await baseResponse.json();
+  let extra = [];
+  if (extraResponse.ok) {
+    extra = await extraResponse.json();
+  } else {
+    console.warn('Takahata film data is not available');
+  }
+  // Wings keep their own order; the shared film list is chronological so the
+  // hall plan and history cards stay in release order across both directors.
+  return [...base, ...(Array.isArray(extra) ? extra : [])]
+    .sort((a, b) => (a.year || 0) - (b.year || 0));
 }
 
 export async function loadDirectors() {
-  const response = await fetch('data/directors.json?v=20261207-qa12');
+  const response = await fetch('data/directors.json?v=20261207-th3');
   if (!response.ok) {
     throw new Error('Не удалось загрузить directors.json');
   }
@@ -15,7 +28,7 @@ export async function loadDirectors() {
 }
 
 export async function loadTimeline() {
-  const response = await fetch('data/timeline.json?v=20261207-qa12');
+  const response = await fetch('data/timeline.json?v=20261207-th3');
   if (!response.ok) {
     throw new Error('Не удалось загрузить timeline.json');
   }

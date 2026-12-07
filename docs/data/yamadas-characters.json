@@ -1,0 +1,128 @@
+{
+  "film": "yamadas",
+  "title": {
+    "ru": "Мои соседи Ямада",
+    "en": "My Neighbors the Yamadas"
+  },
+  "meta": {
+    "ru": {
+      "title": "Пять человек за столом",
+      "kicker": "Мои соседи Ямада · 1999",
+      "intro": "Пять человек за одним столом. Большая жизнь складывается из маленьких сцен.",
+      "back": "Вернуться в зал «Мои соседи Ямада»",
+      "hall": "К экспозиции",
+      "footer": "Мои соседи Ямада · 1999 · Исао Такахата"
+    },
+    "en": {
+      "title": "Five people at one table",
+      "kicker": "My Neighbors the Yamadas · 1999",
+      "intro": "Five people at one table. A whole life is made of small scenes.",
+      "back": "Back to the My Neighbors the Yamadas hall",
+      "hall": "To the exhibition",
+      "footer": "My Neighbors the Yamadas · 1999 · Isao Takahata"
+    }
+  },
+  "characters": [
+    {
+      "id": "takashi",
+      "name": {
+        "ru": "Такаси",
+        "en": "Takashi"
+      },
+      "role": {
+        "ru": "отец",
+        "en": "father"
+      },
+      "description": {
+        "ru": "Устаёт, ворчит и всё равно остаётся опорой семьи.",
+        "en": "Gets tired, grumbles and still remains the family’s support."
+      },
+      "detail": {
+        "ru": "Его раздражение и нежность существуют в одной и той же сцене. Такаси не произносит больших слов о любви, но именно он чаще всего оказывается рядом, когда нужно решить бытовую проблему.",
+        "en": "His irritation and tenderness exist in the same scene. Takashi does not make big speeches about love, but he is most often there when a domestic problem needs solving."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+    },
+    {
+      "id": "matsuko",
+      "name": {
+        "ru": "Мацуко",
+        "en": "Matsuko"
+      },
+      "role": {
+        "ru": "мать",
+        "en": "mother"
+      },
+      "description": {
+        "ru": "Держит дом на себе и умеет ответить одним взглядом.",
+        "en": "Holds the house together and can answer with one look."
+      },
+      "detail": {
+        "ru": "В её бытовых решениях больше любви, чем в любых громких словах. Мацуко знает привычки каждого в семье и умеет напомнить о них без нотаций.",
+        "en": "There is more love in her everyday decisions than in any grand words. Matsuko knows everyone’s habits and can remind them without a lecture."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+    },
+    {
+      "id": "shige",
+      "name": {
+        "ru": "Сигэ",
+        "en": "Shige"
+      },
+      "role": {
+        "ru": "бабушка",
+        "en": "grandmother"
+      },
+      "description": {
+        "ru": "Говорит афоризмами и знает, когда лучше промолчать.",
+        "en": "Speaks in aphorisms and knows when to stay silent."
+      },
+      "detail": {
+        "ru": "Её спокойствие — фон, на котором слышны все семейные бури. Иногда одного её замечания хватает, чтобы взрослые вспомнили, о чём вообще спорят.",
+        "en": "Her calm is the background against which all the family storms are heard. Sometimes one remark from her is enough for the adults to remember what they are actually arguing about."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+    },
+    {
+      "id": "noboru",
+      "name": {
+        "ru": "Нобору",
+        "en": "Noboru"
+      },
+      "role": {
+        "ru": "сын-подросток",
+        "en": "teenage son"
+      },
+      "description": {
+        "ru": "Стесняется родителей и всё равно возвращается домой.",
+        "en": "Is embarrassed by his parents and still comes home."
+      },
+      "detail": {
+        "ru": "Его мир — школа, друзья и попытка понять, кем он хочет быть. Нобору редко говорит о чувствах, но его присутствие связывает поколения семьи.",
+        "en": "His world is school, friends and the attempt to understand who he wants to be. Noboru rarely speaks about feelings, but his presence links the generations of the family."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+    },
+    {
+      "id": "nonoko",
+      "name": {
+        "ru": "Ноноко",
+        "en": "Nonoko"
+      },
+      "role": {
+        "ru": "дочь",
+        "en": "daughter"
+      },
+      "description": {
+        "ru": "Громкая, любопытная и абсолютно уверенная в себе.",
+        "en": "Loud, curious and completely sure of herself."
+      },
+      "detail": {
+        "ru": "Она задаёт вопросы, на которые взрослым не всегда есть ответ. Ноноко — тот человек, который превращает обычный день в событие, даже если никто этого не планировал.",
+        "en": "She asks questions the adults do not always have answers to. Nonoko is the one who turns an ordinary day into an event, even when no one planned it."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/My_Neighbors_the_Yamadas"
+    }
+  ],
+  "noAudio": true
+}

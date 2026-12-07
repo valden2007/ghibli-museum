@@ -1,6 +1,6 @@
-import { loadTimeline, loadFilms, loadHistory } from './data.js';
+import { loadTimeline, loadFilms, loadHistory } from './data.js?v=20261207-th3';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
-import { initNav } from './nav.js';
+import { initNav } from './nav.js?v=20261207-th3';
 import { initReveal } from './reveal.js';
 
 const listEl = document.querySelector('#history-list');
@@ -62,7 +62,7 @@ function filmEntry(id) {
       id,
       year: film.year,
       title: film.title,
-      cover: `img/films/${id}.webp`,
+      cover: film.cover || `img/films/${id}.webp`,
       href: `film.html?id=${encodeURIComponent(id)}`,
     };
   }

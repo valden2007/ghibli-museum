@@ -13,4 +13,9 @@ export const sceneModules = Object.freeze({
   'porco-rosso': './scenes/porco-rosso.js',
   'wind-rises': './scenes/wind-rises.js',
   'boy-heron': './scenes/boy-heron.js',
+  'grave-fireflies': './scenes/takahata.js',
+  'only-yesterday': './scenes/takahata.js',
+  'pom-poko': './scenes/takahata.js',
+  yamadas: './scenes/takahata.js',
+  kaguya: './scenes/takahata.js',
 });

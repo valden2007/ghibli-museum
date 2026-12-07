@@ -1,0 +1,737 @@
+/* Shared structure for the five Isao Takahata halls.
+   Colour, paper, type and motifs are set by each film stylesheet. */
+
+body.th-hall #film-hero {
+  position: relative;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(104px, 12vh, 150px) 0 clamp(64px, 8vh, 100px);
+}
+
+body.th-hall #film-hero .film-hero-content {
+  position: relative;
+  z-index: 3;
+  width: min(calc(100% - 2 * clamp(20px, 5vw, 72px)), 1200px);
+  margin-inline: auto;
+}
+
+body.th-hall #film-hero .hero-vignette { display: none; }
+body.th-hall #act-2 { display: none !important; }
+
+/* The global header takes the material of the current hall. */
+body.th-hall {
+  --th-nav-bg: rgba(10, 9, 8, 0.94);
+  --th-nav-line: rgba(217, 138, 61, 0.28);
+  --th-nav-ink: #f2e5cc;
+  --th-nav-muted: rgba(242, 229, 204, 0.68);
+  --th-nav-accent: #d98a3d;
+}
+
+body.th-hall .site-header {
+  background: var(--th-nav-bg);
+  border-bottom-color: var(--th-nav-line);
+  color: var(--th-nav-ink);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+body.th-hall .site-header .logo {
+  color: var(--th-nav-ink);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  text-shadow: none;
+}
+
+body.th-hall .site-header #main-nav a {
+  color: var(--th-nav-muted);
+  text-shadow: none;
+}
+
+body.th-hall .site-header #main-nav a:hover,
+body.th-hall .site-header #main-nav a.active {
+  color: var(--th-nav-ink);
+}
+
+body.th-hall .site-header #main-nav a.active::after {
+  background: var(--th-nav-accent);
+}
+
+body.th-hall .site-header .lang-switch button,
+body.th-hall .site-header .burger,
+body.th-hall .site-header .settings-btn {
+  color: var(--th-nav-ink);
+  background: color-mix(in srgb, var(--th-nav-ink) 6%, transparent);
+  border-color: var(--th-nav-line);
+}
+
+body.th-hall .site-header .lang-switch button.active {
+  color: var(--th-nav-accent);
+  border-color: var(--th-nav-accent);
+}
+
+body.th-hall .th-hero__extras {
+  position: relative;
+  display: flex;
+  margin-top: clamp(22px, 3.5vh, 38px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+body.th-hall .th-hero__kicker {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.th-hall .th-hero__mark {
+  position: absolute;
+  z-index: 2;
+  top: clamp(6px, 2vh, 22px);
+  right: clamp(8px, 3vw, 44px);
+  color: currentColor;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+body.th-hall .th-hero__cta {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 8px 14px;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+body.th-hall .th-hero__cta:hover,
+body.th-hall .th-hero__cta:focus-visible {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  text-decoration: none;
+}
+
+/* Hall chapter strip: visible only in Takahata halls. */
+body.th-hall #film-subnav {
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  display: flex !important;
+  padding: 8px clamp(12px, 3vw, 28px);
+  gap: 6px;
+  overflow-x: auto;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  scrollbar-width: thin;
+}
+
+body.th-hall #film-subnav a {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+body.th-hall #film-subnav a:hover,
+body.th-hall #film-subnav a:focus-visible {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  opacity: 1;
+  text-decoration: none;
+}
+
+body.th-hall #film-subnav a.is-active {
+  box-shadow: none;
+  opacity: 1;
+  text-decoration: none;
+}
+
+body.th-hall #film-subnav .th-subnav-artifact {
+  border-style: dashed;
+  opacity: 0.9;
+}
+
+body.th-hall .film-section {
+  scroll-margin-top: 128px;
+}
+
+/* The one clickable artifact of the hall. */
+body.th-hall .th-moment {
+  padding: clamp(54px, 8vw, 104px) clamp(16px, 4vw, 40px);
+  scroll-margin-top: 128px;
+}
+
+body.th-hall .th-moment__inner {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+body.th-hall .th-moment__kicker {
+  margin: 0 0 10px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body.th-hall .th-moment__title {
+  max-width: 20ch;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+body.th-hall .th-moment__lede {
+  max-width: 58ch;
+  margin: 0 0 28px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body.th-hall .th-stage {
+  position: relative;
+  width: min(100%, 720px);
+}
+
+body.th-hall .th-stage__toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+body.th-hall .th-stage__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+body.th-hall .th-stage__frames {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  background: #111;
+}
+
+body.th-hall .th-stage__frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+body.th-hall .th-stage__frame.is-active {
+  opacity: 1;
+}
+
+body.th-hall .th-stage__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.th-hall .th-stage__caption {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 14px;
+  color: #f3ecda;
+  background: linear-gradient(0deg, rgba(8, 8, 7, 0.88), rgba(8, 8, 7, 0.08));
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+body.th-hall .th-stage__note {
+  min-height: 3.2em;
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+body.th-hall .th-stage__glow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+body.th-hall .th-stage__glow i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2c96a;
+  box-shadow: 0 0 12px 3px rgba(242, 201, 106, 0.65);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+body.th-hall .th-stage.is-on .th-stage__glow i { opacity: 1; }
+body.th-hall .th-stage__glow i:nth-child(1) { top: 24%; left: 18%; }
+body.th-hall .th-stage__glow i:nth-child(2) { top: 38%; left: 34%; transition-delay: 80ms; }
+body.th-hall .th-stage__glow i:nth-child(3) { top: 62%; left: 24%; transition-delay: 160ms; }
+body.th-hall .th-stage__glow i:nth-child(4) { top: 28%; left: 58%; transition-delay: 240ms; }
+body.th-hall .th-stage__glow i:nth-child(5) { top: 52%; left: 72%; transition-delay: 320ms; }
+body.th-hall .th-stage__glow i:nth-child(6) { top: 72%; left: 54%; transition-delay: 400ms; }
+body.th-hall .th-stage__glow i:nth-child(7) { top: 18%; left: 76%; transition-delay: 480ms; }
+
+body.th-hall .th-stage__year,
+body.th-hall .th-stage__seal,
+body.th-hall .th-stage__moon {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  background: rgba(12, 12, 10, 0.72);
+  pointer-events: none;
+}
+
+body.th-hall .th-stage__year {
+  top: 12px;
+  left: 12px;
+  padding: 5px 8px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+body.th-hall .th-stage__seal,
+body.th-hall .th-stage__moon {
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: 52px;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  transform: rotate(-4deg);
+}
+
+body.th-hall .film-body {
+  position: relative;
+  z-index: 1;
+}
+
+body.th-hall .film-section {
+  margin: 0 0 clamp(18px, 2.6vw, 34px);
+}
+
+body.th-hall .film-section h2 {
+  margin-top: 0;
+}
+
+body.th-hall .film-characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+body.th-hall .film-character {
+  padding: 16px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+
+body.th-hall .film-character-silhouette {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+}
+
+body.th-hall .film-character strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+body.th-hall .film-character p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* The generic grid keeps a display rule; `hidden` needs to win here. */
+body.th-hall #film-characters[hidden] {
+  display: none !important;
+}
+
+/* Character teaser: three doors into the chronicle, not the full roster. */
+body.th-hall .th-people {
+  margin-top: 4px;
+}
+
+body.th-hall .th-people__lead {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+body.th-hall .th-people__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 10px;
+}
+
+body.th-hall .th-person {
+  display: flex;
+  min-height: 88px;
+  padding: 13px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 1px;
+  color: inherit;
+  text-decoration: none;
+}
+
+body.th-hall .th-person:hover,
+body.th-hall .th-person:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  text-decoration: none;
+}
+
+body.th-hall .th-person:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+body.th-hall .th-person__monogram {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+body.th-hall .th-person__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  line-height: 1.2;
+}
+
+body.th-hall .th-person__role {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  opacity: 0.86;
+  text-transform: uppercase;
+}
+
+body.th-hall .th-people__more {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 14px;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+body.th-hall .th-people__more:hover,
+body.th-hall .th-people__more:focus-visible {
+  text-decoration: none;
+  opacity: 0.72;
+}
+
+body.th-hall .film-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+body.th-hall .film-gallery-item {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid currentColor;
+}
+
+body.th-hall .film-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+body.th-hall .film-gallery-item figcaption {
+  padding-top: 7px;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+body.th-hall .film-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.th-hall .theme-pill {
+  padding: 4px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+body.th-hall .film-inspiration {
+  display: grid;
+  gap: 14px;
+}
+
+body.th-hall .film-inspiration-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+body.th-hall .film-inspiration-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+body.th-hall .film-section ul {
+  padding-left: 18px;
+}
+
+body.th-hall .film-section li {
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+
+body.th-hall .film-section a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+body.th-hall .player-slot {
+  border: 1px solid currentColor;
+  background: #0b0b0a;
+}
+
+/* These halls do not have an audio track yet; never leave a dead player. */
+body.th-hall film-audio-player:not([compact]) {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  body.th-hall #film-hero {
+    padding-top: 92px;
+    padding-bottom: 54px;
+  }
+
+  /* A full ticket would sit on top of the reading column on phones; keep the
+     plan one tap away as a compact corner button. */
+  body.th-hall .hall-map {
+    right: 10px;
+    bottom: var(--hall-map-bottom, 12px);
+    left: auto;
+    transform: none;
+  }
+
+  body.th-hall .hall-map__ticket {
+    height: 44px;
+  }
+
+  body.th-hall .hall-map__step,
+  body.th-hall .hall-map__count,
+  body.th-hall .hall-map__name,
+  body.th-hall .hall-map__meter {
+    display: none;
+  }
+
+  body.th-hall .hall-map__open {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    grid-template-columns: 1fr;
+    place-items: center;
+  }
+
+  body.th-hall #film-subnav {
+    top: 64px;
+    padding: 7px 10px;
+  }
+
+  body.th-hall #film-subnav a {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 0.6rem;
+  }
+
+  body.th-hall .film-section {
+    scroll-margin-top: 118px;
+  }
+
+  body.th-hall .th-moment {
+    padding: 44px 16px;
+  }
+
+  body.th-hall .th-moment__title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  body.th-hall .th-stage__frames {
+    aspect-ratio: 4 / 3;
+  }
+
+  body.th-hall .th-hero__mark {
+    font-size: 3.2rem;
+    opacity: 0.12;
+  }
+
+  body.th-hall .film-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.th-hall .film-gallery-item {
+    padding: 6px;
+  }
+
+  body.th-hall .film-characters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  body.th-hall .film-character {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  body.th-hall .film-characters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.th-hall .film-gallery-item figcaption {
+    font-size: 0.64rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.th-hall .th-stage__frame,
+  body.th-hall .th-stage__glow i {
+    transition: none;
+  }
+}
+
+/* Short landscape phones: keep the title, tagline and enter-button in view. */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.th-hall[data-film-world] #film-hero {
+    min-height: 100svh;
+    padding-top: 76px;
+    padding-bottom: 24px;
+    align-items: flex-start;
+  }
+
+  body.th-hall[data-film-world] #film-hero .film-hero-content {
+    max-width: min(72vw, 680px);
+    padding: clamp(14px, 2vw, 22px);
+  }
+
+  body.th-hall[data-film-world] .film-title {
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    line-height: 0.98;
+  }
+
+  body.th-hall[data-film-world] .film-tagline {
+    margin-top: 8px;
+    font-size: 0.94rem;
+  }
+
+  body.th-hall[data-film-world] .th-hero__extras {
+    margin-top: 10px;
+    gap: 8px 16px;
+  }
+
+  body.th-hall[data-film-world] .th-hero__cta {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+
+  body.th-hall .th-hero__mark {
+    font-size: 3rem;
+    opacity: 0.1;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  body.th-hall[data-film-world] #film-hero .film-hero-content {
+    padding: 14px;
+  }
+
+  body.th-hall[data-film-world] .film-title {
+    font-size: clamp(2rem, 4.6vw, 2.9rem);
+  }
+
+  body.th-hall[data-film-world] .film-tagline {
+    margin-top: 6px;
+    font-size: 0.88rem;
+  }
+}

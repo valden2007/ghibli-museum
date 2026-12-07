@@ -1,0 +1,194 @@
+@import url("./takahata-common.css?v=20261207-th3");
+
+/* Only Yesterday — a paper album of 1966 and 1982. */
+
+html[data-takahata-preflight="only-yesterday"] #film-hero,
+body[data-film-world="only-yesterday"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(239, 232, 211, 0.96) 0%, rgba(239, 232, 211, 0.78) 38%, rgba(239, 232, 211, 0.16) 72%),
+    linear-gradient(0deg, #e9e1cd 0%, rgba(233, 225, 205, 0.1) 40%, transparent 68%),
+    url("../../img/scenes/only-yesterday/hero.webp") center 30% / cover no-repeat !important;
+}
+
+html[data-takahata-preflight="only-yesterday"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(94, 73, 42, 0.025) 0 1px, transparent 1px 5px),
+    radial-gradient(70% 50% at 14% 10%, rgba(199, 162, 74, 0.18), transparent 62%),
+    #e9e1cd;
+  color: #3a3428;
+}
+
+body[data-film-world="only-yesterday"] {
+  --th-nav-bg: rgba(243, 236, 218, 0.97);
+  --th-nav-line: rgba(112, 91, 53, 0.3);
+  --th-nav-ink: #2f3a26;
+  --th-nav-muted: rgba(47, 58, 38, 0.7);
+  --th-nav-accent: #8a4326;
+  background:
+    repeating-linear-gradient(0deg, rgba(94, 73, 42, 0.025) 0 1px, transparent 1px 5px),
+    radial-gradient(70% 50% at 14% 10%, rgba(199, 162, 74, 0.18), transparent 62%),
+    #e9e1cd;
+  color: #3a3428;
+}
+
+body[data-film-world="only-yesterday"] #film-hero .film-hero-content {
+  max-width: 660px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid rgba(112, 91, 53, 0.32);
+  border-left: 4px solid #a95f3a;
+  background: rgba(247, 241, 224, 0.66);
+  box-shadow: 0 18px 44px rgba(75, 58, 30, 0.16);
+  backdrop-filter: blur(4px);
+}
+
+body[data-film-world="only-yesterday"] .film-title {
+  max-width: 13ch;
+  color: #2f3a26;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 6.1rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-shadow: 0 10px 30px rgba(70, 55, 30, 0.12);
+}
+
+body[data-film-world="only-yesterday"] .film-title span { color: #2f3a26; }
+
+body[data-film-world="only-yesterday"] .film-meta {
+  color: #8a5a3a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="only-yesterday"] .film-tagline {
+  max-width: 38ch;
+  color: #4a4432;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="only-yesterday"] .th-hero__kicker { color: #8a5a3a; }
+body[data-film-world="only-yesterday"] .th-hero__mark { color: #6e7f4a; }
+body[data-film-world="only-yesterday"] .th-hero__cta {
+  border-color: rgba(76, 93, 52, 0.64);
+  color: #2f3a26;
+}
+
+body[data-film-world="only-yesterday"] #film-subnav {
+  border-top-color: rgba(112, 91, 53, 0.2);
+  border-bottom-color: rgba(112, 91, 53, 0.28);
+  background: rgba(243, 236, 218, 0.96);
+  color: #3a3428;
+}
+
+body[data-film-world="only-yesterday"] #film-subnav a.is-active {
+  border-color: #a95f3a;
+  color: #2f3a26;
+  background: rgba(169, 95, 58, 0.1);
+}
+
+body[data-film-world="only-yesterday"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="only-yesterday"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #c9b990;
+  border-left: 4px solid rgba(169, 95, 58, 0.6);
+  background:
+    repeating-linear-gradient(0deg, rgba(92, 72, 42, 0.022) 0 1px, transparent 1px 4px),
+    rgba(244, 237, 218, 0.8);
+  box-shadow: 0 16px 34px rgba(75, 58, 30, 0.1);
+}
+
+body[data-film-world="only-yesterday"] .film-section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(112, 91, 53, 0.28);
+  color: #2f3a26;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+}
+
+body[data-film-world="only-yesterday"] .film-section p,
+body[data-film-world="only-yesterday"] .film-section li,
+body[data-film-world="only-yesterday"] .film-section blockquote {
+  color: #3a3428;
+  line-height: 1.7;
+}
+
+body[data-film-world="only-yesterday"] .film-character {
+  border-color: #c9b990;
+  background: rgba(247, 241, 227, 0.82);
+}
+
+body[data-film-world="only-yesterday"] .film-character-silhouette {
+  border-color: rgba(76, 93, 52, 0.54);
+  color: #4c5d34;
+  background: rgba(110, 127, 74, 0.08);
+}
+
+body[data-film-world="only-yesterday"] .film-character strong { color: #2f3a26; }
+body[data-film-world="only-yesterday"] .film-character p { color: #5d5442; }
+
+body[data-film-world="only-yesterday"] .film-gallery-item {
+  border-color: #c9b990;
+  background: rgba(247, 241, 227, 0.82);
+  box-shadow: 0 8px 18px rgba(75, 58, 30, 0.12);
+}
+
+body[data-film-world="only-yesterday"] .film-gallery-item figcaption { color: #5d5442; }
+body[data-film-world="only-yesterday"] .theme-pill {
+  border-color: rgba(76, 93, 52, 0.44);
+  color: #3a3428;
+}
+
+body[data-film-world="only-yesterday"] .th-moment {
+  background:
+    radial-gradient(70% 60% at 50% 38%, rgba(199, 162, 74, 0.16), transparent 66%),
+    #e3d8bf;
+  border-top: 1px solid rgba(112, 91, 53, 0.28);
+  border-bottom: 1px solid rgba(112, 91, 53, 0.28);
+}
+
+body[data-film-world="only-yesterday"] .th-moment__kicker { color: #8a5a3a; }
+body[data-film-world="only-yesterday"] .th-moment__title {
+  color: #2f3a26;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="only-yesterday"] .th-moment__lede { color: #4a4432; }
+
+body[data-film-world="only-yesterday"] .th-stage__frames {
+  border-color: #6e5a38;
+  background: #e3d8bf;
+  box-shadow: 0 16px 36px rgba(75, 58, 30, 0.2);
+}
+
+body[data-film-world="only-yesterday"] .th-stage__frame img {
+  object-fit: contain;
+}
+
+body[data-film-world="only-yesterday"] .th-stage__caption {
+  color: #f4edda;
+  background: linear-gradient(0deg, rgba(47, 58, 38, 0.9), rgba(47, 58, 38, 0.06));
+}
+
+body[data-film-world="only-yesterday"] .th-stage__note {
+  color: #5d5442;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="only-yesterday"] .th-stage__year {
+  border-color: rgba(76, 93, 52, 0.42);
+  color: #2f3a26;
+  background: rgba(247, 241, 227, 0.88);
+}
+
+body[data-film-world="only-yesterday"] .player-slot { border-color: #6e5a38; }

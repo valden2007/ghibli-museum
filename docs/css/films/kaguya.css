@@ -1,0 +1,212 @@
+@import url("./takahata-common.css?v=20261207-th3");
+
+/* The Tale of the Princess Kaguya — washi, sumi, bamboo and moon gold. */
+
+html[data-takahata-preflight="kaguya"] #film-hero,
+body[data-film-world="kaguya"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(248, 243, 232, 0.97) 0%, rgba(248, 243, 232, 0.8) 38%, rgba(248, 243, 232, 0.14) 74%),
+    linear-gradient(0deg, #f3eee2 0%, rgba(243, 238, 226, 0.12) 42%, transparent 70%),
+    url("../../img/scenes/kaguya/hero.webp") center 32% / cover no-repeat !important;
+}
+
+html[data-takahata-preflight="kaguya"] body {
+  background:
+    radial-gradient(60% 44% at 86% 8%, rgba(201, 168, 74, 0.14), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(70, 58, 42, 0.02) 0 1px, transparent 1px 6px),
+    #f3eee2;
+  color: #2a2620;
+}
+
+body[data-film-world="kaguya"] {
+  --th-nav-bg: rgba(248, 243, 232, 0.97);
+  --th-nav-line: rgba(74, 64, 46, 0.28);
+  --th-nav-ink: #232019;
+  --th-nav-muted: rgba(35, 32, 25, 0.68);
+  --th-nav-accent: #8a4b2a;
+  background:
+    radial-gradient(60% 44% at 86% 8%, rgba(201, 168, 74, 0.14), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(70, 58, 42, 0.02) 0 1px, transparent 1px 6px),
+    #f3eee2;
+  color: #2a2620;
+}
+
+body[data-film-world="kaguya"] #film-hero .film-hero-content {
+  max-width: 660px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid rgba(74, 64, 46, 0.3);
+  border-top: 4px solid #c9a84a;
+  background: rgba(250, 246, 237, 0.64);
+  box-shadow: 0 18px 44px rgba(60, 48, 30, 0.14);
+  backdrop-filter: blur(3px);
+}
+
+body[data-film-world="kaguya"] .film-title {
+  max-width: 12ch;
+  color: #232019;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(3rem, 7.2vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+body[data-film-world="kaguya"] .film-title span { color: #232019; }
+
+body[data-film-world="kaguya"] .film-meta {
+  color: #8a5a3a;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="kaguya"] .film-tagline {
+  max-width: 38ch;
+  color: #4b4436;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="kaguya"] .th-hero__kicker { color: #8a5a3a; }
+body[data-film-world="kaguya"] .th-hero__mark { color: #6f7a54; }
+body[data-film-world="kaguya"] .th-hero__cta {
+  border-color: rgba(111, 122, 84, 0.6);
+  color: #232019;
+}
+
+body[data-film-world="kaguya"] #film-subnav {
+  border-top-color: rgba(74, 64, 46, 0.18);
+  border-bottom-color: rgba(74, 64, 46, 0.26);
+  background: rgba(248, 243, 232, 0.96);
+  color: #2a2620;
+}
+
+body[data-film-world="kaguya"] #film-subnav a.is-active {
+  border-color: #c9a84a;
+  color: #232019;
+  background: rgba(201, 168, 74, 0.14);
+}
+
+body[data-film-world="kaguya"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="kaguya"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(74, 64, 46, 0.26);
+  border-top: 2px solid rgba(201, 168, 74, 0.7);
+  background:
+    repeating-linear-gradient(0deg, rgba(70, 58, 42, 0.02) 0 1px, transparent 1px 5px),
+    rgba(250, 246, 237, 0.82);
+  box-shadow: 0 16px 34px rgba(60, 48, 30, 0.09);
+}
+
+body[data-film-world="kaguya"] .film-section h2 {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(74, 64, 46, 0.24);
+  color: #232019;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+body[data-film-world="kaguya"] .film-section p,
+body[data-film-world="kaguya"] .film-section li,
+body[data-film-world="kaguya"] .film-section blockquote {
+  color: #383229;
+  line-height: 1.72;
+}
+
+body[data-film-world="kaguya"] .film-character {
+  border-color: rgba(74, 64, 46, 0.28);
+  background: rgba(250, 246, 237, 0.8);
+}
+
+body[data-film-world="kaguya"] .film-character-silhouette {
+  border-color: rgba(111, 122, 84, 0.58);
+  color: #5f6b48;
+  background: rgba(111, 122, 84, 0.08);
+}
+
+body[data-film-world="kaguya"] .film-character strong { color: #232019; }
+body[data-film-world="kaguya"] .film-character p { color: #5a5142; }
+
+body[data-film-world="kaguya"] .film-gallery-item {
+  border-color: rgba(74, 64, 46, 0.28);
+  background: rgba(250, 246, 237, 0.8);
+  box-shadow: 0 8px 18px rgba(60, 48, 30, 0.1);
+}
+
+body[data-film-world="kaguya"] .film-gallery-item figcaption { color: #5a5142; }
+body[data-film-world="kaguya"] .theme-pill {
+  border-color: rgba(111, 122, 84, 0.46);
+  color: #383229;
+}
+
+body[data-film-world="kaguya"] .th-moment {
+  background:
+    radial-gradient(60% 48% at 82% 18%, rgba(201, 168, 74, 0.14), transparent 62%),
+    #e9e2d2;
+  border-top: 1px solid rgba(74, 64, 46, 0.24);
+  border-bottom: 1px solid rgba(74, 64, 46, 0.24);
+}
+
+body[data-film-world="kaguya"] .th-moment__kicker { color: #8a5a3a; }
+body[data-film-world="kaguya"] .th-moment__title {
+  color: #232019;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="kaguya"] .th-moment__lede { color: #4b4436; }
+
+body[data-film-world="kaguya"] .th-stage__frames {
+  border: 1px solid #6f6045;
+  background: #f8f3e8;
+  box-shadow: 0 18px 40px rgba(60, 48, 30, 0.18);
+}
+
+body[data-film-world="kaguya"] .th-stage__note {
+  color: #5a5142;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="kaguya"] .th-stage__moon {
+  border: 2px solid #c9a84a;
+  color: #f8f3e8;
+  background: #4c5b45;
+}
+
+body[data-film-world="kaguya"] .player-slot { border-color: #6f6045; }
+
+@media (max-width: 720px) {
+  body[data-film-world="kaguya"] #film-hero {
+    align-items: flex-end;
+    padding-bottom: 140px;
+    background-position: 0 0, 0 0, 50% 26% !important;
+  }
+
+  body[data-film-world="kaguya"] #film-hero .film-hero-content {
+    padding: 16px 18px;
+  }
+
+  body[data-film-world="kaguya"] .film-title {
+    font-size: clamp(2.2rem, 8.4vw, 2.8rem);
+    line-height: 1;
+  }
+
+  body[data-film-world="kaguya"] .film-tagline {
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+
+  body[data-film-world="kaguya"] .th-hero__extras {
+    margin-top: 14px;
+    gap: 10px;
+  }
+}

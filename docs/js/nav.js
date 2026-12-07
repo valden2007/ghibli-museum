@@ -20,8 +20,19 @@ export function initNav(lenis) {
       if (!target) return;
       e.preventDefault();
       const activeLenis = window.__lenis || lenis;
-      if (activeLenis) activeLenis.scrollTo(target, { offset: -60 });
-      else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (activeLenis) {
+        const header = document.querySelector('.site-header');
+        const subnav = document.querySelector('#film-subnav');
+        const subnavVisible = subnav && getComputedStyle(subnav).display !== 'none';
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        // Lenis already honours scroll-margin-top; applying the header offset
+        // again would land the heading twice as far down.
+        const offset = margin > 0 ? 0 : -((header?.getBoundingClientRect().height || 0)
+          + (subnavVisible ? subnav.getBoundingClientRect().height : 0) + 10);
+        activeLenis.scrollTo(target, { offset });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 

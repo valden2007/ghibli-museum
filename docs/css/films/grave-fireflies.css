@@ -1,0 +1,170 @@
+@import url("./takahata-common.css?v=20261207-th3");
+
+/* Grave of the Fireflies — ash album, ember light, burnt paper. */
+
+html[data-takahata-preflight="grave-fireflies"] #film-hero,
+body[data-film-world="grave-fireflies"] #film-hero {
+  background:
+    linear-gradient(90deg, rgba(9, 8, 7, 0.96) 0%, rgba(9, 8, 7, 0.78) 44%, rgba(9, 8, 7, 0.2) 78%),
+    linear-gradient(0deg, #0a0908 0%, rgba(10, 9, 8, 0.18) 42%, transparent 70%),
+    url("../../img/scenes/grave-fireflies/hero.webp") center 34% / cover no-repeat !important;
+}
+
+body[data-film-world="grave-fireflies"] {
+  --th-nav-bg: rgba(10, 9, 8, 0.95);
+  --th-nav-line: rgba(217, 138, 61, 0.26);
+  --th-nav-ink: #f2e5cc;
+  --th-nav-muted: rgba(242, 229, 204, 0.66);
+  --th-nav-accent: #d98a3d;
+  background:
+    radial-gradient(80% 50% at 18% 8%, rgba(122, 59, 38, 0.2), transparent 62%),
+    radial-gradient(60% 40% at 82% 76%, rgba(217, 138, 61, 0.08), transparent 60%),
+    #0a0908;
+  color: #d8cbb8;
+}
+
+body[data-film-world="grave-fireflies"] #film-hero .film-hero-content {
+  max-width: 690px;
+  margin-left: max(clamp(20px, 7vw, 110px), calc((100vw - 1200px) / 2));
+  padding: clamp(24px, 3.2vw, 38px);
+  border-left: 2px solid #c96a3a;
+  background: linear-gradient(90deg, rgba(12, 10, 8, 0.72), rgba(12, 10, 8, 0.28));
+  backdrop-filter: blur(3px);
+}
+
+body[data-film-world="grave-fireflies"] .film-title {
+  max-width: 11ch;
+  color: #f2e5cc;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(3rem, 7.4vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-shadow: 0 18px 50px rgba(0, 0, 0, 0.62);
+}
+
+body[data-film-world="grave-fireflies"] .film-title span { color: #f2e5cc; }
+
+body[data-film-world="grave-fireflies"] .film-meta {
+  color: #d98a3d;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body[data-film-world="grave-fireflies"] .film-tagline {
+  max-width: 38ch;
+  color: #dbcbb6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-style: italic;
+}
+
+body[data-film-world="grave-fireflies"] .th-hero__kicker { color: #d98a3d; }
+body[data-film-world="grave-fireflies"] .th-hero__mark { color: #d98a3d; }
+body[data-film-world="grave-fireflies"] .th-hero__cta {
+  border-color: rgba(217, 138, 61, 0.64);
+  color: #e8d7ba;
+}
+
+body[data-film-world="grave-fireflies"] #film-subnav {
+  border-top-color: rgba(217, 138, 61, 0.2);
+  border-bottom-color: rgba(217, 138, 61, 0.26);
+  background: rgba(10, 9, 8, 0.94);
+  backdrop-filter: blur(9px);
+  color: #d8cbb8;
+}
+
+body[data-film-world="grave-fireflies"] #film-subnav a.is-active {
+  border-color: #d98a3d;
+  color: #f2e5cc;
+  background: rgba(217, 138, 61, 0.13);
+}
+
+body[data-film-world="grave-fireflies"] #film-content {
+  padding-top: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+body[data-film-world="grave-fireflies"] .film-section {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(217, 138, 61, 0.2);
+  border-left: 2px solid rgba(201, 106, 58, 0.7);
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(0deg, rgba(240, 226, 200, 0.018) 0 1px, transparent 1px 4px),
+    rgba(17, 14, 12, 0.78);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+}
+
+body[data-film-world="grave-fireflies"] .film-section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(217, 138, 61, 0.3);
+  color: #f2e5cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+body[data-film-world="grave-fireflies"] .film-section p,
+body[data-film-world="grave-fireflies"] .film-section li,
+body[data-film-world="grave-fireflies"] .film-section blockquote {
+  color: #d8cbb8;
+  line-height: 1.7;
+}
+
+body[data-film-world="grave-fireflies"] .film-character {
+  border-color: rgba(217, 138, 61, 0.24);
+  background: rgba(28, 21, 17, 0.54);
+}
+
+body[data-film-world="grave-fireflies"] .film-character-silhouette {
+  border-color: rgba(217, 138, 61, 0.5);
+  color: #d98a3d;
+  background: rgba(217, 138, 61, 0.06);
+}
+
+body[data-film-world="grave-fireflies"] .film-character strong { color: #f2e5cc; }
+body[data-film-world="grave-fireflies"] .film-character p { color: #cdbda6; }
+
+body[data-film-world="grave-fireflies"] .film-gallery-item {
+  border-color: rgba(217, 138, 61, 0.28);
+  background: rgba(16, 13, 11, 0.74);
+}
+
+body[data-film-world="grave-fireflies"] .film-gallery-item figcaption { color: #cdbda6; }
+body[data-film-world="grave-fireflies"] .theme-pill {
+  border-color: rgba(217, 138, 61, 0.42);
+  color: #e8d7ba;
+}
+
+body[data-film-world="grave-fireflies"] .th-moment {
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(217, 138, 61, 0.12), transparent 66%),
+    #0d0b09;
+  border-top: 1px solid rgba(217, 138, 61, 0.2);
+  border-bottom: 1px solid rgba(217, 138, 61, 0.2);
+}
+
+body[data-film-world="grave-fireflies"] .th-moment__kicker { color: #d98a3d; }
+body[data-film-world="grave-fireflies"] .th-moment__title {
+  color: #f2e5cc;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="grave-fireflies"] .th-moment__lede { color: #d8cbb8; }
+
+body[data-film-world="grave-fireflies"] .th-stage__frames {
+  border-color: rgba(217, 138, 61, 0.48);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
+}
+
+body[data-film-world="grave-fireflies"] .th-stage__note {
+  color: #cdbda6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+body[data-film-world="grave-fireflies"] .player-slot { border-color: rgba(217, 138, 61, 0.3); }

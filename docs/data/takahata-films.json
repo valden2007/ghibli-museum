@@ -1,0 +1,1228 @@
+[
+  {
+    "id": "grave-fireflies",
+    "title": {
+      "ru": "Могила светлячков",
+      "en": "Grave of the Fireflies"
+    },
+    "year": 1988,
+    "director": "Исао Такахата",
+    "cover": "img/films-covers/grave-fireflies.webp",
+    "trailerId": "wdMaF6yu7Yo",
+    "era": "1980s",
+    "motif": "none",
+    "palette": [
+      "#1b1714",
+      "#7a3b26",
+      "#d98a3d",
+      "#e8d9b0",
+      "#2b2f26"
+    ],
+    "tagline": {
+      "ru": "Война забирает дом. Сестра держит брата за руку.",
+      "en": "War takes the home. A sister holds her brother's hand."
+    },
+    "synopsis": {
+      "ru": "Кобе, последние месяцы Второй мировой. Сайта и его младшая сестра Сэцуко теряют дом, мать и привычный мир. Они пытаются выжить вдвоём — в чужом доме, в пещере у реки, среди людей, которым нет до них дела.",
+      "en": "Kobe, the last months of World War II. Seita and his little sister Setsuko lose their home, their mother and their familiar world. They try to survive together — in a relative's house, in a cave by the river, among people who have no room for them."
+    },
+    "world": {
+      "ru": "Мир фильма — не героическая война, а её изнанка: выжженные кварталы, очереди за рисом, одежда, которую некому постирать. Такахата снимает катастрофу через быт: банку, ложку, кусок арбуза, светлячков в банке. Чем тише сцена, тем сильнее она бьёт.",
+      "en": "The film's world is not heroic war but its underside: burnt districts, rice queues, clothes no one has time to wash. Takahata films catastrophe through ordinary objects — a tin, a spoon, a slice of watermelon, fireflies in a jar. The quieter the scene, the harder it lands."
+    },
+    "plot": {
+      "ru": "После бомбардировки Кобе Сайта спасает Сэцуко из горящего дома. Мать умирает от ожогов, отец служит во флоте и не возвращается. Дети живут у тёти, но её терпение быстро заканчивается. Сайта уходит с сестрой в заброшенную пещеру у реки. Он ворует, ловит светлячков, пытается заменить ей дом — но голод и болезнь сильнее. Сэцуко умирает, а вскоре умирает и Сайта.",
+      "en": "After the Kobe firebombing, Seita rescues Setsuko from their burning home. Their mother dies of burns; their father is at sea and never returns. The children stay with an aunt, but her patience runs out. Seita takes his sister to an abandoned cave by the river. He steals, catches fireflies, tries to replace her home — but hunger and illness are stronger. Setsuko dies, and soon Seita dies too."
+    },
+    "creation": {
+      "ru": "Фильм поставлен по полуавтобиографической повести Акиюки Носаки «Могила светлячков» (1967). Такахата написал сценарий и добивался почти документальной сдержанности: никакой патетики, только поведение детей и предметы вокруг них. Вместе с «Моим соседом Тоторо» фильм вышел двойной программой в 1988 году — контраст между двумя картинами стал частью их судьбы.\n\nХудожник-постановщик — Нидзо Ямамото; музыка — Митио Мамия; главный аниматор — Ёсифуми Кондо. Команда работала с реальными материалами о Кобе и послевоенном быте, а свет и цвет строятся вокруг янтарного огня и пепельного неба.",
+      "en": "The film is based on Akiyuki Nosaka's semi-autobiographical novella Grave of the Fireflies (1967). Takahata wrote the screenplay and aimed for almost documentary restraint: no pathos, only the children's behaviour and the objects around them. It was released as a double feature with My Neighbor Totoro in 1988 — the contrast between the two films became part of their history.\n\nThe art director was Nizo Yamamoto; the music was by Michio Mamiya; the chief animator was Yoshifumi Kondo. The team worked from real material about Kobe and postwar daily life, while the light and colour orbit around amber fire and an ash-grey sky."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Повесть Акиюки Носаки",
+          "en": "Akiyuki Nosaka's novella"
+        },
+        "text": {
+          "ru": "Носака потерял младшую сестру во время войны; книга выросла из этого опыта, а не из героической хроники.",
+          "en": "Nosaka lost his younger sister in the war; the book grew from that experience, not from a heroic chronicle."
+        }
+      },
+      {
+        "title": {
+          "ru": "Кобе после налётов",
+          "en": "Kobe after the raids"
+        },
+        "text": {
+          "ru": "Реальные улицы, очереди и пепел определяют фактуру фильма сильнее любой батальной сцены.",
+          "en": "Real streets, queues and ash shape the film more than any battle scene."
+        }
+      },
+      {
+        "title": {
+          "ru": "Светлячки",
+          "en": "Fireflies"
+        },
+        "text": {
+          "ru": "Короткая жизнь огонька становится образом детства, которое нельзя удержать в банке.",
+          "en": "The brief life of a light becomes an image of childhood that cannot be kept in a jar."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Митио Мамия. Она почти не утешает: струнные и тишина оставляют пространство для дыхания детей.",
+        "en": "Music by Michio Mamiya. It offers little comfort: strings and silence leave room for the children to breathe."
+      },
+      "notes": {
+        "ru": "Режиссёр и сценарий — Исао Такахата. Художник-постановщик — Нидзо Ямамото. Главный аниматор — Ёсифуми Кондо.",
+        "en": "Director and screenplay — Isao Takahata. Art director — Nizo Yamamoto. Chief animator — Yoshifumi Kondo."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Фильм вышел в одну программу с «Моим соседом Тоторо»: трагедия и летняя сказка в один билет.",
+        "en": "It was released on a double bill with My Neighbor Totoro: tragedy and a summer fairy tale on one ticket."
+      },
+      {
+        "ru": "Такахата намеренно убрал из картины пафос и «красивую» смерть.",
+        "en": "Takahata deliberately removed pathos and any 'beautiful' death from the film."
+      },
+      {
+        "ru": "Светлячки здесь не только символ: они показывают, как быстро гаснет то, что кажется живым.",
+        "en": "Fireflies are not only a symbol: they show how quickly what seems alive goes out."
+      },
+      {
+        "ru": "Фильм часто называют одной из самых точных картин о цене войны для гражданских.",
+        "en": "The film is often called one of the most precise portraits of war's cost for civilians."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Цена войны для детей",
+        "en": "The cost of war for children"
+      },
+      {
+        "ru": "Брат и сестра",
+        "en": "Brother and sister"
+      },
+      {
+        "ru": "Голод и безразличие",
+        "en": "Hunger and indifference"
+      },
+      {
+        "ru": "Память и свет",
+        "en": "Memory and light"
+      }
+    ],
+    "characters": [
+      {
+        "id": "seita",
+        "name": {
+          "ru": "Сайта",
+          "en": "Seita"
+        },
+        "role": {
+          "ru": "старший брат",
+          "en": "older brother"
+        },
+        "description": {
+          "ru": "Четырнадцатилетний мальчик, который пытается заменить сестре весь мир.",
+          "en": "A fourteen-year-old boy trying to replace the whole world for his sister."
+        }
+      },
+      {
+        "id": "setsuko",
+        "name": {
+          "ru": "Сэцуко",
+          "en": "Setsuko"
+        },
+        "role": {
+          "ru": "младшая сестра",
+          "en": "little sister"
+        },
+        "description": {
+          "ru": "Четырёхлетняя девочка, для которой война — сначала просто шум, потом голод и потеря.",
+          "en": "A four-year-old girl for whom war is first noise, then hunger and loss."
+        }
+      },
+      {
+        "id": "aunt",
+        "name": {
+          "ru": "Тётя",
+          "en": "Aunt"
+        },
+        "role": {
+          "ru": "родственница в Нисиномии",
+          "en": "relative in Nishinomiya"
+        },
+        "description": {
+          "ru": "Принимает детей, но быстро начинает считать каждый кусок риса.",
+          "en": "Takes the children in, but soon begins counting every grain of rice."
+        }
+      },
+      {
+        "id": "mother",
+        "name": {
+          "ru": "Мать",
+          "en": "Mother"
+        },
+        "role": {
+          "ru": "мать Сайты и Сэцуко",
+          "en": "mother of Seita and Setsuko"
+        },
+        "description": {
+          "ru": "Тяжело ранена при бомбардировке; её смерть запускает путь детей.",
+          "en": "Badly wounded in the bombing; her death sets the children on their road."
+        }
+      },
+      {
+        "id": "father",
+        "name": {
+          "ru": "Отец",
+          "en": "Father"
+        },
+        "role": {
+          "ru": "офицер флота",
+          "en": "naval officer"
+        },
+        "description": {
+          "ru": "Служит на флоте и не возвращается; его отсутствие — одна из главных пустот фильма.",
+          "en": "Serves in the navy and never returns; his absence is one of the film's central voids."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/grave-fireflies/still-1.webp",
+        "alt": {
+          "ru": "Сайта и Сэцуко",
+          "en": "Seita and Setsuko"
+        },
+        "caption": {
+          "ru": "Двое остаются вдвоём.",
+          "en": "Two are left together."
+        }
+      },
+      {
+        "file": "img/scenes/grave-fireflies/still-2.webp",
+        "alt": {
+          "ru": "Светлячки в темноте",
+          "en": "Fireflies in the dark"
+        },
+        "caption": {
+          "ru": "Свет, который гаснет быстрее, чем хочется.",
+          "en": "A light that goes out too soon."
+        }
+      },
+      {
+        "file": "img/films-covers/grave-fireflies.webp",
+        "alt": {
+          "ru": "Постер «Могила светлячков»",
+          "en": "Grave of the Fireflies poster"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Этот зал не про ужас войны вообще, а про то, как быстро заканчивается детство, если взрослые заняты выживанием.",
+      "en": "This hall is not about the horror of war in general, but about how quickly childhood ends when adults are busy surviving."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Grave of the Fireflies",
+        "url": "https://nausicaa.net/wiki/Grave_of_the_Fireflies"
+      },
+      {
+        "label": "Wikipedia — Grave of the Fireflies",
+        "url": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
+      }
+    ],
+    "atmosphere": {
+      "ru": "Пепел",
+      "en": "Ash"
+    },
+    "noAudio": true
+  },
+  {
+    "id": "only-yesterday",
+    "title": {
+      "ru": "Только вчера",
+      "en": "Only Yesterday"
+    },
+    "year": 1991,
+    "director": "Исао Такахата",
+    "cover": "img/films-covers/only-yesterday.webp",
+    "trailerId": "OfkQlZArxw0",
+    "era": "1990s",
+    "motif": "none",
+    "palette": [
+      "#6e7f4a",
+      "#c7a24a",
+      "#efe4c8",
+      "#a95f3a",
+      "#3f4a2e"
+    ],
+    "tagline": {
+      "ru": "Поезд в деревню — и обратно в 1966-й.",
+      "en": "A train to the country — and back to 1966."
+    },
+    "synopsis": {
+      "ru": "Таэко 27 лет, она работает в токийской конторе и устала от города. На каникулах в Ямагате она помогает с урожаем сафлора, знакомится с фермером Тосио — и всё чаще вспоминает себя пятиклассницей 1966 года.",
+      "en": "Taeko is 27, works in a Tokyo office and is tired of the city. On holiday in Yamagata she helps with the safflower harvest, meets farmer Toshio — and increasingly remembers herself as a fifth-grader in 1966."
+    },
+    "world": {
+      "ru": "Мир фильма собран из двух временных слоёв: тёплой, чуть выцветшей памяти о школе и живого, пахнущего травой настоящего. Такахата не противопоставляет их — он показывает, как детские обиды и мечты продолжают работать в взрослом человеке.",
+      "en": "The film is built from two time layers: warm, slightly faded school memories and a living present that smells of grass. Takahata does not oppose them — he shows how childhood hurts and dreams keep working inside an adult."
+    },
+    "plot": {
+      "ru": "Таэко едет из Токио в Ямагату к родственникам, чтобы помочь с сафлором. В поезде и на полях её настигают воспоминания о 1966 годе: первая влюблённость, строгие учителя, ссоры с сёстрами, страх не быть такой, как надо. Рядом с Тосио она впервые за долгое время чувствует, что можно не торопиться. Вернувшись в Токио, Таэко понимает, что хочет выбрать деревню — и возвращается.",
+      "en": "Taeko travels from Tokyo to Yamagata to help her relatives with the safflower harvest. On the train and in the fields, memories of 1966 catch up with her: first love, strict teachers, fights with sisters, the fear of not being the right kind of girl. With Toshio she feels, for the first time in years, that she does not have to hurry. Back in Tokyo, she realises she wants the countryside — and returns."
+    },
+    "creation": {
+      "ru": "Фильм основан на манге «Омохидэ поро поро» Хотару Окамото и Юко Тонэ. Такахата перенёс на экран не столько сюжет, сколько ритм памяти: взрослые сцены дышат, детские вспыхивают. Взрослую Таэко озвучила Мики Имаи, юную — Ёко Хонна; музыка Кацу Хоси, художник-постановщик Кадзуо Ога.\n\nДля своего времени фильм был необычно тихим: без фантастики, без большого конфликта, с долгими пейзажами и разговорами. В США он вышел только в 2016 году — спустя четверть века после японской премьеры.",
+      "en": "The film is based on the manga Omohide Poro Poro by Hotaru Okamoto and Yuko Tone. Takahata translated not so much the plot as the rhythm of memory: adult scenes breathe, childhood scenes flare. Adult Taeko is voiced by Miki Imai, young Taeko by Yoko Honna; music by Katz Hoshi, art direction by Kazuo Oga.\n\nFor its time the film was unusually quiet: no fantasy, no huge conflict, long landscapes and conversations. It reached US cinemas only in 2016, a quarter of a century after its Japanese premiere."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Манга и детство",
+          "en": "Manga and childhood"
+        },
+        "text": {
+          "ru": "Четырёхпанельная бытовая манга дала фильму фрагментарность и честность мелочей.",
+          "en": "The slice-of-life manga gave the film its fragmentary structure and honesty about small things."
+        }
+      },
+      {
+        "title": {
+          "ru": "Ямагата",
+          "en": "Yamagata"
+        },
+        "text": {
+          "ru": "Поля сафлора, деревенский дом и работа руками становятся не фоном, а способом думать.",
+          "en": "Safflower fields, a country house and manual work become not a backdrop but a way of thinking."
+        }
+      },
+      {
+        "title": {
+          "ru": "Возраст 27",
+          "en": "Being 27"
+        },
+        "text": {
+          "ru": "Фильм честно говорит о давлении «пора выходить замуж» и о праве выбрать другую жизнь.",
+          "en": "The film is honest about the pressure to marry and the right to choose another life."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Кацу Хоси. Мелодия не подчёркивает ностальгию, а оставляет её в воздухе.",
+        "en": "Music by Katz Hoshi. The melody does not underline nostalgia; it leaves it in the air."
+      },
+      "notes": {
+        "ru": "Режиссёр и сценарий — Исао Такахата. Художник-постановщик — Кадзуо Ога. По манге Хотару Окамото и Юко Тонэ.",
+        "en": "Director and screenplay — Isao Takahata. Art director — Kazuo Oga. Based on the manga by Hotaru Okamoto and Yuko Tone."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Взрослая и юная Таэко говорят разными голосами — Мики Имаи и Ёко Хонна.",
+        "en": "Adult and young Taeko have different voices — Miki Imai and Yoko Honna."
+      },
+      {
+        "ru": "Фильм почти не использует фантастику: память здесь и есть главный механизм.",
+        "en": "The film uses almost no fantasy: memory itself is the main mechanism."
+      },
+      {
+        "ru": "Сцены сафлора и деревенской работы рисовались с натуры.",
+        "en": "The safflower and farm-work scenes were drawn from life."
+      },
+      {
+        "ru": "Американская премьера состоялась только в 2016 году.",
+        "en": "Its American premiere came only in 2016."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Память",
+        "en": "Memory"
+      },
+      {
+        "ru": "Взросление",
+        "en": "Growing up"
+      },
+      {
+        "ru": "Выбор места",
+        "en": "Choosing a place"
+      },
+      {
+        "ru": "Право на свою жизнь",
+        "en": "The right to one's own life"
+      }
+    ],
+    "characters": [
+      {
+        "id": "taeko",
+        "name": {
+          "ru": "Таэко",
+          "en": "Taeko"
+        },
+        "role": {
+          "ru": "27 лет, служащая",
+          "en": "27, office worker"
+        },
+        "description": {
+          "ru": "Устала от Токио и от чужих ожиданий; учится слышать собственный голос.",
+          "en": "Tired of Tokyo and other people's expectations; learning to hear her own voice."
+        }
+      },
+      {
+        "id": "toshio",
+        "name": {
+          "ru": "Тосио",
+          "en": "Toshio"
+        },
+        "role": {
+          "ru": "фермер",
+          "en": "farmer"
+        },
+        "description": {
+          "ru": "Живёт в Ямагате, говорит мало и точно; рядом с ним Таэко не нужно спешить.",
+          "en": "Lives in Yamagata, speaks little and precisely; next to him Taeko does not have to hurry."
+        }
+      },
+      {
+        "id": "young-taeko",
+        "name": {
+          "ru": "Таэко в 1966",
+          "en": "Taeko in 1966"
+        },
+        "role": {
+          "ru": "пятиклассница",
+          "en": "fifth-grader"
+        },
+        "description": {
+          "ru": "Её детские обиды и мечты продолжают звучать в взрослой жизни.",
+          "en": "Her childhood hurts and dreams keep sounding through adult life."
+        }
+      },
+      {
+        "id": "sister",
+        "name": {
+          "ru": "Старшая сестра",
+          "en": "Older sister"
+        },
+        "role": {
+          "ru": "сестра Таэко",
+          "en": "Taeko's sister"
+        },
+        "description": {
+          "ru": "Голос семьи и её ожиданий; не злая, но очень уверенная в том, как надо.",
+          "en": "The voice of family and its expectations; not cruel, but very sure how things should be."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/only-yesterday/still-1.webp",
+        "alt": {
+          "ru": "Таэко и деревенский дом",
+          "en": "Taeko and the country house"
+        },
+        "caption": {
+          "ru": "Память приходит без предупреждения.",
+          "en": "Memory arrives without warning."
+        }
+      },
+      {
+        "file": "img/scenes/only-yesterday/still-2.webp",
+        "alt": {
+          "ru": "Школьные подруги",
+          "en": "School friends"
+        },
+        "caption": {
+          "ru": "1966-й, пятый класс.",
+          "en": "1966, fifth grade."
+        }
+      },
+      {
+        "file": "img/films-covers/only-yesterday.webp",
+        "alt": {
+          "ru": "Постер «Только вчера»",
+          "en": "Only Yesterday poster"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый тихий фильм Такахаты — и, возможно, самый точный: здесь взросление показано не событием, а привычкой возвращаться в один и тот же класс.",
+      "en": "Takahata's quietest film — and perhaps his most precise: growing up is shown not as an event but as the habit of returning to the same classroom."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Only Yesterday",
+        "url": "https://nausicaa.net/wiki/Only_Yesterday"
+      },
+      {
+        "label": "Wikipedia — Only Yesterday",
+        "url": "https://en.wikipedia.org/wiki/Only_Yesterday_(1991_film)"
+      }
+    ],
+    "atmosphere": {
+      "ru": "Спелая пшеница",
+      "en": "Ripe wheat"
+    },
+    "noAudio": true
+  },
+  {
+    "id": "pom-poko",
+    "title": {
+      "ru": "Помпоко",
+      "en": "Pom Poko"
+    },
+    "year": 1994,
+    "director": "Исао Такахата",
+    "cover": "img/films-covers/pom-poko.webp",
+    "trailerId": "OByMAt1FzAk",
+    "era": "1990s",
+    "motif": "none",
+    "palette": [
+      "#2f5d3a",
+      "#c9772a",
+      "#e8d9b0",
+      "#7a9e4e",
+      "#33251a"
+    ],
+    "tagline": {
+      "ru": "Лес не умеет просить. Он умеет превращаться.",
+      "en": "The forest cannot ask. It can transform."
+    },
+    "synopsis": {
+      "ru": "Тануки из холмов Тама узнают, что их лес собираются застроить. Они учатся превращаться, пугать людей и вести переговоры — но город наступает быстрее, чем магия успевает помочь.",
+      "en": "The tanuki of the Tama Hills learn that their forest is to be built over. They learn to transform, to scare humans and to negotiate — but the city advances faster than magic can help."
+    },
+    "world": {
+      "ru": "Этот мир живёт на стыке двух традиций: реалистичного пейзажа и народной карикатуры. Тануки могут быть смешными, страшными и трагическими в одной сцене. Такахата использует эту двойственность, чтобы говорить о выживании без сладкой сказки.",
+      "en": "This world lives between two traditions: realistic landscape and folk caricature. The tanuki can be funny, frightening and tragic in one scene. Takahata uses that doubleness to talk about survival without a sweet fairy tale."
+    },
+    "plot": {
+      "ru": "Молодой тануки Сёкити и его сородичи решают остановить стройку в холмах Тама. Они учатся превращаться в людей и предметы, устраивают «войны» с рабочими, ищут союзников среди старых духов. Часть плана срабатывает, часть оборачивается против них. В финале лес всё равно отступает, а тануки учатся жить рядом с людьми — кто в облике человека, кто в памяти.",
+      "en": "Young tanuki Shoukichi and his kin decide to stop the development of the Tama Hills. They learn to transform into people and objects, stage 'wars' with the workers, and look for allies among old spirits. Part of the plan works, part turns against them. In the end the forest still retreats, and the tanuki learn to live beside humans — some in human form, some in memory."
+    },
+    "creation": {
+      "ru": "Такахата написал сценарий сам, опираясь на японский фольклор о тануки-оборотнях. Художник-постановщик Кадзуо Ога построил два визуальных регистра: почти документальные пейзажи Тама и гротескные народные сцены. Музыка группы Shang Shang Typhoon добавляет фильму праздничную, почти балаганную энергию.\n\nФильм вышел в 1994 году и стал одним из самых необычных проектов студии: экологическая сатира, эпос о поражении и комедия о превращениях одновременно.",
+      "en": "Takahata wrote the screenplay himself, drawing on Japanese folklore about shape-shifting tanuki. Art director Kazuo Oga built two visual registers: almost documentary Tama landscapes and grotesque folk scenes. Music by Shang Shang Typhoon gives the film a festive, almost fairground energy.\n\nReleased in 1994, it became one of the studio's strangest projects: an ecological satire, an epic of defeat and a comedy of transformation at once."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Тануки-оборотни",
+          "en": "Shape-shifting tanuki"
+        },
+        "text": {
+          "ru": "Фольклор даёт фильму не магию ради магии, а язык для разговора о приспособлении.",
+          "en": "Folklore gives the film not magic for its own sake but a language for talking about adaptation."
+        }
+      },
+      {
+        "title": {
+          "ru": "Холмы Тама",
+          "en": "The Tama Hills"
+        },
+        "text": {
+          "ru": "Реальное место застройки стало точкой столкновения города и леса.",
+          "en": "A real development site became the point where city and forest collide."
+        }
+      },
+      {
+        "title": {
+          "ru": "Два стиля",
+          "en": "Two styles"
+        },
+        "text": {
+          "ru": "Реализм и карикатура позволяют показать и потерю, и её комическую сторону.",
+          "en": "Realism and caricature let the film show both loss and its comic side."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Shang Shang Typhoon. Праздничный ритм делает финальную потерю ещё более горькой.",
+        "en": "Music by Shang Shang Typhoon. The festive rhythm makes the final loss even more bitter."
+      },
+      "notes": {
+        "ru": "Режиссёр и сценарий — Исао Такахата. Художник-постановщик — Кадзуо Ога. Продюсер — Тосио Судзуки.",
+        "en": "Director and screenplay — Isao Takahata. Art director — Kazuo Oga. Producer — Toshio Suzuki."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Название фильма отсылает к «Помпоко» — звуку, с которым тануки бьют себя по животу.",
+        "en": "The title refers to 'pom-poko', the sound of a tanuki drumming its own belly."
+      },
+      {
+        "ru": "В фильме соседствуют реалистичные пейзажи и почти карикатурные сцены превращений.",
+        "en": "Realistic landscapes and almost caricatured transformation scenes sit side by side."
+      },
+      {
+        "ru": "История о застройке Тамa основана на реальном конфликте вокруг земель.",
+        "en": "The story of the Tama development is rooted in a real conflict over land."
+      },
+      {
+        "ru": "Финал не обещает победы: лес отступает, но память о нём остаётся.",
+        "en": "The ending promises no victory: the forest retreats, but the memory of it remains."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Город против леса",
+        "en": "City against forest"
+      },
+      {
+        "ru": "Приспособление",
+        "en": "Adaptation"
+      },
+      {
+        "ru": "Фольклор и современность",
+        "en": "Folklore and modernity"
+      },
+      {
+        "ru": "Поражение без сентиментальности",
+        "en": "Defeat without sentimentality"
+      }
+    ],
+    "characters": [
+      {
+        "id": "shoukichi",
+        "name": {
+          "ru": "Сёкити",
+          "en": "Shoukichi"
+        },
+        "role": {
+          "ru": "молодой тануки",
+          "en": "young tanuki"
+        },
+        "description": {
+          "ru": "Берёт на себя организацию сопротивления и учится говорить с людьми.",
+          "en": "Takes on the organisation of the resistance and learns to speak with humans."
+        }
+      },
+      {
+        "id": "ogin",
+        "name": {
+          "ru": "Огин",
+          "en": "Ogin"
+        },
+        "role": {
+          "ru": "тануки, спутница Сёкити",
+          "en": "tanuki, Shoukichi's companion"
+        },
+        "description": {
+          "ru": "Смотрит на происходящее трезвее многих и напоминает о цене игры.",
+          "en": "Sees what is happening more soberly than many and reminds them of the price."
+        }
+      },
+      {
+        "id": "gonta",
+        "name": {
+          "ru": "Гонта",
+          "en": "Gonta"
+        },
+        "role": {
+          "ru": "тануки-силач",
+          "en": "strong tanuki"
+        },
+        "description": {
+          "ru": "Готов решать конфликт кулаками и превращением в чудовище.",
+          "en": "Ready to solve the conflict with fists and a monstrous transformation."
+        }
+      },
+      {
+        "id": "seizaemon",
+        "name": {
+          "ru": "Сэйдзаэмон",
+          "en": "Seizaemon"
+        },
+        "role": {
+          "ru": "старейшина",
+          "en": "elder"
+        },
+        "description": {
+          "ru": "Помнит старые законы леса и понимает, что одних трюков не хватит.",
+          "en": "Remembers the old laws of the forest and knows tricks alone will not be enough."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/pom-poko/still-1.webp",
+        "alt": {
+          "ru": "Тануки в лесу",
+          "en": "Tanuki in the forest"
+        },
+        "caption": {
+          "ru": "Лес, который ещё можно защитить.",
+          "en": "A forest that can still be defended."
+        }
+      },
+      {
+        "file": "img/scenes/pom-poko/still-2.webp",
+        "alt": {
+          "ru": "Тануки в траве",
+          "en": "Tanuki in the grass"
+        },
+        "caption": {
+          "ru": "Смотреть на людей снизу.",
+          "en": "Watching humans from below."
+        }
+      },
+      {
+        "file": "img/films-covers/pom-poko.webp",
+        "alt": {
+          "ru": "Постер «Помпоко»",
+          "en": "Pom Poko poster"
+        },
+        "caption": {
+          "ru": "Праздничная афиша превращений.",
+          "en": "A festival bill of transformations."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Такахата делает экологическую притчу без злодеев: проигрывают все, потому что город и лес говорят на разных языках.",
+      "en": "Takahata makes an ecological parable without villains: everyone loses because city and forest speak different languages."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — Pom Poko",
+        "url": "https://nausicaa.net/wiki/Pom_Poko"
+      },
+      {
+        "label": "Wikipedia — Pom Poko",
+        "url": "https://en.wikipedia.org/wiki/Pom_Poko"
+      }
+    ],
+    "atmosphere": {
+      "ru": "Бамбук",
+      "en": "Bamboo"
+    },
+    "noAudio": true
+  },
+  {
+    "id": "yamadas",
+    "title": {
+      "ru": "Мои соседи Ямада",
+      "en": "My Neighbors the Yamadas"
+    },
+    "year": 1999,
+    "director": "Исао Такахата",
+    "cover": "img/films-covers/yamadas.webp",
+    "trailerId": "oJD0k7hWc6M",
+    "era": "1990s",
+    "motif": "none",
+    "palette": [
+      "#f0e6d2",
+      "#24211c",
+      "#c94a3a",
+      "#8a7a5a",
+      "#d9c9a3"
+    ],
+    "tagline": {
+      "ru": "Большая жизнь в маленьких сценах.",
+      "en": "A whole life in small scenes."
+    },
+    "synopsis": {
+      "ru": "Семья Ямада живёт обычной жизнью в Токио: ссоры, покупки, школа, бабушкины советы, дождь за окном. Фильм собран из коротких эпизодов и не пытается превратить быт в приключение — он и есть приключение.",
+      "en": "The Yamada family lives an ordinary life in Tokyo: arguments, shopping, school, grandmother's advice, rain at the window. The film is built from short episodes and never turns daily life into an adventure — it already is one."
+    },
+    "world": {
+      "ru": "Мир фильма — это лист бумаги, на котором живут люди. Линия может быть неточной, цвет — пятном, фон — белым. Такахата переносит на экран логику четырёхпанельной манги: короткая сцена, пауза, шутка, неожиданная нежность.",
+      "en": "The film's world is a sheet of paper on which people live. A line can be imprecise, colour can be a stain, background can be white. Takahata brings the logic of four-panel manga to the screen: a short scene, a pause, a joke, an unexpected tenderness."
+    },
+    "plot": {
+      "ru": "У фильма нет одного сюжета. Мы видим отца Такаси, мать Мацуко, бабушку Сигэ, сына Нобору и дочь Ноноко в череде бытовых эпизодов: забытые покупки, школьные тревоги, семейный ужин, поездка, разговор о будущем. Каждая сцена — маленькая новелла о том, как семья держится вместе, даже когда никто не говорит «я тебя люблю».",
+      "en": "The film has no single plot. We see father Takashi, mother Matsuko, grandmother Shige, son Noboru and daughter Nonoko through domestic episodes: forgotten shopping, school worries, a family dinner, a trip, a conversation about the future. Each scene is a small story about how a family holds together even when no one says 'I love you'."
+    },
+    "creation": {
+      "ru": "Фильм основан на четырёхпанельной манге Хисаити Исии. Такахата и команда сознательно ушли от привычной «гладкой» анимации Ghibli: линии оставили живыми, цвет — акварельным, композицию — почти комиксной. Это один из первых больших экспериментов студии с цифровой линией и заливкой.\n\nМузыку написала Акико Яно; короткие песни и стихи становятся частью семейного разговора. Фильм не строится на большом конфликте — его сила в узнаваемости мелочей.",
+      "en": "The film is based on Hisaichi Ishii's four-panel manga. Takahata and the team deliberately moved away from Ghibli's usual polished animation: lines stayed alive, colour became watercolour, composition almost comic-strip. It was one of the studio's first major experiments with digital line and paint.\n\nMusic was written by Akiko Yano; short songs and poems become part of the family conversation. The film does not rely on a big conflict — its strength is the recognisability of small things."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Манга Хисаити Исии",
+          "en": "Hisaichi Ishii's manga"
+        },
+        "text": {
+          "ru": "Четыре панели учат фильм не бояться паузы и бытовой шутки.",
+          "en": "Four panels teach the film not to fear a pause or a domestic joke."
+        }
+      },
+      {
+        "title": {
+          "ru": "Белый лист",
+          "en": "White paper"
+        },
+        "text": {
+          "ru": "Пустое пространство здесь не ошибка, а место для зрителя.",
+          "en": "Empty space here is not a mistake but room for the viewer."
+        }
+      },
+      {
+        "title": {
+          "ru": "Обычная семья",
+          "en": "An ordinary family"
+        },
+        "text": {
+          "ru": "Никакой героики: узнаваемость важнее масштаба.",
+          "en": "No heroics: recognition matters more than scale."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Акико Яно. Песни звучат как домашние комментарии, а не как саундтрек.",
+        "en": "Music by Akiko Yano. Songs sound like domestic comments, not a soundtrack."
+      },
+      "notes": {
+        "ru": "Режиссёр и сценарий — Исао Такахата. По манге Хисаити Исии. Художник-постановщик — Ёдзи Такэсигэ.",
+        "en": "Director and screenplay — Isao Takahata. Based on the manga by Hisaichi Ishii. Art director — Yoji Takeshige."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Фильм собран из коротких эпизодов, а не из одного сюжета.",
+        "en": "The film is assembled from short episodes, not one plot."
+      },
+      {
+        "ru": "Визуальный стиль намеренно неровный: линия, пятно, белый лист.",
+        "en": "The visual style is deliberately uneven: line, stain, white paper."
+      },
+      {
+        "ru": "Это одна из первых больших работ Ghibli с цифровой линией и заливкой.",
+        "en": "It is one of Ghibli's first major works with digital line and paint."
+      },
+      {
+        "ru": "Юмор здесь семейный, бытовой и иногда очень тихий.",
+        "en": "The humour is domestic, familial and sometimes very quiet."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Семья",
+        "en": "Family"
+      },
+      {
+        "ru": "Быт как чудо",
+        "en": "Daily life as a wonder"
+      },
+      {
+        "ru": "Терпение",
+        "en": "Patience"
+      },
+      {
+        "ru": "Смех без злобы",
+        "en": "Laughter without cruelty"
+      }
+    ],
+    "characters": [
+      {
+        "id": "takashi",
+        "name": {
+          "ru": "Такаси",
+          "en": "Takashi"
+        },
+        "role": {
+          "ru": "отец",
+          "en": "father"
+        },
+        "description": {
+          "ru": "Устаёт, ворчит, но остаётся опорой семьи.",
+          "en": "Gets tired, grumbles, but remains the family's support."
+        }
+      },
+      {
+        "id": "matsuko",
+        "name": {
+          "ru": "Мацуко",
+          "en": "Matsuko"
+        },
+        "role": {
+          "ru": "мать",
+          "en": "mother"
+        },
+        "description": {
+          "ru": "Держит дом на себе и умеет ответить одним взглядом.",
+          "en": "Holds the house together and can answer with one look."
+        }
+      },
+      {
+        "id": "shige",
+        "name": {
+          "ru": "Сигэ",
+          "en": "Shige"
+        },
+        "role": {
+          "ru": "бабушка",
+          "en": "grandmother"
+        },
+        "description": {
+          "ru": "Говорит афоризмами и знает, когда лучше промолчать.",
+          "en": "Speaks in aphorisms and knows when to stay silent."
+        }
+      },
+      {
+        "id": "noboru",
+        "name": {
+          "ru": "Нобору",
+          "en": "Noboru"
+        },
+        "role": {
+          "ru": "сын-подросток",
+          "en": "teenage son"
+        },
+        "description": {
+          "ru": "Стесняется родителей и всё равно возвращается домой.",
+          "en": "Is embarrassed by his parents and still comes home."
+        }
+      },
+      {
+        "id": "nonoko",
+        "name": {
+          "ru": "Ноноко",
+          "en": "Nonoko"
+        },
+        "role": {
+          "ru": "дочь",
+          "en": "daughter"
+        },
+        "description": {
+          "ru": "Громкая, любопытная и абсолютно уверенная в себе.",
+          "en": "Loud, curious and completely sure of herself."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/yamadas/still-1.webp",
+        "alt": {
+          "ru": "Семья Ямада",
+          "en": "The Yamada family"
+        },
+        "caption": {
+          "ru": "Все вместе — уже сюжет.",
+          "en": "Together is already a plot."
+        }
+      },
+      {
+        "file": "img/scenes/yamadas/still-2.webp",
+        "alt": {
+          "ru": "Бабушка и семья",
+          "en": "Grandmother and family"
+        },
+        "caption": {
+          "ru": "Тишина, в которой слышно дом.",
+          "en": "A silence in which the house can be heard."
+        }
+      },
+      {
+        "file": "img/films-covers/yamadas.webp",
+        "alt": {
+          "ru": "Постер «Мои соседи Ямада»",
+          "en": "My Neighbors the Yamadas poster"
+        },
+        "caption": {
+          "ru": "Четыре панели, одна семья.",
+          "en": "Four panels, one family."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый лёгкий фильм Такахаты на самом деле самый смелый: он верит, что обычная семья заслуживает большого экрана.",
+      "en": "Takahata's lightest film is actually his boldest: it believes an ordinary family deserves a big screen."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — My Neighbors the Yamadas",
+        "url": "https://nausicaa.net/wiki/My_Neighbors_the_Yamadas"
+      },
+      {
+        "label": "Wikipedia — My Neighbors the Yamadas",
+        "url": "https://en.wikipedia.org/wiki/My_Neighbors_the_Yamadas"
+      }
+    ],
+    "atmosphere": {
+      "ru": "Тушь",
+      "en": "Ink"
+    },
+    "noAudio": true
+  },
+  {
+    "id": "kaguya",
+    "title": {
+      "ru": "Сказание о принцессе Кагуя",
+      "en": "The Tale of the Princess Kaguya"
+    },
+    "year": 2013,
+    "director": "Исао Такахата",
+    "cover": "img/films-covers/kaguya.webp",
+    "trailerId": "PZK2y9NAaNo",
+    "era": "2010s",
+    "motif": "none",
+    "palette": [
+      "#171512",
+      "#c9a84a",
+      "#efe4c8",
+      "#8a5a4a",
+      "#7aa0b8"
+    ],
+    "tagline": {
+      "ru": "Она пришла из бамбука. Она помнит луну.",
+      "en": "She came from bamboo. She remembers the moon."
+    },
+    "synopsis": {
+      "ru": "Бамбукоруб находит в стебле крошечную девочку. Она растёт с невероятной скоростью, становится красавицей, которую хотят заполучить принцы и сам император, — но помнит, что её дом не здесь.",
+      "en": "A bamboo cutter finds a tiny girl inside a stalk. She grows with impossible speed, becomes a beauty sought by princes and the Emperor himself — but remembers that her home is not here."
+    },
+    "world": {
+      "ru": "Мир фильма нарисован как оживший свиток: линия дрожит, цвет ложится пятнами, белое пространство дышит. Земля — бамбук, поле, деревенский дом; двор — золото, шёлк и правила. Чем ближе Кагуя к людям, тем теплее краски; чем ближе к луне, тем холоднее свет.",
+      "en": "The film's world is drawn like a living scroll: the line trembles, colour lands in stains, white space breathes. Earth is bamboo, field, a country house; the court is gold, silk and rules. The closer Kaguya is to people, the warmer the colours; the closer to the moon, the colder the light."
+    },
+    "plot": {
+      "ru": "Старик-бамбукоруб и его жена находят Кагую и растят её как дочь. Деревенский мальчик Сутэмару становится её первым другом. Когда Кагуя взрослеет, приёмный отец решает сделать её знатной невестой: её увозят в столицу, учат манерам, к ней сватаются принцы. Она отвергает фальшь двора и тоскует по земле. В финале за ней приходит луна; Кагуя прощается с людьми, которые успели стать её семьёй.",
+      "en": "An old bamboo cutter and his wife find Kaguya and raise her as their daughter. A village boy, Sutemaru, becomes her first friend. When Kaguya grows up, her adoptive father decides to make her a noble bride: she is taken to the capital, taught manners, courted by princes. She rejects the court's falseness and longs for the earth. In the end the moon comes for her; Kaguya says goodbye to the people who became her family."
+    },
+    "creation": {
+      "ru": "Сценарий и режиссура — Исао Такахата, по мотивам «Повести о бамбукорубе» X века. Художник-постановщик Кадзуо Ога и дизайнер персонажей Осаму Танабэ сознательно работали с крупным зерном линии: рисунок увеличивали, чтобы сохранить след карандаша и кисти. Музыка Дзё Хисаиси.\n\nПроизводство заняло около восьми лет. Для Такахаты это последний полнометражный фильм; картина была номинирована на «Оскар» и стала одним из самых радикальных визуальных опытов Ghibli.",
+      "en": "Screenplay and direction by Isao Takahata, based on the 10th-century Tale of the Bamboo Cutter. Art director Kazuo Oga and character designer Osamu Tanabe deliberately worked with visible line grain: drawings were enlarged to keep the trace of pencil and brush. Music by Joe Hisaishi.\n\nProduction took about eight years. It was Takahata's final feature; the film was nominated for an Academy Award and became one of Ghibli's most radical visual experiments."
+    },
+    "inspiration": [
+      {
+        "title": {
+          "ru": "Повесть о бамбукорубе",
+          "en": "The Tale of the Bamboo Cutter"
+        },
+        "text": {
+          "ru": "Древний сюжет о девушке с луны даёт фильму рамку притчи, а не исторической реконструкции.",
+          "en": "The ancient tale of the moon girl gives the film the frame of a parable, not a historical reconstruction."
+        }
+      },
+      {
+        "title": {
+          "ru": "Японская живопись",
+          "en": "Japanese painting"
+        },
+        "text": {
+          "ru": "Суми-э и водяные краски важнее гладкой мультипликационной заливки.",
+          "en": "Sumi-e and watercolour matter more than smooth animation paint."
+        }
+      },
+      {
+        "title": {
+          "ru": "Природа и двор",
+          "en": "Nature and court"
+        },
+        "text": {
+          "ru": "Контраст бамбука и золотых ширм — главный визуальный конфликт фильма.",
+          "en": "The contrast of bamboo and golden screens is the film's main visual conflict."
+        }
+      }
+    ],
+    "crew": {
+      "music": {
+        "ru": "Музыка — Дзё Хисаиси. Она не иллюстрирует сказку, а держит её на грани сна и памяти.",
+        "en": "Music by Joe Hisaishi. It does not illustrate the tale; it holds it between dream and memory."
+      },
+      "notes": {
+        "ru": "Режиссёр и сценарий — Исао Такахата. Художник-постановщик — Кадзуо Ога. Дизайн персонажей — Осаму Танабэ.",
+        "en": "Director and screenplay — Isao Takahata. Art director — Kazuo Oga. Character design — Osamu Tanabe."
+      }
+    },
+    "facts": [
+      {
+        "ru": "Это последний полнометражный фильм Такахаты.",
+        "en": "It is Takahata's final feature film."
+      },
+      {
+        "ru": "Производство заняло около восьми лет.",
+        "en": "Production took about eight years."
+      },
+      {
+        "ru": "Фильм номинировался на «Оскар» за лучший анимационный фильм.",
+        "en": "The film was nominated for an Academy Award for Best Animated Feature."
+      },
+      {
+        "ru": "Рисунок специально увеличивали, чтобы сохранить зерно линии.",
+        "en": "Drawings were deliberately enlarged to preserve the grain of the line."
+      }
+    ],
+    "themes": [
+      {
+        "ru": "Дом и происхождение",
+        "en": "Home and origin"
+      },
+      {
+        "ru": "Природа против двора",
+        "en": "Nature against the court"
+      },
+      {
+        "ru": "Красота и цена",
+        "en": "Beauty and its price"
+      },
+      {
+        "ru": "Прощание",
+        "en": "Farewell"
+      }
+    ],
+    "characters": [
+      {
+        "id": "kaguya",
+        "name": {
+          "ru": "Кагуя",
+          "en": "Kaguya"
+        },
+        "role": {
+          "ru": "принцесса из бамбука",
+          "en": "princess from the bamboo"
+        },
+        "description": {
+          "ru": "Растёт быстрее людей и помнит дом, которого нет на земле.",
+          "en": "Grows faster than people and remembers a home not on earth."
+        }
+      },
+      {
+        "id": "sanuki",
+        "name": {
+          "ru": "Сануки-но Мияцуко",
+          "en": "Sanuki no Miyatsuko"
+        },
+        "role": {
+          "ru": "бамбукоруб, приёмный отец",
+          "en": "bamboo cutter, adoptive father"
+        },
+        "description": {
+          "ru": "Хочет для Кагуи знатной жизни и не сразу понимает, что делает её несчастной.",
+          "en": "Wants a noble life for Kaguya and does not immediately see that it makes her unhappy."
+        }
+      },
+      {
+        "id": "sutemaru",
+        "name": {
+          "ru": "Сутэмару",
+          "en": "Sutemaru"
+        },
+        "role": {
+          "ru": "друг детства",
+          "en": "childhood friend"
+        },
+        "description": {
+          "ru": "Связывает Кагую с землёй, полем и свободой.",
+          "en": "Connects Kaguya to the earth, the field and freedom."
+        }
+      },
+      {
+        "id": "sagami",
+        "name": {
+          "ru": "Госпожа Сагами",
+          "en": "Lady Sagami"
+        },
+        "role": {
+          "ru": "наставница при дворе",
+          "en": "court tutor"
+        },
+        "description": {
+          "ru": "Учит Кагую быть принцессой и не скрывает, что это работа.",
+          "en": "Teaches Kaguya to be a princess and does not hide that it is work."
+        }
+      },
+      {
+        "id": "emperor",
+        "name": {
+          "ru": "Император",
+          "en": "The Emperor"
+        },
+        "role": {
+          "ru": "правитель",
+          "en": "ruler"
+        },
+        "description": {
+          "ru": "Видит в Кагуе не человека, а чудо, которое хочет присвоить.",
+          "en": "Sees Kaguya not as a person but as a wonder to possess."
+        }
+      }
+    ],
+    "images": [
+      {
+        "file": "img/scenes/kaguya/still-1.webp",
+        "alt": {
+          "ru": "Бамбукоруб и Кагуя",
+          "en": "The bamboo cutter and Kaguya"
+        },
+        "caption": {
+          "ru": "Начало пути.",
+          "en": "The beginning of the road."
+        }
+      },
+      {
+        "file": "img/scenes/kaguya/still-2.webp",
+        "alt": {
+          "ru": "Праздник под цветами",
+          "en": "A festival under blossoms"
+        },
+        "caption": {
+          "ru": "Земля, которую хочется запомнить.",
+          "en": "An earth worth remembering."
+        }
+      },
+      {
+        "file": "img/scenes/kaguya/still-3.webp",
+        "alt": {
+          "ru": "Кагуя",
+          "en": "Kaguya"
+        },
+        "caption": {
+          "ru": "Луна уже рядом.",
+          "en": "The moon is already near."
+        }
+      },
+      {
+        "file": "img/films-covers/kaguya.webp",
+        "alt": {
+          "ru": "Постер «Сказание о принцессе Кагуя»",
+          "en": "The Tale of the Princess Kaguya poster"
+        },
+        "caption": {
+          "ru": "Архивный постер.",
+          "en": "Archive poster."
+        }
+      }
+    ],
+    "opinion": {
+      "ru": "Самый «нарисованный» фильм Такахаты говорит о самом простом: дом — это не место, а люди, которые тебя ждут.",
+      "en": "Takahata's most 'drawn' film speaks about the simplest thing: home is not a place but the people who wait for you."
+    },
+    "sources": [
+      {
+        "label": "GhibliWiki — The Tale of Princess Kaguya",
+        "url": "https://nausicaa.net/wiki/The_Tale_of_Princess_Kaguya"
+      },
+      {
+        "label": "Wikipedia — The Tale of the Princess Kaguya",
+        "url": "https://en.wikipedia.org/wiki/The_Tale_of_the_Princess_Kaguya_(film)"
+      }
+    ],
+    "atmosphere": {
+      "ru": "Луна",
+      "en": "Moon"
+    },
+    "noAudio": true
+  }
+]

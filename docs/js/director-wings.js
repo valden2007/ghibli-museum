@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js?v=20261207-qa12';
+import { createCatalogCard } from './catalog-card.js?v=20261207-th3';
 
 function filmCount(count, lang) {
   if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;
@@ -77,20 +77,23 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
     }
 
     visible.forEach((film, index) => {
-      const imageInfo = film.queued
+      // Live halls use the curated card manifest; films without one (the
+      // Takahata wing) fall back to their archive poster.
+      const manifest = imagesData[film.id];
+      const imageInfo = manifest || (film.cover
         ? {
           file: film.cover,
           altRu: `Постер «${film.title.ru}»`,
           altEn: `Poster for ${film.title.en}`,
         }
-        : imagesData[film.id];
+        : null);
       const instance = createCatalogCard(film, imageInfo, lang);
       instances.push(instance);
       const element = instance.element;
       // The first row and the short queued wing should never greet the reader
       // with empty colour frames while lazy loading waits for a scroll event.
       const image = element.querySelector('.catalog-prototype__image');
-      if (image && (index < 4 || film.queued)) {
+      if (image && (index < 4 || film.queued || visible.length <= 5)) {
         image.loading = 'eager';
         image.fetchPriority = 'high';
       }

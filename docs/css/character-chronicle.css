@@ -243,6 +243,96 @@ html[data-chronicle-world="boy-heron"] body.character-page {
   --char-header: rgb(8 12 15 / 97%);
 }
 
+html[data-chronicle-world="grave-fireflies"] body.character-page {
+  --char-bg: #0b0907;
+  --char-bg-deep: #050403;
+  --char-surface: #1a1512;
+  --char-surface-rgb: 26 21 18;
+  --char-wall: #241a15;
+  --char-wall-tex:
+    repeating-linear-gradient(90deg, rgb(217 138 61 / 8%) 0 1px, transparent 1px 86px),
+    repeating-linear-gradient(0deg, rgb(240 226 200 / 4%) 0 1px, transparent 1px 15px);
+  --char-paper: #e8dcc6;
+  --char-heading: #f2e5cc;
+  --char-muted: #c8b8a2;
+  --char-accent: #d98a3d;
+  --char-accent-rgb: 217 138 61;
+  --char-accent-strong: #f2b36b;
+  --char-header: rgb(10 9 8 / 97%);
+}
+
+html[data-chronicle-world="only-yesterday"] body.character-page {
+  --char-bg: #efe7d3;
+  --char-bg-deep: #e3d8bf;
+  --char-surface: #f7f1e3;
+  --char-surface-rgb: 247 241 227;
+  --char-wall: #d8c9a8;
+  --char-wall-tex:
+    repeating-linear-gradient(90deg, rgb(138 90 58 / 10%) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(0deg, rgb(112 91 53 / 8%) 0 1px, transparent 1px 16px);
+  --char-paper: #2f3a26;
+  --char-heading: #242a1c;
+  --char-muted: #5d5442;
+  --char-accent: #8a4326;
+  --char-accent-rgb: 138 67 38;
+  --char-accent-strong: #6e2f18;
+  --char-header: rgb(243 236 218 / 97%);
+}
+
+html[data-chronicle-world="pom-poko"] body.character-page {
+  --char-bg: #0b1510;
+  --char-bg-deep: #060d09;
+  --char-surface: #16281b;
+  --char-surface-rgb: 22 40 27;
+  --char-wall: #203522;
+  --char-wall-tex:
+    repeating-linear-gradient(90deg, rgb(201 119 42 / 10%) 0 1px, transparent 1px 90px),
+    repeating-linear-gradient(0deg, rgb(240 230 201 / 5%) 0 1px, transparent 1px 16px);
+  --char-paper: #ddd4b8;
+  --char-heading: #f0e6c9;
+  --char-muted: #c3bda3;
+  --char-accent: #d0863a;
+  --char-accent-rgb: 208 134 58;
+  --char-accent-strong: #e8ad6a;
+  --char-header: rgb(9 22 15 / 97%);
+}
+
+html[data-chronicle-world="yamadas"] body.character-page {
+  --char-bg: #f4eeda;
+  --char-bg-deep: #e8dfc6;
+  --char-surface: #faf6eb;
+  --char-surface-rgb: 250 246 235;
+  --char-wall: #ded2b4;
+  --char-wall-tex:
+    repeating-linear-gradient(90deg, rgb(36 33 28 / 12%) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, rgb(36 33 28 / 8%) 0 1px, transparent 1px 14px);
+  --char-paper: #24211c;
+  --char-heading: #1d1a16;
+  --char-muted: #4b463c;
+  --char-accent: #b03428;
+  --char-accent-rgb: 176 52 40;
+  --char-accent-strong: #8d241a;
+  --char-header: rgb(248 242 228 / 97%);
+}
+
+html[data-chronicle-world="kaguya"] body.character-page {
+  --char-bg: #f3eee2;
+  --char-bg-deep: #e7dfcf;
+  --char-surface: #faf6ed;
+  --char-surface-rgb: 250 246 237;
+  --char-wall: #ddd2b9;
+  --char-wall-tex:
+    repeating-linear-gradient(90deg, rgb(111 96 69 / 10%) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgb(111 96 69 / 6%) 0 1px, transparent 1px 18px);
+  --char-paper: #2a2620;
+  --char-heading: #232019;
+  --char-muted: #5a5142;
+  --char-accent: #8a4b2a;
+  --char-accent-rgb: 138 75 42;
+  --char-accent-strong: #6e3418;
+  --char-header: rgb(248 243 232 / 97%);
+}
+
 /* ---------- Shell chrome ---------- */
 
 body.character-page a,
@@ -256,7 +346,7 @@ body.character-page .skip-link:focus { transform: none; }
 .character-header .logo,
 .character-header nav a { color: var(--char-paper); background: none; -webkit-background-clip: initial; background-clip: initial; text-shadow: none; }
 .character-header nav a:hover { color: var(--char-accent-strong); }
-.character-header .lang-switch button { color: var(--char-paper); border-color: var(--char-line-strong); box-shadow: none; }
+.character-header .lang-switch button { color: var(--char-paper); border-color: var(--char-line-strong); box-shadow: none; background: transparent; }
 .character-header .lang-switch button.active { color: var(--char-bg-deep); background: var(--char-paper); }
 
 /* ---------- Hall header ---------- */
@@ -384,6 +474,28 @@ html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-s
     mask-image: none;
   }
   html[data-chronicle-world="boy-heron"] .character-index nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+/* Takahata chronicles have long names; wrap them instead of clipping the strip. */
+@media (max-width: 800px) {
+  html[data-chronicle-world="grave-fireflies"] .character-index,
+  html[data-chronicle-world="only-yesterday"] .character-index,
+  html[data-chronicle-world="pom-poko"] .character-index,
+  html[data-chronicle-world="yamadas"] .character-index,
+  html[data-chronicle-world="kaguya"] .character-index {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  html[data-chronicle-world="grave-fireflies"] .character-index nav,
+  html[data-chronicle-world="only-yesterday"] .character-index nav,
+  html[data-chronicle-world="pom-poko"] .character-index nav,
+  html[data-chronicle-world="yamadas"] .character-index nav,
+  html[data-chronicle-world="kaguya"] .character-index nav {
     flex-wrap: wrap;
     overflow: visible;
     scroll-snap-type: none;

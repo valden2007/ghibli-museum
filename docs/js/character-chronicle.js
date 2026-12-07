@@ -11,7 +11,7 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261207-qa12';
+const DATA_VERSION = '20261207-th3';
 const CHARACTER_ANCHORS = {
   nausicaa: 'nau-people',
   totoro: 'tot-people',
@@ -19,10 +19,16 @@ const CHARACTER_ANCHORS = {
   'porco-rosso': 'prc-people',
   laputa: 'lap-crew',
   'boy-heron': 'boy-inhabitants',
+  'grave-fireflies': 'characters',
+  'only-yesterday': 'characters',
+  'pom-poko': 'characters',
+  yamadas: 'characters',
+  kaguya: 'characters',
 };
 const characterAnchor = CHARACTER_ANCHORS[filmId] || 'characters';
 let meta = null;
 let characters = [];
+let noAudio = false;
 let selectedId = '';
 let currentId = '';
 let anchored = true;
@@ -219,6 +225,7 @@ function renderPage() {
 }
 
 function mountChronicleAudio() {
+  if (noAudio) return;
   const host = document.querySelector('.character-intro__inner > div');
   if (!host || document.querySelector('.character-audio')) return;
   const wrap = document.createElement('div');
@@ -261,6 +268,7 @@ onLangChange(renderPage);
     if (!response.ok) throw new Error(`${filmId}-characters.json ${response.status}`);
     const data = await response.json();
     meta = data.meta || null;
+    noAudio = data.noAudio === true;
     characters = Array.isArray(data.characters) ? data.characters : [];
   } catch (error) {
     console.warn(`Character chronicle unavailable: data/${filmId}-characters.json`);

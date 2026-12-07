@@ -1,0 +1,128 @@
+{
+  "film": "grave-fireflies",
+  "title": {
+    "ru": "Могила светлячков",
+    "en": "Grave of the Fireflies"
+  },
+  "meta": {
+    "ru": {
+      "title": "Дети у реки",
+      "kicker": "Могила светлячков · 1988",
+      "intro": "Пять человек вокруг одного дома: брат, сестра и взрослые, которые не смогли их удержать.",
+      "back": "Вернуться в зал «Могила светлячков»",
+      "hall": "К экспозиции",
+      "footer": "Могила светлячков · 1988 · Исао Такахата"
+    },
+    "en": {
+      "title": "Children by the river",
+      "kicker": "Grave of the Fireflies · 1988",
+      "intro": "Five people around one house: a brother, a sister and the adults who could not hold them.",
+      "back": "Back to the Grave of the Fireflies hall",
+      "hall": "To the exhibition",
+      "footer": "Grave of the Fireflies · 1988 · Isao Takahata"
+    }
+  },
+  "characters": [
+    {
+      "id": "seita",
+      "name": {
+        "ru": "Сайта",
+        "en": "Seita"
+      },
+      "role": {
+        "ru": "старший брат",
+        "en": "older brother"
+      },
+      "description": {
+        "ru": "Четырнадцатилетний мальчик, который после бомбардировки остаётся один с младшей сестрой.",
+        "en": "A fourteen-year-old boy left alone with his little sister after the bombing."
+      },
+      "detail": {
+        "ru": "Сайта пытается делать всё, что делал бы взрослый: добывать еду, находить ночлег, развлекать Сэцуко. Его гордость и упрямство одновременно спасают и мешают принять помощь.",
+        "en": "Seita tries to do everything an adult would: find food, find shelter, keep Setsuko entertained. His pride and stubbornness both save him and keep him from accepting help."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+    },
+    {
+      "id": "setsuko",
+      "name": {
+        "ru": "Сэцуко",
+        "en": "Setsuko"
+      },
+      "role": {
+        "ru": "младшая сестра",
+        "en": "little sister"
+      },
+      "description": {
+        "ru": "Четырёхлетняя девочка, для которой война сначала — громкий шум, потом голод и потеря.",
+        "en": "A four-year-old girl for whom war is first a loud noise, then hunger and loss."
+      },
+      "detail": {
+        "ru": "Сэцуко держится за брата и за маленькие вещи: банку, конфеты, светлячков. В её глазах война страшна не масштабом, а тем, что рядом больше нет мамы.",
+        "en": "Setsuko holds on to her brother and to small things: a tin, sweets, fireflies. In her eyes war is frightening not for its scale but because her mother is no longer there."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+    },
+    {
+      "id": "aunt",
+      "name": {
+        "ru": "Тётя",
+        "en": "Aunt"
+      },
+      "role": {
+        "ru": "родственница в Нисиномии",
+        "en": "relative in Nishinomiya"
+      },
+      "description": {
+        "ru": "Принимает детей после пожара, но быстро начинает считать каждый кусок риса.",
+        "en": "Takes the children in after the fire, but soon begins counting every grain of rice."
+      },
+      "detail": {
+        "ru": "Её жестокость — не злодейство, а усталость и страх за собственную семью. Чем дольше дети живут в доме, тем яснее становится, что милосердие здесь тоже имеет предел.",
+        "en": "Her cruelty is not villainy but exhaustion and fear for her own family. The longer the children stay, the clearer it becomes that mercy here has a limit too."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+    },
+    {
+      "id": "mother",
+      "name": {
+        "ru": "Мать",
+        "en": "Mother"
+      },
+      "role": {
+        "ru": "мать Сайты и Сэцуко",
+        "en": "mother of Seita and Setsuko"
+      },
+      "description": {
+        "ru": "Тяжело ранена при бомбардировке Кобе.",
+        "en": "Badly wounded in the bombing of Kobe."
+      },
+      "detail": {
+        "ru": "Её смерть — точка, после которой дети остаются без взрослого мира. Больше никто не решает за них, что делать дальше.",
+        "en": "Her death is the point after which the children are left without an adult world. No one decides for them what to do next."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+    },
+    {
+      "id": "father",
+      "name": {
+        "ru": "Отец",
+        "en": "Father"
+      },
+      "role": {
+        "ru": "офицер флота",
+        "en": "naval officer"
+      },
+      "description": {
+        "ru": "Служит на флоте и не возвращается.",
+        "en": "Serves in the navy and never returns."
+      },
+      "detail": {
+        "ru": "Сайта ждёт его до конца, и это ожидание становится одной из главных пустот фильма. Отцовский дом существует только в надежде мальчика.",
+        "en": "Seita waits for him to the end, and that waiting becomes one of the film’s central voids. The father’s home exists only in the boy’s hope."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Grave_of_the_Fireflies"
+    }
+  ],
+  "noAudio": true
+}

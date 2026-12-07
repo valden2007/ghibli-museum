@@ -3,7 +3,7 @@
 
 import { onLangChange } from './i18n.js';
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
 
 const COVERS = {
   nausicaa: 'img/covers/nausicaa.webp',
@@ -17,6 +17,11 @@ const COVERS = {
   ponyo: 'img/covers/ponyo.webp',
   'wind-rises': 'img/covers/wind-rises.webp',
   'boy-heron': 'img/covers/boy-heron.webp',
+  'grave-fireflies': 'img/films-covers/grave-fireflies.webp',
+  'only-yesterday': 'img/films-covers/only-yesterday.webp',
+  'pom-poko': 'img/films-covers/pom-poko.webp',
+  yamadas: 'img/films-covers/yamadas.webp',
+  kaguya: 'img/films-covers/kaguya.webp',
 };
 
 const SHORT = {
@@ -31,24 +36,29 @@ const SHORT = {
   ponyo: { ru: 'Море', en: 'Sea' },
   'wind-rises': { ru: 'Крылья', en: 'Wings' },
   'boy-heron': { ru: 'Башня', en: 'Tower' },
+  'grave-fireflies': { ru: 'Светлячки', en: 'Fireflies' },
+  'only-yesterday': { ru: '1966', en: '1966' },
+  'pom-poko': { ru: 'Тануки', en: 'Tanuki' },
+  yamadas: { ru: 'Дом', en: 'Home' },
+  kaguya: { ru: 'Луна', en: 'Moon' },
 };
 
 const UI = {
   ru: {
-    hall: 'Зал', plan: 'План музея', planShort: 'план', planAria: 'Открыть план музея: все залы и главы',
+    hall: 'Зал', plan: 'План крыла', planShort: 'план', planAria: 'Открыть план крыла: залы и главы',
     previousHall: 'Предыдущий зал', nextHall: 'Следующий зал', close: 'Закрыть план',
     title: 'План экспозиции', eyebrow: 'Ghibli Museum · маршрут',
-    sub: 'Одиннадцать залов, один коридор. Выберите кадр, чтобы перейти в зал.',
-    stripAria: 'Залы музея по годам', here: 'вы здесь', chapters: 'Главы этого зала',
+    sub: 'Залы этого крыла, один коридор. Выберите кадр, чтобы перейти в зал.',
+    stripAria: 'Залы крыла по годам', here: 'вы здесь', chapters: 'Главы этого зала',
     top: 'К началу зала', chronicle: 'Хроника зала →', toHall: 'К экспозиции →',
     chapterAria: 'Главы текущего зала', prevJump: 'Предыдущий', nextJump: 'Следующий',
   },
   en: {
-    hall: 'Hall', plan: 'Museum plan', planShort: 'plan', planAria: 'Open the museum plan: all halls and chapters',
+    hall: 'Hall', plan: 'Wing plan', planShort: 'plan', planAria: 'Open the wing plan: halls and chapters',
     previousHall: 'Previous hall', nextHall: 'Next hall', close: 'Close the plan',
     title: 'Exhibition plan', eyebrow: 'Ghibli Museum · route',
-    sub: 'Eleven halls, one corridor. Pick a frame to enter its hall.',
-    stripAria: 'Museum halls by year', here: 'you are here', chapters: 'Chapters in this hall',
+    sub: 'Halls of this wing, one corridor. Pick a frame to enter its hall.',
+    stripAria: 'Halls of the wing by year', here: 'you are here', chapters: 'Chapters in this hall',
     top: 'To the top of the hall', chronicle: 'Hall chronicle →', toHall: 'To the exhibition →',
     chapterAria: 'Chapters in the current hall', prevJump: 'Previous', nextJump: 'Next',
   },
@@ -456,10 +466,21 @@ function trackAudioWidget() {
 async function boot() {
   if (!currentId || document.querySelector('[data-hall-map]')) return;
   try {
-    const response = await fetch('data/films.json', { cache: 'no-cache' });
-    if (!response.ok) return;
-    const data = await response.json();
-    films = Array.isArray(data) ? data : data.films || [];
+    const [baseResponse, extraResponse] = await Promise.all([
+      fetch('data/films.json', { cache: 'no-cache' }),
+      fetch('data/takahata-films.json', { cache: 'no-cache' }),
+    ]);
+    if (!baseResponse.ok) return;
+    const base = await baseResponse.json();
+    const extra = extraResponse.ok ? await extraResponse.json() : [];
+    const allFilms = [...(Array.isArray(base) ? base : base.films || []), ...(Array.isArray(extra) ? extra : [])]
+      .sort((a, b) => (a.year || 0) - (b.year || 0));
+    const currentFilm = allFilms.find((film) => film.id === currentId);
+    if (!currentFilm) return;
+    // One director, one corridor: the plan walks only the current wing.
+    films = currentFilm.director
+      ? allFilms.filter((film) => film.director === currentFilm.director)
+      : allFilms;
   } catch (error) {
     return;
   }
