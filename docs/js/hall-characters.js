@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio13';
+const VERSION = '20261208-studio14';
 const cache = new Map();
 let sequence = 0;
 
@@ -189,6 +189,9 @@ export async function renderHallCharacters(film, lang = getLang()) {
     '.kik-teaser',
     '.tot-teaser',
     '.howl-artifacts',
+    '.ponyo-artifacts',
+    '.wind-artifacts',
+    '.sa-artifacts',
     '#nau-people-list',
     '#lap-crew-strip',
     '.boy-inhabitants__grid',
