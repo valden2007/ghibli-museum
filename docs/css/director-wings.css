@@ -544,3 +544,426 @@
   --bridge-paper: var(--color-surface);
   --bridge-ink: var(--color-text);
 }
+
+/* ---------- Individual director wings ---------- */
+
+/* Mochizuki: a 1993 TV film, a signal monitor, a summer contact sheet. */
+.director-wing--mochizuki {
+  border: 1px solid #3f7c8c;
+  border-left: 6px solid #3f7c8c;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(16, 38, 47, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #edf4f5, #dfeaec);
+}
+.director-wing--mochizuki .director-wing__head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(63, 124, 140, 0.35);
+}
+.director-wing--mochizuki .director-wing__head::after {
+  content: "REC · 00:72:00";
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #a94a3a;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.director-wing--mochizuki .director-wing__kicker { color: #3f7c8c; }
+.director-wing--mochizuki .director-wing__title {
+  max-width: 18ch;
+  color: #10262f;
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.director-wing--mochizuki .director-wing__meta { color: #4a6570; }
+.director-wing--mochizuki .director-wing__status { color: #3c5159; }
+.director-wing--mochizuki .director-wing__grid {
+  grid-template-columns: minmax(250px, 320px);
+  justify-content: end;
+}
+.director-wing--mochizuki .catalog-prototype {
+  padding: 8px;
+  border: 1px solid #3f7c8c;
+  background: #f5fafb;
+}
+.director-wing--mochizuki .catalog-prototype__frame { aspect-ratio: 4 / 3; }
+.director-wing--mochizuki .catalog-prototype__title {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.director-wing--mochizuki .director-wing__foot { border-top-color: rgba(63, 124, 140, 0.35); }
+
+/* Kondō: a library card, ruled paper, a pencil note in the margin. */
+.director-wing--kondo {
+  border: 1px solid #b08a5a;
+  border-left: 6px solid #8a4326;
+  border-radius: 1px;
+  background:
+    linear-gradient(90deg, transparent 0 36px, rgba(169, 95, 58, 0.24) 36px 37px, transparent 37px),
+    repeating-linear-gradient(0deg, rgba(74, 58, 34, 0.05) 0 1px, transparent 1px 26px),
+    #f3e8d4;
+}
+.director-wing--kondo .director-wing__head {
+  padding-left: 54px;
+  border-bottom: 1px solid rgba(138, 67, 38, 0.34);
+}
+.director-wing--kondo .director-wing__kicker { color: #8a4326; }
+.director-wing--kondo .director-wing__title {
+  color: #2a211b;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.director-wing--kondo .director-wing__meta { color: #6b5a46; }
+.director-wing--kondo .director-wing__status { color: #4c3f30; }
+.director-wing--kondo .director-wing__grid {
+  grid-template-columns: minmax(240px, 300px);
+  padding-left: 54px;
+}
+.director-wing--kondo .catalog-prototype {
+  padding: 10px;
+  border: 1px solid #b08a5a;
+  background: #fbf5e8;
+  box-shadow: 5px 5px 0 rgba(74, 58, 34, 0.12);
+}
+.director-wing--kondo .catalog-prototype__title {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 600;
+}
+.director-wing--kondo .catalog-prototype__passport dt { color: #8a6b46; }
+.director-wing--kondo .director-wing__foot {
+  padding-left: 54px;
+  border-top-color: rgba(138, 67, 38, 0.3);
+}
+
+/* Morita: a marquee, a ticket, the Cat Kingdom. */
+.director-wing--morita {
+  border: 2px solid #d7b65a;
+  border-radius: 2px;
+  background:
+    radial-gradient(90% 120% at 50% -20%, rgba(215, 182, 90, 0.2), transparent 58%),
+    repeating-linear-gradient(90deg, rgba(215, 182, 90, 0.08) 0 1px, transparent 1px 22px),
+    #12201f;
+}
+.director-wing--morita .director-wing__head { border-bottom: 1px dashed rgba(215, 182, 90, 0.45); }
+.director-wing--morita .director-wing__kicker { color: #d7b65a; }
+.director-wing--morita .director-wing__title {
+  color: #f7eccd;
+  font-family: "Trebuchet MS", "Arial Black", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.director-wing--morita .director-wing__meta,
+.director-wing--morita .director-wing__status { color: #c0b38d; }
+.director-wing--morita .director-wing__grid {
+  grid-template-columns: minmax(240px, 300px);
+  justify-content: end;
+}
+.director-wing--morita .catalog-prototype {
+  padding: 9px;
+  border: 1px solid #d7b65a;
+  background: #1a2927;
+  outline: 1px dashed rgba(215, 182, 90, 0.55);
+  outline-offset: -9px;
+}
+.director-wing--morita .catalog-prototype__title {
+  color: #f7eccd;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.director-wing--morita .catalog-prototype__passport { color: #c0b38d; }
+.director-wing--morita .catalog-prototype__passport dt { color: #d7b65a; }
+.director-wing--morita .director-wing__foot { border-top-color: rgba(215, 182, 90, 0.38); }
+
+/* Gorō: three films, three worlds, one shelf. */
+.director-wing--goro {
+  border: 1px solid #5a8a7a;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #b09a62 0 33%, #a33a2a 33% 66%, #c9d96a 66%) 1;
+  background:
+    linear-gradient(90deg, rgba(12, 21, 21, 0.96) 0 33%, rgba(233, 238, 240, 0.94) 33% 66%, rgba(33, 21, 40, 0.96) 66%),
+    #0c1515;
+}
+.director-wing--goro .director-wing__head { border-bottom: 1px solid rgba(215, 215, 205, 0.45); }
+.director-wing--goro .director-wing__kicker { color: #d7b65a; }
+.director-wing--goro .director-wing__title { color: #f2ead9; font-family: Georgia, serif; }
+.director-wing--goro .director-wing__meta,
+.director-wing--goro .director-wing__status { color: #d7d2c4; }
+.director-wing--goro .director-wing__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.director-wing--goro .catalog-prototype {
+  padding: 8px;
+  border: 1px solid rgba(242, 234, 217, 0.45);
+  background: rgba(10, 12, 12, 0.55);
+}
+.director-wing--goro .catalog-prototype:nth-child(2) {
+  background: rgba(250, 246, 235, 0.9);
+}
+.director-wing--goro .catalog-prototype:nth-child(3) {
+  background: rgba(33, 21, 40, 0.78);
+}
+.director-wing--goro .catalog-prototype:nth-child(1) { border-top: 4px solid #b09a62; }
+.director-wing--goro .catalog-prototype:nth-child(2) { border-top: 4px solid #a33a2a; }
+.director-wing--goro .catalog-prototype:nth-child(3) { border-top: 4px solid #c9d96a; }
+.director-wing--goro .catalog-prototype__title { font-family: Georgia, serif; }
+.director-wing--goro .catalog-prototype:nth-child(3) .catalog-prototype__title {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  text-transform: uppercase;
+}
+.director-wing--goro .director-wing__foot { border-top-color: rgba(215, 210, 196, 0.4); }
+
+/* Yonebayashi: an herbarium sheet for two quiet worlds. */
+.director-wing--yonebayashi {
+  border: 1px solid #8aa85a;
+  border-left: 6px solid #5f7a3a;
+  background:
+    linear-gradient(90deg, transparent 0 28px, rgba(95, 122, 58, 0.22) 28px 29px, transparent 29px),
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.06) 0 1px, transparent 1px 28px),
+    #edf0df;
+}
+.director-wing--yonebayashi .director-wing__head {
+  padding-left: 46px;
+  border-bottom: 1px solid rgba(95, 122, 58, 0.38);
+}
+.director-wing--yonebayashi .director-wing__kicker { color: #4f6b2f; }
+.director-wing--yonebayashi .director-wing__title {
+  color: #1f2e1a;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-weight: 400;
+}
+.director-wing--yonebayashi .director-wing__meta { color: #5d6b4a; }
+.director-wing--yonebayashi .director-wing__status { color: #44503a; }
+.director-wing--yonebayashi .director-wing__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-left: 46px;
+}
+.director-wing--yonebayashi .catalog-prototype {
+  padding: 10px;
+  border: 1px solid #8aa85a;
+  background: #f7f8ee;
+  box-shadow: inset 0 0 0 5px #edf0df;
+}
+.director-wing--yonebayashi .catalog-prototype__title {
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+.director-wing--yonebayashi .catalog-prototype__passport dt { color: #6b7a56; }
+.director-wing--yonebayashi .director-wing__foot {
+  padding-left: 46px;
+  border-top-color: rgba(95, 122, 58, 0.34);
+}
+
+/* de Wit: an island, a horizon, one red sun. */
+.director-wing--de-wit {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #2f5a6a;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(201, 74, 58, 0.82) 0 38px, transparent 39px),
+    linear-gradient(180deg, #0d1a1f 0 62%, #17333a 62% 63%, #081418 63%),
+    #081418;
+}
+.director-wing--de-wit .director-wing__head {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(232, 226, 210, 0.3);
+}
+.director-wing--de-wit .director-wing__kicker { color: #d06a52; }
+.director-wing--de-wit .director-wing__title {
+  max-width: 16ch;
+  color: #f2ecdc;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.director-wing--de-wit .director-wing__meta,
+.director-wing--de-wit .director-wing__status { color: #b8bdae; }
+.director-wing--de-wit .director-wing__grid {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(230px, 290px);
+  padding-top: 34px;
+}
+.director-wing--de-wit .catalog-prototype {
+  padding: 8px;
+  border: 1px solid #d06a52;
+  background: #10232a;
+}
+.director-wing--de-wit .catalog-prototype__title { color: #f2ecdc; font-family: Georgia, serif; }
+.director-wing--de-wit .catalog-prototype__passport { color: #b8bdae; }
+.director-wing--de-wit .catalog-prototype__passport dt { color: #d06a52; }
+.director-wing--de-wit .director-wing__foot { border-top-color: rgba(232, 226, 210, 0.24); }
+
+@media (max-width: 900px) {
+  .director-wing--goro .director-wing__grid { grid-template-columns: minmax(0, 1fr); }
+  .director-wing--goro { background: #101b1b; }
+  .director-wing--goro .catalog-prototype:nth-child(2) { background: rgba(250, 246, 235, 0.92); }
+}
+
+@media (max-width: 760px) {
+  .director-wing--mochizuki .director-wing__grid,
+  .director-wing--kondo .director-wing__grid,
+  .director-wing--morita .director-wing__grid,
+  .director-wing--yonebayashi .director-wing__grid,
+  .director-wing--de-wit .director-wing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    padding-left: 0;
+  }
+  .director-wing--kondo .director-wing__head,
+  .director-wing--yonebayashi .director-wing__head { padding-left: 0; }
+  .director-wing--kondo .director-wing__foot,
+  .director-wing--yonebayashi .director-wing__foot { padding-left: 0; }
+  .director-wing--mochizuki .director-wing__head::after { position: static; display: block; margin-top: 8px; }
+  .director-wing--de-wit .director-wing__grid { padding-top: 24px; }
+}
+
+/* Keep Gorō's three worlds in the cards, not behind the headline. */
+.director-wing--goro {
+  background:
+    radial-gradient(60% 80% at 12% 0%, rgba(176, 154, 98, 0.16), transparent 60%),
+    radial-gradient(50% 70% at 52% 0%, rgba(163, 58, 42, 0.12), transparent 60%),
+    radial-gradient(60% 80% at 90% 0%, rgba(201, 217, 106, 0.12), transparent 60%),
+    #101b1b;
+}
+.director-wing--goro .catalog-prototype:nth-child(1) .catalog-prototype__title,
+.director-wing--goro .catalog-prototype:nth-child(1) .catalog-prototype__year,
+.director-wing--goro .catalog-prototype:nth-child(3) .catalog-prototype__title,
+.director-wing--goro .catalog-prototype:nth-child(3) .catalog-prototype__year {
+  color: #f2ead9;
+}
+.director-wing--goro .catalog-prototype:nth-child(2) .catalog-prototype__title,
+.director-wing--goro .catalog-prototype:nth-child(2) .catalog-prototype__year {
+  color: #2a211b;
+}
+.director-wing--goro .catalog-prototype:nth-child(1) .catalog-prototype__passport,
+.director-wing--goro .catalog-prototype:nth-child(3) .catalog-prototype__passport {
+  color: #d7d2c4;
+}
+.director-wing--goro .catalog-prototype:nth-child(1) .catalog-prototype__passport dt,
+.director-wing--goro .catalog-prototype:nth-child(3) .catalog-prototype__passport dt {
+  color: #b09a62;
+}
+.director-wing--goro .catalog-prototype:nth-child(2) .catalog-prototype__passport,
+.director-wing--goro .catalog-prototype:nth-child(2) .catalog-prototype__passport dt {
+  color: #6b5a46;
+}
+
+/* A designed corridor between wings: outgoing colour, incoming covers. */
+.director-bridge {
+  position: relative;
+  display: grid;
+  min-height: 124px;
+  padding: clamp(18px, 3vw, 30px) clamp(20px, 4vw, 44px);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bridge-accent) 44%, transparent);
+  border-left: 6px solid var(--bridge-from, var(--bridge-accent));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--bridge-from, var(--bridge-accent)) 18%, var(--bridge-paper)), var(--bridge-paper) 46%, color-mix(in srgb, var(--bridge-accent) 14%, var(--bridge-paper)));
+}
+
+.director-bridge::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  content: "";
+  background: linear-gradient(90deg, var(--bridge-from, var(--bridge-accent)), var(--bridge-accent));
+}
+
+.director-bridge__films {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.director-bridge__films img {
+  display: block;
+  width: clamp(34px, 4vw, 48px);
+  height: clamp(48px, 5.6vw, 66px);
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--bridge-ink) 34%, transparent);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--bridge-ink) 12%, transparent);
+  filter: saturate(0.86) contrast(0.98);
+}
+
+.director-bridge__seal {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(62px, 8vw, 110px);
+  color: var(--bridge-accent);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", "SimSun", serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 1;
+  opacity: 0.12;
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+}
+
+.director-bridge__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.director-bridge__seals {
+  display: flex;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.director-bridge__seals span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--bridge-ink) 28%, transparent);
+  color: var(--bridge-accent);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", "SimSun", serif;
+  font-size: 0.86rem;
+  line-height: 1;
+}
+
+.director-bridge__arrow {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .director-bridge {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .director-bridge__films { display: none; }
+  .director-bridge__seal { right: 54px; font-size: 3.4rem; }
+}
+
+.director-wing--mochizuki .director-wing__head::after {
+  right: 82px;
+}
+
+.director-wing--de-wit {
+  background:
+    linear-gradient(180deg, transparent 0 64%, rgba(232, 226, 210, 0.2) 64% 64.3%, transparent 64.3%),
+    radial-gradient(circle at 84% 27%, rgba(201, 74, 58, 0.92) 0 72px, transparent 73px),
+    #081418;
+}

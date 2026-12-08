@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261207-studio3");
+@import url("./takahata-common.css?v=20261208-studio6");
 
 /* Со склона Кокуррико — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="poppy-hill"] body {
 html[data-takahata-preflight="poppy-hill"] #film-hero,
 body[data-film-world="poppy-hill"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(233, 238, 240, 0.94) 0%, rgba(233, 238, 240, 0.72) 38%, rgba(233, 238, 240, 0.14) 74%), linear-gradient(0deg, #e9eef0 0%, rgba(233, 238, 240, 0.12) 44%, transparent 72%), url("../../img/scenes/poppy-hill/hero.webp?v=20261207-studio3") center 32% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(233, 238, 240, 0.94) 0%, rgba(233, 238, 240, 0.72) 38%, rgba(233, 238, 240, 0.14) 74%), linear-gradient(0deg, #e9eef0 0%, rgba(233, 238, 240, 0.12) 44%, transparent 72%), url("../../img/scenes/poppy-hill/hero.webp?v=20261208-studio6") center 32% / cover no-repeat !important;
 }
 
 body[data-film-world="poppy-hill"] {
@@ -184,3 +184,61 @@ body[data-film-world="poppy-hill"] .th-stage__moon {
 }
 
 body[data-film-world="poppy-hill"] .player-slot { border-color: rgba(58, 106, 138, 0.4); }
+
+/* From Up on Poppy Hill — a 1963 postcard and signal flags. */
+body[data-film-world="poppy-hill"] #film-hero .film-hero-content {
+  border: 1px solid #a33a2a;
+  border-top: 6px solid #3a6a8a;
+  background: rgba(250, 246, 235, 0.82);
+  box-shadow: 7px 7px 0 rgba(58, 106, 138, 0.18);
+  transform: rotate(0.3deg);
+}
+body[data-film-world="poppy-hill"] .film-title {
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="poppy-hill"] #film-subnav {
+  border-bottom: 1px solid #3a6a8a;
+  background: #e9eef0;
+}
+body[data-film-world="poppy-hill"] #film-subnav a {
+  border: 0;
+  border-top: 4px solid #3a6a8a;
+  border-radius: 0;
+  color: #4a5f6b;
+  background: transparent;
+}
+body[data-film-world="poppy-hill"] #film-subnav a:nth-child(3n + 2) { border-top-color: #a33a2a; }
+body[data-film-world="poppy-hill"] #film-subnav a:nth-child(3n) { border-top-color: #d7b65a; }
+body[data-film-world="poppy-hill"] #film-subnav a.is-active {
+  border-top-color: #a33a2a;
+  color: #1a2a3a;
+  background: #f4f5ef;
+}
+body[data-film-world="poppy-hill"] .film-section {
+  border: 1px solid #ccd9dc;
+  border-top: 4px solid #a33a2a;
+  background: #f4f5ef;
+}
+body[data-film-world="poppy-hill"] .film-section h2 {
+  border-bottom: 1px solid #ccd9dc;
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="poppy-hill"] .film-gallery-item {
+  padding: 7px 7px 11px;
+  border: 1px solid #3a6a8a;
+  background: #f4f5ef;
+}
+body[data-film-world="poppy-hill"] .th-moment { background: #e9eef0; }
+body[data-film-world="poppy-hill"] .th-stage__frames {
+  border: 1px solid #3a6a8a;
+  box-shadow: 8px 8px 0 rgba(58, 106, 138, 0.18);
+}
+body[data-film-world="poppy-hill"] .th-moment__title {
+  color: #1a2a3a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+@media (max-width: 720px) {
+  body[data-film-world="poppy-hill"] #film-hero .film-hero-content { transform: none; }
+}

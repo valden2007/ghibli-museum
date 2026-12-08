@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261207-studio3");
+@import url("./takahata-common.css?v=20261208-studio6");
 
 /* Возвращение кота — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="the-cat-returns"] body {
 html[data-takahata-preflight="the-cat-returns"] #film-hero,
 body[data-film-world="the-cat-returns"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(20, 28, 27, 0.86) 0%, rgba(20, 28, 27, 0.64) 42%, rgba(20, 28, 27, 0.16) 78%), linear-gradient(0deg, #141c1b 0%, rgba(20, 28, 27, 0.2) 44%, transparent 72%), url("../../img/scenes/the-cat-returns/hero.webp?v=20261207-studio3") center 34% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(20, 28, 27, 0.86) 0%, rgba(20, 28, 27, 0.64) 42%, rgba(20, 28, 27, 0.16) 78%), linear-gradient(0deg, #141c1b 0%, rgba(20, 28, 27, 0.2) 44%, transparent 72%), url("../../img/scenes/the-cat-returns/hero.webp?v=20261208-studio6") center 34% / cover no-repeat !important;
 }
 
 body[data-film-world="the-cat-returns"] {
@@ -184,3 +184,70 @@ body[data-film-world="the-cat-returns"] .th-stage__moon {
 }
 
 body[data-film-world="the-cat-returns"] .player-slot { border-color: rgba(138, 106, 42, 0.4); }
+
+/* The Cat Returns — a marquee ticket and the Cat Kingdom. */
+body[data-film-world="the-cat-returns"] #film-hero .film-hero-content {
+  border: 2px solid #d7b65a;
+  border-left: 2px solid #d7b65a;
+  background: rgba(18, 32, 31, 0.84);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: 0 0 0 6px rgba(18, 32, 31, 0.6), 0 0 0 7px rgba(215, 182, 90, 0.5);
+}
+body[data-film-world="the-cat-returns"] .film-title {
+  color: #f7eccd;
+  font-family: "Trebuchet MS", "Arial Black", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+body[data-film-world="the-cat-returns"] #film-subnav {
+  border-bottom: 1px dashed rgba(215, 182, 90, 0.5);
+  background: #12201f;
+}
+body[data-film-world="the-cat-returns"] #film-subnav a {
+  border: 1px dashed rgba(215, 182, 90, 0.5);
+  border-radius: 0;
+  color: #c0b38d;
+  background: transparent;
+}
+body[data-film-world="the-cat-returns"] #film-subnav a.is-active {
+  border-style: solid;
+  border-color: #d7b65a;
+  color: #12201f;
+  background: #d7b65a;
+}
+body[data-film-world="the-cat-returns"] .film-section {
+  border: 1px solid rgba(215, 182, 90, 0.4);
+  border-top: 3px solid #d7b65a;
+  background: rgba(18, 32, 31, 0.8);
+}
+body[data-film-world="the-cat-returns"] .film-section h2 {
+  border-bottom: 1px solid rgba(215, 182, 90, 0.42);
+  color: #f7eccd;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+body[data-film-world="the-cat-returns"] .film-gallery-item {
+  border: 2px solid #d7b65a;
+  background: #12201f;
+}
+body[data-film-world="the-cat-returns"] .th-moment { background: radial-gradient(70% 60% at 50% 36%, rgba(215, 182, 90, 0.14), transparent 66%), #0d1a19; }
+body[data-film-world="the-cat-returns"] .th-stage__frames {
+  border: 3px double #d7b65a;
+  border-radius: 18px 18px 2px 2px;
+}
+body[data-film-world="the-cat-returns"] .th-moment__title {
+  color: #f7eccd;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 720px) {
+  body[data-film-world="the-cat-returns"] #film-hero .film-hero-content { clip-path: none; }
+}
+
+body[data-film-world="the-cat-returns"] .film-title {
+  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+}

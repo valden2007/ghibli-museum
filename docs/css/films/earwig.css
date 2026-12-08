@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261207-studio3");
+@import url("./takahata-common.css?v=20261208-studio6");
 
 /* Ая и ведьма — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="earwig"] body {
 html[data-takahata-preflight="earwig"] #film-hero,
 body[data-film-world="earwig"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(19, 13, 24, 0.86) 0%, rgba(19, 13, 24, 0.64) 42%, rgba(19, 13, 24, 0.16) 78%), linear-gradient(0deg, #130d18 0%, rgba(19, 13, 24, 0.2) 44%, transparent 72%), url("../../img/scenes/earwig/hero.webp?v=20261207-studio3") center 34% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(19, 13, 24, 0.86) 0%, rgba(19, 13, 24, 0.64) 42%, rgba(19, 13, 24, 0.16) 78%), linear-gradient(0deg, #130d18 0%, rgba(19, 13, 24, 0.2) 44%, transparent 72%), url("../../img/scenes/earwig/hero.webp?v=20261208-studio6") center 34% / cover no-repeat !important;
 }
 
 body[data-film-world="earwig"] {
@@ -184,3 +184,63 @@ body[data-film-world="earwig"] .th-stage__moon {
 }
 
 body[data-film-world="earwig"] .player-slot { border-color: rgba(106, 58, 122, 0.4); }
+
+/* Earwig and the Witch — a spell label, a clipped card, 3D purple. */
+body[data-film-world="earwig"] #film-hero .film-hero-content {
+  border: 2px solid #c9d96a;
+  border-left: 6px solid #c9d96a;
+  background: rgba(19, 13, 24, 0.82);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+body[data-film-world="earwig"] .film-title {
+  color: #f6edd8;
+  font-family: "Trebuchet MS", "Arial Black", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+body[data-film-world="earwig"] #film-subnav {
+  border-bottom: 1px solid #6a3a7a;
+  background: #130d18;
+}
+body[data-film-world="earwig"] #film-subnav a {
+  border: 1px solid #6a3a7a;
+  border-radius: 0;
+  color: #c5b8a2;
+  background: #211528;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+body[data-film-world="earwig"] #film-subnav a.is-active {
+  border-color: #c9d96a;
+  color: #130d18;
+  background: #c9d96a;
+}
+body[data-film-world="earwig"] .film-section {
+  border: 1px solid #6a3a7a;
+  border-top: 3px solid #c9d96a;
+  background: rgba(33, 21, 40, 0.8);
+}
+body[data-film-world="earwig"] .film-section h2 {
+  border-bottom: 1px solid rgba(201, 217, 106, 0.36);
+  color: #f6edd8;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+body[data-film-world="earwig"] .film-gallery-item {
+  border: 1px solid #c9d96a;
+  background: #211528;
+}
+body[data-film-world="earwig"] .th-moment { background: radial-gradient(70% 60% at 50% 36%, rgba(201, 217, 106, 0.1), transparent 66%), #130d18; }
+body[data-film-world="earwig"] .th-stage__frames {
+  border: 3px solid #c9d96a;
+  box-shadow: 0 0 0 6px rgba(201, 217, 106, 0.12);
+}
+body[data-film-world="earwig"] .th-moment__title {
+  color: #f6edd8;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (max-width: 720px) {
+  body[data-film-world="earwig"] #film-hero .film-hero-content { clip-path: none; }
+}

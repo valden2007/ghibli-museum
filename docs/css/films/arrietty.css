@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261207-studio3");
+@import url("./takahata-common.css?v=20261208-studio6");
 
 /* Ариэтти из страны лилипутов — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="arrietty"] body {
 html[data-takahata-preflight="arrietty"] #film-hero,
 body[data-film-world="arrietty"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(237, 240, 223, 0.94) 0%, rgba(237, 240, 223, 0.72) 38%, rgba(237, 240, 223, 0.14) 74%), linear-gradient(0deg, #edf0df 0%, rgba(237, 240, 223, 0.12) 44%, transparent 72%), url("../../img/scenes/arrietty/hero.webp?v=20261207-studio3") center 32% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(237, 240, 223, 0.94) 0%, rgba(237, 240, 223, 0.72) 38%, rgba(237, 240, 223, 0.14) 74%), linear-gradient(0deg, #edf0df 0%, rgba(237, 240, 223, 0.12) 44%, transparent 72%), url("../../img/scenes/arrietty/hero.webp?v=20261208-studio6") center 32% / cover no-repeat !important;
 }
 
 body[data-film-world="arrietty"] {
@@ -184,3 +184,57 @@ body[data-film-world="arrietty"] .th-stage__moon {
 }
 
 body[data-film-world="arrietty"] .player-slot { border-color: rgba(138, 168, 90, 0.4); }
+
+/* Arrietty — an herbarium sheet, a specimen label, a pin. */
+body[data-film-world="arrietty"] #film-hero .film-hero-content {
+  border: 1px solid #8aa85a;
+  border-left: 6px solid #5f7a3a;
+  border-radius: 0 18px 0 0;
+  background: rgba(250, 246, 235, 0.8);
+}
+body[data-film-world="arrietty"] .film-title {
+  color: #1f2e1a;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+body[data-film-world="arrietty"] #film-subnav {
+  border-bottom: 1px solid #8aa85a;
+  background: #edf0df;
+}
+body[data-film-world="arrietty"] #film-subnav a {
+  border: 1px solid #8aa85a;
+  border-radius: 12px 12px 0 0;
+  color: #44503a;
+  background: #f5f6e9;
+}
+body[data-film-world="arrietty"] #film-subnav a.is-active {
+  border-color: #5f7a3a;
+  color: #f5f6e9;
+  background: #5f7a3a;
+}
+body[data-film-world="arrietty"] .film-section {
+  border: 1px solid #8aa85a;
+  border-left: 4px solid #5f7a3a;
+  background:
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.05) 0 1px, transparent 1px 26px),
+    #f7f8ee;
+}
+body[data-film-world="arrietty"] .film-section h2 {
+  border-bottom: 1px solid rgba(95, 122, 58, 0.36);
+  color: #1f2e1a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body[data-film-world="arrietty"] .film-gallery-item {
+  padding: 6px 6px 10px;
+  border: 1px solid #8aa85a;
+  background: #f7f8ee;
+}
+body[data-film-world="arrietty"] .th-moment { background: #edf0df; }
+body[data-film-world="arrietty"] .th-stage__frames {
+  border: 2px solid #5f7a3a;
+  box-shadow: 0 0 0 5px #f7f8ee, 0 0 0 6px #8aa85a;
+}
+body[data-film-world="arrietty"] .th-moment__title {
+  color: #1f2e1a;
+  font-family: Georgia, "Times New Roman", serif;
+}

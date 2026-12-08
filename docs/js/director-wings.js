@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js?v=20261207-studio3';
+import { createCatalogCard } from './catalog-card.js?v=20261208-studio6';
 
 function filmCount(count, lang) {
   if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;
@@ -164,6 +164,7 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
         bridge.style.setProperty('--bridge-accent', next.theme?.accent || 'var(--color-accent)');
         bridge.style.setProperty('--bridge-paper', next.theme?.paper || 'var(--color-surface)');
         bridge.style.setProperty('--bridge-ink', next.theme?.ink || 'var(--color-text)');
+        bridge.style.setProperty('--bridge-from', director.theme?.accent || 'var(--color-accent)');
         const copy = document.createElement('span');
         copy.className = 'director-bridge__copy';
         const kicker = document.createElement('span');
@@ -178,11 +179,31 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
         meta.className = 'director-bridge__meta';
         meta.textContent = `${next.years} · ${filmCount(next.filmIds?.length || next.films?.length || 0, lang)}`;
         copy.append(kicker, title, meta);
+
+        const films = document.createElement('span');
+        films.className = 'director-bridge__films';
+        films.setAttribute('aria-hidden', 'true');
+        (next.filmIds || []).slice(0, 3).forEach((id) => {
+          const film = filmById.get(id);
+          if (!film?.cover) return;
+          const img = document.createElement('img');
+          img.src = film.cover;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          films.append(img);
+        });
+
+        const seal = document.createElement('span');
+        seal.className = 'director-bridge__seal';
+        seal.setAttribute('aria-hidden', 'true');
+        seal.textContent = next.theme?.seal || '';
+
         const arrow = document.createElement('span');
         arrow.className = 'director-bridge__arrow';
         arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = '→';
-        bridge.append(copy, arrow);
+        bridge.append(copy, films, seal, arrow);
         root.append(bridge);
       }
     } else {
@@ -196,7 +217,16 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
       const title = document.createElement('strong');
       title.className = 'director-bridge__title';
       title.textContent = lang === 'en' ? 'Back to the filmography' : 'В начало фильмографии';
-      copy.append(kicker, title);
+      const seals = document.createElement('span');
+      seals.className = 'director-bridge__seals';
+      seals.setAttribute('aria-hidden', 'true');
+      directors.forEach((item) => {
+        if (!item.theme?.seal) return;
+        const seal = document.createElement('span');
+        seal.textContent = item.theme.seal;
+        seals.append(seal);
+      });
+      copy.append(kicker, title, seals);
       const link = document.createElement('a');
       link.className = 'director-bridge__arrow';
       link.href = '#director-miyazaki';
