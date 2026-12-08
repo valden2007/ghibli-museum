@@ -443,11 +443,54 @@ export async function mount(ctx) {
   const route = tag('div', 'boy-route');
   route.dataset.boyInjected = 'route';
 
-  const depth = tag('nav', 'boy-depth');
+  const depth = tag('nav', 'boy-depth boy-depth--drawer');
   depth.dataset.boyInjected = 'depth';
   const depthCap = tag('span', 'boy-depth__cap', NAV_LABEL[getLang()] || NAV_LABEL.ru);
+  const depthPanel = tag('div', 'boy-depth__panel');
+  const depthTitle = tag('p', 'boy-depth__title');
   const depthList = tag('ol', 'boy-depth__list');
-  depth.append(depthCap, depthList);
+  depthList.id = 'boy-depth-list';
+  const depthClose = tag('button', 'boy-depth__close', '×');
+  depthClose.type = 'button';
+  depthClose.setAttribute('aria-label', getLang() === 'en' ? 'Close the tower levels' : 'Закрыть уровни башни');
+  depthClose.addEventListener('click', () => setDepthOpen(false));
+  depthPanel.append(depthTitle, depthClose, depthList);
+
+  const depthToggle = tag('button', 'boy-depth__toggle');
+  depthToggle.type = 'button';
+  depthToggle.setAttribute('aria-expanded', 'false');
+  depthToggle.setAttribute('aria-controls', 'boy-depth-list');
+  const depthIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  depthIcon.setAttribute('viewBox', '0 0 24 24');
+  depthIcon.setAttribute('aria-hidden', 'true');
+  depthIcon.innerHTML = '<path d="M9 2h6v3H9zM8 6h8v3H8zM7 10h10v3H7zM6 14h12v3H6zM5 18h14v3H5z"/>';
+  depthToggle.append(depthIcon, depthCap);
+
+  const setDepthOpen = (open) => {
+    depth.classList.toggle('is-open', open);
+    depthToggle.setAttribute('aria-expanded', String(open));
+  };
+  depthToggle.addEventListener('click', () => {
+    setDepthOpen(!depth.classList.contains('is-open'));
+  });
+  const onDepthKey = (event) => {
+    if (event.key === 'Escape' && depth.classList.contains('is-open')) {
+      setDepthOpen(false);
+      depthToggle.focus();
+    }
+  };
+  const onDepthPointer = (event) => {
+    if (depth.classList.contains('is-open') && !depth.contains(event.target)) {
+      setDepthOpen(false);
+    }
+  };
+  document.addEventListener('keydown', onDepthKey);
+  document.addEventListener('pointerdown', onDepthPointer);
+
+  depth.append(depthToggle, depthPanel);
+  depthPanel.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setDepthOpen(false);
+  });
   route.append(depth);
 
   const sections = [];
@@ -539,6 +582,7 @@ export async function mount(ctx) {
     const no = tag('span', 'boy-depth__no', floor.id);
     const name = tag('span', 'boy-depth__name');
     link.append(no, name);
+    link.addEventListener('click', () => setDepthOpen(false));
     li.append(link);
     depthList.append(li);
     links.push(link);
@@ -659,6 +703,7 @@ export async function mount(ctx) {
     const no = tag('span', 'boy-depth__no', id);
     const name = tag('span', 'boy-depth__name');
     link.append(no, name);
+    link.addEventListener('click', () => setDepthOpen(false));
     li.append(link);
     depthList.append(li);
     links.push(link);
@@ -686,8 +731,28 @@ export async function mount(ctx) {
   const heronReveal = setupHeronReveal(heronWindow, heronHint);
 
   const applyLang = (lang = getLang()) => {
-    depthCap.textContent = NAV_LABEL[lang] || NAV_LABEL.ru;
-    depth.setAttribute('aria-label', NAV_LABEL[lang] || NAV_LABEL.ru);
+    const floorsLabel = NAV_LABEL[lang] || NAV_LABEL.ru;
+    const total = links.length;
+    const floorsWord = lang === 'en'
+      ? (total === 1 ? 'level' : 'levels')
+      : (total % 10 === 1 && total % 100 !== 11
+        ? 'этаж'
+        : [2, 3, 4].includes(total % 10) && ![12, 13, 14].includes(total % 100)
+          ? 'этажа'
+          : 'этажей');
+    depthCap.textContent = floorsLabel;
+    depthTitle.textContent = lang === 'en'
+      ? `Tower · ${total} ${floorsWord}`
+      : `Башня · ${total} ${floorsWord}`;
+    depthClose.setAttribute(
+      'aria-label',
+      lang === 'en' ? 'Close the tower levels' : 'Закрыть уровни башни',
+    );
+    depth.setAttribute('aria-label', floorsLabel);
+    depthToggle.setAttribute(
+      'aria-label',
+      lang === 'en' ? `${floorsLabel}: open the tower levels` : `${floorsLabel}: открыть уровни башни`,
+    );
     floors.forEach((floor, index) => {
       const titleText = floor.title?.[lang] || floor.title?.ru || '';
       const leadText = floor.lead?.[lang] || floor.lead?.ru || '';
@@ -809,6 +874,8 @@ export async function mount(ctx) {
       ambientObserver?.disconnect();
       navObserver?.disconnect();
       media.removeEventListener?.('change', onMedia);
+      document.removeEventListener('keydown', onDepthKey);
+      document.removeEventListener('pointerdown', onDepthPointer);
       heronReveal?.cleanup();
       trailerResizer?.destroy();
       offLang?.();

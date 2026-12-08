@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio14';
+const VERSION = '20261208-studio15';
 const cache = new Map();
 let sequence = 0;
 
@@ -55,6 +55,29 @@ function portraitNode(character, name, className) {
     media.append(monogram);
   }
   return media;
+}
+
+// The wheel drives the strip only while the strip has somewhere to go. At
+// either end the event is released, so the page keeps scrolling instead of
+// trapping the visitor on the roster.
+function handleWheel(event, rail) {
+  const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  if (!raw) return;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
+  const delta = raw * unit;
+  const max = rail.scrollWidth - rail.clientWidth;
+  if (max <= 4) return;
+  // Scroll-snap can leave a couple of pixels at either edge.
+  const atStart = rail.scrollLeft <= 4;
+  const atEnd = rail.scrollLeft >= max - 4;
+  if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  rail.scrollLeft += delta;
+}
+
+function trapWheel(container, rail) {
+  container.addEventListener('wheel', (event) => handleWheel(event, rail), { passive: false });
 }
 
 function buildStrip(film, roster, lang) {
@@ -112,25 +135,7 @@ function buildStrip(film, roster, lang) {
   prev.addEventListener('click', () => scrollBy(-1));
   next.addEventListener('click', () => scrollBy(1));
 
-  // The wheel drives the strip only while the strip has somewhere to go. At
-  // either end the event is released, so the page keeps scrolling instead of
-  // trapping the visitor on the roster.
-  const onWheel = (event) => {
-    const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (!raw) return;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
-    const delta = raw * unit;
-    const max = rail.scrollWidth - rail.clientWidth;
-    if (max <= 4) return;
-    // Scroll-snap can leave a couple of pixels at either edge.
-    const atStart = rail.scrollLeft <= 4;
-    const atEnd = rail.scrollLeft >= max - 4;
-    if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    rail.scrollLeft += delta;
-  };
-  wrap.addEventListener('wheel', onWheel, { passive: false });
+  trapWheel(wrap, rail);
 
   rail.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') {
@@ -209,6 +214,18 @@ export async function renderHallCharacters(film, lang = getLang()) {
   }
 
   const strip = buildStrip(film, roster, lang);
+
+  // Hovering the heading or the intro should still drive the roster, not just
+  // the card rail. The strip itself stops the event first, so this never
+  // double-scrolls.
+  if (!host.matches('main, #film-content') && !host.dataset.rosterWheel) {
+    host.dataset.rosterWheel = '1';
+    host.addEventListener('wheel', (event) => {
+      const rail = host.querySelector('.hall-people__rail');
+      if (rail) handleWheel(event, rail);
+    }, { passive: false });
+  }
+
   if (host.id === 'characters') {
     host.removeAttribute('hidden');
     host.hidden = false;
