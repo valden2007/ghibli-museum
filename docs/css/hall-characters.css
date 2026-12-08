@@ -454,3 +454,10 @@
 
 /* Keep the last transition clear of the fixed hall-map ticket. */
 .wing-switch { margin-bottom: clamp(96px, 12vw, 128px); }
+
+/* The wing switch already clears the hall map, so the last section does not
+   need its old full-height tail. Avoids a dead gap above the transition. */
+body.film-page:has(.wing-switch) #film-content {
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+.wing-switch { margin-top: clamp(28px, 4vw, 52px); }
