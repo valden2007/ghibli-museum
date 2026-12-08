@@ -1,6 +1,6 @@
-import { loadTimeline, loadFilms, loadHistory } from './data.js?v=20261208-studio6';
+import { loadTimeline, loadFilms, loadHistory } from './data.js?v=20261208-studio7';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
-import { initNav } from './nav.js?v=20261208-studio6';
+import { initNav } from './nav.js?v=20261208-studio7';
 import { initReveal } from './reveal.js';
 
 const listEl = document.querySelector('#history-list');

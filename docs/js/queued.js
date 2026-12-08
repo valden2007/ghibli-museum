@@ -2,7 +2,7 @@ import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { initNav } from './nav.js';
 import { createMotionController } from './motion.js';
 import { get as getSettings } from './settings.js';
-import { loadDirectors, loadFilms } from './data.js?v=20261208-studio6';
+import { loadDirectors, loadFilms } from './data.js?v=20261208-studio7';
 
 const COPY = {
   ru: {

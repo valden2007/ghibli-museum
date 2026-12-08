@@ -1,6 +1,6 @@
-import { loadFilms, loadImages } from './data.js?v=20261208-studio6';
+import { loadFilms, loadImages } from './data.js?v=20261208-studio7';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
-import { initNav } from './nav.js?v=20261208-studio6';
+import { initNav } from './nav.js?v=20261208-studio7';
 import { mountCombined } from './motifs/index.js';
 import { initReveal } from './reveal.js';
 import { mountPlayer } from './player/index.js';
@@ -8,14 +8,14 @@ import { mountMusicPlayer } from './music-player.js';
 import { get as getSettings, subscribe as subscribeSettings } from './settings.js';
 import * as sceneAudio from './audio.js';
 import * as sceneKit from './scenes/kit.js';
-import { sceneModules } from './scenes/manifest.js?v=20261208-studio6';
+import { sceneModules } from './scenes/manifest.js?v=20261208-studio7';
 import { createMotionController } from './motion.js';
-import { renderHallCharacters } from './hall-characters.js?v=20261208-studio6';
+import { renderHallCharacters } from './hall-characters.js?v=20261208-studio7';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261208-studio6';
+const SCENE_VERSION = '20261208-studio7';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');

@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js?v=20261208-studio6';
+import { createCatalogCard } from './catalog-card.js?v=20261208-studio7';
 
 function filmCount(count, lang) {
   if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;

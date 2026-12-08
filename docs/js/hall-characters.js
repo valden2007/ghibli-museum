@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio6';
+const VERSION = '20261208-studio7';
 const cache = new Map();
 let sequence = 0;
 let dialogEl = null;

@@ -6,6 +6,24 @@ const HALLS = new Set([
   'arrietty', 'poppy-hill', 'the-red-turtle', 'marnie', 'earwig'
 ]);
 
+// Captions follow the actual official stills, not the older trailer frames.
+const STILL_CAPTIONS = {
+  'grave-fireflies': ['Сайта и Сэцуко', 'Светлячки'],
+  'only-yesterday': ['Школа', '1966'],
+  'pom-poko': ['Тануки', 'Отряд'],
+  yamadas: ['Поездка', 'Лодка'],
+  kaguya: ['Старик', 'Кагуя'],
+  'ocean-waves': ['Станция', 'Мост', 'Класс'],
+  'whisper-of-the-heart': ['Сэйдзи', 'Сидзуку', 'Вдвоём'],
+  'the-cat-returns': ['Хару', 'Кот', 'Карта'],
+  'tales-from-earthsea': ['Дворец', 'Дракон', 'Город'],
+  arrietty: ['Сад', 'Дом', 'Ариэтти'],
+  'poppy-hill': ['Уми', 'Флаг', 'Дом'],
+  'the-red-turtle': ['Лес', 'Утёс', 'Закат'],
+  marnie: ['Вокзал', 'Комната', 'Залив'],
+  earwig: ['Ая', 'Магия', 'Белла']
+};
+
 // The hall shows only a teaser; the complete roster lives in character.html.
 const TEASER = {
   'grave-fireflies': {
@@ -657,7 +675,8 @@ function buildArtifact(id, lang) {
     const figure = el('figure', `th-stage__frame${index === 0 ? ' is-active' : ''}`);
     const img = document.createElement('img');
     img.src = frame.file;
-    img.alt = frame.alt;
+    const frameCaption = STILL_CAPTIONS[id]?.[index] || frame.caption;
+    img.alt = frameCaption;
     img.width = 720;
     img.height = 405;
     img.loading = 'eager';
@@ -666,7 +685,7 @@ function buildArtifact(id, lang) {
     frames.append(figure);
   });
 
-  const caption = el('span', 'th-stage__caption', copy.frames[0].caption);
+  const caption = el('span', 'th-stage__caption', STILL_CAPTIONS[id]?.[0] || copy.frames[0].caption);
   frames.append(caption);
   if (id === 'grave-fireflies') {
     const glow = el('span', 'th-stage__glow');
@@ -691,12 +710,12 @@ function buildArtifact(id, lang) {
     frames.querySelectorAll('.th-stage__frame').forEach((figure, i) => {
       figure.classList.toggle('is-active', i === index);
     });
-    caption.textContent = copy.frames[index].caption;
+    caption.textContent = STILL_CAPTIONS[id]?.[index] || copy.frames[index].caption;
     note.textContent = copy.notes[index];
     stage.classList.toggle('is-on', binary && index % 2 === 1);
     if (binary) toggle.setAttribute('aria-pressed', String(index % 2 === 1));
     else toggle.removeAttribute('aria-pressed');
-    toggle.setAttribute('aria-label', `${copy.toggle}: ${copy.frames[index].caption}`);
+    toggle.setAttribute('aria-label', `${copy.toggle}: ${STILL_CAPTIONS[id]?.[index] || copy.frames[index].caption}`);
   };
   toggle.addEventListener('click', () => setIndex(index + 1));
   setIndex(0);

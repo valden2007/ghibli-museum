@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261208-studio6");
+@import url("./takahata-common.css?v=20261208-studio7");
 
 /* Ариэтти из страны лилипутов — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="arrietty"] body {
 html[data-takahata-preflight="arrietty"] #film-hero,
 body[data-film-world="arrietty"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(237, 240, 223, 0.94) 0%, rgba(237, 240, 223, 0.72) 38%, rgba(237, 240, 223, 0.14) 74%), linear-gradient(0deg, #edf0df 0%, rgba(237, 240, 223, 0.12) 44%, transparent 72%), url("../../img/scenes/arrietty/hero.webp?v=20261208-studio6") center 32% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(237, 240, 223, 0.94) 0%, rgba(237, 240, 223, 0.72) 38%, rgba(237, 240, 223, 0.14) 74%), linear-gradient(0deg, #edf0df 0%, rgba(237, 240, 223, 0.12) 44%, transparent 72%), url("../../img/scenes/arrietty/hero.webp?v=20261208-studio7") center 32% / cover no-repeat !important;
 }
 
 body[data-film-world="arrietty"] {
