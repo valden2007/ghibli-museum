@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio15';
+const VERSION = '20261208-studio20';
 const cache = new Map();
 let sequence = 0;
 
@@ -63,7 +63,8 @@ function portraitNode(character, name, className) {
 function handleWheel(event, rail) {
   const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
   if (!raw) return;
-  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
+  // Line-mode wheels report 1–3 per notch; 48px keeps one notch readable.
+  const unit = event.deltaMode === 1 ? 48 : event.deltaMode === 2 ? rail.clientWidth : 1;
   const delta = raw * unit;
   const max = rail.scrollWidth - rail.clientWidth;
   if (max <= 4) return;
