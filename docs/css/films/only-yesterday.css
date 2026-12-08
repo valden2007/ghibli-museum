@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261208-studio11");
+@import url("./takahata-common.css?v=20261208-studio12");
 
 /* Only Yesterday — a paper album of 1966 and 1982. */
 
@@ -7,7 +7,7 @@ body[data-film-world="only-yesterday"] #film-hero {
   background:
     linear-gradient(90deg, rgba(239, 232, 211, 0.96) 0%, rgba(239, 232, 211, 0.78) 38%, rgba(239, 232, 211, 0.16) 72%),
     linear-gradient(0deg, #e9e1cd 0%, rgba(233, 225, 205, 0.1) 40%, transparent 68%),
-    url("../../img/scenes/only-yesterday/hero.webp?v=20261208-studio11") center 30% / cover no-repeat !important;
+    url("../../img/scenes/only-yesterday/hero.webp?v=20261208-studio12") center 30% / cover no-repeat !important;
 }
 
 html[data-takahata-preflight="only-yesterday"] body {

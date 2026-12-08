@@ -11,7 +11,7 @@ const nav = document.querySelector('.character-header');
 const params = new URLSearchParams(location.search);
 const filmId = params.get('id') || 'laputa';
 // Bump together with the entry script in character.html when chronicle data changes.
-const DATA_VERSION = '20261208-studio11';
+const DATA_VERSION = '20261208-studio12';
 const CHARACTER_ANCHORS = {
   nausicaa: 'nau-people',
   totoro: 'tot-people',

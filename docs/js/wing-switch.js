@@ -1,7 +1,7 @@
 // A cross-wing transition at the end of every film hall.
 
 import { getLang } from './i18n.js';
-import { loadDirectors } from './data.js?v=20261208-studio11';
+import { loadDirectors } from './data.js?v=20261208-studio12';
 
 let directorsPromise = null;
 let sequence = 0;

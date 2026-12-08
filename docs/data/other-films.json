@@ -7,7 +7,7 @@
     },
     "year": 1993,
     "director": "Томоми Мотидзуки",
-    "cover": "img/films-covers/ocean-waves.webp?v=20261208-studio11",
+    "cover": "img/films-covers/ocean-waves.webp?v=20261208-studio12",
     "trailerId": "tfkHiHjrqa8",
     "era": "1990s",
     "motif": "sea",
@@ -220,7 +220,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/ocean-waves/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/ocean-waves/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -233,7 +233,7 @@
         }
       },
       {
-        "file": "img/scenes/ocean-waves/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/ocean-waves/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -246,7 +246,7 @@
         }
       },
       {
-        "file": "img/scenes/ocean-waves/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/ocean-waves/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -256,17 +256,6 @@
         "caption": {
           "ru": "Морские волны · кадр 3",
           "en": "Ocean Waves · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/ocean-waves.webp",
-        "alt": {
-          "ru": "Постер «Морские волны»",
-          "en": "Poster for Ocean Waves"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -298,7 +287,7 @@
     },
     "year": 1995,
     "director": "Ёсифуми Кондо",
-    "cover": "img/films-covers/whisper-of-the-heart.webp?v=20261208-studio11",
+    "cover": "img/films-covers/whisper-of-the-heart.webp?v=20261208-studio12",
     "trailerId": "0pVkiod6V0U",
     "era": "1990s",
     "motif": "wind",
@@ -511,7 +500,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/whisper-of-the-heart/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/whisper-of-the-heart/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -524,7 +513,7 @@
         }
       },
       {
-        "file": "img/scenes/whisper-of-the-heart/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/whisper-of-the-heart/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -537,7 +526,7 @@
         }
       },
       {
-        "file": "img/scenes/whisper-of-the-heart/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/whisper-of-the-heart/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -547,17 +536,6 @@
         "caption": {
           "ru": "Шёпот сердца · кадр 3",
           "en": "Whisper of the Heart · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/whisper-of-the-heart.webp",
-        "alt": {
-          "ru": "Постер «Шёпот сердца»",
-          "en": "Poster for Whisper of the Heart"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -589,7 +567,7 @@
     },
     "year": 2002,
     "director": "Хироюки Морита",
-    "cover": "img/films-covers/the-cat-returns.webp?v=20261208-studio11",
+    "cover": "img/films-covers/the-cat-returns.webp?v=20261208-studio12",
     "trailerId": "Gp-H_YOcYTM",
     "era": "2000s",
     "motif": "none",
@@ -822,7 +800,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/the-cat-returns/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/the-cat-returns/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -835,7 +813,7 @@
         }
       },
       {
-        "file": "img/scenes/the-cat-returns/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/the-cat-returns/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -848,7 +826,7 @@
         }
       },
       {
-        "file": "img/scenes/the-cat-returns/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/the-cat-returns/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -858,17 +836,6 @@
         "caption": {
           "ru": "Возвращение кота · кадр 3",
           "en": "The Cat Returns · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/the-cat-returns.webp",
-        "alt": {
-          "ru": "Постер «Возвращение кота»",
-          "en": "Poster for The Cat Returns"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -900,7 +867,7 @@
     },
     "year": 2006,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/tales-from-earthsea.webp?v=20261208-studio11",
+    "cover": "img/films-covers/tales-from-earthsea.webp?v=20261208-studio12",
     "trailerId": "mHRjl3R7YFw",
     "era": "2000s",
     "motif": "clouds",
@@ -1133,7 +1100,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/tales-from-earthsea/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/tales-from-earthsea/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1146,7 +1113,7 @@
         }
       },
       {
-        "file": "img/scenes/tales-from-earthsea/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/tales-from-earthsea/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1159,7 +1126,7 @@
         }
       },
       {
-        "file": "img/scenes/tales-from-earthsea/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/tales-from-earthsea/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1169,17 +1136,6 @@
         "caption": {
           "ru": "Сказания Земноморья · кадр 3",
           "en": "Tales from Earthsea · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/tales-from-earthsea.webp",
-        "alt": {
-          "ru": "Постер «Сказания Земноморья»",
-          "en": "Poster for Tales from Earthsea"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -1211,7 +1167,7 @@
     },
     "year": 2010,
     "director": "Хиромаса Ёнэбаяси",
-    "cover": "img/films-covers/arrietty.webp?v=20261208-studio11",
+    "cover": "img/films-covers/arrietty.webp?v=20261208-studio12",
     "trailerId": "DskjJGeaRQA",
     "era": "2010s",
     "motif": "leaves",
@@ -1444,7 +1400,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/arrietty/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/arrietty/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1457,7 +1413,7 @@
         }
       },
       {
-        "file": "img/scenes/arrietty/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/arrietty/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1470,7 +1426,7 @@
         }
       },
       {
-        "file": "img/scenes/arrietty/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/arrietty/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1480,17 +1436,6 @@
         "caption": {
           "ru": "Ариэтти из страны лилипутов · кадр 3",
           "en": "Arrietty · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/arrietty.webp",
-        "alt": {
-          "ru": "Постер «Ариэтти из страны лилипутов»",
-          "en": "Poster for Arrietty"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -1522,7 +1467,7 @@
     },
     "year": 2011,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/poppy-hill.webp?v=20261208-studio11",
+    "cover": "img/films-covers/poppy-hill.webp?v=20261208-studio12",
     "trailerId": "a0DIxdy8CZA",
     "era": "2010s",
     "motif": "sea",
@@ -1755,7 +1700,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/poppy-hill/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/poppy-hill/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1768,7 +1713,7 @@
         }
       },
       {
-        "file": "img/scenes/poppy-hill/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/poppy-hill/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1781,7 +1726,7 @@
         }
       },
       {
-        "file": "img/scenes/poppy-hill/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/poppy-hill/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1791,17 +1736,6 @@
         "caption": {
           "ru": "Со склона Кокуррико · кадр 3",
           "en": "From Up on Poppy Hill · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/poppy-hill.webp",
-        "alt": {
-          "ru": "Постер «Со склона Кокуррико»",
-          "en": "Poster for From Up on Poppy Hill"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -1833,7 +1767,7 @@
     },
     "year": 2016,
     "director": "Михаэль Дудок де Вит",
-    "cover": "img/films-covers/red-turtle.webp?v=20261208-studio11",
+    "cover": "img/films-covers/red-turtle.webp?v=20261208-studio12",
     "trailerId": "4lwrzNqEUOM",
     "era": "2010s",
     "motif": "sea",
@@ -2006,7 +1940,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/the-red-turtle/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/the-red-turtle/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2019,7 +1953,7 @@
         }
       },
       {
-        "file": "img/scenes/the-red-turtle/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/the-red-turtle/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2032,7 +1966,7 @@
         }
       },
       {
-        "file": "img/scenes/the-red-turtle/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/the-red-turtle/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2042,17 +1976,6 @@
         "caption": {
           "ru": "Красная черепаха · кадр 3",
           "en": "The Red Turtle · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/red-turtle.webp",
-        "alt": {
-          "ru": "Постер «Красная черепаха»",
-          "en": "Poster for The Red Turtle"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -2084,7 +2007,7 @@
     },
     "year": 2014,
     "director": "Хиромаса Ёнэбаяси",
-    "cover": "img/films-covers/marnie.webp?v=20261208-studio11",
+    "cover": "img/films-covers/marnie.webp?v=20261208-studio12",
     "trailerId": "P-sixU3ZrXg",
     "era": "2010s",
     "motif": "sea",
@@ -2317,7 +2240,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/marnie/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/marnie/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2330,7 +2253,7 @@
         }
       },
       {
-        "file": "img/scenes/marnie/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/marnie/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2343,7 +2266,7 @@
         }
       },
       {
-        "file": "img/scenes/marnie/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/marnie/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2353,17 +2276,6 @@
         "caption": {
           "ru": "Воспоминания о Марни · кадр 3",
           "en": "When Marnie Was There · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/marnie.webp",
-        "alt": {
-          "ru": "Постер «Воспоминания о Марни»",
-          "en": "Poster for When Marnie Was There"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],
@@ -2395,7 +2307,7 @@
     },
     "year": 2020,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/earwig.webp?v=20261208-studio11",
+    "cover": "img/films-covers/earwig.webp?v=20261208-studio12",
     "trailerId": "Lk5YWIbwzRE",
     "era": "2020s",
     "motif": "none",
@@ -2608,7 +2520,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/earwig/still-1.webp?v=20261208-studio11",
+        "file": "img/scenes/earwig/still-1.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2621,7 +2533,7 @@
         }
       },
       {
-        "file": "img/scenes/earwig/still-2.webp?v=20261208-studio11",
+        "file": "img/scenes/earwig/still-2.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2634,7 +2546,7 @@
         }
       },
       {
-        "file": "img/scenes/earwig/still-3.webp?v=20261208-studio11",
+        "file": "img/scenes/earwig/still-3.webp?v=20261208-studio12",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2644,17 +2556,6 @@
         "caption": {
           "ru": "Ая и ведьма · кадр 3",
           "en": "Earwig and the Witch · frame 3"
-        }
-      },
-      {
-        "file": "img/films-covers/earwig.webp",
-        "alt": {
-          "ru": "Постер «Ая и ведьма»",
-          "en": "Poster for Earwig and the Witch"
-        },
-        "caption": {
-          "ru": "Архивный постер.",
-          "en": "Archive poster."
         }
       }
     ],

@@ -1,8 +1,8 @@
 export async function loadFilms() {
   const [baseResponse, takahataResponse, otherResponse] = await Promise.all([
-    fetch('data/films.json?v=20261208-studio11'),
-    fetch('data/takahata-films.json?v=20261208-studio11'),
-    fetch('data/other-films.json?v=20261208-studio11'),
+    fetch('data/films.json?v=20261208-studio12'),
+    fetch('data/takahata-films.json?v=20261208-studio12'),
+    fetch('data/other-films.json?v=20261208-studio12'),
   ]);
   if (!baseResponse.ok) {
     throw new Error('Не удалось загрузить films.json');
@@ -19,7 +19,7 @@ export async function loadFilms() {
 }
 
 export async function loadDirectors() {
-  const response = await fetch('data/directors.json?v=20261208-studio11');
+  const response = await fetch('data/directors.json?v=20261208-studio12');
   if (!response.ok) {
     throw new Error('Не удалось загрузить directors.json');
   }
@@ -27,7 +27,7 @@ export async function loadDirectors() {
 }
 
 export async function loadTimeline() {
-  const response = await fetch('data/timeline.json?v=20261208-studio11');
+  const response = await fetch('data/timeline.json?v=20261208-studio12');
   if (!response.ok) {
     throw new Error('Не удалось загрузить timeline.json');
   }
