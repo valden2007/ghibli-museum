@@ -10,7 +10,7 @@ import * as sceneAudio from './audio.js';
 import * as sceneKit from './scenes/kit.js';
 import { sceneModules } from './scenes/manifest.js?v=20261207-studio3';
 import { createMotionController } from './motion.js';
-import { renderHallCharacters } from './hall-characters.js?v=20261207-studio3';
+import { renderHallCharacters } from './hall-characters.js?v=20261208-studio4';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the

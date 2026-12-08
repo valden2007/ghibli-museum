@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261207-studio3';
+const VERSION = '20261208-studio4';
 const cache = new Map();
 let sequence = 0;
 let dialogEl = null;
@@ -177,6 +177,7 @@ function buildStrip(film, roster, lang) {
 
   const rail = tag('div', 'hall-people__rail');
   rail.tabIndex = 0;
+  rail.setAttribute('data-lenis-prevent', '');
   rail.setAttribute('role', 'list');
   rail.setAttribute('aria-label', ui.hint);
 
@@ -211,8 +212,8 @@ function buildStrip(film, roster, lang) {
 
   rail.addEventListener('wheel', (event) => {
     if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    if (rail.scrollWidth <= rail.clientWidth + 1) return;
     event.preventDefault();
+    event.stopPropagation();
     rail.scrollLeft += event.deltaY;
   }, { passive: false });
 
@@ -266,19 +267,45 @@ export async function renderHallCharacters(film, lang = getLang()) {
   if (oldDialog) oldDialog.remove();
   dialogEl = null;
 
+  // Hide the hall's old character cards, but keep the section heading and
+  // introduction. The roster then lives inside that same section, not in a
+  // second block below it.
+  const oldRosterSelectors = [
+    '#film-characters',
+    '.th-people',
+    '.prc-teaser',
+    '.kik-teaser',
+    '.tot-teaser',
+    '.howl-artifacts',
+    '#nau-people-list',
+    '#lap-crew-strip',
+    '.boy-inhabitants__grid',
+  ];
+  for (const selector of oldRosterSelectors) {
+    host.querySelectorAll(selector).forEach((node) => {
+      node.hidden = true;
+      node.style.display = 'none';
+    });
+  }
   const grid = document.getElementById('film-characters');
-  if (grid) grid.hidden = true;
-  section.querySelectorAll('.th-people, .boy-inhabitants, .kik-teaser, .howl-artifacts')
-    .forEach((node) => { node.hidden = true; });
-  host.querySelectorAll('.th-people, .boy-inhabitants, .kik-teaser, .howl-artifacts')
-    .forEach((node) => { node.hidden = true; });
+  if (grid) {
+    grid.hidden = true;
+    grid.style.display = 'none';
+  }
 
   const strip = buildStrip(film, roster, lang);
-  if (host === section) {
-    section.removeAttribute('hidden');
-    section.hidden = false;
-    section.append(strip);
-  } else {
-    host.after(strip);
+  if (host.id === 'characters') {
+    host.removeAttribute('hidden');
+    host.hidden = false;
+    const heading = host.querySelector('h2');
+    if (heading) heading.after(strip);
+    else host.append(strip);
+    return;
   }
+
+  const after = host.querySelector(
+    '.prc-people__main, .nau-people__main, .kik-people__main, .tot-people__main, .boy-inhabitants__lead, .lap-log'
+  );
+  if (after) after.after(strip);
+  else host.append(strip);
 }
