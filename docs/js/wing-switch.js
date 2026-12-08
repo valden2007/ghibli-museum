@@ -1,9 +1,9 @@
 // A cross-wing transition at the end of every film hall.
 
 import { getLang } from './i18n.js';
-import { loadDirectors } from './data.js?v=20261208-studio12';
+import { loadDirectors, loadFilms } from './data.js?v=20261208-studio21';
 
-let directorsPromise = null;
+let dataPromise = null;
 let sequence = 0;
 
 const TEXT = {
@@ -44,32 +44,55 @@ function count(director) {
   return (director.filmIds || director.films || []).length;
 }
 
-function side(director, lang, direction) {
+function side(director, lang, direction, filmById) {
   const ui = TEXT[lang] || TEXT.ru;
   const link = document.createElement('a');
   link.className = `wing-switch__side wing-switch__side--${direction}`;
   link.href = `index.html#director-${director.id}`;
-  const label = direction === 'prev' ? ui.previous : ui.next;
-  link.append(
-    tag('span', 'wing-switch__direction', label),
+  link.style.setProperty('--wing-side-accent', director.theme?.accent || 'currentColor');
+
+  const copy = tag('span', 'wing-switch__copy');
+  copy.append(
+    tag('span', 'wing-switch__direction', direction === 'prev' ? ui.previous : ui.next),
     tag('strong', 'wing-switch__name', name(director, lang)),
     tag('span', 'wing-switch__meta', `${wing(director, lang)} · ${ui.films(count(director))}`)
   );
+
+  const covers = tag('span', 'wing-switch__films');
+  covers.setAttribute('aria-hidden', 'true');
+  (director.filmIds || []).slice(0, 3).forEach((id) => {
+    const film = filmById.get(id);
+    if (!film?.cover) return;
+    const img = document.createElement('img');
+    img.src = film.cover;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    covers.append(img);
+  });
+
+  const seal = tag('span', 'wing-switch__seal', director.theme?.seal || '');
+  seal.setAttribute('aria-hidden', 'true');
+
+  if (direction === 'prev') link.append(covers, copy, seal);
+  else link.append(copy, covers, seal);
   return link;
 }
 
 export async function mountWingSwitch(film, lang = getLang()) {
   if (!film?.id) return;
   const token = ++sequence;
-  if (!directorsPromise) directorsPromise = loadDirectors();
+  if (!dataPromise) dataPromise = Promise.all([loadDirectors(), loadFilms()]);
   let directors;
+  let films;
   try {
-    directors = await directorsPromise;
+    [directors, films] = await dataPromise;
   } catch (error) {
     console.warn(error.message);
     return;
   }
   if (token !== sequence) return;
+  const filmById = new Map((films || []).map((item) => [item.id, item]));
   const index = directors.findIndex((director) =>
     director.name?.ru === film.director || director.name?.en === film.director
   );
@@ -90,8 +113,8 @@ export async function mountWingSwitch(film, lang = getLang()) {
   );
 
   const links = tag('div', 'wing-switch__links');
-  if (prev) links.append(side(prev, lang, 'prev'));
-  if (next) links.append(side(next, lang, 'next'));
+  if (prev) links.append(side(prev, lang, 'prev', filmById));
+  if (next) links.append(side(next, lang, 'next', filmById));
   if (!prev || !next) {
     const all = tag('a', 'wing-switch__all', ui.all);
     all.href = 'index.html#films';

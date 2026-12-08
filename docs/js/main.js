@@ -1,4 +1,4 @@
-import { loadFilms, loadImages, loadDirectors } from './data.js?v=20261208-studio12';
+import { loadFilms, loadImages, loadDirectors } from './data.js?v=20261208-studio21';
 import { initI18n, getLang, onLangChange, setLang } from './i18n.js';
 import { get as getSettings, set as setSettings, subscribe as subscribeSettings } from './settings.js';
 import { createMotionController } from './motion.js';
@@ -8,7 +8,7 @@ import { initGate, shouldShowGate } from './gate.js';
 import { initReveal } from './reveal.js';
 import { initTimeline } from './timeline.js?v=20261208-studio12';
 
-import { renderDirectorWings } from './director-wings.js?v=20261208-studio12';
+import { renderDirectorWings } from './director-wings.js?v=20261208-studio21';
 import './film-audio-player.js?v=20261208-studio12';
 
 const wingsEl = document.querySelector('#director-wings');

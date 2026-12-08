@@ -392,24 +392,85 @@
 }
 
 .wing-switch__side {
+  position: relative;
   display: grid;
   min-width: 0;
   padding: 18px;
-  gap: 5px;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--wing-side-accent, currentColor) 38%, transparent);
+  border-left: 4px solid var(--wing-side-accent, currentColor);
   color: inherit;
-  background: color-mix(in srgb, currentColor 4%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--wing-side-accent, currentColor) 13%, transparent), transparent 64%),
+    color-mix(in srgb, currentColor 3%, transparent);
   text-decoration: none;
+}
+
+.wing-switch__side--next {
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-left: 1px solid color-mix(in srgb, var(--wing-side-accent, currentColor) 38%, transparent);
+  border-right: 4px solid var(--wing-side-accent, currentColor);
+  text-align: right;
+  background:
+    linear-gradient(270deg, color-mix(in srgb, var(--wing-side-accent, currentColor) 13%, transparent), transparent 64%),
+    color-mix(in srgb, currentColor 3%, transparent);
 }
 
 .wing-switch__side:hover,
 .wing-switch__side:focus-visible {
-  border-color: currentColor;
-  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-color: var(--wing-side-accent, currentColor);
+  background: color-mix(in srgb, var(--wing-side-accent, currentColor) 10%, transparent);
   text-decoration: none;
 }
 
-.wing-switch__side--next { text-align: right; }
+.wing-switch__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.wing-switch__films {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+}
+
+.wing-switch__films:empty { display: none; }
+
+.wing-switch__films img {
+  display: block;
+  width: 34px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  box-shadow: 2px 2px 0 color-mix(in srgb, currentColor 10%, transparent);
+  filter: saturate(0.9) contrast(0.98);
+}
+
+.wing-switch__seal {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 12px;
+  color: var(--wing-side-accent, currentColor);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", "SimSun", serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  opacity: 0.1;
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+}
+
+.wing-switch__side--prev .wing-switch__seal {
+  right: auto;
+  left: 12px;
+}
 
 .wing-switch__direction {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

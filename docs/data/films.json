@@ -346,43 +346,74 @@
         "file": "img/scenes/nausicaa/nausicaa-valley-bg.webp",
         "w": 1200,
         "h": 642,
-        "alt": { "ru": "Долина ветров, небо и мельницы", "en": "The Valley of the Wind, sky and windmills" },
-        "caption": { "ru": "Долина · небо и мельницы", "en": "Valley · sky and windmills" }
+        "alt": {
+          "ru": "Долина ветров, небо и мельницы",
+          "en": "The Valley of the Wind, sky and windmills"
+        },
+        "caption": {
+          "ru": "Долина · небо и мельницы",
+          "en": "Valley · sky and windmills"
+        }
       },
       {
         "file": "img/scenes/nausicaa/nausicaa-forest-bg.webp",
         "w": 1100,
         "h": 632,
-        "alt": { "ru": "Токсичный лес со светящимися растениями", "en": "The toxic forest with luminous plants" },
-        "caption": { "ru": "Лес · дыхание спор", "en": "Forest · breathing spores" }
+        "alt": {
+          "ru": "Токсичный лес со светящимися растениями",
+          "en": "The toxic forest with luminous plants"
+        },
+        "caption": {
+          "ru": "Лес · дыхание спор",
+          "en": "Forest · breathing spores"
+        }
       },
       {
         "file": "img/scenes/nausicaa/nausicaa-flight-bg.webp",
         "w": 1200,
         "h": 648,
-        "alt": { "ru": "Меве летит рядом с охму", "en": "Mehve flies beside an Ohmu" },
-        "caption": { "ru": "Переход · Меве и охму", "en": "Threshold · Mehve and the Ohmu" }
+        "alt": {
+          "ru": "Меве летит рядом с охму",
+          "en": "Mehve flies beside an Ohmu"
+        },
+        "caption": {
+          "ru": "Переход · Меве и охму",
+          "en": "Threshold · Mehve and the Ohmu"
+        }
       },
       {
         "file": "img/scenes/nausicaa/nausicaa-crypt-scene.webp",
         "w": 1100,
         "h": 619,
-        "alt": { "ru": "Навсикая в комнате очищения среди растений", "en": "Nausicaä in the purification chamber among plants" },
-        "caption": { "ru": "Крипта · комната очищения", "en": "Crypt · purification chamber" }
+        "alt": {
+          "ru": "Навсикая в комнате очищения среди растений",
+          "en": "Nausicaä in the purification chamber among plants"
+        },
+        "caption": {
+          "ru": "Крипта · комната очищения",
+          "en": "Crypt · purification chamber"
+        }
       },
       {
         "file": "img/scenes/nausicaa/nausicaa-ohmu-icon.webp",
         "w": 1100,
         "h": 618,
-        "alt": { "ru": "Голубые глаза-линзы охму", "en": "The blue lens-eyes of the Ohmu" },
-        "caption": { "ru": "Охму · глаза границы", "en": "Ohmu · eyes of the boundary" }
+        "alt": {
+          "ru": "Голубые глаза-линзы охму",
+          "en": "The blue lens-eyes of the Ohmu"
+        },
+        "caption": {
+          "ru": "Охму · глаза границы",
+          "en": "Ohmu · eyes of the boundary"
+        }
       }
     ],
     "verify": [
       "транскрипция имён персонажей"
     ],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/nausicaa.webp?v=20261208-studio21"
   },
   {
     "id": "laputa",
@@ -432,9 +463,16 @@
       "backgroundFit": "cover",
       "ambientRaf": 0,
       "maxConcurrentEvents": 1,
-      "eventIntervalSeconds": [45, 75],
+      "eventIntervalSeconds": [
+        45,
+        75
+      ],
       "deferWhenReading": true,
-      "overlayLayers": ["cloud-depth", "light-rays", "floating-island-in-art"],
+      "overlayLayers": [
+        "cloud-depth",
+        "light-rays",
+        "floating-island-in-art"
+      ],
       "signature": "crystal-wave",
       "cursor": "img/scenes/laputa-crystal.svg",
       "divider": "img/scenes/laputa-gear.svg"
@@ -587,7 +625,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/laputa.webp?v=20261208-studio21"
   },
   {
     "id": "totoro",
@@ -822,7 +861,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/totoro.webp?v=20261208-studio21"
   },
   {
     "id": "kiki",
@@ -1057,7 +1097,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/kiki.webp?v=20261208-studio21"
   },
   {
     "id": "porco-rosso",
@@ -1276,7 +1317,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/porco-rosso.webp?v=20261208-studio21"
   },
   {
     "id": "mononoke",
@@ -1511,7 +1553,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/mononoke.webp?v=20261208-studio21"
   },
   {
     "id": "spirited-away",
@@ -1746,7 +1789,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/spirited-away.webp?v=20261208-studio21"
   },
   {
     "id": "howl",
@@ -1981,7 +2025,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/howl.webp?v=20261208-studio21"
   },
   {
     "id": "ponyo",
@@ -2216,7 +2261,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/ponyo.webp?v=20261208-studio21"
   },
   {
     "id": "wind-rises",
@@ -2435,7 +2481,8 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/wind-rises.webp?v=20261208-studio21"
   },
   {
     "id": "boy-heron",
@@ -2670,6 +2717,7 @@
     "images": [],
     "verify": [],
     "sources": [],
-    "soundtrack": []
+    "soundtrack": [],
+    "cover": "img/covers/boy-heron.webp?v=20261208-studio21"
   }
 ]

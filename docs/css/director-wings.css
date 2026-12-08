@@ -1022,3 +1022,84 @@
 @media (max-width: 860px) {
   .director-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Miyazaki: a cel/animation-paper desk вЂ” cream sheet, pencil-blue grid,
+   vermilion margin, indigo ink. The first wing should feel like the archive
+   the rest of the museum grew from. */
+.director-wing--miyazaki {
+  border: 1px solid #c9b48a;
+  border-left: 6px solid #b23a2a;
+  color: #22303f;
+  background:
+    linear-gradient(90deg, transparent 0 38px, rgba(178, 58, 42, 0.2) 38px 39px, transparent 39px),
+    repeating-linear-gradient(0deg, rgba(58, 86, 120, 0.055) 0 1px, transparent 1px 30px),
+    #f4ead6;
+}
+
+.director-wing--miyazaki .director-wing__head {
+  padding-left: 56px;
+  border-bottom: 1px solid rgba(178, 58, 42, 0.28);
+}
+
+.director-wing--miyazaki .director-wing__kicker {
+  color: #3f5f86;
+}
+
+.director-wing--miyazaki .director-wing__title {
+  max-width: 20ch;
+  color: #22303f;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.director-wing--miyazaki .director-wing__meta {
+  color: #6b5a46;
+}
+
+.director-wing--miyazaki .director-wing__status {
+  color: #4c3f30;
+}
+
+.director-wing--miyazaki .director-wing__grid {
+  padding-left: 56px;
+}
+
+.director-wing--miyazaki .catalog-prototype {
+  box-shadow: 6px 6px 0 rgba(58, 86, 120, 0.1);
+}
+
+.director-wing--miyazaki .director-wing__foot {
+  padding-left: 56px;
+  border-top-color: rgba(178, 58, 42, 0.24);
+}
+
+.director-wing--miyazaki .director-wing__jump {
+  color: #b23a2a;
+}
+
+.director-wing--miyazaki .director-wing__next-note {
+  color: #6b5a46;
+}
+
+.director-wing--miyazaki .director-wing__seal {
+  color: #b23a2a;
+  border-color: rgba(178, 58, 42, 0.58);
+  opacity: 0.9;
+}
+
+.director-wing--miyazaki .director-wing__seal::after {
+  content: attr(data-label);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.34rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  .director-wing--miyazaki .director-wing__head,
+  .director-wing--miyazaki .director-wing__grid,
+  .director-wing--miyazaki .director-wing__foot {
+    padding-left: 0;
+  }
+}

@@ -28,7 +28,14 @@
       "wind-rises",
       "boy-heron"
     ],
-    "next": "takahata"
+    "next": "takahata",
+    "theme": {
+      "accent": "#3f5f86",
+      "paper": "#f4ead6",
+      "ink": "#22303f",
+      "muted": "#6b5a46",
+      "seal": "宮"
+    }
   },
   {
     "id": "takahata",

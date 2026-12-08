@@ -1,7 +1,7 @@
 {
   "nausicaa": {
-    "file": "img/films/nausicaa.webp",
-    "fileSm": "img/films/nausicaa-sm.webp",
+    "file": "img/films/nausicaa.webp?v=20261208-studio21",
+    "fileSm": "img/films/nausicaa-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#3a6b4a",
@@ -20,8 +20,8 @@
     }
   },
   "laputa": {
-    "file": "img/films/laputa.webp",
-    "fileSm": "img/films/laputa-sm.webp",
+    "file": "img/films/laputa.webp?v=20261208-studio21",
+    "fileSm": "img/films/laputa-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#4a6fa5",
@@ -40,8 +40,8 @@
     }
   },
   "totoro": {
-    "file": "img/films/totoro.webp",
-    "fileSm": "img/films/totoro-sm.webp",
+    "file": "img/films/totoro.webp?v=20261208-studio21",
+    "fileSm": "img/films/totoro-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#2f5d3a",
@@ -55,8 +55,8 @@
     "decor": null
   },
   "kiki": {
-    "file": "img/films/kiki.webp",
-    "fileSm": "img/films/kiki-sm.webp",
+    "file": "img/films/kiki.webp?v=20261208-studio21",
+    "fileSm": "img/films/kiki-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#6b4a7a",
@@ -75,8 +75,8 @@
     }
   },
   "porco-rosso": {
-    "file": "img/films/porco-rosso.webp",
-    "fileSm": "img/films/porco-rosso-sm.webp",
+    "file": "img/films/porco-rosso.webp?v=20261208-studio21",
+    "fileSm": "img/films/porco-rosso-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#1a3a5a",
@@ -95,8 +95,8 @@
     }
   },
   "mononoke": {
-    "file": "img/films/mononoke.webp",
-    "fileSm": "img/films/mononoke-sm.webp",
+    "file": "img/films/mononoke.webp?v=20261208-studio21",
+    "fileSm": "img/films/mononoke-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#1a2a1a",
@@ -115,8 +115,8 @@
     }
   },
   "spirited-away": {
-    "file": "img/films/spirited-away.webp",
-    "fileSm": "img/films/spirited-away-sm.webp",
+    "file": "img/films/spirited-away.webp?v=20261208-studio21",
+    "fileSm": "img/films/spirited-away-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#6b1a2b",
@@ -135,8 +135,8 @@
     }
   },
   "howl": {
-    "file": "img/films/howl.webp",
-    "fileSm": "img/films/howl-sm.webp",
+    "file": "img/films/howl.webp?v=20261208-studio21",
+    "fileSm": "img/films/howl-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#4a5a7a",
@@ -155,8 +155,8 @@
     }
   },
   "ponyo": {
-    "file": "img/films/ponyo.webp",
-    "fileSm": "img/films/ponyo-sm.webp",
+    "file": "img/films/ponyo.webp?v=20261208-studio21",
+    "fileSm": "img/films/ponyo-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#c94a3a",
@@ -175,8 +175,8 @@
     }
   },
   "wind-rises": {
-    "file": "img/films/wind-rises.webp",
-    "fileSm": "img/films/wind-rises-sm.webp",
+    "file": "img/films/wind-rises.webp?v=20261208-studio21",
+    "fileSm": "img/films/wind-rises-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#6fa8dc",
@@ -195,8 +195,8 @@
     }
   },
   "boy-heron": {
-    "file": "img/films/boy-heron.webp",
-    "fileSm": "img/films/boy-heron-sm.webp",
+    "file": "img/films/boy-heron.webp?v=20261208-studio21",
+    "fileSm": "img/films/boy-heron-sm.webp?v=20261208-studio21",
     "ratio": "4:5",
     "paletteHint": [
       "#1a1a2a",

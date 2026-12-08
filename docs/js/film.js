@@ -1,4 +1,4 @@
-import { loadFilms, loadImages } from './data.js?v=20261208-studio12';
+import { loadFilms, loadImages } from './data.js?v=20261208-studio21';
 import { initI18n, getLang, onLangChange, setLang, t } from './i18n.js';
 import { initNav } from './nav.js?v=20261208-studio12';
 import { mountCombined } from './motifs/index.js';
@@ -11,7 +11,7 @@ import * as sceneKit from './scenes/kit.js';
 import { sceneModules } from './scenes/manifest.js?v=20261208-studio12';
 import { createMotionController } from './motion.js';
 import { renderHallCharacters } from './hall-characters.js?v=20261208-studio20';
-import { mountWingSwitch } from './wing-switch.js?v=20261208-studio12';
+import { mountWingSwitch } from './wing-switch.js?v=20261208-studio22';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
