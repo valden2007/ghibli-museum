@@ -1,4 +1,4 @@
-@import url("./takahata-common.css?v=20261208-studio7");
+@import url("./takahata-common.css?v=20261208-studio11");
 
 /* Красная черепаха — generated hall palette; art direction can be refined later. */
 
@@ -12,7 +12,7 @@ html[data-takahata-preflight="the-red-turtle"] body {
 html[data-takahata-preflight="the-red-turtle"] #film-hero,
 body[data-film-world="the-red-turtle"] #film-hero {
   background:
-    linear-gradient(90deg, rgba(8, 20, 24, 0.86) 0%, rgba(8, 20, 24, 0.64) 42%, rgba(8, 20, 24, 0.16) 78%), linear-gradient(0deg, #081418 0%, rgba(8, 20, 24, 0.2) 44%, transparent 72%), url("../../img/scenes/the-red-turtle/hero.webp?v=20261208-studio7") center 34% / cover no-repeat !important;
+    linear-gradient(90deg, rgba(8, 20, 24, 0.86) 0%, rgba(8, 20, 24, 0.64) 42%, rgba(8, 20, 24, 0.16) 78%), linear-gradient(0deg, #081418 0%, rgba(8, 20, 24, 0.2) 44%, transparent 72%), url("../../img/scenes/the-red-turtle/hero.webp?v=20261208-studio11") center 34% / cover no-repeat !important;
 }
 
 body[data-film-world="the-red-turtle"] {

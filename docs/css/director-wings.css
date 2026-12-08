@@ -967,3 +967,58 @@
     radial-gradient(circle at 84% 27%, rgba(201, 74, 58, 0.92) 0 72px, transparent 73px),
     #081418;
 }
+
+/* Wing map: all eight director wings visible without horizontal hunting. */
+.director-index {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px 0 14px;
+  gap: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 82%, transparent);
+}
+
+.director-index a {
+  display: grid;
+  min-width: 0;
+  padding: 8px 12px 9px;
+  gap: 2px;
+  border-left: 3px solid var(--idx-accent);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--idx-accent) 9%, transparent);
+  text-decoration: none;
+}
+
+.director-index a:hover,
+.director-index a:focus-visible {
+  background: color-mix(in srgb, var(--idx-accent) 16%, transparent);
+  text-decoration: none;
+}
+
+.director-index__wing {
+  color: var(--idx-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.director-index__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.director-index__meta {
+  color: var(--color-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .director-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

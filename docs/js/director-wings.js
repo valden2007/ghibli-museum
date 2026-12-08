@@ -1,4 +1,4 @@
-import { createCatalogCard } from './catalog-card.js?v=20261208-studio7';
+import { createCatalogCard } from './catalog-card.js?v=20261208-studio11';
 
 function filmCount(count, lang) {
   if (lang === 'en') return `${count} ${count === 1 ? 'film' : 'films'}`;
@@ -24,6 +24,29 @@ export function renderDirectorWings({ root, directors, films, imagesData, lang, 
   const instances = [];
   const filmById = new Map((films || []).map((film) => [film.id, film]));
   const byId = new Map((directors || []).map((director) => [director.id, director]));
+
+  // A wing map at the top of the filmography: the transitions are visible
+  // before the first card, not only after the last row.
+  const indexNav = document.createElement('nav');
+  indexNav.className = 'director-index';
+  indexNav.setAttribute('aria-label', lang === 'en' ? 'Director wings' : 'Крылья режиссёров');
+  directors.forEach((director) => {
+    const link = document.createElement('a');
+    link.href = `#director-${director.id}`;
+    link.style.setProperty('--idx-accent', director.theme?.accent || 'var(--color-accent)');
+    const wing = document.createElement('span');
+    wing.className = 'director-index__wing';
+    wing.textContent = director.wing?.[lang] || director.wing?.ru || '';
+    const name = document.createElement('strong');
+    name.className = 'director-index__name';
+    name.textContent = directorName(director, lang);
+    const meta = document.createElement('span');
+    meta.className = 'director-index__meta';
+    meta.textContent = filmCount(director.filmIds?.length || director.films?.length || 0, lang);
+    link.append(wing, name, meta);
+    indexNav.append(link);
+  });
+  root.append(indexNav);
 
   directors.forEach((director) => {
     const source = director.films || (director.filmIds || []).map((id) => filmById.get(id)).filter(Boolean);

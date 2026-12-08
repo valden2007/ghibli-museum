@@ -16,3 +16,13 @@ Source: English Wikipedia infobox images (fair-use film posters), downloaded for
 - `red-turtle.webp` — The Red Turtle — https://thumb.wikimedia.org/wikipedia/en/thumb/f/fe/The_Red_Turtle.png/250px-The_Red_Turtle.png
 - `yamadas.webp` — My Neighbors the Yamadas — https://thumb.wikimedia.org/wikipedia/en/thumb/4/4b/My_Neighbors_the_Yamadas_%281999%29.jpg/250px-My_Neighbors_the_Yamadas_%281999%29.jpg
 - `kaguya.webp` — The Tale of the Princess Kaguya — https://thumb.wikimedia.org/wikipedia/en/thumb/6/68/The_Tale_of_the_Princess_Kaguya_%28poster%29.jpg/250px-The_Tale_of_the_Princess_Kaguya_%28poster%29.jpg
+
+## Official Ghibli poster replacements
+
+The covers for the Takahata and newer-director wings were replaced with the
+750×1061 poster images published on the official Studio Ghibli works pages
+(`https://www.ghibli.jp/images/<slug>.jpg`, discovered via each work page's
+`og:image`). Local files are resized to 500×707 WebP. Slugs used:
+
+`hotarunohaka`, `omoide`, `tanuki`, `yamada`, `kaguyahime`, `umi`, `mimi`,
+`baron`, `ged`, `karigurashi`, `kokurikozaka`, `red-turtle`, `marnie`, `aya`.

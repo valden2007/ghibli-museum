@@ -347,3 +347,110 @@
     scroll-behavior: auto;
   }
 }
+
+.hall-person,
+.hall-person:hover,
+.hall-person:focus-visible {
+  text-decoration: none;
+}
+
+/* Cross-wing transition at the end of a film hall. */
+.wing-switch {
+  width: min(100% - 32px, 1100px);
+  margin: clamp(54px, 8vw, 96px) auto 44px;
+  padding-top: clamp(24px, 4vw, 38px);
+  border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+}
+
+.wing-switch__inner {
+  display: grid;
+  gap: 18px;
+}
+
+.wing-switch__kicker {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.wing-switch__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.wing-switch__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wing-switch__side {
+  display: grid;
+  min-width: 0;
+  padding: 18px;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  color: inherit;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  text-decoration: none;
+}
+
+.wing-switch__side:hover,
+.wing-switch__side:focus-visible {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  text-decoration: none;
+}
+
+.wing-switch__side--next { text-align: right; }
+
+.wing-switch__direction {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.wing-switch__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.wing-switch__meta {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.wing-switch__all {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .wing-switch__links { grid-template-columns: minmax(0, 1fr); }
+  .wing-switch__side--next { text-align: left; }
+}
+
+/* Keep the last transition clear of the fixed hall-map ticket. */
+.wing-switch { margin-bottom: clamp(96px, 12vw, 128px); }

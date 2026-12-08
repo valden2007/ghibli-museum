@@ -7,7 +7,7 @@
     },
     "year": 1988,
     "director": "Исао Такахата",
-    "cover": "img/films-covers/grave-fireflies.webp",
+    "cover": "img/films-covers/grave-fireflies.webp?v=20261208-studio11",
     "trailerId": "wdMaF6yu7Yo",
     "era": "1980s",
     "motif": "none",
@@ -200,7 +200,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/grave-fireflies/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/grave-fireflies/still-1.webp?v=20261208-studio11",
         "w": 720,
         "h": 405,
         "alt": {
@@ -213,7 +213,7 @@
         }
       },
       {
-        "file": "img/scenes/grave-fireflies/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/grave-fireflies/still-2.webp?v=20261208-studio11",
         "w": 720,
         "h": 405,
         "alt": {
@@ -226,7 +226,7 @@
         }
       },
       {
-        "file": "img/scenes/grave-fireflies/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/grave-fireflies/still-3.webp?v=20261208-studio11",
         "w": 720,
         "h": 405,
         "alt": {
@@ -278,7 +278,7 @@
     },
     "year": 1991,
     "director": "Исао Такахата",
-    "cover": "img/films-covers/only-yesterday.webp",
+    "cover": "img/films-covers/only-yesterday.webp?v=20261208-studio11",
     "trailerId": "OfkQlZArxw0",
     "era": "1990s",
     "motif": "none",
@@ -455,7 +455,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/only-yesterday/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/only-yesterday/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -468,7 +468,7 @@
         }
       },
       {
-        "file": "img/scenes/only-yesterday/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/only-yesterday/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -481,7 +481,7 @@
         }
       },
       {
-        "file": "img/scenes/only-yesterday/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/only-yesterday/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -533,7 +533,7 @@
     },
     "year": 1994,
     "director": "Исао Такахата",
-    "cover": "img/films-covers/pom-poko.webp",
+    "cover": "img/films-covers/pom-poko.webp?v=20261208-studio11",
     "trailerId": "OByMAt1FzAk",
     "era": "1990s",
     "motif": "none",
@@ -710,7 +710,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/pom-poko/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/pom-poko/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -723,7 +723,7 @@
         }
       },
       {
-        "file": "img/scenes/pom-poko/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/pom-poko/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -736,7 +736,7 @@
         }
       },
       {
-        "file": "img/scenes/pom-poko/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/pom-poko/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -788,7 +788,7 @@
     },
     "year": 1999,
     "director": "Исао Такахата",
-    "cover": "img/films-covers/yamadas.webp",
+    "cover": "img/films-covers/yamadas.webp?v=20261208-studio11",
     "trailerId": "oJD0k7hWc6M",
     "era": "1990s",
     "motif": "none",
@@ -981,7 +981,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/yamadas/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/yamadas/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -994,7 +994,7 @@
         }
       },
       {
-        "file": "img/scenes/yamadas/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/yamadas/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1007,7 +1007,7 @@
         }
       },
       {
-        "file": "img/scenes/yamadas/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/yamadas/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1059,7 +1059,7 @@
     },
     "year": 2013,
     "director": "Исао Такахата",
-    "cover": "img/films-covers/kaguya.webp",
+    "cover": "img/films-covers/kaguya.webp?v=20261208-studio11",
     "trailerId": "PZK2y9NAaNo",
     "era": "2010s",
     "motif": "none",
@@ -1252,7 +1252,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/kaguya/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/kaguya/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1265,7 +1265,7 @@
         }
       },
       {
-        "file": "img/scenes/kaguya/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/kaguya/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1278,7 +1278,7 @@
         }
       },
       {
-        "file": "img/scenes/kaguya/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/kaguya/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1291,7 +1291,7 @@
         }
       },
       {
-        "file": "img/scenes/kaguya/still-4.webp?v=20261208-studio7",
+        "file": "img/scenes/kaguya/still-4.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {

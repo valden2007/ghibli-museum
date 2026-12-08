@@ -7,7 +7,7 @@
     },
     "year": 1993,
     "director": "Томоми Мотидзуки",
-    "cover": "img/films-covers/ocean-waves.webp",
+    "cover": "img/films-covers/ocean-waves.webp?v=20261208-studio11",
     "trailerId": "tfkHiHjrqa8",
     "era": "1990s",
     "motif": "sea",
@@ -220,7 +220,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/ocean-waves/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/ocean-waves/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -233,7 +233,7 @@
         }
       },
       {
-        "file": "img/scenes/ocean-waves/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/ocean-waves/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -246,7 +246,7 @@
         }
       },
       {
-        "file": "img/scenes/ocean-waves/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/ocean-waves/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -298,7 +298,7 @@
     },
     "year": 1995,
     "director": "Ёсифуми Кондо",
-    "cover": "img/films-covers/whisper-of-the-heart.webp",
+    "cover": "img/films-covers/whisper-of-the-heart.webp?v=20261208-studio11",
     "trailerId": "0pVkiod6V0U",
     "era": "1990s",
     "motif": "wind",
@@ -511,7 +511,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/whisper-of-the-heart/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/whisper-of-the-heart/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -524,7 +524,7 @@
         }
       },
       {
-        "file": "img/scenes/whisper-of-the-heart/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/whisper-of-the-heart/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -537,7 +537,7 @@
         }
       },
       {
-        "file": "img/scenes/whisper-of-the-heart/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/whisper-of-the-heart/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -589,7 +589,7 @@
     },
     "year": 2002,
     "director": "Хироюки Морита",
-    "cover": "img/films-covers/the-cat-returns.webp",
+    "cover": "img/films-covers/the-cat-returns.webp?v=20261208-studio11",
     "trailerId": "Gp-H_YOcYTM",
     "era": "2000s",
     "motif": "none",
@@ -822,7 +822,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/the-cat-returns/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/the-cat-returns/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -835,7 +835,7 @@
         }
       },
       {
-        "file": "img/scenes/the-cat-returns/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/the-cat-returns/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -848,7 +848,7 @@
         }
       },
       {
-        "file": "img/scenes/the-cat-returns/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/the-cat-returns/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -900,7 +900,7 @@
     },
     "year": 2006,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/tales-from-earthsea.webp",
+    "cover": "img/films-covers/tales-from-earthsea.webp?v=20261208-studio11",
     "trailerId": "mHRjl3R7YFw",
     "era": "2000s",
     "motif": "clouds",
@@ -1133,7 +1133,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/tales-from-earthsea/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/tales-from-earthsea/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1146,7 +1146,7 @@
         }
       },
       {
-        "file": "img/scenes/tales-from-earthsea/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/tales-from-earthsea/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1159,7 +1159,7 @@
         }
       },
       {
-        "file": "img/scenes/tales-from-earthsea/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/tales-from-earthsea/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1211,7 +1211,7 @@
     },
     "year": 2010,
     "director": "Хиромаса Ёнэбаяси",
-    "cover": "img/films-covers/arrietty.webp",
+    "cover": "img/films-covers/arrietty.webp?v=20261208-studio11",
     "trailerId": "DskjJGeaRQA",
     "era": "2010s",
     "motif": "leaves",
@@ -1444,7 +1444,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/arrietty/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/arrietty/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1457,7 +1457,7 @@
         }
       },
       {
-        "file": "img/scenes/arrietty/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/arrietty/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1470,7 +1470,7 @@
         }
       },
       {
-        "file": "img/scenes/arrietty/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/arrietty/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1522,7 +1522,7 @@
     },
     "year": 2011,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/poppy-hill.webp",
+    "cover": "img/films-covers/poppy-hill.webp?v=20261208-studio11",
     "trailerId": "a0DIxdy8CZA",
     "era": "2010s",
     "motif": "sea",
@@ -1755,7 +1755,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/poppy-hill/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/poppy-hill/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1768,7 +1768,7 @@
         }
       },
       {
-        "file": "img/scenes/poppy-hill/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/poppy-hill/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1781,7 +1781,7 @@
         }
       },
       {
-        "file": "img/scenes/poppy-hill/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/poppy-hill/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -1833,7 +1833,7 @@
     },
     "year": 2016,
     "director": "Михаэль Дудок де Вит",
-    "cover": "img/films-covers/red-turtle.webp",
+    "cover": "img/films-covers/red-turtle.webp?v=20261208-studio11",
     "trailerId": "4lwrzNqEUOM",
     "era": "2010s",
     "motif": "sea",
@@ -2006,7 +2006,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/the-red-turtle/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/the-red-turtle/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2019,7 +2019,7 @@
         }
       },
       {
-        "file": "img/scenes/the-red-turtle/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/the-red-turtle/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2032,7 +2032,7 @@
         }
       },
       {
-        "file": "img/scenes/the-red-turtle/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/the-red-turtle/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2084,7 +2084,7 @@
     },
     "year": 2014,
     "director": "Хиромаса Ёнэбаяси",
-    "cover": "img/films-covers/marnie.webp",
+    "cover": "img/films-covers/marnie.webp?v=20261208-studio11",
     "trailerId": "P-sixU3ZrXg",
     "era": "2010s",
     "motif": "sea",
@@ -2317,7 +2317,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/marnie/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/marnie/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2330,7 +2330,7 @@
         }
       },
       {
-        "file": "img/scenes/marnie/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/marnie/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2343,7 +2343,7 @@
         }
       },
       {
-        "file": "img/scenes/marnie/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/marnie/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2395,7 +2395,7 @@
     },
     "year": 2020,
     "director": "Горо Миядзаки",
-    "cover": "img/films-covers/earwig.webp",
+    "cover": "img/films-covers/earwig.webp?v=20261208-studio11",
     "trailerId": "Lk5YWIbwzRE",
     "era": "2020s",
     "motif": "none",
@@ -2608,7 +2608,7 @@
     ],
     "images": [
       {
-        "file": "img/scenes/earwig/still-1.webp?v=20261208-studio7",
+        "file": "img/scenes/earwig/still-1.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2621,7 +2621,7 @@
         }
       },
       {
-        "file": "img/scenes/earwig/still-2.webp?v=20261208-studio7",
+        "file": "img/scenes/earwig/still-2.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
@@ -2634,7 +2634,7 @@
         }
       },
       {
-        "file": "img/scenes/earwig/still-3.webp?v=20261208-studio7",
+        "file": "img/scenes/earwig/still-3.webp?v=20261208-studio11",
         "w": 960,
         "h": 540,
         "alt": {
