@@ -10,7 +10,7 @@ import * as sceneAudio from './audio.js';
 import * as sceneKit from './scenes/kit.js';
 import { sceneModules } from './scenes/manifest.js?v=20261208-studio12';
 import { createMotionController } from './motion.js';
-import { renderHallCharacters } from './hall-characters.js?v=20261208-studio12';
+import { renderHallCharacters } from './hall-characters.js?v=20261208-studio13';
 import { mountWingSwitch } from './wing-switch.js?v=20261208-studio12';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep

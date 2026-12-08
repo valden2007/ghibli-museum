@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio12';
+const VERSION = '20261208-studio13';
 const cache = new Map();
 let sequence = 0;
 
@@ -60,7 +60,6 @@ function portraitNode(character, name, className) {
 function buildStrip(film, roster, lang) {
   const ui = TEXT[lang] || TEXT.ru;
   const wrap = tag('div', 'hall-people');
-  wrap.setAttribute('data-lenis-prevent', '');
 
   const bar = tag('div', 'hall-people__bar');
   bar.append(tag('p', 'hall-people__hint', ui.hint));
@@ -77,7 +76,6 @@ function buildStrip(film, roster, lang) {
 
   const rail = tag('div', 'hall-people__rail');
   rail.tabIndex = 0;
-  rail.setAttribute('data-lenis-prevent', '');
   rail.setAttribute('role', 'list');
   rail.setAttribute('aria-label', ui.hint);
 
@@ -114,13 +112,24 @@ function buildStrip(film, roster, lang) {
   prev.addEventListener('click', () => scrollBy(-1));
   next.addEventListener('click', () => scrollBy(1));
 
+  // The wheel drives the strip only while the strip has somewhere to go. At
+  // either end the event is released, so the page keeps scrolling instead of
+  // trapping the visitor on the roster.
   const onWheel = (event) => {
-    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!raw) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
+    const delta = raw * unit;
+    const max = rail.scrollWidth - rail.clientWidth;
+    if (max <= 4) return;
+    // Scroll-snap can leave a couple of pixels at either edge.
+    const atStart = rail.scrollLeft <= 4;
+    const atEnd = rail.scrollLeft >= max - 4;
+    if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return;
     event.preventDefault();
     event.stopPropagation();
-    rail.scrollLeft += event.deltaY;
+    rail.scrollLeft += delta;
   };
-  rail.addEventListener('wheel', onWheel, { passive: false });
   wrap.addEventListener('wheel', onWheel, { passive: false });
 
   rail.addEventListener('keydown', (event) => {
