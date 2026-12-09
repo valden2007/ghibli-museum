@@ -8,6 +8,25 @@
   <link rel="icon" href="data:,">
   <script>
     (() => {
+      const id = new URLSearchParams(location.search).get('id');
+      const guided = [
+        'grave-fireflies', 'only-yesterday', 'pom-poko', 'yamadas', 'kaguya',
+        'ocean-waves', 'whisper-of-the-heart', 'the-cat-returns',
+        'tales-from-earthsea', 'arrietty', 'poppy-hill', 'the-red-turtle',
+        'marnie', 'earwig',
+      ];
+      if (guided.includes(id)) {
+        document.documentElement.dataset.hallGuide = id;
+        setTimeout(() => {
+          if (!document.querySelector('.hall-guide')) {
+            delete document.documentElement.dataset.hallGuide;
+          }
+        }, 4000);
+      }
+    })();
+  </script>
+  <script>
+    (() => {
       if (new URLSearchParams(location.search).get('id') !== 'howl') return;
       try {
         const params = new URLSearchParams(location.search);
@@ -120,7 +139,7 @@
   <link rel="stylesheet" href="css/components.css?v=20261208-studio12">
   <link rel="stylesheet" href="css/catalog-card.css?v=20261208-studio12">
   <link rel="stylesheet" href="css/hall-characters.css?v=20261208-studio22">
-  <link rel="stylesheet" href="css/hall-guide.css?v=20261209-guide7">
+  <link rel="stylesheet" href="css/hall-guide.css?v=20261209-guide9">
   <link rel="stylesheet" href="css/hall-map.css?v=20261208-studio12">
   <link rel="stylesheet" href="js/vendor/parallax-vanilla.css">
   <link rel="modulepreload" href="js/film-audio-player.js?v=20261208-studio12" crossorigin>
@@ -1578,7 +1597,7 @@
       document.write('<script src="js/vendor/lenis.min.js" defer><\/script>');
     }
   </script>
-  <script type="module" src="js/film.js?v=20261209-guide7"></script>
+  <script type="module" src="js/film.js?v=20261209-guide9"></script>
   <script type="module" src="js/settings-ui.js?v=20261208-studio12"></script>
   <script type="module" src="js/audio-manager.js?v=20261208-studio12"></script>
   <script type="module" src="js/film-audio-player.js?v=20261208-studio12"></script>

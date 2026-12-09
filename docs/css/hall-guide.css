@@ -2,6 +2,7 @@
    hidden while a guide is mounted; the guide carries the section list, the
    current chapter and one small interactive artifact. */
 
+html[data-hall-guide] #film-subnav,
 body.hall-guide-on #film-subnav { display: none !important; }
 
 .hall-guide {
@@ -587,3 +588,5 @@ body.hall-guide-on #film-subnav { display: none !important; }
 @media (max-width: 1100px) {
   .hall-guide__current { display: none; }
 }
+
+.hall-guide__toggle { max-width: 190px; }
