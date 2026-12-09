@@ -667,8 +667,7 @@ function buildArtifact(id, lang) {
   );
 
   const stage = el('div', `th-stage th-stage--${id}`);
-  const toggle = el('button', 'th-stage__toggle');
-  toggle.type = 'button';
+  const toggle = el('div', 'th-stage__toggle');
   const frames = el('div', 'th-stage__frames');
 
   copy.frames.forEach((frame, index) => {
@@ -767,11 +766,11 @@ function buildArtifact(id, lang) {
     caption.textContent = STILL_CAPTIONS[id]?.[index] || copy.frames[index].caption;
     note.textContent = copy.notes[index];
     stage.classList.toggle('is-on', binary && index % 2 === 1);
-    if (binary) toggle.setAttribute('aria-pressed', String(index % 2 === 1));
-    else toggle.removeAttribute('aria-pressed');
-    toggle.setAttribute('aria-label', `${copy.toggle}: ${STILL_CAPTIONS[id]?.[index] || copy.frames[index].caption}`);
+    insets.querySelectorAll('.th-stage__inset').forEach((inset, i) => {
+      inset.classList.toggle('is-active', i + 1 === index);
+      inset.setAttribute('aria-current', i + 1 === index ? 'true' : 'false');
+    });
   };
-  toggle.addEventListener('click', () => setIndex(index + 1));
   setIndex(0);
 
   return {

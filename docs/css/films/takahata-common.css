@@ -857,3 +857,10 @@ body.th-hall .th-stage.is-complete .th-stage__frames {
   body.th-hall .th-stage__hotspot,
   body.th-hall .th-stage__inset { transition: none; }
 }
+
+body.th-hall .th-stage__toggle { cursor: default; }
+body.th-hall .th-stage__inset.is-active {
+  border-color: currentColor;
+  opacity: 1;
+  box-shadow: 0 0 0 1px currentColor;
+}
