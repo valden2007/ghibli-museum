@@ -1,0 +1,563 @@
+/* Per-film chapter guide for the non-Miyazaki halls. The generic subnav is
+   hidden while a guide is mounted; the guide carries the section list, the
+   current chapter and one small interactive artifact. */
+
+body.hall-guide-on #film-subnav { display: none !important; }
+
+.hall-guide {
+  position: fixed;
+  z-index: 92;
+  top: 50%;
+  left: max(14px, calc((100vw - 1180px) / 2 - 76px));
+  transform: translateY(-50%);
+  color: var(--hg-ink);
+  font-family: var(--font-body, "Segoe UI", system-ui, sans-serif);
+}
+
+.hall-guide__toggle {
+  display: flex;
+  min-height: 48px;
+  padding: 0 14px 0 10px;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 48%, transparent);
+  color: var(--hg-ink);
+  background-color: color-mix(in srgb, var(--hg-paper) 94%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  font: 700 0.6rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hall-guide__toggle .hg-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--hg-accent);
+}
+
+.hall-guide__current { display: none; }
+
+.hall-guide__toggle:hover,
+.hall-guide__toggle:focus-visible,
+.hall-guide.is-open .hall-guide__toggle {
+  border-color: var(--hg-accent);
+  background-color: color-mix(in srgb, var(--hg-accent) 12%, var(--hg-paper));
+  outline: none;
+}
+
+.hall-guide__panel {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  display: block;
+  width: min(330px, calc(100vw - 96px));
+  max-height: min(76vh, 640px);
+  padding: 14px 12px 12px;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 42%, transparent);
+  color: var(--hg-ink);
+  background-color: var(--hg-paper);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-8px, -50%);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  pointer-events: none;
+}
+
+.hall-guide.is-open .hall-guide__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+
+.hall-guide__close {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--hg-ink) 24%, transparent);
+  color: var(--hg-ink);
+  background: color-mix(in srgb, var(--hg-paper) 90%, transparent);
+  font: 400 1rem/1 ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.hall-guide__close:hover,
+.hall-guide__close:focus-visible {
+  border-color: var(--hg-accent);
+  color: var(--hg-accent);
+  outline: none;
+}
+
+.hall-guide__kicker {
+  margin: 0 0 8px;
+  padding-right: 34px;
+  color: var(--hg-accent);
+  font: 700 0.54rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hall-guide__now {
+  display: grid;
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+  gap: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--hg-ink) 16%, transparent);
+}
+
+.hall-guide__now-label {
+  color: var(--hg-muted);
+  font: 700 0.5rem/1 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hall-guide__now-name {
+  font-family: var(--hg-serif, Georgia, "Times New Roman", serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.hall-guide__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 1px;
+  list-style: none;
+}
+
+.hg-item a {
+  display: grid;
+  min-height: 38px;
+  padding: 7px 8px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--hg-ink) 10%, transparent);
+  color: var(--hg-muted);
+  text-decoration: none;
+}
+
+.hg-item:first-child a { border-top: 0; }
+
+.hg-item__no {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--hg-ink) 24%, transparent);
+  color: var(--hg-accent);
+  font: 700 0.54rem/1 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.hg-item__name {
+  font-family: var(--hg-serif, Georgia, "Times New Roman", serif);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.hg-item a:hover,
+.hg-item a:focus-visible {
+  color: var(--hg-ink);
+  background: color-mix(in srgb, var(--hg-accent) 10%, transparent);
+  outline: none;
+}
+
+.hg-item a.is-active {
+  color: var(--hg-ink);
+  background: color-mix(in srgb, var(--hg-accent) 16%, transparent);
+}
+
+.hg-item a.is-active .hg-item__no {
+  border-color: var(--hg-accent);
+  color: var(--hg-paper);
+  background: var(--hg-accent);
+}
+
+.hg-artifact {
+  display: grid;
+  margin-top: 12px;
+  padding-top: 10px;
+  gap: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--hg-accent) 40%, transparent);
+}
+
+.hg-artifact__label {
+  margin: 0;
+  color: var(--hg-accent);
+  font: 700 0.54rem/1 ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hg-artifact__stage {
+  position: relative;
+  display: flex;
+  min-height: 62px;
+  padding: 8px 10px;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--hg-ink) 18%, transparent);
+  background-color: color-mix(in srgb, var(--hg-ink) 5%, transparent);
+}
+
+.hg-artifact__stage .hg-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  color: var(--hg-accent);
+  transition: transform 220ms ease, color 220ms ease, opacity 220ms ease;
+}
+
+.hg-artifact__value {
+  font-family: var(--hg-serif, Georgia, "Times New Roman", serif);
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.hg-artifact__action {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 46%, transparent);
+  color: var(--hg-ink);
+  background: color-mix(in srgb, var(--hg-accent) 8%, transparent);
+  font: 700 0.56rem/1 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hg-artifact__action:hover,
+.hg-artifact__action:focus-visible {
+  border-color: var(--hg-accent);
+  background: color-mix(in srgb, var(--hg-accent) 16%, transparent);
+  outline: none;
+}
+
+/* ---------- Per-film shells ---------- */
+
+/* Grave of the Fireflies: a dark lantern and a warm firefly speck. */
+.hall-guide--grave-fireflies .hall-guide__panel {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(201, 106, 42, 0.18) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 68%, rgba(201, 106, 42, 0.14) 0 1px, transparent 2px),
+    radial-gradient(circle at 44% 84%, rgba(242, 230, 208, 0.08) 0 1px, transparent 2px);
+  background-size: 46px 46px, 61px 61px, 37px 37px;
+}
+.hall-guide--grave-fireflies .hg-artifact__stage {
+  background: radial-gradient(circle at 24% 50%, rgba(201, 106, 42, 0.3), transparent 62%);
+}
+.hall-guide--grave-fireflies .hg-artifact[data-state="1"] .hg-artifact__stage {
+  box-shadow: inset 0 0 28px rgba(201, 106, 42, 0.34);
+}
+.hall-guide--grave-fireflies .hg-artifact[data-state="1"] .hg-icon {
+  color: #f2c46a;
+  filter: drop-shadow(0 0 7px rgba(242, 196, 106, 0.8));
+}
+.hall-guide--grave-fireflies .hg-artifact[data-state="2"] .hg-icon { opacity: 0.4; }
+
+/* Only Yesterday: ruled paper, a reel and two years. */
+.hall-guide--only-yesterday .hall-guide__panel {
+  background-image:
+    linear-gradient(90deg, transparent 0 30px, rgba(201, 138, 58, 0.22) 30px 31px, transparent 31px),
+    repeating-linear-gradient(0deg, rgba(74, 58, 34, 0.06) 0 1px, transparent 1px 26px);
+}
+.hall-guide--only-yesterday .hall-guide__toggle,
+.hall-guide--only-yesterday .hall-guide__close {
+  border-radius: 2px;
+}
+.hall-guide--only-yesterday .hg-artifact__stage {
+  background: linear-gradient(90deg, rgba(201, 138, 58, 0.12), transparent 60%);
+}
+.hall-guide--only-yesterday .hg-artifact[data-state="1"] .hg-icon { transform: rotate(120deg); }
+.hall-guide--only-yesterday .hg-artifact[data-state="2"] .hg-icon { transform: rotate(240deg); color: #3f5f86; }
+
+/* Pom Poko: a dark forest floor with a leaf. */
+.hall-guide--pom-poko .hall-guide__panel {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(154, 168, 74, 0.18) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 72%, rgba(154, 168, 74, 0.12) 0 2px, transparent 3px);
+  background-size: 54px 54px, 72px 72px;
+}
+.hall-guide--pom-poko .hall-guide__toggle,
+.hall-guide--pom-poko .hg-artifact__stage { border-radius: 14px 3px 14px 3px; }
+.hall-guide--pom-poko .hg-artifact[data-state="1"] .hg-icon { transform: rotate(-28deg) scale(1.12); }
+.hall-guide--pom-poko .hg-artifact[data-state="2"] .hg-icon { transform: scale(1.2); color: #f0ead2; }
+
+/* My Neighbors the Yamadas: a comic panel with halftone dots. */
+.hall-guide--yamadas .hall-guide__panel {
+  background-image: radial-gradient(rgba(201, 106, 58, 0.16) 0 1px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+.hall-guide--yamadas .hall-guide__toggle,
+.hall-guide--yamadas .hg-artifact__stage {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--hg-accent) 28%, transparent);
+}
+.hall-guide--yamadas .hg-artifact[data-state="1"] .hg-icon { transform: rotate(-6deg); }
+.hall-guide--yamadas .hg-artifact[data-state="2"] .hg-icon { transform: rotate(6deg) scale(1.08); }
+
+/* The Tale of the Princess Kaguya: a moon disc on washi. */
+.hall-guide--kaguya .hall-guide__panel {
+  background-image: radial-gradient(circle at 82% 16%, rgba(201, 168, 74, 0.24) 0 44px, transparent 45px);
+}
+.hall-guide--kaguya .hall-guide__toggle { border-radius: 999px; }
+.hall-guide--kaguya .hg-artifact__stage { border-radius: 999px; }
+.hall-guide--kaguya .hg-artifact[data-state="1"] .hg-icon { transform: scale(0.82); color: #8a9a3a; }
+.hall-guide--kaguya .hg-artifact[data-state="2"] .hg-icon { transform: scale(1.1); color: #c96a3a; }
+
+/* Ocean Waves: a TV monitor with scanlines and channel numbers. */
+.hall-guide--ocean-waves .hall-guide__panel {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(127, 182, 196, 0.06) 0 1px, transparent 1px 4px);
+}
+.hall-guide--ocean-waves .hall-guide__toggle,
+.hall-guide--ocean-waves .hg-artifact__stage {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+.hall-guide--ocean-waves .hg-artifact[data-state="1"] .hg-icon { color: #e7e2d4; }
+.hall-guide--ocean-waves .hg-artifact[data-state="2"] .hg-icon { color: #c96a3a; transform: scale(0.92); }
+
+/* Whisper of the Heart: a library card with a red margin and a stamp. */
+.hall-guide--whisper-of-the-heart .hall-guide__panel {
+  background-image:
+    linear-gradient(90deg, transparent 0 30px, rgba(138, 67, 38, 0.24) 30px 31px, transparent 31px),
+    repeating-linear-gradient(0deg, rgba(74, 58, 34, 0.05) 0 1px, transparent 1px 28px);
+}
+.hall-guide--whisper-of-the-heart .hall-guide__toggle,
+.hall-guide--whisper-of-the-heart .hall-guide__close { border-radius: 3px 3px 0 0; }
+.hall-guide--whisper-of-the-heart .hg-artifact__stage { background: #fbf5e8; }
+.hall-guide--whisper-of-the-heart .hg-artifact[data-state="1"] .hg-artifact__stage::after {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  content: "БИБЛИОТЕКА";
+  padding: 2px 5px;
+  border: 2px solid #a33a2a;
+  color: #a33a2a;
+  font: 700 0.44rem/1 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  transform: rotate(-6deg);
+}
+.hall-guide--whisper-of-the-heart .hg-artifact[data-state="2"] .hg-artifact__stage::after {
+  content: "12.06.1995";
+}
+
+/* The Cat Returns: a ticket with a punched notch. */
+.hall-guide--the-cat-returns .hall-guide__panel {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(215, 182, 90, 0.08) 0 1px, transparent 1px 22px);
+}
+.hall-guide--the-cat-returns .hall-guide__toggle,
+.hall-guide--the-cat-returns .hg-artifact__stage {
+  border-style: dashed;
+  border-radius: 2px;
+}
+.hall-guide--the-cat-returns .hg-artifact[data-state="1"] .hg-artifact__stage::after {
+  position: absolute;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  content: "";
+  border-radius: 50%;
+  background: var(--hg-paper);
+  box-shadow: inset 0 0 0 1px var(--hg-accent);
+}
+.hall-guide--the-cat-returns .hg-artifact[data-state="2"] .hg-icon { transform: rotate(-10deg); color: #f7eccd; }
+
+/* Tales from Earthsea: a stone ledger with clipped corners. */
+.hall-guide--tales-from-earthsea .hall-guide__panel {
+  background-image:
+    linear-gradient(180deg, rgba(176, 154, 98, 0.08), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(238, 232, 216, 0.03) 0 1px, transparent 1px 30px);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.hall-guide--tales-from-earthsea .hall-guide__toggle,
+.hall-guide--tales-from-earthsea .hg-artifact__stage {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.hall-guide--tales-from-earthsea .hg-artifact[data-state="1"] .hg-icon { transform: rotate(-14deg); }
+
+/* From Up on Poppy Hill: signal flags on a 1963 postcard. */
+.hall-guide--poppy-hill .hall-guide__panel {
+  background-image:
+    linear-gradient(90deg, rgba(58, 106, 138, 0.1) 0 6px, transparent 6px 12px);
+  background-size: 12px 100%;
+}
+.hall-guide--poppy-hill .hall-guide__toggle { border-top: 4px solid #3a6a8a; }
+.hall-guide--poppy-hill .hg-artifact[data-state="0"] .hg-icon { color: #3a6a8a; }
+.hall-guide--poppy-hill .hg-artifact[data-state="1"] .hg-icon { color: #a33a2a; }
+.hall-guide--poppy-hill .hg-artifact[data-state="2"] .hg-icon { color: #d7b65a; }
+.hall-guide--poppy-hill .hg-artifact[data-state="3"] .hg-icon { color: #1a2a3a; }
+
+/* Arrietty: an herbarium sheet with a magnifier. */
+.hall-guide--arrietty .hall-guide__panel {
+  background-image:
+    linear-gradient(90deg, transparent 0 28px, rgba(95, 122, 58, 0.22) 28px 29px, transparent 29px),
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.06) 0 1px, transparent 1px 28px);
+}
+.hall-guide--arrietty .hall-guide__toggle { border-radius: 0 16px 0 0; }
+.hall-guide--arrietty .hg-artifact[data-state="1"] .hg-icon { transform: scale(1.28); }
+.hall-guide--arrietty .hg-artifact[data-state="1"] .hg-artifact__value { font-size: 1.05rem; }
+
+/* When Marnie Was There: a diary page with a red margin. */
+.hall-guide--marnie .hall-guide__panel {
+  background-image:
+    linear-gradient(90deg, transparent 0 34px, rgba(138, 74, 58, 0.18) 34px 35px, transparent 35px),
+    repeating-linear-gradient(0deg, rgba(74, 95, 95, 0.05) 0 1px, transparent 1px 27px);
+}
+.hall-guide--marnie .hall-guide__toggle { border-left: 5px solid #8a4a3a; }
+.hall-guide--marnie .hg-artifact[data-state="1"] .hg-icon { transform: rotate(-8deg); }
+.hall-guide--marnie .hg-artifact[data-state="2"] .hg-icon { transform: translateY(2px); color: #6a8a8a; }
+
+/* The Red Turtle: a dark ocean with a red horizon. */
+.hall-guide--the-red-turtle .hall-guide__panel {
+  background-image:
+    linear-gradient(180deg, transparent 0 58%, rgba(208, 106, 82, 0.34) 58% 58.4%, transparent 58.4%),
+    radial-gradient(circle at 84% 20%, rgba(208, 106, 82, 0.28) 0 18px, transparent 19px);
+}
+.hall-guide--the-red-turtle .hall-guide__toggle { border-radius: 0; }
+.hall-guide--the-red-turtle .hg-artifact[data-state="1"] .hg-icon { transform: translateY(-2px); }
+.hall-guide--the-red-turtle .hg-artifact[data-state="2"] .hg-icon { transform: translateY(2px); color: #f2ecdc; }
+
+/* Earwig and the Witch: a spell bottle with acid-green label. */
+.hall-guide--earwig .hall-guide__panel {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(201, 217, 106, 0.14) 0 26px, transparent 27px),
+    repeating-linear-gradient(0deg, rgba(201, 217, 106, 0.04) 0 1px, transparent 1px 18px);
+}
+.hall-guide--earwig .hall-guide__toggle,
+.hall-guide--earwig .hg-artifact__stage {
+  border-color: var(--hg-accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+.hall-guide--earwig .hg-artifact[data-state="1"] .hg-icon { transform: rotate(-8deg); color: #f6edd8; }
+.hall-guide--earwig .hg-artifact[data-state="2"] .hg-icon { transform: scale(1.12); }
+
+/* ---------- Mobile: a compact bottom-left launcher and a sheet ---------- */
+
+@media (max-width: 900px) {
+  .hall-guide {
+    top: auto;
+    bottom: 92px;
+    left: 12px;
+    transform: none;
+  }
+  .hall-guide__toggle {
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  .hall-guide__panel {
+    position: fixed;
+    z-index: 96;
+    top: auto;
+    right: 12px;
+    bottom: 84px;
+    left: 12px;
+    width: auto;
+    max-height: min(64vh, 540px);
+    transform: translateY(10px);
+  }
+  .hall-guide.is-open .hall-guide__panel { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-guide__panel,
+  .hg-artifact__stage .hg-icon {
+    transition: none;
+  }
+}
+
+/* The artifact also tints the panel, so the interaction reads at a glance. */
+.hall-guide[data-artifact-state="1"] .hall-guide__panel {
+  border-color: var(--hg-accent);
+}
+
+.hall-guide--grave-fireflies[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 0 0 70px rgba(201, 106, 42, 0.18);
+}
+.hall-guide--grave-fireflies[data-artifact-state="2"] .hall-guide__panel {
+  filter: saturate(0.55);
+}
+
+.hall-guide--only-yesterday[data-artifact-state="1"] .hall-guide__panel {
+  background-color: #f0e2c4;
+}
+.hall-guide--only-yesterday[data-artifact-state="2"] .hall-guide__panel {
+  background-color: #eef1f4;
+}
+
+.hall-guide--pom-poko[data-artifact-state="1"] .hall-guide__panel {
+  background-color: #22301f;
+}
+.hall-guide--pom-poko[data-artifact-state="2"] .hall-guide__panel {
+  background-color: #2a241a;
+}
+
+.hall-guide--yamadas[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 3px rgba(201, 106, 58, 0.2);
+}
+.hall-guide--yamadas[data-artifact-state="2"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 6px rgba(201, 106, 58, 0.12);
+}
+
+.hall-guide--kaguya[data-artifact-state="1"] .hall-guide__panel {
+  background-color: #eef2e2;
+}
+.hall-guide--kaguya[data-artifact-state="2"] .hall-guide__panel {
+  background-color: #f4e2d6;
+}
+
+.hall-guide--ocean-waves[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 2px rgba(127, 182, 196, 0.24);
+}
+.hall-guide--ocean-waves[data-artifact-state="2"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 2px rgba(201, 106, 58, 0.24);
+}
+
+.hall-guide--tales-from-earthsea[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 5px 0 0 rgba(176, 154, 98, 0.35);
+}
+
+.hall-guide--poppy-hill[data-artifact-state="1"] .hall-guide__panel { border-top: 4px solid #a33a2a; }
+.hall-guide--poppy-hill[data-artifact-state="2"] .hall-guide__panel { border-top: 4px solid #d7b65a; }
+.hall-guide--poppy-hill[data-artifact-state="3"] .hall-guide__panel { border-top: 4px solid #1a2a3a; }
+
+.hall-guide--arrietty[data-artifact-state="1"] .hall-guide__panel {
+  background-color: #eef3df;
+}
+
+.hall-guide--marnie[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 2px rgba(138, 74, 58, 0.2);
+}
+.hall-guide--marnie[data-artifact-state="2"] .hall-guide__panel {
+  background-color: #e8f0f2;
+}
+
+.hall-guide--the-red-turtle[data-artifact-state="1"] .hall-guide__panel {
+  background-color: #0b1a20;
+}
+.hall-guide--the-red-turtle[data-artifact-state="2"] .hall-guide__panel {
+  box-shadow: inset 0 -4px 0 rgba(208, 106, 82, 0.45);
+}
+
+.hall-guide--earwig[data-artifact-state="1"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 2px rgba(201, 217, 106, 0.24);
+}
+.hall-guide--earwig[data-artifact-state="2"] .hall-guide__panel {
+  box-shadow: inset 0 0 0 2px rgba(201, 217, 106, 0.5);
+}

@@ -12,6 +12,7 @@ import { sceneModules } from './scenes/manifest.js?v=20261208-studio12';
 import { createMotionController } from './motion.js';
 import { renderHallCharacters } from './hall-characters.js?v=20261208-studio20';
 import { mountWingSwitch } from './wing-switch.js?v=20261208-studio22';
+import { mountHallGuide } from './hall-guide.js?v=20261209-guide4';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
@@ -544,6 +545,7 @@ function renderText() {
   activeScene?.updateContent?.(film, lang);
   renderHallCharacters(film, lang);
   mountWingSwitch(film, lang);
+  mountHallGuide(film, lang);
   if (lightbox && !lightbox.hidden) renderLightbox();
 }
 
