@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261208-studio20';
+const VERSION = '20261210-wheel1';
 const cache = new Map();
 let sequence = 0;
 
@@ -136,7 +136,9 @@ function buildStrip(film, roster, lang) {
   prev.addEventListener('click', () => scrollBy(-1));
   next.addEventListener('click', () => scrollBy(1));
 
-  trapWheel(wrap, rail);
+  // Only the card strip itself drives the horizontal roster; the rest of the
+  // section (heading, intro, margins) keeps scrolling the page normally.
+  trapWheel(rail, rail);
 
   rail.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') {
@@ -215,17 +217,6 @@ export async function renderHallCharacters(film, lang = getLang()) {
   }
 
   const strip = buildStrip(film, roster, lang);
-
-  // Hovering the heading or the intro should still drive the roster, not just
-  // the card rail. The strip itself stops the event first, so this never
-  // double-scrolls.
-  if (!host.matches('main, #film-content') && !host.dataset.rosterWheel) {
-    host.dataset.rosterWheel = '1';
-    host.addEventListener('wheel', (event) => {
-      const rail = host.querySelector('.hall-people__rail');
-      if (rail) handleWheel(event, rail);
-    }, { passive: false });
-  }
 
   if (host.id === 'characters') {
     host.removeAttribute('hidden');
