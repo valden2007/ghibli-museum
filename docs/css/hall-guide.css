@@ -590,3 +590,180 @@ body.hall-guide-on #film-subnav { display: none !important; }
 }
 
 .hall-guide__toggle { max-width: 190px; }
+
+/* ---------- Artifact hunt: find the small objects in the film world ---------- */
+
+.hg-hunt {
+  display: grid;
+  margin-top: 12px;
+  padding-top: 10px;
+  gap: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--hg-accent) 40%, transparent);
+}
+
+.hg-hunt__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hg-hunt__title {
+  margin: 0;
+  color: var(--hg-accent);
+  font: 700 0.54rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hg-hunt__counter {
+  color: var(--hg-muted);
+  font: 700 0.54rem/1 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+
+.hg-hunt__stage {
+  min-height: 150px;
+}
+
+.hg-hunt__object {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 52%, transparent);
+  border-radius: 50%;
+  color: var(--hg-accent);
+  background: color-mix(in srgb, var(--hg-paper) 86%, transparent);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+}
+
+.hg-hunt__object .hg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hg-hunt__object:hover,
+.hg-hunt__object:focus-visible {
+  border-color: var(--hg-accent);
+  background: color-mix(in srgb, var(--hg-accent) 16%, var(--hg-paper));
+  outline: none;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.hg-hunt__tip {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 40%, transparent);
+  color: var(--hg-ink);
+  background: var(--hg-paper);
+  font: 0.58rem/1.2 ui-monospace, monospace;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(2px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  pointer-events: none;
+}
+
+.hg-hunt__object:hover .hg-hunt__tip,
+.hg-hunt__object:focus-visible .hg-hunt__tip {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.hg-hunt__object.is-found {
+  opacity: 0.42;
+  transform: translate(-50%, -50%) scale(0.86);
+}
+
+.hg-hunt__object.is-found .hg-hunt__tip { display: none; }
+
+.hg-hunt__object.is-found::after {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  content: "✓";
+  border-radius: 50%;
+  color: var(--hg-paper);
+  background: var(--hg-accent);
+  font: 700 0.52rem/1 ui-monospace, monospace;
+}
+
+.hg-hunt__log {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--hg-muted);
+  font: 0.64rem/1.35 ui-monospace, monospace;
+}
+
+.hg-hunt__done {
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--hg-accent) 46%, transparent);
+  color: var(--hg-ink);
+  background: color-mix(in srgb, var(--hg-accent) 12%, transparent);
+  font-family: var(--hg-serif, Georgia, "Times New Roman", serif);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.hg-hunt__done[hidden] { display: none; }
+
+.hg-hunt__reset {
+  justify-self: start;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--hg-ink) 20%, transparent);
+  color: var(--hg-muted);
+  background: transparent;
+  font: 700 0.52rem/1 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hg-hunt__reset:hover,
+.hg-hunt__reset:focus-visible {
+  border-color: var(--hg-accent);
+  color: var(--hg-accent);
+  outline: none;
+}
+
+.hg-hunt.is-complete .hg-hunt__stage {
+  box-shadow: inset 0 0 32px color-mix(in srgb, var(--hg-accent) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-hunt__object,
+  .hg-hunt__tip {
+    transition: none;
+  }
+}
+
+.hg-hunt__object { opacity: 0.72; }
+.hg-hunt__object:hover,
+.hg-hunt__object:focus-visible { opacity: 1; }
+
+.hg-hunt__object {
+  width: 42px;
+  height: 42px;
+  opacity: 0.92;
+}
+
+.hg-hunt__object .hg-icon {
+  width: 22px;
+  height: 22px;
+}

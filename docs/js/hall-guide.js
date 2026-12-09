@@ -202,6 +202,151 @@ const CONFIG = {
   },
 };
 
+// Four small objects to find in each film's world. The guide records each
+// find and reveals a closing line when the set is complete.
+const HUNTS = {
+  'grave-fireflies': {
+    title: { ru: 'Найди четыре следа', en: 'Find four traces' },
+    done: { ru: 'Светлячки собраны. Помни.', en: 'The fireflies are gathered. Remember.' },
+    objects: [
+      { label: { ru: 'Фонарь', en: 'Lantern' }, icon: 'lantern' },
+      { label: { ru: 'Жестянка', en: 'Tin can' }, icon: 'bottle' },
+      { label: { ru: 'Слива', en: 'Plum' }, icon: 'leaf' },
+      { label: { ru: 'Светлячок', en: 'Firefly' }, icon: 'moon' },
+    ],
+  },
+  'only-yesterday': {
+    title: { ru: 'Собери память', en: 'Gather a memory' },
+    done: { ru: '1966-й снова рядом.', en: '1966 is close again.' },
+    objects: [
+      { label: { ru: 'Билет', en: 'Ticket' }, icon: 'ticket' },
+      { label: { ru: 'Кинолента', en: 'Film reel' }, icon: 'reel' },
+      { label: { ru: 'Яблоко', en: 'Apple' }, icon: 'leaf' },
+      { label: { ru: 'Дневник', en: 'Diary' }, icon: 'diary' },
+    ],
+  },
+  'pom-poko': {
+    title: { ru: 'Найди четыре превращения', en: 'Find four transformations' },
+    done: { ru: 'Парад начинается.', en: 'The parade begins.' },
+    objects: [
+      { label: { ru: 'Лист', en: 'Leaf' }, icon: 'leaf' },
+      { label: { ru: 'Барабан', en: 'Drum' }, icon: 'reel' },
+      { label: { ru: 'Луна', en: 'Moon' }, icon: 'moon' },
+      { label: { ru: 'Хвост', en: 'Tail' }, icon: 'tide' },
+    ],
+  },
+  yamadas: {
+    title: { ru: 'Разложи четыре сцены', en: 'Lay out four scenes' },
+    done: { ru: 'Большая жизнь в маленьких сценах.', en: 'A big life in small scenes.' },
+    objects: [
+      { label: { ru: 'Зонт', en: 'Umbrella' }, icon: 'moon' },
+      { label: { ru: 'Кот', en: 'Cat' }, icon: 'comic' },
+      { label: { ru: 'Татами', en: 'Tatami' }, icon: 'card' },
+      { label: { ru: 'Чай', en: 'Tea' }, icon: 'bottle' },
+    ],
+  },
+  kaguya: {
+    title: { ru: 'Собери лунный набор', en: 'Gather the moon set' },
+    done: { ru: 'Луна помнит своё имя.', en: 'The moon remembers its name.' },
+    objects: [
+      { label: { ru: 'Бамбук', en: 'Bamboo' }, icon: 'leaf' },
+      { label: { ru: 'Луна', en: 'Moon' }, icon: 'moon' },
+      { label: { ru: 'Веер', en: 'Fan' }, icon: 'flag' },
+      { label: { ru: 'Ткань', en: 'Cloth' }, icon: 'card' },
+    ],
+  },
+  'ocean-waves': {
+    title: { ru: 'Настрой четыре канала', en: 'Tune four channels' },
+    done: { ru: 'Море помнит тот год.', en: 'The sea remembers that year.' },
+    objects: [
+      { label: { ru: 'Кассета', en: 'Cassette' }, icon: 'reel' },
+      { label: { ru: 'Велосипед', en: 'Bicycle' }, icon: 'comic' },
+      { label: { ru: 'Билет', en: 'Ticket' }, icon: 'ticket' },
+      { label: { ru: 'Письмо', en: 'Letter' }, icon: 'card' },
+    ],
+  },
+  'whisper-of-the-heart': {
+    title: { ru: 'Собери библиотечную карточку', en: 'Complete the library card' },
+    done: { ru: 'История нашла свой голос.', en: 'The story found its voice.' },
+    objects: [
+      { label: { ru: 'Книга', en: 'Book' }, icon: 'card' },
+      { label: { ru: 'Скрипка', en: 'Violin' }, icon: 'reel' },
+      { label: { ru: 'Карта', en: 'Map' }, icon: 'diary' },
+      { label: { ru: 'Штамп', en: 'Stamp' }, icon: 'ticket' },
+    ],
+  },
+  'the-cat-returns': {
+    title: { ru: 'Собери кошачий билет', en: 'Collect the cat ticket' },
+    done: { ru: 'Вход в Кошачье королевство открыт.', en: 'The Cat Kingdom is open.' },
+    objects: [
+      { label: { ru: 'Билет', en: 'Ticket' }, icon: 'ticket' },
+      { label: { ru: 'Колокольчик', en: 'Bell' }, icon: 'moon' },
+      { label: { ru: 'Рыба', en: 'Fish' }, icon: 'tide' },
+      { label: { ru: 'Корона', en: 'Crown' }, icon: 'flag' },
+    ],
+  },
+  'tales-from-earthsea': {
+    title: { ru: 'Восстанови равновесие', en: 'Restore the balance' },
+    done: { ru: 'Жизнь драгоценна, потому что у неё есть конец.', en: 'Life is precious because it ends.' },
+    objects: [
+      { label: { ru: 'Посох', en: 'Staff' }, icon: 'scale' },
+      { label: { ru: 'Дракон', en: 'Dragon' }, icon: 'tide' },
+      { label: { ru: 'Меч', en: 'Sword' }, icon: 'flag' },
+      { label: { ru: 'Книга', en: 'Book' }, icon: 'card' },
+    ],
+  },
+  'poppy-hill': {
+    title: { ru: 'Подними четыре флага', en: 'Raise four flags' },
+    done: { ru: 'Прошлое названо — можно плыть дальше.', en: 'The past is named; the ship can sail.' },
+    objects: [
+      { label: { ru: 'Флаг', en: 'Flag' }, icon: 'flag' },
+      { label: { ru: 'Якорь', en: 'Anchor' }, icon: 'scale' },
+      { label: { ru: 'Письмо', en: 'Letter' }, icon: 'card' },
+      { label: { ru: 'Море', en: 'Sea' }, icon: 'tide' },
+    ],
+  },
+  arrietty: {
+    title: { ru: 'Найди четыре маленькие вещи', en: 'Find four tiny things' },
+    done: { ru: 'Маленький мир больше, чем кажется.', en: 'The small world is larger than it seems.' },
+    objects: [
+      { label: { ru: 'Булавка', en: 'Pin' }, icon: 'lens' },
+      { label: { ru: 'Лист', en: 'Leaf' }, icon: 'leaf' },
+      { label: { ru: 'Сахар', en: 'Sugar' }, icon: 'card' },
+      { label: { ru: 'Лупа', en: 'Lens' }, icon: 'lens' },
+    ],
+  },
+  marnie: {
+    title: { ru: 'Найди четыре страницы', en: 'Find four pages' },
+    done: { ru: 'Дружба, которую никто не должен узнать.', en: 'A friendship no one should know.' },
+    objects: [
+      { label: { ru: 'Дневник', en: 'Diary' }, icon: 'diary' },
+      { label: { ru: 'Письмо', en: 'Letter' }, icon: 'card' },
+      { label: { ru: 'Лодка', en: 'Boat' }, icon: 'tide' },
+      { label: { ru: 'Шкатулка', en: 'Box' }, icon: 'bottle' },
+    ],
+  },
+  'the-red-turtle': {
+    title: { ru: 'Дождись четырёх волн', en: 'Wait for four waves' },
+    done: { ru: 'Человек, море и черепаха.', en: 'A man, the sea and a turtle.' },
+    objects: [
+      { label: { ru: 'Черепаха', en: 'Turtle' }, icon: 'tide' },
+      { label: { ru: 'Бамбук', en: 'Bamboo' }, icon: 'leaf' },
+      { label: { ru: 'Звезда', en: 'Star' }, icon: 'moon' },
+      { label: { ru: 'Волна', en: 'Wave' }, icon: 'scale' },
+    ],
+  },
+  earwig: {
+    title: { ru: 'Собери четыре ингредиента', en: 'Collect four ingredients' },
+    done: { ru: 'Зелье готово. Ученица нашла свой путь.', en: 'The potion is ready. The apprentice found her way.' },
+    objects: [
+      { label: { ru: 'Котёл', en: 'Cauldron' }, icon: 'bottle' },
+      { label: { ru: 'Трава', en: 'Herb' }, icon: 'leaf' },
+      { label: { ru: 'Кость', en: 'Bone' }, icon: 'scale' },
+      { label: { ru: 'Луна', en: 'Moon' }, icon: 'moon' },
+    ],
+  },
+};
+
 const ICONS = {
   lantern: '<path d="M9 2h6v2H9zM8 5h8v2H8zM7 8h10v12H7zM9 20h6v2H9z"/><path d="M10 11h4v6h-4z"/>',
   reel: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>',
@@ -240,6 +385,69 @@ function iconSvg(name) {
 function localized(value, lang) {
   if (!value) return '';
   return value[lang] || value.ru || value.en || '';
+}
+
+function buildHunt(hunt, lang, guide) {
+  const box = tag('div', 'hg-hunt');
+  box.dataset.found = '0';
+  const head = tag('div', 'hg-hunt__head');
+  head.append(
+    tag('p', 'hg-hunt__title', localized(hunt.title, lang)),
+    tag('span', 'hg-hunt__counter', `0 / ${hunt.objects.length}`),
+  );
+  const counter = head.querySelector('.hg-hunt__counter');
+  const stage = tag('div', 'hg-artifact__stage hg-hunt__stage');
+  const positions = [[18, 28], [72, 24], [26, 72], [74, 68]];
+  const log = tag('p', 'hg-hunt__log', '');
+  log.setAttribute('aria-live', 'polite');
+  const done = tag('p', 'hg-hunt__done', localized(hunt.done, lang));
+  done.hidden = true;
+
+  const objects = hunt.objects.map((object, index) => {
+    const button = tag('button', 'hg-hunt__object');
+    button.type = 'button';
+    button.style.setProperty('--x', `${positions[index % positions.length][0]}%`);
+    button.style.setProperty('--y', `${positions[index % positions.length][1]}%`);
+    button.setAttribute('aria-label', localized(object.label, lang));
+    button.append(iconSvg(object.icon));
+    button.append(tag('span', 'hg-hunt__tip', localized(object.label, lang)));
+    button.addEventListener('click', () => {
+      if (button.classList.contains('is-found')) return;
+      button.classList.add('is-found');
+      button.disabled = true;
+      const found = Number(box.dataset.found) + 1;
+      box.dataset.found = String(found);
+      counter.textContent = `${found} / ${hunt.objects.length}`;
+      log.textContent = lang === 'en'
+        ? `Found: ${localized(object.label, lang)}`
+        : `Найдено: ${localized(object.label, lang)}`;
+      if (found === hunt.objects.length) {
+        box.classList.add('is-complete');
+        done.hidden = false;
+        guide.dataset.huntState = 'done';
+      }
+    });
+    stage.append(button);
+    return button;
+  });
+
+  const reset = tag('button', 'hg-hunt__reset', lang === 'en' ? 'Reset' : 'Сбросить');
+  reset.type = 'button';
+  reset.addEventListener('click', () => {
+    box.dataset.found = '0';
+    box.classList.remove('is-complete');
+    guide.dataset.huntState = '0';
+    counter.textContent = `0 / ${hunt.objects.length}`;
+    log.textContent = '';
+    done.hidden = true;
+    objects.forEach((object) => {
+      object.classList.remove('is-found');
+      object.disabled = false;
+    });
+  });
+
+  box.append(head, stage, log, done, reset);
+  return box;
 }
 
 export function mountHallGuide(film, lang = getLang()) {
@@ -300,32 +508,10 @@ export function mountHallGuide(film, lang = getLang()) {
     list.append(li);
   });
 
-  const artifact = config.artifact;
-  const box = tag('div', 'hg-artifact');
-  box.dataset.kind = artifact.kind;
-  box.dataset.state = '0';
-  const artifactLabel = tag('p', 'hg-artifact__label', localized(artifact.label, lang));
-  const stage = tag('div', 'hg-artifact__stage');
-  stage.append(iconSvg(config.icon));
-  const value = tag('span', 'hg-artifact__value', localized(artifact.states[0], lang));
-  stage.append(value);
-  const action = tag(
-    'button',
-    'hg-artifact__action',
-    artifact.kind === 'stamp'
-      ? (lang === 'en' ? 'Stamp' : 'Поставить штамп')
-      : (lang === 'en' ? 'Turn' : 'Переключить'),
-  );
-  action.type = 'button';
-  action.setAttribute('aria-label', `${localized(artifact.label, lang)}: ${localized(artifact.states[0], lang)}`);
-  action.addEventListener('click', () => {
-    const next = (Number(box.dataset.state) + 1) % artifact.states.length;
-    box.dataset.state = String(next);
-    guide.dataset.artifactState = String(next);
-    value.textContent = localized(artifact.states[next], lang);
-    action.setAttribute('aria-label', `${localized(artifact.label, lang)}: ${localized(artifact.states[next], lang)}`);
-  });
-  box.append(artifactLabel, stage, action);
+  const hunt = HUNTS[film.id];
+  if (!hunt) return;
+  guide.dataset.huntState = '0';
+  const box = buildHunt(hunt, lang, guide);
 
   panel.append(close, kicker, current, box, list);
   guide.append(toggle, panel);

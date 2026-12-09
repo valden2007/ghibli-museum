@@ -48,7 +48,8 @@ function side(director, lang, direction, filmById) {
   const ui = TEXT[lang] || TEXT.ru;
   const link = document.createElement('a');
   link.className = `wing-switch__side wing-switch__side--${direction}`;
-  link.href = `index.html#director-${director.id}`;
+  const firstId = (director.filmIds || [])[0];
+  link.href = firstId ? `film.html?id=${encodeURIComponent(firstId)}` : 'index.html#films';
   link.style.setProperty('--wing-side-accent', director.theme?.accent || 'currentColor');
 
   const copy = tag('span', 'wing-switch__copy');
@@ -77,6 +78,26 @@ function side(director, lang, direction, filmById) {
   if (direction === 'prev') link.append(covers, copy, seal);
   else link.append(copy, covers, seal);
   return link;
+}
+
+function buildWingIndex(directors, current, lang) {
+  const nav = tag('nav', 'wing-switch__index');
+  nav.setAttribute('aria-label', lang === 'en' ? 'All wings' : 'Все крылья');
+  directors.forEach((director, index) => {
+    const firstId = (director.filmIds || [])[0];
+    const link = document.createElement('a');
+    link.className = 'wing-switch__chip';
+    link.href = firstId ? `film.html?id=${encodeURIComponent(firstId)}` : 'index.html#films';
+    link.style.setProperty('--chip-accent', director.theme?.accent || 'currentColor');
+    if (director.id === current.id) link.setAttribute('aria-current', 'true');
+    link.append(
+      tag('span', 'wing-switch__chip-no', String(index + 1).padStart(2, '0')),
+      tag('span', 'wing-switch__chip-name', name(director, lang)),
+      tag('span', 'wing-switch__chip-seal', director.theme?.seal || '')
+    );
+    nav.append(link);
+  });
+  return nav;
 }
 
 export async function mountWingSwitch(film, lang = getLang()) {
@@ -112,14 +133,11 @@ export async function mountWingSwitch(film, lang = getLang()) {
     tag('h2', 'wing-switch__title', ui.title)
   );
 
+  inner.append(buildWingIndex(directors, current, lang));
+
   const links = tag('div', 'wing-switch__links');
   if (prev) links.append(side(prev, lang, 'prev', filmById));
   if (next) links.append(side(next, lang, 'next', filmById));
-  if (!prev || !next) {
-    const all = tag('a', 'wing-switch__all', ui.all);
-    all.href = 'index.html#films';
-    links.append(all);
-  }
   inner.append(links);
   section.append(inner);
   (document.querySelector('main') || document.body).append(section);

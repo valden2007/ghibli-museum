@@ -509,6 +509,7 @@
 }
 
 @media (max-width: 720px) {
+  .wing-switch__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wing-switch__links { grid-template-columns: minmax(0, 1fr); }
   .wing-switch__side--next { text-align: left; }
 }
@@ -522,3 +523,68 @@ body.film-page:has(.wing-switch) #film-content {
   padding-bottom: clamp(28px, 4vw, 52px);
 }
 .wing-switch { margin-top: clamp(28px, 4vw, 52px); }
+
+/* Every wing is reachable from the film page, not only prev/next. */
+.wing-switch__index {
+  display: grid;
+  padding: 2px 0 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wing-switch__chip {
+  display: grid;
+  min-width: 0;
+  padding: 7px 10px 8px;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--chip-accent, currentColor) 34%, transparent);
+  border-left: 3px solid var(--chip-accent, currentColor);
+  color: inherit;
+  background: color-mix(in srgb, var(--chip-accent, currentColor) 6%, transparent);
+  text-decoration: none;
+}
+
+.wing-switch__chip:hover,
+.wing-switch__chip:focus-visible {
+  border-color: var(--chip-accent, currentColor);
+  background: color-mix(in srgb, var(--chip-accent, currentColor) 13%, transparent);
+  text-decoration: none;
+}
+
+.wing-switch__chip[aria-current="true"] {
+  border-color: var(--chip-accent, currentColor);
+  background: color-mix(in srgb, var(--chip-accent, currentColor) 18%, transparent);
+}
+
+.wing-switch__chip-no {
+  color: var(--chip-accent, currentColor);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.wing-switch__chip-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wing-switch__chip-seal {
+  grid-column: 2;
+  color: var(--chip-accent, currentColor);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", "SimSun", serif;
+  font-size: 0.9rem;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+@media (max-width: 720px) {
+  .wing-switch__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
