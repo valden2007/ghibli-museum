@@ -588,3 +588,24 @@ body.film-page:has(.wing-switch) #film-content {
 @media (max-width: 720px) {
   .wing-switch__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.wing-switch__hero {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 5px 0;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.wing-switch__hero:hover,
+.wing-switch__hero:focus-visible {
+  opacity: 1;
+  text-decoration: none;
+}

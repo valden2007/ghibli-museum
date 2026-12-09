@@ -141,6 +141,15 @@ function headingText(node) {
 }
 
 function chapterItems() {
+  // The guided halls hide the generic subnav; their chapter drawer is the
+  // source of truth for the plan modal as well.
+  const guideLinks = [...document.querySelectorAll('.hg-item a[data-section]')];
+  if (guideLinks.length) {
+    return guideLinks.map((link) => ({
+      href: `#${link.dataset.section}`,
+      label: (link.querySelector('.hg-item__name') || link).textContent.replace(/\s+/g, ' ').trim(),
+    }));
+  }
   const subnav = document.getElementById('film-subnav');
   if (subnav && getComputedStyle(subnav).display !== 'none') {
     return [...subnav.querySelectorAll('a[href^="#"]')]

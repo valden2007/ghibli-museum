@@ -699,7 +699,61 @@ function buildArtifact(id, lang) {
   toggle.append(frames);
   const note = el('p', 'th-stage__note', copy.notes[0]);
   note.setAttribute('aria-live', 'polite');
-  stage.append(toggle, note);
+
+  const hotspots = el('div', 'th-stage__hotspots');
+  const hotspotNotes = [
+    ...(Array.isArray(copy.notes) ? copy.notes : []),
+    ...copy.frames.map((frame) => frame.caption),
+    copy.lede,
+  ].filter(Boolean).slice(0, 4);
+  const positions = [[22, 30], [68, 24], [30, 68], [72, 70]];
+  const counter = el('span', 'th-stage__counter', `0 / ${hotspotNotes.length}`);
+  let found = 0;
+  hotspotNotes.forEach((text, i) => {
+    const hotspot = el('button', 'th-stage__hotspot');
+    hotspot.type = 'button';
+    hotspot.style.setProperty('--x', `${positions[i][0]}%`);
+    hotspot.style.setProperty('--y', `${positions[i][1]}%`);
+    hotspot.setAttribute('aria-label', `${copy.title}: ${text}`);
+    hotspot.append(el('span', 'th-stage__hotspot-dot'));
+    hotspot.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (hotspot.classList.contains('is-found')) return;
+      hotspot.classList.add('is-found');
+      found += 1;
+      note.textContent = text;
+      counter.textContent = `${found} / ${hotspotNotes.length}`;
+      if (found === hotspotNotes.length) stage.classList.add('is-complete');
+    });
+    hotspots.append(hotspot);
+  });
+
+  const viewport = el('div', 'th-stage__viewport');
+  viewport.append(toggle, hotspots);
+
+  const progress = el('div', 'th-stage__progress');
+  progress.append(
+    el('span', 'th-stage__progress-label', lang === 'en' ? 'Details found' : 'Найдено деталей'),
+    counter,
+  );
+
+  const insets = el('div', 'th-stage__insets');
+  copy.frames.slice(1, 3).forEach((frame, i) => {
+    const inset = el('button', 'th-stage__inset');
+    inset.type = 'button';
+    inset.setAttribute('aria-label', STILL_CAPTIONS[id]?.[i + 1] || frame.caption);
+    const img = document.createElement('img');
+    img.src = frame.file;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    inset.append(img);
+    inset.addEventListener('click', () => setIndex(i + 1));
+    insets.append(inset);
+  });
+  if (insets.childElementCount) stage.append(viewport, insets, progress, note);
+  else stage.append(viewport, progress, note);
+
   inner.append(stage);
   section.append(inner);
 

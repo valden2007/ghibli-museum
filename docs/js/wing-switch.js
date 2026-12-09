@@ -141,4 +141,20 @@ export async function mountWingSwitch(film, lang = getLang()) {
   inner.append(links);
   section.append(inner);
   (document.querySelector('main') || document.body).append(section);
+
+  // A compact transition at the top of the hall, so the next wing is visible
+  // without scrolling through every section first.
+  document.querySelector('.wing-switch__hero')?.remove();
+  const heroHost = document.querySelector('#film-hero .film-hero-content');
+  const target = next || prev;
+  if (heroHost && target) {
+    const firstId = (target.filmIds || [])[0];
+    const heroLink = document.createElement('a');
+    heroLink.className = 'wing-switch__hero';
+    heroLink.href = firstId ? `film.html?id=${encodeURIComponent(firstId)}` : 'index.html#films';
+    heroLink.textContent = lang === 'en'
+      ? `${next ? 'Next' : 'Previous'} wing: ${name(target, lang)} →`
+      : `${next ? 'Следующее' : 'Предыдущее'} крыло: ${name(target, lang)} →`;
+    heroHost.append(heroLink);
+  }
 }

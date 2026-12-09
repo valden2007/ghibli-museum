@@ -739,3 +739,121 @@ body.th-hall film-audio-player:not([compact]) {
     font-size: 0.88rem;
   }
 }
+
+/* The artifact stage is a scene, not a slideshow: one large still, two
+   thumbnails, and four findable details on the image. */
+body.th-hall .th-stage__viewport {
+  position: relative;
+}
+
+body.th-hall .th-stage__hotspots {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
+body.th-hall .th-stage__hotspot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(250, 246, 236, 0.8);
+  border-radius: 50%;
+  background: rgba(12, 12, 10, 0.46);
+  box-shadow: 0 0 0 3px rgba(12, 12, 10, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+body.th-hall .th-stage__hotspot-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  color: #f4ead6;
+}
+
+body.th-hall .th-stage__hotspot:hover,
+body.th-hall .th-stage__hotspot:focus-visible {
+  background: rgba(201, 106, 42, 0.82);
+  transform: translate(-50%, -50%) scale(1.25);
+  outline: none;
+}
+
+body.th-hall .th-stage__hotspot.is-found {
+  border-color: #c9a84a;
+  background: rgba(201, 168, 74, 0.86);
+  transform: translate(-50%, -50%) scale(0.86);
+}
+
+body.th-hall .th-stage__hotspot.is-found .th-stage__hotspot-dot {
+  width: 8px;
+  height: 8px;
+  background: #1a1a14;
+}
+
+body.th-hall .th-stage__progress {
+  display: flex;
+  margin-top: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+body.th-hall .th-stage__insets {
+  display: flex;
+  margin-top: 8px;
+  gap: 6px;
+}
+
+body.th-hall .th-stage__inset {
+  width: 92px;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  background: transparent;
+  opacity: 0.66;
+  cursor: pointer;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+body.th-hall .th-stage__inset img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.th-hall .th-stage__inset:hover,
+body.th-hall .th-stage__inset:focus-visible {
+  border-color: currentColor;
+  opacity: 1;
+  outline: none;
+}
+
+body.th-hall .th-stage.is-complete .th-stage__frames {
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 46%, transparent), 0 0 34px rgba(201, 168, 74, 0.2);
+}
+
+@media (max-width: 720px) {
+  body.th-hall .th-stage__inset { width: 64px; }
+  body.th-hall .th-stage__hotspot { width: 16px; height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.th-hall .th-stage__hotspot,
+  body.th-hall .th-stage__inset { transition: none; }
+}
