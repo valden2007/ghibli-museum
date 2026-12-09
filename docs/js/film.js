@@ -13,6 +13,7 @@ import { createMotionController } from './motion.js';
 import { renderHallCharacters } from './hall-characters.js?v=20261210-wheel1';
 import { mountWingSwitch } from './wing-switch.js?v=20261210-stage2';
 import { mountHallGuide } from './hall-guide.js?v=20261210-wings4';
+import { enhanceFilmVisuals } from './film-visuals.js?v=20261210-visuals6';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
@@ -624,6 +625,10 @@ async function init() {
     }
   }
 
+  // Build the visual chapters before the text column becomes visible, so the
+  // vitrine does not push the page down after first paint.
+  if (currentFilm) enhanceFilmVisuals(currentFilm, getLang());
+
   if (contentEl) contentEl.hidden = false;
   if (emptyEl) emptyEl.hidden = true;
 
@@ -673,7 +678,11 @@ async function init() {
     sections.forEach((sec) => io.observe(sec));
   }
 
-  onLangChange(() => { renderText(); syncAct2(); });
+  onLangChange(() => {
+    if (currentFilm) enhanceFilmVisuals(currentFilm, getLang());
+    renderText();
+    syncAct2();
+  });
 }
 
 init().catch((error) => console.error(error));
