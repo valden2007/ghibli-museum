@@ -359,3 +359,504 @@ body[data-film-world="earwig"] .film-scene-band__quote {
 .film-scene-band__plate .film-scene-band__kicker { color: var(--fv-accent, #c9a84a); }
 .film-scene-band__plate .film-scene-band__quote { color: var(--fv-ink, #f2ecdc); }
 .film-scene-band__plate .film-scene-band__caption { color: var(--fv-muted, rgba(242, 236, 220, 0.68)); }
+
+/* ---------- Director-specific page systems ---------- */
+
+.hall-director {
+  display: flex;
+  margin: 0 0 clamp(22px, 4vw, 44px);
+  padding: 12px 0;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--fv-line, currentColor);
+  color: var(--fv-ink, inherit);
+}
+
+.hall-director__seal {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--fv-accent, currentColor);
+  color: var(--fv-accent, currentColor);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS Mincho", serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hall-director__name {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.hall-director__wing {
+  margin-left: auto;
+  color: var(--fv-muted, currentColor);
+  font-family: ui-monospace, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.film-section-photo {
+  margin: 0 0 16px;
+  padding: 6px;
+  border: 1px solid var(--fv-line, currentColor);
+  background: color-mix(in srgb, var(--fv-paper, #0b1418) 80%, transparent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.film-section-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.film-section-photo__cap {
+  padding: 6px 2px 0;
+  color: var(--fv-muted, currentColor);
+  font-family: ui-monospace, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Takahata: book spread, chapter numbers in the margin, taped photographs. */
+body[data-director-style="takahata"] #film-content {
+  background-image: linear-gradient(90deg, transparent 0 52px, color-mix(in srgb, var(--fv-accent) 22%, transparent) 52px 53px, transparent 53px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+body[data-director-style="takahata"] .film-section {
+  position: relative;
+  padding: clamp(26px, 4vw, 44px) 0 clamp(26px, 4vw, 44px) clamp(58px, 7vw, 82px);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--fv-line) 70%, transparent);
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-director-style="takahata"] .film-section:first-of-type {
+  border-top: 0;
+}
+
+body[data-director-style="takahata"] .film-section h2 {
+  margin: 0 0 14px;
+  color: var(--fv-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  border-bottom: 1px solid color-mix(in srgb, var(--fv-line) 70%, transparent);
+}
+
+body[data-director-style="takahata"] .film-section h2::before {
+  position: absolute;
+  left: 0;
+  content: counter(chapter, decimal-leading-zero);
+  color: var(--fv-accent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+body[data-director-style="takahata"] #film-content { counter-reset: chapter; }
+body[data-director-style="takahata"] .film-section { counter-increment: chapter; }
+
+body[data-director-style="takahata"] .film-section-photo {
+  float: right;
+  width: min(40%, 320px);
+  margin: 0 0 16px 22px;
+  padding: 7px;
+  background: #fbf5e8;
+  border: 1px solid #b08a5a;
+  transform: rotate(0.6deg);
+}
+
+/* Mochizuki: a bank of CRT monitors with channel headers. */
+body[data-director-style="mochizuki"] #film-content { counter-reset: chapter; }
+
+body[data-director-style="mochizuki"] .film-section {
+  margin: 0 0 18px;
+  padding: 0 0 18px;
+  border: 1px solid color-mix(in srgb, var(--fv-accent) 45%, transparent);
+  border-top: 4px solid var(--fv-accent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fv-paper) 88%, transparent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  counter-increment: chapter;
+}
+
+body[data-director-style="mochizuki"] .film-section h2 {
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fv-accent) 34%, transparent);
+  color: var(--fv-ink);
+  background: color-mix(in srgb, var(--fv-accent) 12%, transparent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body[data-director-style="mochizuki"] .film-section h2::before {
+  margin-right: 10px;
+  content: "CH " counter(chapter, decimal-leading-zero);
+  color: var(--fv-accent);
+}
+
+body[data-director-style="mochizuki"] .film-section p,
+body[data-director-style="mochizuki"] .film-section li,
+body[data-director-style="mochizuki"] .film-section div { margin-inline: 16px; }
+
+body[data-director-style="mochizuki"] .film-section-photo {
+  float: right;
+  width: min(56%, 520px);
+  margin: 0 16px 16px 20px;
+  padding: 8px;
+  border: 1px solid var(--fv-accent);
+  background: #071a20;
+  box-shadow: inset 0 0 0 5px #071a20, 0 0 20px color-mix(in srgb, var(--fv-accent) 18%, transparent);
+}
+
+/* Kondō: a library card with a red margin and a tab. */
+body[data-director-style="kondo"] #film-content { counter-reset: chapter; }
+
+body[data-director-style="kondo"] .film-section {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 24px 24px 24px 54px;
+  border: 1px solid #b08a5a;
+  background:
+    linear-gradient(90deg, transparent 0 34px, rgba(169, 95, 58, 0.22) 34px 35px, transparent 35px),
+    repeating-linear-gradient(0deg, rgba(74, 58, 34, 0.05) 0 1px, transparent 1px 27px),
+    rgba(251, 245, 232, 0.94);
+  box-shadow: 7px 7px 0 rgba(74, 58, 34, 0.12);
+  color: #2a211b;
+  counter-increment: chapter;
+}
+
+body[data-director-style="kondo"] .film-section h2 {
+  margin: 0 0 12px;
+  border-bottom: 1px solid rgba(169, 95, 58, 0.34);
+  color: #2a211b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+body[data-director-style="kondo"] .film-section h2::before {
+  content: "CARD " counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 6px;
+  color: #8a4326;
+  font-family: ui-monospace, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+}
+
+body[data-director-style="kondo"] .film-section p,
+body[data-director-style="kondo"] .film-section li { color: #2a211b; }
+
+body[data-director-style="kondo"] .film-section-photo {
+  float: right;
+  width: min(42%, 330px);
+  margin: 0 0 16px 20px;
+  padding: 8px 8px 12px;
+  background: #fffaf0;
+  border: 1px solid #b08a5a;
+  transform: rotate(-0.8deg);
+}
+
+/* Morita: a marquee poster with ticket notches. */
+body[data-director-style="morita"] #film-content { counter-reset: chapter; }
+
+body[data-director-style="morita"] .film-section {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 24px;
+  border: 2px solid var(--fv-accent);
+  outline: 1px dashed color-mix(in srgb, var(--fv-accent) 55%, transparent);
+  outline-offset: -9px;
+  background: color-mix(in srgb, var(--fv-paper) 88%, transparent);
+  color: var(--fv-ink);
+  counter-increment: chapter;
+}
+
+body[data-director-style="morita"] .film-section h2 {
+  margin: 0 0 12px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--fv-accent) 55%, transparent);
+  color: var(--fv-ink);
+  font-family: "Trebuchet MS", "Arial Black", Arial, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+body[data-director-style="morita"] .film-section h2::before {
+  content: "★ " counter(chapter, decimal-leading-zero) " · ";
+  color: var(--fv-accent);
+}
+
+body[data-director-style="morita"] .film-section-photo {
+  float: right;
+  width: min(40%, 320px);
+  margin: 0 0 16px 20px;
+  border: 2px solid var(--fv-accent);
+  outline: 1px dashed color-mix(in srgb, var(--fv-accent) 50%, transparent);
+  outline-offset: 4px;
+  background: var(--fv-paper);
+}
+
+/* Gorō: three worlds, a coloured rail and a huge chapter number. */
+body[data-director-style="goro"] #film-content { counter-reset: chapter; }
+
+body[data-director-style="goro"] .film-section {
+  position: relative;
+  margin: 0 0 24px;
+  padding: 24px 24px 24px 82px;
+  border: 1px solid color-mix(in srgb, var(--fv-line) 70%, transparent);
+  border-left: 6px solid var(--goro-accent, var(--fv-accent));
+  background: color-mix(in srgb, var(--fv-paper) 76%, transparent);
+  color: var(--fv-ink);
+  counter-increment: chapter;
+}
+
+body[data-director-style="goro"] .film-section:nth-of-type(3n + 1) { --goro-accent: #b09a62; }
+body[data-director-style="goro"] .film-section:nth-of-type(3n + 2) { --goro-accent: #a33a2a; }
+body[data-director-style="goro"] .film-section:nth-of-type(3n) { --goro-accent: #c9d96a; }
+
+body[data-director-style="goro"] .film-section h2 {
+  margin: 0 0 12px;
+  color: var(--fv-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+}
+
+body[data-director-style="goro"] .film-section h2::before {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  content: counter(chapter, decimal-leading-zero);
+  color: var(--goro-accent, var(--fv-accent));
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+
+body[data-director-style="goro"] .film-section-photo {
+  float: right;
+  width: min(58%, 520px);
+  margin: 0 0 16px 20px;
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--goro-accent, var(--fv-accent));
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Yonebayashi: herbarium sheets with tape and specimen labels. */
+body[data-director-style="yonebayashi"] #film-content { counter-reset: chapter; }
+
+body[data-director-style="yonebayashi"] .film-section {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 24px 24px 24px 58px;
+  border: 1px solid #8aa85a;
+  background:
+    linear-gradient(90deg, transparent 0 32px, rgba(95, 122, 58, 0.2) 32px 33px, transparent 33px),
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.06) 0 1px, transparent 1px 27px),
+    rgba(247, 248, 238, 0.94);
+  color: #1f2e1a;
+  counter-increment: chapter;
+}
+
+body[data-director-style="yonebayashi"] .film-section h2 {
+  margin: 0 0 12px;
+  border-bottom: 1px solid rgba(95, 122, 58, 0.36);
+  color: #1f2e1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+body[data-director-style="yonebayashi"] .film-section h2::before {
+  content: "SPECIMEN " counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 6px;
+  color: #4f6b2f;
+  font-family: ui-monospace, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+}
+
+body[data-director-style="yonebayashi"] .film-section p,
+body[data-director-style="yonebayashi"] .film-section li { color: #1f2e1a; }
+
+body[data-director-style="yonebayashi"] .film-section-photo {
+  float: right;
+  width: min(40%, 320px);
+  margin: 0 0 16px 20px;
+  padding: 8px;
+  border: 1px solid #8aa85a;
+  background: #f7f8ee;
+  transform: rotate(0.7deg);
+}
+
+/* de Wit: no boxes, a horizon line, large quiet type. */
+body[data-director-style="de-wit"] #film-content {
+  max-width: 940px;
+  counter-reset: chapter;
+}
+
+body[data-director-style="de-wit"] .film-section {
+  margin: 0 0 34px;
+  padding: 30px 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--fv-accent) 46%, transparent);
+  background: transparent;
+  box-shadow: none;
+  color: var(--fv-ink);
+  counter-increment: chapter;
+}
+
+body[data-director-style="de-wit"] .film-section h2 {
+  margin: 0 0 14px;
+  color: var(--fv-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+body[data-director-style="de-wit"] .film-section h2::before {
+  display: block;
+  margin-bottom: 8px;
+  content: counter(chapter, decimal-leading-zero);
+  color: var(--fv-accent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+}
+
+body[data-director-style="de-wit"] .film-section p,
+body[data-director-style="de-wit"] .film-section li {
+  max-width: 64ch;
+  color: var(--fv-ink);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+body[data-director-style="de-wit"] .film-section-photo {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--fv-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Director-specific band frames ---------- */
+
+body[data-director-style="takahata"] .film-scene-band__img {
+  filter: saturate(0.92) contrast(1.02);
+}
+body[data-director-style="takahata"] .film-scene-band__plate {
+  border: 1px solid #b08a5a;
+  background: rgba(251, 245, 232, 0.9);
+  transform: rotate(-0.35deg);
+}
+
+body[data-director-style="mochizuki"] .film-scene-band {
+  border: 2px solid var(--fv-accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+body[data-director-style="mochizuki"] .film-scene-band__img {
+  filter: saturate(1.05) contrast(1.04);
+}
+body[data-director-style="mochizuki"] .film-scene-band__plate {
+  background: rgba(8, 24, 30, 0.84);
+  border-top: 3px solid var(--fv-accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+body[data-director-style="kondo"] .film-scene-band {
+  border-block: 8px solid #fbf5e8;
+  box-shadow: inset 0 0 0 1px #b08a5a;
+}
+body[data-director-style="kondo"] .film-scene-band__plate {
+  background: rgba(251, 245, 232, 0.92);
+  border-left: 5px solid #8a4326;
+  transform: rotate(-0.4deg);
+}
+
+body[data-director-style="morita"] .film-scene-band {
+  border-block: 3px double var(--fv-accent);
+}
+body[data-director-style="morita"] .film-scene-band__plate {
+  border: 2px dashed var(--fv-accent);
+  outline: 1px solid color-mix(in srgb, var(--fv-accent) 40%, transparent);
+  outline-offset: -8px;
+}
+
+body[data-director-style="goro"] .film-scene-band {
+  border-top: 8px solid transparent;
+  border-image: linear-gradient(90deg, #b09a62 0 33%, #a33a2a 33% 66%, #c9d96a 66%) 1;
+}
+body[data-director-style="goro"] .film-scene-band__plate {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+body[data-director-style="yonebayashi"] .film-scene-band {
+  border-block: 1px solid #8aa85a;
+}
+body[data-director-style="yonebayashi"] .film-scene-band__plate {
+  background:
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.06) 0 1px, transparent 1px 26px),
+    rgba(250, 252, 243, 0.9);
+  border-top: 4px solid #5f7a3a;
+  transform: rotate(0.35deg);
+}
+
+body[data-director-style="de-wit"] .film-scene-band {
+  border-block: 0;
+}
+body[data-director-style="de-wit"] .film-scene-band__plate {
+  border: 0;
+  border-left: 2px solid var(--fv-accent);
+  background: linear-gradient(90deg, rgba(4, 12, 15, 0.7), transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 900px) {
+  body[data-director-style="takahata"] .film-section { padding-left: 36px; }
+  body[data-director-style="takahata"] #film-content { background-image: linear-gradient(90deg, transparent 0 24px, color-mix(in srgb, var(--fv-accent) 22%, transparent) 24px 25px, transparent 25px); }
+  body[data-director-style="takahata"] .film-section h2::before { left: 0; }
+  body[data-director-style="takahata"] .film-section-photo,
+  body[data-director-style="kondo"] .film-section-photo,
+  body[data-director-style="morita"] .film-section-photo,
+  body[data-director-style="yonebayashi"] .film-section-photo,
+  body[data-director-style="mochizuki"] .film-section-photo,
+  body[data-director-style="goro"] .film-section-photo {
+    float: none;
+    width: 100%;
+    margin: 0 0 14px;
+    transform: none;
+  }
+  body[data-director-style="goro"] .film-section { padding-left: 58px; }
+  body[data-director-style="goro"] .film-section h2::before { left: 14px; }
+  body[data-director-style="kondo"] .film-section { padding-left: 42px; }
+  body[data-director-style="yonebayashi"] .film-section { padding-left: 40px; }
+}
+
+/* Contain the floated section photographs. */
+body[data-director-style] .film-section { display: flow-root; }

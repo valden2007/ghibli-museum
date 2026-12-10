@@ -17,6 +17,16 @@ const DIRECTOR = {
   'Михаэль Дудок де Вит': 'de-wit',
 };
 
+const SEAL = {
+  takahata: '高畑',
+  mochizuki: '望',
+  kondo: '近',
+  morita: '森',
+  goro: '吾',
+  yonebayashi: '米',
+  'de-wit': '亀',
+};
+
 function tag(name, className, text) {
   const node = document.createElement(name);
   if (className) node.className = className;
@@ -67,9 +77,13 @@ function band(film, lang, { file, side, index, quote, caption }) {
 }
 
 export function enhanceFilmVisuals(film, lang = 'ru') {
-  if (!film?.id || HAYAO.has(film.id)) return;
+  if (!film?.id) return;
+  if (HAYAO.has(film.id)) {
+    delete document.body.dataset.directorStyle;
+    return;
+  }
 
-  document.querySelectorAll('[data-film-visual="band"]').forEach((node) => node.remove());
+  document.querySelectorAll('[data-film-visual]').forEach((node) => node.remove());
   document.querySelectorAll('.film-section--bg').forEach((section) => {
     section.classList.remove('film-section--bg');
     section.style.removeProperty('--section-bg');
@@ -89,6 +103,35 @@ export function enhanceFilmVisuals(film, lang = 'ru') {
     ? (film.cover || `${base}/hero.webp`)
     : `${base}/still-8.webp`;
   const slug = DIRECTOR[film.director] || 'takahata';
+  document.body.dataset.directorStyle = slug;
+
+  const content = document.getElementById('film-content');
+  if (content) {
+    const plaque = tag('div', 'hall-director');
+    plaque.dataset.filmVisual = 'director';
+    plaque.append(
+      tag('span', 'hall-director__seal', SEAL[slug] || ''),
+      tag('span', 'hall-director__name', pick(film.director, lang)),
+      tag('span', 'hall-director__wing', lang === 'en' ? 'wing hall' : 'зал крыла'),
+    );
+    content.prepend(plaque);
+
+    const photoFile = film.id === 'grave-fireflies' ? `${base}/still-3.webp` : `${base}/still-9.webp`;
+    const photo = tag('figure', 'film-section-photo');
+    photo.dataset.filmVisual = 'photo';
+    const img = document.createElement('img');
+    img.src = photoFile;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    photo.append(img, tag('figcaption', 'film-section-photo__cap', `${title} · ${lang === 'en' ? 'still' : 'кадр'}`));
+    const world = document.getElementById('world');
+    if (world) {
+      const heading = world.querySelector('h2');
+      if (heading) heading.after(photo);
+      else world.prepend(photo);
+    }
+  }
   const sides = {
     mochizuki: ['right', 'left'],
     morita: ['right', 'left'],
