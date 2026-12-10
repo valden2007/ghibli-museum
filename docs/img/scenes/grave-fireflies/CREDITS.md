@@ -10,6 +10,14 @@
 Assets are used for the museum hall only. The hall is an independent,
 non-commercial fan project.
 
+## 2026-12 hall stills
+
+- `still-1.webp` … `still-9.webp` — frames from the film via FILMGRAB,
+  https://film-grab.com/2025/12/18/grave-of-the-fireflies/.
+  Cropped to 16:9 and re-encoded locally; no upscaling. The nine slots are
+  unique: artifact (1–3), gallery prints (4–6), scene bands (7–8), chapter
+  photograph (9).
+
 ## Additional stills
 
 - https://www.youtube.com/watch?v=aTf_o4hEUYg

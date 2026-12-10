@@ -96,12 +96,8 @@ export function enhanceFilmVisuals(film, lang = 'ru') {
   const title = pick(film.title, lang);
   const tagline = pick(film.tagline, lang);
   const opinion = firstSentence(film.opinion, lang) || pick(film.synopsis, lang);
-  const first = film.id === 'grave-fireflies'
-    ? `${base}/hero.webp`
-    : `${base}/still-7.webp`;
-  const second = film.id === 'grave-fireflies'
-    ? (film.cover || `${base}/hero.webp`)
-    : `${base}/still-8.webp`;
+  const first = `${base}/still-7.webp`;
+  const second = `${base}/still-8.webp`;
   const slug = DIRECTOR[film.director] || 'takahata';
   document.body.dataset.directorStyle = slug;
 
@@ -116,35 +112,40 @@ export function enhanceFilmVisuals(film, lang = 'ru') {
     );
     content.prepend(plaque);
 
-    if (film.id !== 'grave-fireflies') {
-      const photo = tag('figure', 'film-section-photo');
-      photo.dataset.filmVisual = 'photo';
-      const img = document.createElement('img');
-      img.src = `${base}/still-9.webp`;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      photo.append(img, tag('figcaption', 'film-section-photo__cap', `${title} · ${lang === 'en' ? 'still' : 'кадр'}`));
-      const world = document.getElementById('world');
-      if (world) {
-        const heading = world.querySelector('h2');
-        if (heading) heading.after(photo);
-        else world.prepend(photo);
-      }
+    const photo = tag('figure', 'film-section-photo');
+    photo.dataset.filmVisual = 'photo';
+    const img = document.createElement('img');
+    img.src = `${base}/still-9.webp`;
+    img.alt = film.id === 'grave-fireflies'
+      ? (lang === 'en' ? 'The family before the war' : 'Семья до войны')
+      : '';
+    img.width = 1600;
+    img.height = 900;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const photoCaption = film.id === 'grave-fireflies'
+      ? (lang === 'en' ? 'Family · before the war' : 'Семья · до войны')
+      : `${title} · ${lang === 'en' ? 'still' : 'кадр'}`;
+    photo.append(img, tag('figcaption', 'film-section-photo__cap', photoCaption));
+    const world = document.getElementById('world');
+    if (world) {
+      const heading = world.querySelector('h2');
+      if (heading) heading.after(photo);
+      else world.prepend(photo);
     }
   }
-  const sides = {
-    mochizuki: ['right', 'left'],
-    morita: ['right', 'left'],
-    yonebayashi: ['right', 'left'],
-    'de-wit': ['left', 'left'],
-  }[slug] || ['left', 'right'];
-  const picks = film.id === 'grave-fireflies'
-    ? []
-    : [
-      { anchor: 'plot', file: first, side: sides[0], index: 0, quote: tagline, caption: title },
-      { anchor: 'themes', file: second, side: sides[1], index: 1, quote: opinion, caption: title },
-    ];
+  const sides = film.id === 'grave-fireflies'
+    ? ['left', 'left']
+    : {
+      mochizuki: ['right', 'left'],
+      morita: ['right', 'left'],
+      yonebayashi: ['right', 'left'],
+      'de-wit': ['left', 'left'],
+    }[slug] || ['left', 'right'];
+  const picks = [
+    { anchor: 'plot', file: first, side: sides[0], index: 0, quote: tagline, caption: title },
+    { anchor: 'themes', file: second, side: sides[1], index: 1, quote: opinion, caption: title },
+  ];
 
   picks.forEach((config) => {
     const anchor = document.getElementById(config.anchor);

@@ -6,9 +6,9 @@ const HALLS = new Set([
   'arrietty', 'poppy-hill', 'the-red-turtle', 'marnie', 'earwig'
 ]);
 
-// Captions follow the actual official stills, not the older trailer frames.
+// Captions follow the actual frames used in the hall, not generic placeholders.
 const STILL_CAPTIONS = {
-  'grave-fireflies': ['Сайта и Сэцуко', 'Светлячки'],
+  'grave-fireflies': ['Сайта и Сэцуко', 'Светлячок в ладонях', 'Огни деревни'],
   'only-yesterday': ['Школа', '1966'],
   'pom-poko': ['Тануки', 'Отряд'],
   yamadas: ['Поездка', 'Лодка'],
@@ -80,12 +80,14 @@ const COPY = {
       toggle: 'Зажечь светлячков',
       toggleOn: 'Погасить',
       frames: [
-        { file: 'img/scenes/grave-fireflies/still-1.webp', alt: 'Сайта и Сэцуко', caption: 'Сайта и Сэцуко' },
-        { file: 'img/scenes/grave-fireflies/still-2.webp', alt: 'Светлячки в темноте', caption: 'Светлячки' }
+        { file: 'img/scenes/grave-fireflies/still-1.webp?v=20261211-grave1', alt: 'Сайта и Сэцуко', caption: 'Сайта и Сэцуко' },
+        { file: 'img/scenes/grave-fireflies/still-2.webp?v=20261211-grave1', alt: 'Сэцуко держит светлячка', caption: 'Светлячок в ладонях' },
+        { file: 'img/scenes/grave-fireflies/still-3.webp?v=20261211-grave1', alt: 'Сайта и Сэцуко смотрят на деревню', caption: 'Огни деревни' }
       ],
       notes: [
-        'В банке — несколько огоньков. Завтра их не будет.',
-        'Темнота возвращается, но дети всё ещё вместе.'
+        'Они ещё вместе: брат, сестра и несколько огоньков в банке.',
+        'Свет живёт в ладони несколько секунд — и всё равно кажется спасением.',
+        'Деревня внизу светится, но домой им нельзя.'
       ]
     },
     en: {
@@ -98,12 +100,14 @@ const COPY = {
       toggle: 'Light the fireflies',
       toggleOn: 'Put them out',
       frames: [
-        { file: 'img/scenes/grave-fireflies/still-1.webp', alt: 'Seita and Setsuko', caption: 'Seita and Setsuko' },
-        { file: 'img/scenes/grave-fireflies/still-2.webp', alt: 'Fireflies in the dark', caption: 'Fireflies' }
+        { file: 'img/scenes/grave-fireflies/still-1.webp?v=20261211-grave1', alt: 'Seita and Setsuko', caption: 'Seita and Setsuko' },
+        { file: 'img/scenes/grave-fireflies/still-2.webp?v=20261211-grave1', alt: 'Setsuko holding a firefly', caption: 'A firefly in her hands' },
+        { file: 'img/scenes/grave-fireflies/still-3.webp?v=20261211-grave1', alt: 'Seita and Setsuko looking at the village', caption: 'Village lights' }
       ],
       notes: [
-        'A few lights in a jar. Tomorrow they will be gone.',
-        'The dark returns, but the children are still together.'
+        'They are still together: a brother, a sister and a few lights in a jar.',
+        'The light lives in her hand for a few seconds — and still feels like rescue.',
+        'The village glows below, but they cannot go home.'
       ]
     }
   },

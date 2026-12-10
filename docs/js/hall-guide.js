@@ -479,6 +479,7 @@ export function mountHallGuide(film, lang = getLang()) {
 
   const toggle = tag('button', 'hall-guide__toggle');
   toggle.type = 'button';
+  toggle.setAttribute('aria-label', localized(config.label, lang));
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', `hall-guide-panel-${film.id}`);
   const icon = iconSvg(config.icon);
