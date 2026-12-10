@@ -1,18 +1,75 @@
-// Film stills as full-panel backgrounds for the non-Miyazaki halls. This is
-// deliberately not a second gallery: one different still per text chapter,
-// with a per-film scrim, so the hall reads as rooms rather than cards.
+// Two full-bleed scene bands for the non-Miyazaki halls. The stills stay
+// sharp — the plate is a glass layer on one side, not a blurred wash over the
+// whole frame. Stage, gallery and bands each use a different still.
 
 const HAYAO = new Set([
   'nausicaa', 'laputa', 'totoro', 'kiki', 'porco-rosso', 'mononoke',
   'spirited-away', 'howl', 'ponyo', 'wind-rises', 'boy-heron',
 ]);
 
-const BG_SECTIONS = ['world', 'plot', 'inspiration'];
+const DIRECTOR = {
+  'Исао Такахата': 'takahata',
+  'Томоми Мотидзуки': 'mochizuki',
+  'Ёсифуми Кондо': 'kondo',
+  'Хироюки Морита': 'morita',
+  'Горо Миядзаки': 'goro',
+  'Хиромаса Ёнэбаяси': 'yonebayashi',
+  'Михаэль Дудок де Вит': 'de-wit',
+};
 
-export function enhanceFilmVisuals(film) {
+function tag(name, className, text) {
+  const node = document.createElement(name);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function pick(value, lang, fallback = '') {
+  if (!value) return fallback;
+  if (typeof value === 'string') return value;
+  return value[lang] || value.ru || value.en || fallback;
+}
+
+function firstSentence(value, lang) {
+  const text = pick(value, lang);
+  const match = text.match(/^[^.!?]+[.!?]/);
+  return (match ? match[0] : text).trim();
+}
+
+function band(film, lang, { file, side, index, quote, caption }) {
+  const slug = DIRECTOR[film.director] || 'takahata';
+  const section = tag('section', `film-scene-band film-scene-band--${slug} film-scene-band--${side}`);
+  section.dataset.filmVisual = 'band';
+  section.setAttribute('aria-label', lang === 'en' ? 'Film scene' : 'Кадр фильма');
+
+  const img = document.createElement('img');
+  img.className = 'film-scene-band__img';
+  img.src = file;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  section.append(img);
+
+  const shade = tag('span', 'film-scene-band__shade');
+  shade.setAttribute('aria-hidden', 'true');
+  section.append(shade);
+
+  const inner = tag('div', 'film-scene-band__inner');
+  const plate = tag('div', 'film-scene-band__plate');
+  plate.append(
+    tag('p', 'film-scene-band__kicker', lang === 'en' ? `Film scene · ${index + 1}` : `Кадр фильма · ${index + 1}`),
+    tag('p', 'film-scene-band__quote', quote),
+    tag('p', 'film-scene-band__caption', caption),
+  );
+  inner.append(plate);
+  section.append(inner);
+  return section;
+}
+
+export function enhanceFilmVisuals(film, lang = 'ru') {
   if (!film?.id || HAYAO.has(film.id)) return;
 
-  document.querySelectorAll('[data-film-visual]').forEach((node) => node.remove());
+  document.querySelectorAll('[data-film-visual="band"]').forEach((node) => node.remove());
   document.querySelectorAll('.film-section--bg').forEach((section) => {
     section.classList.remove('film-section--bg');
     section.style.removeProperty('--section-bg');
@@ -21,19 +78,32 @@ export function enhanceFilmVisuals(film) {
     section.classList.remove('film-section--spread', 'film-section--spread-left');
   });
 
-  // The custom property is consumed inside film-visuals.css, so its relative
-  // URLs resolve from /css/. Climb one level to the site root.
-  const base = `../img/scenes/${film.id}`;
-  const cover = film.cover ? `../${film.cover}` : `${base}/hero.webp`;
-  const picks = film.id === 'grave-fireflies'
-    ? [`${base}/still-1.webp`, `${base}/still-2.webp`, cover]
-    : [`${base}/still-7.webp`, `${base}/still-8.webp`, cover];
+  const base = `img/scenes/${film.id}`;
+  const title = pick(film.title, lang);
+  const tagline = pick(film.tagline, lang);
+  const opinion = firstSentence(film.opinion, lang) || pick(film.synopsis, lang);
+  const first = film.id === 'grave-fireflies'
+    ? `${base}/hero.webp`
+    : `${base}/still-7.webp`;
+  const second = film.id === 'grave-fireflies'
+    ? (film.cover || `${base}/hero.webp`)
+    : `${base}/still-8.webp`;
+  const slug = DIRECTOR[film.director] || 'takahata';
+  const sides = {
+    mochizuki: ['right', 'left'],
+    morita: ['right', 'left'],
+    yonebayashi: ['right', 'left'],
+    'de-wit': ['left', 'left'],
+  }[slug] || ['left', 'right'];
+  const picks = [
+    { anchor: 'plot', file: first, side: sides[0], index: 0, quote: tagline, caption: title },
+    { anchor: 'themes', file: second, side: sides[1], index: 1, quote: opinion, caption: title },
+  ];
 
-  BG_SECTIONS.forEach((id, index) => {
-    const section = document.getElementById(id);
-    if (!section || !picks[index]) return;
-    section.classList.add('film-section--bg');
-    section.style.setProperty('--section-bg', `url("${picks[index]}")`);
+  picks.forEach((config) => {
+    const anchor = document.getElementById(config.anchor);
+    if (!anchor) return;
+    anchor.after(band(film, lang, config));
   });
 
   const gallery = document.getElementById('gallery');

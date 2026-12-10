@@ -1,45 +1,89 @@
-/* Film stills as chapter backgrounds for the non-Miyazaki halls. */
+/* Full-bleed scene bands for the non-Miyazaki halls. The still stays sharp;
+   one side carries a glass plate with the quote, the other side is pure film. */
 
-body[data-film-world] .film-section.film-section--bg {
+.film-scene-band {
   position: relative;
+  width: 100vw;
+  min-height: clamp(380px, 48vw, 620px);
+  margin: clamp(42px, 7vw, 86px) calc(50% - 50vw);
   overflow: hidden;
-  border-color: var(--fv-line, currentColor);
-  color: var(--fv-ink, currentColor) !important;
-  background-image: var(--section-bg) !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+  border-block: 1px solid var(--fv-line, rgba(255, 255, 255, 0.24));
+  color: var(--fv-ink, #f2ecdc);
+  background: #0b1418;
 }
 
-body[data-film-world] .film-section.film-section--bg::before {
+.film-scene-band__img {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  content: "";
-  background: var(--fv-scrim, linear-gradient(180deg, rgba(5, 9, 10, 0.78), rgba(5, 9, 10, 0.92)));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+.film-scene-band__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(5, 9, 10, 0.84) 0 34%, rgba(5, 9, 10, 0.34) 58%, transparent 78%);
   pointer-events: none;
 }
 
-body[data-film-world] .film-section.film-section--bg > * {
+.film-scene-band--right .film-scene-band__shade {
+  background: linear-gradient(270deg, rgba(5, 9, 10, 0.84) 0 34%, rgba(5, 9, 10, 0.34) 58%, transparent 78%);
+}
+
+.film-scene-band__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  display: grid;
+  width: min(100% - 32px, 1180px);
+  min-height: inherit;
+  margin-inline: auto;
+  padding: clamp(26px, 5vw, 54px) 0;
+  align-items: center;
 }
 
-body[data-film-world] .film-section.film-section--bg h2 {
-  color: inherit;
-  border-bottom-color: var(--fv-line, currentColor);
+.film-scene-band--left .film-scene-band__inner { justify-items: start; }
+.film-scene-band--right .film-scene-band__inner { justify-items: end; }
+
+.film-scene-band__plate {
+  width: min(100%, 460px);
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--fv-line, rgba(255, 255, 255, 0.3));
+  background: color-mix(in srgb, var(--fv-paper, #0b1418) 66%, transparent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
-body[data-film-world] .film-section.film-section--bg p,
-body[data-film-world] .film-section.film-section--bg li,
-body[data-film-world] .film-section.film-section--bg .film-inspiration-item,
-body[data-film-world] .film-section.film-section--bg .film-section__caption {
-  color: inherit;
+.film-scene-band__kicker {
+  margin: 0 0 10px;
+  color: var(--fv-accent, #c9a84a);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-body[data-film-world] .film-section.film-section--bg a {
-  color: var(--fv-accent, inherit);
+.film-scene-band__quote {
+  margin: 0;
+  color: var(--fv-ink, #f2ecdc);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.film-scene-band__caption {
+  margin: 14px 0 0;
+  color: var(--fv-muted, rgba(242, 236, 220, 0.68));
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* Gallery becomes a mosaic; the first frame is the large plate. */
@@ -56,95 +100,262 @@ body[data-film-world] .film-section.film-section--bg a {
   object-fit: cover;
 }
 
-/* ---------- Per-film scrims ---------- */
+/* ---------- Per-director bands and palettes ---------- */
 
 body[data-film-world="grave-fireflies"] {
-  --fv-scrim: linear-gradient(180deg, rgba(8, 6, 5, 0.62), rgba(8, 6, 5, 0.9));
+  --fv-paper: #14100d;
   --fv-ink: #f2e6d0;
+  --fv-muted: #b8a88c;
   --fv-accent: #c96a2a;
   --fv-line: rgba(201, 106, 42, 0.42);
 }
+body[data-film-world="grave-fireflies"] .film-scene-band__plate {
+  border-left: 4px solid #c96a2a;
+}
+body[data-film-world="grave-fireflies"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 body[data-film-world="only-yesterday"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 244, 230, 0.86), rgba(250, 244, 230, 0.95));
+  --fv-paper: #f4ead6;
   --fv-ink: #2a2118;
+  --fv-muted: #6b5a46;
   --fv-accent: #c98a3a;
   --fv-line: rgba(201, 138, 58, 0.42);
 }
+body[data-film-world="only-yesterday"] .film-scene-band__plate {
+  background:
+    linear-gradient(90deg, transparent 0 26px, rgba(169, 95, 58, 0.2) 26px 27px, transparent 27px),
+    repeating-linear-gradient(0deg, rgba(74, 58, 34, 0.05) 0 1px, transparent 1px 26px),
+    rgba(251, 245, 232, 0.9);
+}
+body[data-film-world="only-yesterday"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 body[data-film-world="pom-poko"] {
-  --fv-scrim: linear-gradient(180deg, rgba(8, 16, 10, 0.7), rgba(8, 16, 10, 0.9));
+  --fv-paper: #101a12;
   --fv-ink: #f0ead2;
+  --fv-muted: #b8c09a;
   --fv-accent: #9aa84a;
   --fv-line: rgba(154, 168, 74, 0.44);
 }
-body[data-film-world="yamadas"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 247, 238, 0.84), rgba(250, 247, 238, 0.94));
-  --fv-ink: #2a2418;
-  --fv-accent: #c96a3a;
-  --fv-line: rgba(201, 106, 58, 0.42);
+body[data-film-world="pom-poko"] .film-scene-band__plate {
+  border-radius: 18px 4px 18px 4px;
 }
-body[data-film-world="kaguya"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 246, 237, 0.82), rgba(250, 246, 237, 0.94));
+body[data-film-world="pom-poko"] .film-scene-band__quote {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 700;
+}
+
+body[data-film-world="yamadas"] {
+  --fv-paper: #f4efe2;
   --fv-ink: #2a2418;
+  --fv-muted: #6b5f42;
+  --fv-accent: #c96a3a;
+  --fv-line: rgba(201, 106, 58, 0.46);
+}
+body[data-film-world="yamadas"] .film-scene-band__plate {
+  border: 2px solid #2a2418;
+  background: rgba(250, 247, 238, 0.92);
+  box-shadow: 7px 7px 0 rgba(201, 106, 58, 0.26);
+}
+body[data-film-world="yamadas"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body[data-film-world="kaguya"] {
+  --fv-paper: #f4ead6;
+  --fv-ink: #2a2418;
+  --fv-muted: #6b5a46;
   --fv-accent: #c9a84a;
   --fv-line: rgba(201, 168, 74, 0.46);
 }
+body[data-film-world="kaguya"] .film-scene-band__plate {
+  border-top: 4px solid #c9a84a;
+  background: rgba(250, 246, 237, 0.9);
+}
+body[data-film-world="kaguya"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 body[data-film-world="ocean-waves"] {
-  --fv-scrim: linear-gradient(180deg, rgba(6, 18, 23, 0.7), rgba(6, 18, 23, 0.92));
+  --fv-paper: #0d1f26;
   --fv-ink: #e7e2d4;
+  --fv-muted: #b7c4c4;
   --fv-accent: #7fb6c4;
   --fv-line: rgba(127, 182, 196, 0.44);
 }
+body[data-film-world="ocean-waves"] .film-scene-band__plate {
+  border-top: 3px solid #7fb6c4;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  background: rgba(8, 24, 30, 0.82);
+}
+body[data-film-world="ocean-waves"] .film-scene-band__quote {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 body[data-film-world="whisper-of-the-heart"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 244, 232, 0.84), rgba(250, 244, 232, 0.94));
+  --fv-paper: #f3e8d4;
   --fv-ink: #2a211b;
+  --fv-muted: #6b5a46;
   --fv-accent: #8a4326;
   --fv-line: rgba(138, 67, 38, 0.42);
 }
+body[data-film-world="whisper-of-the-heart"] .film-scene-band__plate {
+  background:
+    linear-gradient(90deg, transparent 0 28px, rgba(169, 95, 58, 0.22) 28px 29px, transparent 29px),
+    rgba(251, 245, 232, 0.9);
+}
+body[data-film-world="whisper-of-the-heart"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 body[data-film-world="the-cat-returns"] {
-  --fv-scrim: linear-gradient(180deg, rgba(8, 18, 17, 0.72), rgba(8, 18, 17, 0.92));
+  --fv-paper: #12201f;
   --fv-ink: #f7eccd;
+  --fv-muted: #c0b38d;
   --fv-accent: #d7b65a;
   --fv-line: rgba(215, 182, 90, 0.46);
 }
+body[data-film-world="the-cat-returns"] .film-scene-band__plate {
+  border: 2px dashed #d7b65a;
+  background: rgba(12, 26, 24, 0.82);
+  outline: 1px solid rgba(215, 182, 90, 0.3);
+  outline-offset: -8px;
+}
+body[data-film-world="the-cat-returns"] .film-scene-band__quote {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
 body[data-film-world="tales-from-earthsea"] {
-  --fv-scrim: linear-gradient(180deg, rgba(6, 14, 14, 0.7), rgba(6, 14, 14, 0.92));
+  --fv-paper: #0c1515;
   --fv-ink: #eee8d8;
+  --fv-muted: #b3ac97;
   --fv-accent: #b09a62;
   --fv-line: rgba(176, 154, 98, 0.42);
 }
+body[data-film-world="tales-from-earthsea"] .film-scene-band__plate {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  border-left: 4px solid #b09a62;
+  background: rgba(10, 22, 21, 0.82);
+}
+
 body[data-film-world="arrietty"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 252, 243, 0.82), rgba(250, 252, 243, 0.94));
+  --fv-paper: #f7f8ee;
   --fv-ink: #1f2e1a;
+  --fv-muted: #5d6b4a;
   --fv-accent: #5f7a3a;
   --fv-line: rgba(95, 122, 58, 0.4);
 }
-body[data-film-world="poppy-hill"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 250, 244, 0.84), rgba(250, 250, 244, 0.94));
-  --fv-ink: #1a2a3a;
-  --fv-accent: #3a6a8a;
-  --fv-line: rgba(58, 106, 138, 0.38);
+body[data-film-world="arrietty"] .film-scene-band__plate {
+  border-top: 4px solid #5f7a3a;
+  background:
+    repeating-linear-gradient(0deg, rgba(95, 122, 58, 0.06) 0 1px, transparent 1px 26px),
+    rgba(250, 252, 243, 0.9);
 }
+
+body[data-film-world="poppy-hill"] {
+  --fv-paper: #f4f5ef;
+  --fv-ink: #1a2a3a;
+  --fv-muted: #4a5f6b;
+  --fv-accent: #3a6a8a;
+  --fv-line: rgba(58, 106, 138, 0.36);
+}
+body[data-film-world="poppy-hill"] .film-scene-band__plate {
+  border-top: 4px solid #3a6a8a;
+  background: rgba(250, 250, 244, 0.9);
+  box-shadow: 8px 8px 0 rgba(58, 106, 138, 0.16);
+}
+
 body[data-film-world="the-red-turtle"] {
-  --fv-scrim: linear-gradient(180deg, rgba(4, 12, 15, 0.62), rgba(4, 12, 15, 0.9));
+  --fv-paper: #081418;
   --fv-ink: #f2ecdc;
+  --fv-muted: #b8bdae;
   --fv-accent: #d06a52;
   --fv-line: rgba(208, 106, 82, 0.38);
 }
+body[data-film-world="the-red-turtle"] .film-scene-band__plate {
+  border: 0;
+  border-left: 2px solid #d06a52;
+  background: linear-gradient(90deg, rgba(8, 20, 24, 0.72), rgba(8, 20, 24, 0.08));
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body[data-film-world="the-red-turtle"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 300;
+}
+
 body[data-film-world="marnie"] {
-  --fv-scrim: linear-gradient(180deg, rgba(250, 252, 248, 0.84), rgba(250, 252, 248, 0.94));
+  --fv-paper: #f1f4f0;
   --fv-ink: #14262a;
+  --fv-muted: #4a5f5f;
   --fv-accent: #8a4a3a;
   --fv-line: rgba(138, 74, 58, 0.36);
 }
+body[data-film-world="marnie"] .film-scene-band__plate {
+  border-left: 5px solid #8a4a3a;
+  background:
+    linear-gradient(90deg, transparent 0 30px, rgba(138, 74, 58, 0.16) 30px 31px, transparent 31px),
+    rgba(250, 252, 248, 0.9);
+}
+body[data-film-world="marnie"] .film-scene-band__quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
 body[data-film-world="earwig"] {
-  --fv-scrim: linear-gradient(180deg, rgba(12, 7, 15, 0.68), rgba(12, 7, 15, 0.92));
+  --fv-paper: #130d18;
   --fv-ink: #f6edd8;
+  --fv-muted: #c5b8a2;
   --fv-accent: #c9d96a;
   --fv-line: rgba(201, 217, 106, 0.4);
 }
+body[data-film-world="earwig"] .film-scene-band__plate {
+  border: 2px solid #c9d96a;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  background: rgba(19, 13, 24, 0.84);
+}
+body[data-film-world="earwig"] .film-scene-band__quote {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .film-scene-band {
+    min-height: 460px;
+    margin-block: 34px;
+  }
+  .film-scene-band__shade,
+  .film-scene-band--right .film-scene-band__shade {
+    background: linear-gradient(0deg, rgba(5, 9, 10, 0.9) 0 38%, rgba(5, 9, 10, 0.28) 72%, transparent 100%);
+  }
+  .film-scene-band__inner,
+  .film-scene-band--left .film-scene-band__inner,
+  .film-scene-band--right .film-scene-band__inner {
+    align-items: end;
+    justify-items: stretch;
+  }
+  .film-scene-band__plate {
+    width: 100%;
+    padding: 18px;
+  }
+  .film-scene-band__quote { font-size: 1.45rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-film-world] .film-section.film-section--bg {
-    transition: none;
-  }
+  .film-scene-band__img { filter: none; }
 }
+
+/* .film-body p is more specific than the band element selectors; keep the
+   plate typography on the film palette. */
+.film-scene-band__plate .film-scene-band__kicker { color: var(--fv-accent, #c9a84a); }
+.film-scene-band__plate .film-scene-band__quote { color: var(--fv-ink, #f2ecdc); }
+.film-scene-band__plate .film-scene-band__caption { color: var(--fv-muted, rgba(242, 236, 220, 0.68)); }
