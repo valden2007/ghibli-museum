@@ -3,3 +3,7 @@ node_modules
 Thumbs.db
 *.log
 .env
+# Local QA screenshots and downloaded source frames; not part of the site.
+docs/tests/shots/
+docs/tests/grave-src/
+docs/tests/gallery-src/
