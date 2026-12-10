@@ -8,7 +8,7 @@
     "ru": {
       "title": "Пять человек вокруг Кагуи",
       "kicker": "Сказание о принцессе Кагуя · 2013",
-      "intro": "Пять человек вокруг Кагуи: приёмный отец, друг, наставница, император — и она сама.",
+      "intro": "Люди вокруг Кагуи: приёмные родители, друг, наставница и император — и она сама.",
       "back": "Вернуться в зал «Сказание о принцессе Кагуя»",
       "hall": "К экспозиции",
       "footer": "Сказание о принцессе Кагуя · 2013 · Исао Такахата"
@@ -16,7 +16,7 @@
     "en": {
       "title": "Five people around Kaguya",
       "kicker": "The Tale of the Princess Kaguya · 2013",
-      "intro": "Five people around Kaguya: her adoptive father, a friend, a tutor, the Emperor — and herself.",
+      "intro": "The people around Kaguya: her adoptive parents, a friend, a tutor and the Emperor — and herself.",
       "back": "Back to the The Tale of the Princess Kaguya hall",
       "hall": "To the exhibition",
       "footer": "The Tale of the Princess Kaguya · 2013 · Isao Takahata"
@@ -127,6 +127,46 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya",
       "image": "img/scenes/portraits/kaguya/emperor.png"
+    },
+    {
+      "id": "mother",
+      "name": {
+        "ru": "Мать Кагуи",
+        "en": "The Bamboo Cutter's Wife"
+      },
+      "role": {
+        "ru": "приёмная мать",
+        "en": "adoptive mother"
+      },
+      "description": {
+        "ru": "Жена бамбукоруба, которая растит найденную девочку как свою дочь.",
+        "en": "The bamboo cutter's wife, who raises the found girl as her own daughter."
+      },
+      "detail": {
+        "ru": "Она остаётся рядом, даже когда муж видит в Кагуе только будущую принцессу.",
+        "en": "She stays close even when her husband sees in Kaguya only a future princess."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
+    },
+    {
+      "id": "me-no-warawa",
+      "name": {
+        "ru": "Мэ-но Варава",
+        "en": "Me no Warawa"
+      },
+      "role": {
+        "ru": "придворная дама",
+        "en": "lady-in-waiting"
+      },
+      "description": {
+        "ru": "Придворная дама, которая помогает Кагуе освоиться в столице.",
+        "en": "The lady-in-waiting who helps Kaguya settle into the capital."
+      },
+      "detail": {
+        "ru": "Она учит её этикету, но не может заменить ей дом.",
+        "en": "She teaches her etiquette but cannot replace her home."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Tale_of_the_Princess_Kaguya"
     }
   ],
   "noAudio": true

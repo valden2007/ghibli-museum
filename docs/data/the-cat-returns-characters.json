@@ -9,7 +9,7 @@
     "ru": {
       "title": "Кошачий двор",
       "kicker": "Возвращение кота · 2002",
-      "intro": "Шесть обитателей двух миров: школы, улицы и Кошачьего королевства.",
+      "intro": "Обитатели двух миров: школы, улицы и Кошачьего королевства.",
       "back": "Вернуться в зал «Возвращение кота»",
       "hall": "К экспозиции",
       "footer": "Возвращение кота · 2002 · Хироюки Морита"
@@ -17,7 +17,7 @@
     "en": {
       "title": "The cat court",
       "kicker": "The Cat Returns · 2002",
-      "intro": "Six inhabitants of two worlds: school, street and the Cat Kingdom.",
+      "intro": "Inhabitants of two worlds: school, street and the Cat Kingdom.",
       "back": "Back to the The Cat Returns hall",
       "hall": "To the exhibition",
       "footer": "The Cat Returns · 2002 · Hiroyuki Morita"
@@ -149,6 +149,86 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/The_Cat_Returns",
       "image": "img/scenes/portraits/the-cat-returns/cat-king.png"
+    },
+    {
+      "id": "yuki",
+      "name": {
+        "ru": "Юки",
+        "en": "Yuki"
+      },
+      "role": {
+        "ru": "белая кошка",
+        "en": "white cat"
+      },
+      "description": {
+        "ru": "Белая кошка, которая когда-то получила от Хару рыбу и теперь помогает ей.",
+        "en": "A white cat who once received fish from Haru and now helps her in return."
+      },
+      "detail": {
+        "ru": "Её история превращает случайную доброту в долгую связь между мирами.",
+        "en": "Her story turns a casual kindness into a lasting link between worlds."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yuki"
+    },
+    {
+      "id": "hiromi",
+      "name": {
+        "ru": "Хироми",
+        "en": "Hiromi"
+      },
+      "role": {
+        "ru": "подруга Хару",
+        "en": "Haru's friend"
+      },
+      "description": {
+        "ru": "Подруга Хару, которая приносит новости из обычной школьной жизни.",
+        "en": "Haru's friend, bringing news from ordinary school life."
+      },
+      "detail": {
+        "ru": "Она напоминает, что за пределами Кошачьего королевства жизнь продолжается.",
+        "en": "She reminds us that life goes on outside the Cat Kingdom."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Hiromi"
+    },
+    {
+      "id": "naoko",
+      "name": {
+        "ru": "Наоко Ёсиока",
+        "en": "Naoko Yoshioka"
+      },
+      "role": {
+        "ru": "мать Хару",
+        "en": "Haru's mother"
+      },
+      "description": {
+        "ru": "Мать Хару, которая замечает, что с дочерью что-то происходит.",
+        "en": "Haru's mother, who notices that something is happening to her daughter."
+      },
+      "detail": {
+        "ru": "Её тревога — земная опора в истории, где коты предлагают Хару другую судьбу.",
+        "en": "Her worry is an earthly anchor in a story where cats offer Haru another fate."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Naoko_Yoshioka"
+    },
+    {
+      "id": "natoru",
+      "name": {
+        "ru": "Натору",
+        "en": "Natoru"
+      },
+      "role": {
+        "ru": "слуга Кошачьего короля",
+        "en": "servant of the Cat King"
+      },
+      "description": {
+        "ru": "Слуга Кошачьего короля, суетливый и слишком преданный.",
+        "en": "A fussy, over-devoted servant of the Cat King."
+      },
+      "detail": {
+        "ru": "Он пытается угодить и королю, и Хару, но его услуги только усложняют побег.",
+        "en": "He tries to please both the King and Haru, but his help only complicates the escape."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Natoru"
     }
   ]
 }

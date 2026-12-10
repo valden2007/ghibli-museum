@@ -8,7 +8,7 @@
     "ru": {
       "title": "Обитатели купален",
       "kicker": "Унесённые призраками · 2001",
-      "intro": "Девочка из мира людей, речной дух, хозяйка купален и гости, которым лучше не задавать лишних вопросов.",
+      "intro": "Девочка, её родители, речной дух и хозяйка купален — все, кого Тихиро встречает на пути домой.",
       "back": "Вернуться в зал «Унесённых призраками»",
       "hall": "К экспозиции",
       "footer": "Унесённые призраками · 2001 · Хаяо Миядзаки"
@@ -16,7 +16,7 @@
     "en": {
       "title": "Residents of the bathhouse",
       "kicker": "Spirited Away · 2001",
-      "intro": "A girl from the human world, a river spirit, the bathhouse owner and guests one should not question too closely.",
+      "intro": "A girl, her parents, a river spirit and the bathhouse owner — everyone Chihiro meets on the way home.",
       "back": "Back to the Spirited Away hall",
       "hall": "To the exhibition",
       "footer": "Spirited Away · 2001 · Hayao Miyazaki"
@@ -266,6 +266,46 @@
       "image": "img/scenes/portraits/spirited-away/aniyaku.png",
       "sourcePage": "https://ghibli.fandom.com/wiki/Aniyaku",
       "sourceImage": "https://static.wikia.nocookie.net/studio-ghibli/images/c/c2/Aniyaku.png/revision/latest?cb=20171101181534"
+    },
+    {
+      "id": "akio",
+      "name": {
+        "ru": "Акио Огино",
+        "en": "Akio Ogino"
+      },
+      "role": {
+        "ru": "отец Тихиро",
+        "en": "Chihiro's father"
+      },
+      "description": {
+        "ru": "Отец Тихиро, который уверен, что взрослым позволено всё.",
+        "en": "Chihiro's father, convinced that adults are allowed everything."
+      },
+      "detail": {
+        "ru": "Именно его самоуверенность приводит семью в заброшенный парк. Вернуть отца и мать становится главной целью Тихиро.",
+        "en": "His confidence leads the family into the abandoned park. Getting her parents back becomes Chihiro's main goal."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Akio_Ogino"
+    },
+    {
+      "id": "yuko",
+      "name": {
+        "ru": "Юко Огино",
+        "en": "Yuko Ogino"
+      },
+      "role": {
+        "ru": "мать Тихиро",
+        "en": "Chihiro's mother"
+      },
+      "description": {
+        "ru": "Мать Тихиро, которая вместе с мужем пробует еду в пустом ресторане.",
+        "en": "Chihiro's mother, who tries the food in the empty restaurant with her husband."
+      },
+      "detail": {
+        "ru": "В мире духов она остаётся домом, который нужно вернуть, даже если сама она этого не помнит.",
+        "en": "In the spirit world she remains the home to return to, even if she does not remember it herself."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Yuko_Ogino"
     }
   ]
 }

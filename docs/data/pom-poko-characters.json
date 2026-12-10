@@ -8,7 +8,7 @@
     "ru": {
       "title": "Тануки холмов Тама",
       "kicker": "Помпоко · 1994",
-      "intro": "Четыре тануки, которые пытаются сохранить лес, пока город наступает.",
+      "intro": "Тануки, которые пытаются сохранить лес, пока город наступает.",
       "back": "Вернуться в зал «Помпоко»",
       "hall": "К экспозиции",
       "footer": "Помпоко · 1994 · Исао Такахата"
@@ -16,7 +16,7 @@
     "en": {
       "title": "The tanuki of Tama Hills",
       "kicker": "Pom Poko · 1994",
-      "intro": "Four tanuki trying to keep their forest while the city advances.",
+      "intro": "The tanuki trying to keep their forest while the city advances.",
       "back": "Back to the Pom Poko hall",
       "hall": "To the exhibition",
       "footer": "Pom Poko · 1994 · Isao Takahata"
@@ -106,6 +106,86 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Pom_Poko",
       "image": "img/scenes/portraits/pom-poko/seizaemon.png"
+    },
+    {
+      "id": "oroku",
+      "name": {
+        "ru": "Ороку",
+        "en": "Oroku"
+      },
+      "role": {
+        "ru": "старейшина тануки",
+        "en": "tanuki matriarch"
+      },
+      "description": {
+        "ru": "Старая тануки, которая призывает кланы объединиться против застройки.",
+        "en": "The old tanuki who urges the clans to unite against the development."
+      },
+      "detail": {
+        "ru": "Она помнит лес до города и говорит о нём как о доме, а не ресурсе.",
+        "en": "She remembers the forest before the city and speaks of it as a home, not a resource."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Oroku"
+    },
+    {
+      "id": "tsurukame",
+      "name": {
+        "ru": "Цуругамэ",
+        "en": "Tsurukame Osho"
+      },
+      "role": {
+        "ru": "наставник превращений",
+        "en": "transformation master"
+      },
+      "description": {
+        "ru": "Старый наставник, который учит тануки возвращать искусство превращений.",
+        "en": "The old master who teaches the tanuki to recover the art of transformation."
+      },
+      "detail": {
+        "ru": "Без его уроков магия осталась бы забытой, а сопротивление — беспомощным.",
+        "en": "Without his lessons the magic would stay forgotten and the resistance helpless."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tsurukame"
+    },
+    {
+      "id": "ponkichi",
+      "name": {
+        "ru": "Понкити",
+        "en": "Ponkichi"
+      },
+      "role": {
+        "ru": "друг Сёкити",
+        "en": "Shoukichi's friend"
+      },
+      "description": {
+        "ru": "Молодой тануки, друг Сёкити, который наблюдает за людьми с любопытством.",
+        "en": "Shoukichi's young tanuki friend, who watches humans with curiosity."
+      },
+      "detail": {
+        "ru": "В финале он говорит от имени тех, кто не умеет превращаться, — и это делает историю общей.",
+        "en": "In the finale he speaks for those who cannot transform — and that makes the story collective."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Ponkichi"
+    },
+    {
+      "id": "tamasaburo",
+      "name": {
+        "ru": "Тамасабуро",
+        "en": "Tamasaburo"
+      },
+      "role": {
+        "ru": "тануки-артист",
+        "en": "tanuki performer"
+      },
+      "description": {
+        "ru": "Тануки, который любит сцену и иллюзии.",
+        "en": "A tanuki who loves the stage and illusions."
+      },
+      "detail": {
+        "ru": "Его превращения напоминают, что магия — ещё и способ рассказать историю.",
+        "en": "His transformations remind us that magic is also a way of telling a story."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Tamasaburo"
     }
   ],
   "noAudio": true

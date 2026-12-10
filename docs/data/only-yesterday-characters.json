@@ -8,7 +8,7 @@
     "ru": {
       "title": "Голоса памяти",
       "kicker": "Только вчера · 1991",
-      "intro": "Четыре голоса вокруг одной памяти: взрослая Таэко, её детство, деревня и сестра.",
+      "intro": "Семья, детство и деревня вокруг одной памяти: взрослая Таэко возвращается к тому, что её сформировало.",
       "back": "Вернуться в зал «Только вчера»",
       "hall": "К экспозиции",
       "footer": "Только вчера · 1991 · Исао Такахата"
@@ -16,7 +16,7 @@
     "en": {
       "title": "Voices of memory",
       "kicker": "Only Yesterday · 1991",
-      "intro": "Four voices around one memory: adult Taeko, her childhood, the countryside and her sister.",
+      "intro": "Family, childhood and the countryside around one memory: adult Taeko returns to what shaped her.",
       "back": "Back to the Only Yesterday hall",
       "hall": "To the exhibition",
       "footer": "Only Yesterday · 1991 · Isao Takahata"
@@ -89,16 +89,16 @@
     {
       "id": "sister",
       "name": {
-        "ru": "Старшая сестра",
-        "en": "Older sister"
+        "ru": "Яэко",
+        "en": "Yaeko Okajima"
       },
       "role": {
-        "ru": "сестра Таэко",
-        "en": "Taeko’s sister"
+        "ru": "старшая сестра",
+        "en": "older sister"
       },
       "description": {
-        "ru": "Голос семьи и её ожиданий.",
-        "en": "The voice of family and its expectations."
+        "ru": "Старшая сестра Таэко, с которой связаны домашние споры о пустяках и о будущем.",
+        "en": "Taeko's older sister, tied to family arguments about small things and the future."
       },
       "detail": {
         "ru": "Не злая, но очень уверенная в том, как должна выглядеть правильная жизнь. Её советы — часть того давления, от которого Таэко уезжает в деревню.",
@@ -106,6 +106,106 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday",
       "image": "img/scenes/portraits/only-yesterday/sister.png"
+    },
+    {
+      "id": "mother",
+      "name": {
+        "ru": "Мать Таэко",
+        "en": "Taeko's mother"
+      },
+      "role": {
+        "ru": "мать Таэко",
+        "en": "Taeko's mother"
+      },
+      "description": {
+        "ru": "Мать Таэко, которая следит за порядком и приличиями в доме.",
+        "en": "Taeko's mother, who keeps the household and its manners in order."
+      },
+      "detail": {
+        "ru": "Её голос звучит в воспоминаниях как правила, которые Таэко до сих пор носит с собой.",
+        "en": "Her voice lives in the memories as rules Taeko still carries with her."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "father",
+      "name": {
+        "ru": "Отец Таэко",
+        "en": "Taeko's father"
+      },
+      "role": {
+        "ru": "отец Таэко",
+        "en": "Taeko's father"
+      },
+      "description": {
+        "ru": "Строгий и немногословный отец Таэко.",
+        "en": "Taeko's strict, laconic father."
+      },
+      "detail": {
+        "ru": "Он запрещает дочери играть в театре, и этот запрет остаётся одной из самых болезненных точек её детства.",
+        "en": "He forbids his daughter to act in the theatre, and that refusal remains one of the sorest points of her childhood."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "nanako",
+      "name": {
+        "ru": "Нанако",
+        "en": "Nanako Okajima"
+      },
+      "role": {
+        "ru": "старшая сестра",
+        "en": "eldest sister"
+      },
+      "description": {
+        "ru": "Старшая сестра Таэко, уже устроенная во взрослой жизни.",
+        "en": "Taeko's eldest sister, already settled in adult life."
+      },
+      "detail": {
+        "ru": "Её дом и замужество показывают Таэко другой возможный сценарий — не обязательно её собственный.",
+        "en": "Her home and marriage show Taeko another possible scenario — not necessarily her own."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "grandmother",
+      "name": {
+        "ru": "Бабушка",
+        "en": "Grandmother"
+      },
+      "role": {
+        "ru": "бабушка Таэко",
+        "en": "Taeko's grandmother"
+      },
+      "description": {
+        "ru": "Бабушка Таэко, хранительница тихих семейных историй.",
+        "en": "Taeko's grandmother, keeper of the quiet family stories."
+      },
+      "detail": {
+        "ru": "Рядом с ней прошлое становится не приговором, а разговором.",
+        "en": "Near her the past becomes a conversation rather than a verdict."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
+    },
+    {
+      "id": "hirota",
+      "name": {
+        "ru": "Хирота",
+        "en": "Shuuji Hirota"
+      },
+      "role": {
+        "ru": "одноклассник",
+        "en": "classmate"
+      },
+      "description": {
+        "ru": "Одноклассник Таэко, с которым связано одно из самых неловких детских воспоминаний.",
+        "en": "Taeko's classmate, tied to one of her most awkward childhood memories."
+      },
+      "detail": {
+        "ru": "Именно он помогает взрослой Таэко увидеть, что детская симпатия была взаимной, пусть и неловкой.",
+        "en": "He helps the adult Taeko see that the childhood crush was mutual, even if awkward."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Only_Yesterday"
     }
   ],
   "noAudio": true

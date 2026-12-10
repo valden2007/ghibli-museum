@@ -10,7 +10,7 @@ import * as sceneAudio from './audio.js';
 import * as sceneKit from './scenes/kit.js';
 import { sceneModules } from './scenes/manifest.js?v=20261208-studio12';
 import { createMotionController } from './motion.js';
-import { renderHallCharacters } from './hall-characters.js?v=20261212-chars1';
+import { renderHallCharacters } from './hall-characters.js?v=20261212-chars2';
 import { mountWingSwitch } from './wing-switch.js?v=20261210-stage2';
 import { mountHallGuide } from './hall-guide.js?v=20261211-grave4';
 import { enhanceFilmVisuals } from './film-visuals.js?v=20261211-grave8';

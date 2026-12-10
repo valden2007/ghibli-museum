@@ -9,7 +9,7 @@
     "ru": {
       "title": "Читатели и мечтатели",
       "kicker": "Шёпот сердца · 1995",
-      "intro": "Пять человек, которые учатся слышать собственный голос.",
+      "intro": "Семья, друзья и мечтатели, которые учатся слышать собственный голос.",
       "back": "Вернуться в зал «Шёпот сердца»",
       "hall": "К экспозиции",
       "footer": "Шёпот сердца · 1995 · Ёсифуми Кондо"
@@ -17,7 +17,7 @@
     "en": {
       "title": "Readers and dreamers",
       "kicker": "Whisper of the Heart · 1995",
-      "intro": "Five people learning to hear their own voice.",
+      "intro": "Family, friends and dreamers learning to hear their own voice.",
       "back": "Back to the Whisper of the Heart hall",
       "hall": "To the exhibition",
       "footer": "Whisper of the Heart · 1995 · Yoshifumi Kondo"
@@ -128,6 +128,66 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Whisper_of_the_Heart",
       "image": "img/scenes/portraits/whisper-of-the-heart/nishi.png"
+    },
+    {
+      "id": "asako",
+      "name": {
+        "ru": "Асако Цукисима",
+        "en": "Asako Tsukishima"
+      },
+      "role": {
+        "ru": "мать Сидзуку",
+        "en": "Shizuku's mother"
+      },
+      "description": {
+        "ru": "Мать Сидзуку, которая пытается понять дочь, а не только контролировать её.",
+        "en": "Shizuku's mother, trying to understand her daughter rather than only control her."
+      },
+      "detail": {
+        "ru": "Их разговоры о школе и будущем показывают, как трудно взрослым услышать чужую мечту.",
+        "en": "Their talks about school and the future show how hard it is for adults to hear someone else's dream."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Asako_Tsukishima"
+    },
+    {
+      "id": "seiya",
+      "name": {
+        "ru": "Сэйя Цукисима",
+        "en": "Seiya Tsukishima"
+      },
+      "role": {
+        "ru": "отец Сидзуку",
+        "en": "Shizuku's father"
+      },
+      "description": {
+        "ru": "Отец Сидзуку, спокойный и немного отстранённый.",
+        "en": "Shizuku's calm, slightly distant father."
+      },
+      "detail": {
+        "ru": "Он не мешает дочери писать, но и не спешит принимать её выбор всерьёз.",
+        "en": "He does not stop his daughter from writing, but he does not take her choice seriously either."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Seiya_Tsukishima"
+    },
+    {
+      "id": "shiho",
+      "name": {
+        "ru": "Сихо Цукисима",
+        "en": "Shiho Tsukishima"
+      },
+      "role": {
+        "ru": "старшая сестра",
+        "en": "older sister"
+      },
+      "description": {
+        "ru": "Старшая сестра Сидзуку, которая уже выбрала свой путь.",
+        "en": "Shizuku's older sister, who has already chosen her path."
+      },
+      "detail": {
+        "ru": "На её фоне взросление Сидзуку кажется ещё более неуверенным — и потому честным.",
+        "en": "Against her, Shizuku's growing up feels even more uncertain — and therefore honest."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Shiho_Tsukishima"
     }
   ]
 }

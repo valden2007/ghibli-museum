@@ -3,7 +3,7 @@
 
 import { getLang } from './i18n.js';
 
-const VERSION = '20261212-chars1';
+const VERSION = '20261212-chars2';
 const cache = new Map();
 let sequence = 0;
 

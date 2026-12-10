@@ -9,7 +9,7 @@
     "ru": {
       "title": "Маленький мир",
       "kicker": "Ариэтти из страны лилипутов · 2010",
-      "intro": "Шесть человек и лилипутов, живущих под одним полом.",
+      "intro": "Люди и лилипуты, живущие под одним полом.",
       "back": "Вернуться в зал «Ариэтти из страны лилипутов»",
       "hall": "К экспозиции",
       "footer": "Ариэтти из страны лилипутов · 2010 · Хиромаса Ёнэбаяси"
@@ -17,7 +17,7 @@
     "en": {
       "title": "The small world",
       "kicker": "Arrietty · 2010",
-      "intro": "Six people and borrowers living under one floor.",
+      "intro": "People and borrowers living under one floor.",
       "back": "Back to the Arrietty hall",
       "hall": "To the exhibition",
       "footer": "Arrietty · 2010 · Hiromasa Yonebayashi"
@@ -149,6 +149,26 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/Arrietty",
       "image": "img/scenes/portraits/arrietty/hara.png"
+    },
+    {
+      "id": "sadako",
+      "name": {
+        "ru": "Садако Маки",
+        "en": "Sadako Maki"
+      },
+      "role": {
+        "ru": "тётя Сё",
+        "en": "Sho's aunt"
+      },
+      "description": {
+        "ru": "Тётя Сё, хозяйка дома, в котором живут лилипуты.",
+        "en": "Sho's aunt, the owner of the house where the borrowers live."
+      },
+      "detail": {
+        "ru": "Она знает больше, чем говорит, и оставляет маленьким жильцам пространство для тайны.",
+        "en": "She knows more than she says and leaves the small residents room for mystery."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/Sadako_Maki"
     }
   ]
 }
