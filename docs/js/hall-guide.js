@@ -508,12 +508,7 @@ export function mountHallGuide(film, lang = getLang()) {
     list.append(li);
   });
 
-  const hunt = HUNTS[film.id];
-  if (!hunt) return;
-  guide.dataset.huntState = '0';
-  const box = buildHunt(hunt, lang, guide);
-
-  panel.append(close, kicker, current, box, list);
+  panel.append(close, kicker, current, list);
   guide.append(toggle, panel);
   document.body.append(guide);
   document.body.classList.add('hall-guide-on');
