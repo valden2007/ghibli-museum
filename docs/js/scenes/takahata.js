@@ -754,7 +754,7 @@ function addHeroExtras(root, id, lang) {
   const mark = el('span', 'th-hero__mark', copy.mark);
   mark.setAttribute('aria-hidden', 'true');
   const cta = el('a', 'th-hero__cta', copy.heroCta);
-  cta.href = '#th-moment';
+  cta.href = id === 'grave-fireflies' ? '#world' : '#th-moment';
   box.append(kicker, mark, cta);
   content.append(box);
   return box;

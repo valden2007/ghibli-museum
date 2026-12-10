@@ -116,20 +116,21 @@ export function enhanceFilmVisuals(film, lang = 'ru') {
     );
     content.prepend(plaque);
 
-    const photoFile = film.id === 'grave-fireflies' ? `${base}/still-3.webp` : `${base}/still-9.webp`;
-    const photo = tag('figure', 'film-section-photo');
-    photo.dataset.filmVisual = 'photo';
-    const img = document.createElement('img');
-    img.src = photoFile;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    photo.append(img, tag('figcaption', 'film-section-photo__cap', `${title} · ${lang === 'en' ? 'still' : 'кадр'}`));
-    const world = document.getElementById('world');
-    if (world) {
-      const heading = world.querySelector('h2');
-      if (heading) heading.after(photo);
-      else world.prepend(photo);
+    if (film.id !== 'grave-fireflies') {
+      const photo = tag('figure', 'film-section-photo');
+      photo.dataset.filmVisual = 'photo';
+      const img = document.createElement('img');
+      img.src = `${base}/still-9.webp`;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      photo.append(img, tag('figcaption', 'film-section-photo__cap', `${title} · ${lang === 'en' ? 'still' : 'кадр'}`));
+      const world = document.getElementById('world');
+      if (world) {
+        const heading = world.querySelector('h2');
+        if (heading) heading.after(photo);
+        else world.prepend(photo);
+      }
     }
   }
   const sides = {
@@ -138,10 +139,12 @@ export function enhanceFilmVisuals(film, lang = 'ru') {
     yonebayashi: ['right', 'left'],
     'de-wit': ['left', 'left'],
   }[slug] || ['left', 'right'];
-  const picks = [
-    { anchor: 'plot', file: first, side: sides[0], index: 0, quote: tagline, caption: title },
-    { anchor: 'themes', file: second, side: sides[1], index: 1, quote: opinion, caption: title },
-  ];
+  const picks = film.id === 'grave-fireflies'
+    ? []
+    : [
+      { anchor: 'plot', file: first, side: sides[0], index: 0, quote: tagline, caption: title },
+      { anchor: 'themes', file: second, side: sides[1], index: 1, quote: opinion, caption: title },
+    ];
 
   picks.forEach((config) => {
     const anchor = document.getElementById(config.anchor);

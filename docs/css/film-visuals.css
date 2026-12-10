@@ -769,8 +769,8 @@ body[data-director-style="takahata"] .film-scene-band__img {
   filter: saturate(0.92) contrast(1.02);
 }
 body[data-director-style="takahata"] .film-scene-band__plate {
-  border: 1px solid #b08a5a;
-  background: rgba(251, 245, 232, 0.9);
+  border: 1px solid var(--fv-line);
+  background: color-mix(in srgb, var(--fv-paper) 90%, transparent);
   transform: rotate(-0.35deg);
 }
 
@@ -869,4 +869,12 @@ body[data-director-style] .film-section { display: flow-root; }
     margin: 0 0 6px;
     left: auto;
   }
+}
+
+/* Grave of the Fireflies: a quiet typographic memorial. The old 480/720
+   stills are not repeated as gallery/scene tiles; the hero and the book
+   spread carry the hall. */
+body[data-film-world="grave-fireflies"] #th-moment,
+body[data-film-world="grave-fireflies"] #gallery {
+  display: none !important;
 }

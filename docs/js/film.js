@@ -12,13 +12,13 @@ import { sceneModules } from './scenes/manifest.js?v=20261208-studio12';
 import { createMotionController } from './motion.js';
 import { renderHallCharacters } from './hall-characters.js?v=20261210-wheel1';
 import { mountWingSwitch } from './wing-switch.js?v=20261210-stage2';
-import { mountHallGuide } from './hall-guide.js?v=20261211-clean1';
-import { enhanceFilmVisuals } from './film-visuals.js?v=20261211-director1';
+import { mountHallGuide } from './hall-guide.js?v=20261211-final2';
+import { enhanceFilmVisuals } from './film-visuals.js?v=20261211-final2';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
 // entry script in film.html carries the same query so the whole chain refreshes.
-const SCENE_VERSION = '20261211-clean1';
+const SCENE_VERSION = '20261211-final2';
 
 const titleEl = document.querySelector('#film-title');
 const metaEl = document.querySelector('#film-meta');

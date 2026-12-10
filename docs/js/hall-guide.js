@@ -462,7 +462,11 @@ export function mountHallGuide(film, lang = getLang()) {
   if (!subnav) return;
 
   const links = [...subnav.querySelectorAll('a[href^="#"]')]
-    .filter((link) => !link.hidden && document.getElementById(link.hash.slice(1)));
+    .filter((link) => {
+      if (link.hidden) return false;
+      const target = document.getElementById(link.hash.slice(1));
+      return Boolean(target) && getComputedStyle(target).display !== 'none';
+    });
   if (links.length < 2) return;
 
   const guide = tag('nav', `hall-guide hall-guide--${film.id}`);
@@ -484,6 +488,7 @@ export function mountHallGuide(film, lang = getLang()) {
 
   const panel = tag('div', 'hall-guide__panel');
   panel.id = `hall-guide-panel-${film.id}`;
+  panel.setAttribute('data-lenis-prevent', '');
   const close = tag('button', 'hall-guide__close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', lang === 'en' ? 'Close the guide' : 'Закрыть навигацию');
@@ -512,6 +517,26 @@ export function mountHallGuide(film, lang = getLang()) {
   guide.append(toggle, panel);
   document.body.append(guide);
   document.body.classList.add('hall-guide-on');
+
+  // Wheeling over the chapter list scrolls the list; the film page underneath
+  // stays still, including at the list's ends.
+  const onPanelWheel = (event) => {
+    const max = panel.scrollHeight - panel.clientHeight;
+    if (max <= 1) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    const atTop = panel.scrollTop <= 0;
+    const atBottom = panel.scrollTop >= max - 1;
+    if ((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    event.stopPropagation();
+  };
+  panel.addEventListener('wheel', onPanelWheel, { passive: false });
 
   const setOpen = (open) => {
     guide.classList.toggle('is-open', open);
@@ -597,6 +622,7 @@ export function mountHallGuide(film, lang = getLang()) {
     window.removeEventListener('resize', measure);
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('pointerdown', onPointer);
+    panel.removeEventListener('wheel', onPanelWheel);
     guide.remove();
     document.body.classList.remove('hall-guide-on');
     document.documentElement.style.removeProperty('scroll-padding-top');
