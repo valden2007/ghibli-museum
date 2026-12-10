@@ -69,6 +69,7 @@ const UI = {
     sub: 'Залы этого крыла, один коридор. Выберите кадр, чтобы перейти в зал.',
     stripAria: 'Залы крыла по годам', here: 'вы здесь', chapters: 'Главы этого зала',
     top: 'К началу зала', chronicle: 'Хроника зала →', toHall: 'К экспозиции →',
+    chronicleChapters: 'Персонажи хроники', chronicleAria: 'Персонажи текущей хроники',
     chapterAria: 'Главы текущего зала', prevJump: 'Предыдущий', nextJump: 'Следующий',
   },
   en: {
@@ -78,6 +79,7 @@ const UI = {
     sub: 'Halls of this wing, one corridor. Pick a frame to enter its hall.',
     stripAria: 'Halls of the wing by year', here: 'you are here', chapters: 'Chapters in this hall',
     top: 'To the top of the hall', chronicle: 'Hall chronicle →', toHall: 'To the exhibition →',
+    chronicleChapters: 'Chronicle characters', chronicleAria: 'Characters in the current chronicle',
     chapterAria: 'Chapters in the current hall', prevJump: 'Previous', nextJump: 'Next',
   },
 };
@@ -105,6 +107,7 @@ let prevJump = null;
 let nextJump = null;
 let codexLink = null;
 let closeQuietly = false;
+let skipPlanRestore = false;
 
 function lang() {
   try {
@@ -138,6 +141,14 @@ function headingText(node) {
   const clone = node.cloneNode(true);
   clone.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
   return clone.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function chronicleItems() {
+  return [...document.querySelectorAll('[data-character-index]')].map((link) => ({
+    id: link.dataset.characterIndex,
+    href: link.getAttribute('href'),
+    label: link.textContent.trim(),
+  }));
 }
 
 function chapterItems() {
@@ -243,7 +254,13 @@ function buildDialog() {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    lockPlanScroll(false);
+    if (skipPlanRestore) {
+      skipPlanRestore = false;
+      document.body.classList.remove('hall-plan-open');
+      document.body.style.removeProperty('top');
+    } else {
+      lockPlanScroll(false);
+    }
     if (!closeQuietly) triggerOpen.focus({ preventScroll: true });
     closeQuietly = false;
   });
@@ -315,7 +332,7 @@ function renderPlan() {
   dialog.querySelector('[data-hm-sub]').textContent = text.sub;
   closeBtn.setAttribute('aria-label', text.close);
   strip.setAttribute('aria-label', text.stripAria);
-  dialog.querySelector('[data-hm-cap]').textContent = text.chapters;
+  dialog.querySelector('[data-hm-cap]').textContent = isChronicle ? text.chronicleChapters : text.chapters;
 
   const fragment = document.createDocumentFragment();
   films.forEach((item, index) => {
@@ -374,12 +391,16 @@ function renderPlan() {
 function renderChapters() {
   const text = ui();
   const items = [];
-  if (!isChronicle) items.push({ href: '#film-hero', label: text.top });
-  items.push(...chapterItems());
+  if (isChronicle) {
+    items.push(...chronicleItems());
+  } else {
+    items.push({ href: '#film-hero', label: text.top });
+    items.push(...chapterItems());
+  }
   chips.replaceChildren();
   chaptersBlock.hidden = items.length === 0;
   if (!items.length) return;
-  chips.setAttribute('aria-label', text.chapterAria);
+  chips.setAttribute('aria-label', isChronicle ? text.chronicleAria : text.chapterAria);
   const fragment = document.createDocumentFragment();
   items.forEach((item) => {
     const chip = document.createElement('a');
@@ -389,6 +410,15 @@ function renderChapters() {
     chip.addEventListener('click', (event) => {
       event.preventDefault();
       closeQuietly = true;
+      if (isChronicle && item.id) {
+        const indexLink = document.querySelector(`[data-character-index="${item.id}"]`);
+        if (indexLink) {
+          skipPlanRestore = true;
+          dialog.close();
+          requestAnimationFrame(() => indexLink.click());
+          return;
+        }
+      }
       dialog.close();
       if (item.href === '#film-hero') {
         window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });

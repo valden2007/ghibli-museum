@@ -1936,6 +1936,25 @@
           "en": "She does not explain her past. Her presence makes the island a home rather than a prison."
         },
         "image": "img/scenes/portraits/the-red-turtle/woman.png"
+      },
+      {
+        "id": "son",
+        "name": {
+          "ru": "Сын",
+          "en": "Son"
+        },
+        "role": {
+          "ru": "ребёнок на острове",
+          "en": "child on the island"
+        },
+        "description": {
+          "ru": "Мальчик, который рождается на острове и учится жить среди черепах и волн.",
+          "en": "A boy born on the island who learns to live among turtles and waves."
+        },
+        "detail": {
+          "ru": "Его взросление — тихая середина фильма: остров перестаёт быть только убежищем и становится домом, из которого можно уйти.",
+          "en": "His growing up is the film’s quiet centre: the island stops being only a refuge and becomes a home one can leave."
+        }
       }
     ],
     "images": [

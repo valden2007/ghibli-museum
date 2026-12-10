@@ -612,3 +612,34 @@ html[data-chronicle-world="boy-heron"] .character-audio film-audio-player .fap-t
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+/* The chronicle is a reading page: the wing switcher becomes a small corner
+   button so it never sits on top of a character card. */
+body.character-page .hall-map {
+  right: 14px;
+  left: auto;
+  transform: none;
+}
+
+body.character-page .hall-map__step,
+body.character-page .hall-map__name,
+body.character-page .hall-map__count {
+  display: none;
+}
+
+body.character-page .hall-map__open {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+}
+
+body.character-page .hall-map__icon {
+  width: 22px;
+  height: 22px;
+  grid-row: auto;
+  grid-column: auto;
+}

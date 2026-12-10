@@ -9,7 +9,7 @@
     "ru": {
       "title": "Остров",
       "kicker": "Красная черепаха · 2016",
-      "intro": "Три фигуры на острове без слов: человек, черепаха и женщина.",
+      "intro": "Четыре фигуры на острове без слов: человек, черепаха, женщина и их сын.",
       "back": "Вернуться в зал «Красная черепаха»",
       "hall": "К экспозиции",
       "footer": "Красная черепаха · 2016 · Михаэль Дудок де Вит"
@@ -17,10 +17,10 @@
     "en": {
       "title": "The island",
       "kicker": "The Red Turtle · 2016",
-      "intro": "Three figures on an island without words: a man, a turtle and a woman.",
-      "back": "Back to the The Red Turtle hall",
+      "intro": "Four figures on an island without words: a man, a turtle, a woman and their son.",
+      "back": "Back to The Red Turtle hall",
       "hall": "To the exhibition",
-      "footer": "The Red Turtle · 2016 · Михаэль Дудок де Вит"
+      "footer": "The Red Turtle · 2016 · Michael Dudok de Wit"
     }
   },
   "characters": [
@@ -86,6 +86,26 @@
       },
       "sourcePage": "https://ghibli.fandom.com/wiki/The_Red_Turtle",
       "image": "img/scenes/portraits/the-red-turtle/woman.png"
+    },
+    {
+      "id": "son",
+      "name": {
+        "ru": "Сын",
+        "en": "Son"
+      },
+      "role": {
+        "ru": "ребёнок на острове",
+        "en": "child on the island"
+      },
+      "description": {
+        "ru": "Мальчик, который рождается на острове и учится жить среди черепах и волн.",
+        "en": "A boy born on the island who learns to live among turtles and waves."
+      },
+      "detail": {
+        "ru": "Его взросление — тихая середина фильма: остров перестаёт быть только убежищем и становится домом, из которого можно уйти.",
+        "en": "His growing up is the film’s quiet centre: the island stops being only a refuge and becomes a home one can leave."
+      },
+      "sourcePage": "https://ghibli.fandom.com/wiki/The_Red_Turtle"
     }
   ]
 }
