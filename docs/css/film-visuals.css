@@ -860,3 +860,13 @@ body[data-director-style="de-wit"] .film-scene-band__plate {
 
 /* Contain the floated section photographs. */
 body[data-director-style] .film-section { display: flow-root; }
+
+@media (max-width: 900px) {
+  body[data-director-style="takahata"] .film-section h2::before,
+  body[data-director-style="goro"] .film-section h2::before {
+    position: static;
+    display: block;
+    margin: 0 0 6px;
+    left: auto;
+  }
+}
