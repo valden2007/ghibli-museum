@@ -767,3 +767,23 @@ body.hall-guide-on #film-subnav { display: none !important; }
   width: 22px;
   height: 22px;
 }
+
+/* Mobile: the chapter launcher is one compact, labelled icon for every hall,
+   so it never sits across section headings while reading. */
+@media (max-width: 1100px) {
+  .hall-guide__toggle {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .hall-guide__toggle .hall-guide__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

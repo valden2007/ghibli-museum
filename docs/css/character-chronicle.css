@@ -674,3 +674,11 @@ body.character-page .hall-map__icon {
   letter-spacing: 0.2em;
   opacity: 0.55;
 }
+
+/* Laputa portraits are 128×176 source files: keep the desktop column close
+   to native size instead of stretching them to 168 px. */
+@media (min-width: 901px) {
+  html[data-chronicle-world="laputa"] .character-entry {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+}

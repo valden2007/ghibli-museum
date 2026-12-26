@@ -1,0 +1,889 @@
+/* Hall playroom: one ticket card in the hall + a dark game dialog. */
+
+.hall-game {
+  display: grid;
+  margin: 0 0 clamp(26px, 4vw, 42px);
+  padding: 0;
+  grid-template-columns: 112px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--fv-line, rgba(201, 168, 74, 0.42));
+  border-radius: 2px;
+  color: var(--fv-ink, #f2ead8);
+  background:
+    radial-gradient(80% 120% at 0 50%, color-mix(in srgb, var(--fv-accent, #c9a84a) 15%, transparent), transparent 70%),
+    color-mix(in srgb, var(--fv-paper, #14100d) 84%, transparent);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+}
+
+.hall-game__stub {
+  display: flex;
+  padding: 14px 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px dashed color-mix(in srgb, var(--fv-accent, #c9a84a) 45%, transparent);
+  color: var(--fv-muted, #b8a88c);
+  background: color-mix(in srgb, var(--fv-accent, #c9a84a) 9%, transparent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.hall-game__stamp {
+  color: var(--fv-accent, #c9a84a);
+  font-size: 1.3rem;
+  line-height: 1;
+  writing-mode: horizontal-tb;
+}
+
+.hall-game.is-stamped .hall-game__stamp {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--fv-accent, #c9a84a) 60%, transparent);
+}
+
+.hall-game__note {
+  opacity: 0.8;
+}
+
+.hall-game__body {
+  padding: clamp(16px, 2.4vw, 24px);
+  min-width: 0;
+}
+
+.hall-game__kicker {
+  margin: 0 0 6px;
+  color: var(--fv-accent, #c9a84a);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hall-game__title {
+  margin: 0 0 8px;
+  color: var(--fv-ink, #f2ead8);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.hall-game__lede {
+  max-width: 62ch;
+  margin: 0 0 14px;
+  color: var(--fv-ink, #f2ead8);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.hall-game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.hall-game__play,
+.hall-game__ticket {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--fv-accent, #c9a84a);
+  border-radius: 2px;
+  font: 700 0.68rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hall-game__play {
+  color: #10120f;
+  background: var(--fv-accent, #c9a84a);
+}
+
+.hall-game__play:hover,
+.hall-game__play:focus-visible {
+  filter: brightness(1.08);
+  outline: none;
+}
+
+.hall-game__ticket {
+  color: var(--fv-ink, #f2ead8);
+  background: transparent;
+}
+
+.hall-game__ticket:hover,
+.hall-game__ticket:focus-visible {
+  border-color: var(--fv-ink, #f2ead8);
+  outline: none;
+}
+
+/* ---------- Game dialog ---------- */
+
+.mg-dialog,
+.mg-ticket-dialog {
+  --mg-bg: #0c1113;
+  --mg-soft: #141b1e;
+  --mg-ink: #f2ead8;
+  --mg-muted: #b9b3a3;
+  --mg-line: rgba(238, 226, 198, 0.2);
+  --mg-line-soft: rgba(238, 226, 198, 0.11);
+  --mg-gold: #e8cf9a;
+  --mg-red: #b8553a;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mg-line);
+  border-radius: 8px;
+  color: var(--mg-ink);
+  background: var(--mg-bg);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.64);
+}
+
+.mg-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: 6vh auto auto;
+}
+
+.mg-ticket-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: 8vh auto auto;
+}
+
+.mg-dialog::backdrop,
+.mg-ticket-dialog::backdrop {
+  background: rgba(4, 8, 10, 0.74);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mg-panel {
+  display: flex;
+  max-height: calc(100dvh - 32px);
+  flex-direction: column;
+}
+
+.mg-head,
+.mg-ticket-head {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 16px 18px 13px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--mg-line-soft);
+}
+
+.mg-kicker {
+  margin: 0 0 5px;
+  color: var(--mg-gold);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mg-title,
+.mg-ticket-head h2 {
+  margin: 0;
+  color: var(--mg-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.mg-close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--mg-line);
+  border-radius: 50%;
+  color: var(--mg-muted);
+  background: transparent;
+  font: 400 1.4rem/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.mg-close:hover,
+.mg-close:focus-visible {
+  color: var(--mg-ink);
+  border-color: var(--mg-ink);
+  outline: none;
+}
+
+.mg-close::before {
+  content: "×";
+}
+
+.mg-stage {
+  min-height: 300px;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.mg-win {
+  display: none;
+  flex: 0 0 auto;
+  margin: 0 18px 12px;
+  padding: 10px 12px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--mg-gold);
+  background: rgba(232, 207, 154, 0.08);
+}
+
+.mg-win.is-visible {
+  display: flex;
+}
+
+.mg-win__seal {
+  color: var(--mg-gold);
+  font-size: 1.3rem;
+}
+
+.mg-win strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.mg-win p {
+  margin: 2px 0 0;
+  color: var(--mg-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.mg-foot {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 11px 18px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--mg-line-soft);
+}
+
+.mg-status {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.mg-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.mg-restart,
+.mg-again {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--mg-line);
+  border-radius: 3px;
+  color: var(--mg-ink);
+  background: transparent;
+  font: 700 0.62rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mg-restart:hover,
+.mg-restart:focus-visible,
+.mg-again:hover,
+.mg-again:focus-visible {
+  border-color: var(--mg-gold);
+  color: var(--mg-gold);
+  outline: none;
+}
+
+/* ---------- Shared game controls ---------- */
+
+.mg-game {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-height: 260px;
+  align-content: start;
+}
+
+.mg-hint {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mg-bar {
+  width: min(100%, 420px);
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(238, 226, 198, 0.12);
+}
+
+.mg-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--mg-gold);
+  transition: width 180ms ease;
+}
+
+.mg-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--mg-line);
+  border-radius: 3px;
+  color: var(--mg-ink);
+  background: var(--mg-soft);
+  font: 700 0.68rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mg-btn:hover,
+.mg-btn:focus-visible {
+  border-color: var(--mg-gold);
+  color: var(--mg-gold);
+  outline: none;
+}
+
+.mg-btn--gold {
+  border-color: var(--mg-gold);
+  color: #10120f;
+  background: var(--mg-gold);
+}
+
+.mg-canvas {
+  display: block;
+  width: min(100%, 430px);
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--mg-line);
+  border-radius: 3px;
+  background: #0a0f11;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.mg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mg-pill {
+  padding: 4px 9px;
+  border: 1px solid var(--mg-line);
+  border-radius: 999px;
+  color: var(--mg-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Only Yesterday reel */
+.mg-reel {
+  width: min(100%, 460px);
+  padding: 14px;
+  border: 1px solid var(--mg-line);
+  background: linear-gradient(180deg, #171d1f, #0d1214);
+}
+
+.mg-reel__strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 16px 6px;
+  overflow: hidden;
+  border-block: 10px solid #070a0b;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, rgba(238, 226, 198, 0.25) 12px 16px) top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 12px, rgba(238, 226, 198, 0.25) 12px 16px) bottom / 100% 5px no-repeat,
+    #12181a;
+}
+
+.mg-reel__cell {
+  display: grid;
+  height: 76px;
+  place-items: center;
+  border: 1px solid rgba(238, 226, 198, 0.16);
+  color: rgba(242, 234, 216, 0.72);
+  font-family: Georgia, serif;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.mg-reel__cell.is-target {
+  border-color: var(--mg-gold);
+  color: var(--mg-gold);
+  background: rgba(232, 207, 154, 0.09);
+}
+
+.mg-reel__gate {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 20%;
+  border: 2px solid var(--mg-red);
+  box-shadow: 0 0 20px rgba(184, 85, 58, 0.35);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Pom Poko drum pads */
+.mg-pads {
+  display: grid;
+  width: min(100%, 320px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mg-pad {
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+  border: 1px solid var(--mg-line);
+  border-radius: 4px;
+  color: var(--mg-ink);
+  background: var(--mg-soft);
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.mg-pad.is-lit {
+  border-color: var(--mg-gold);
+  background: rgba(232, 207, 154, 0.2);
+  transform: scale(1.03);
+}
+
+.mg-pad:focus-visible {
+  outline: 2px solid var(--mg-gold);
+  outline-offset: 2px;
+}
+
+/* Yamadas comic */
+.mg-comic {
+  display: grid;
+  width: min(100%, 520px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mg-comic__panel {
+  position: relative;
+  display: grid;
+  min-height: 110px;
+  padding: 16px 12px 12px;
+  place-items: center;
+  border: 1px solid var(--mg-line);
+  background: var(--mg-soft);
+  color: var(--mg-ink);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mg-comic__panel.is-picked {
+  border-color: var(--mg-gold);
+  box-shadow: inset 0 0 0 1px var(--mg-gold);
+}
+
+.mg-comic__no {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: var(--mg-gold);
+  font-family: ui-monospace, monospace;
+  font-size: 0.58rem;
+}
+
+/* Ocean radio */
+.mg-radio {
+  width: min(100%, 430px);
+  padding: 18px;
+  border: 1px solid var(--mg-line);
+  background: #101619;
+  box-shadow: inset 0 0 0 4px #0a0e10;
+}
+
+.mg-radio__screen {
+  display: grid;
+  height: 96px;
+  margin-bottom: 14px;
+  place-items: center;
+  border: 1px solid rgba(184, 85, 58, 0.45);
+  color: var(--mg-gold);
+  background:
+    repeating-linear-gradient(0deg, rgba(232, 207, 154, 0.05) 0 1px, transparent 1px 4px),
+    #061013;
+  font-family: ui-monospace, monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+}
+
+.mg-radio input[type="range"] {
+  width: 100%;
+  accent-color: var(--mg-gold);
+}
+
+.mg-stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Whisper memory */
+.mg-cards {
+  display: grid;
+  width: min(100%, 460px);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.mg-card {
+  display: grid;
+  min-height: 72px;
+  padding: 6px;
+  place-items: center;
+  border: 1px solid var(--mg-line);
+  color: var(--mg-gold);
+  background: var(--mg-soft);
+  font-family: Georgia, serif;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mg-card.is-open {
+  color: var(--mg-ink);
+  border-color: var(--mg-gold);
+  background: rgba(232, 207, 154, 0.12);
+}
+
+.mg-card.is-done {
+  opacity: 0.42;
+  border-color: rgba(232, 207, 154, 0.4);
+  cursor: default;
+}
+
+/* Cat maze / Arrietty grid */
+.mg-grid {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 380px);
+  padding: 6px;
+  border: 1px solid var(--mg-line);
+  background: #080c0e;
+}
+
+.mg-cell {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 1px;
+  background: #131b1e;
+  color: var(--mg-ink);
+  font-size: 0.82rem;
+}
+
+.mg-cell.is-wall { background: #050809; }
+.mg-cell.is-hero { background: rgba(232, 207, 154, 0.25); box-shadow: inset 0 0 0 1px var(--mg-gold); }
+.mg-cell.is-item { background: rgba(184, 85, 58, 0.24); color: #f0b09c; }
+.mg-cell.is-goal { background: rgba(120, 180, 140, 0.2); color: #b9e0c4; }
+.mg-cell.is-guard { background: rgba(184, 85, 58, 0.38); color: #f0b09c; }
+.mg-cell.is-visible { box-shadow: inset 0 0 0 1px rgba(184, 85, 58, 0.55); }
+
+.mg-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(2, 40px);
+  gap: 5px;
+}
+
+.mg-dpad button {
+  border: 1px solid var(--mg-line);
+  color: var(--mg-ink);
+  background: var(--mg-soft);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.mg-dpad button:first-child { grid-column: 2; }
+.mg-dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.mg-dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.mg-dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+
+/* Semaphore */
+.mg-flags {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border: 1px solid var(--mg-line);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 207, 154, 0.08), transparent 70%);
+}
+
+.mg-flags__arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 62px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: var(--mg-gold);
+  transform-origin: 0 50%;
+}
+
+.mg-flags__arm::after {
+  position: absolute;
+  top: -8px;
+  right: -2px;
+  width: 16px;
+  height: 21px;
+  background: var(--mg-red);
+  content: "";
+}
+
+.mg-flags__arm--a { transform: rotate(var(--a, 0deg)); }
+.mg-flags__arm--b { transform: rotate(var(--b, 180deg)); }
+
+.mg-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Kaguya brush */
+.mg-brush {
+  position: relative;
+  width: min(100%, 430px);
+}
+
+.mg-brush__guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Marnie slide puzzle */
+.mg-slide {
+  display: grid;
+  width: min(100%, 360px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--mg-line);
+  background: #070a0b;
+}
+
+.mg-slide button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background-color: #0f1518;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  cursor: pointer;
+}
+
+.mg-slide button.is-blank {
+  background: #05080a;
+  cursor: default;
+}
+
+/* Ticket dialog */
+.mg-ticket-panel {
+  display: flex;
+  max-height: calc(100dvh - 32px);
+  flex-direction: column;
+}
+
+.mg-ticket-list {
+  display: grid;
+  padding: 10px 14px;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.mg-ticket-row {
+  display: grid;
+  padding: 8px 6px;
+  grid-template-columns: 26px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 8px;
+  color: var(--mg-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.mg-ticket-row:hover,
+.mg-ticket-row:focus-visible {
+  color: var(--mg-ink);
+  background: rgba(232, 207, 154, 0.07);
+  outline: none;
+}
+
+.mg-ticket-no {
+  color: var(--mg-gold);
+  font-family: ui-monospace, monospace;
+  font-size: 0.58rem;
+}
+
+.mg-ticket-mark {
+  color: rgba(238, 226, 198, 0.3);
+  text-align: right;
+}
+
+.mg-ticket-row.is-stamped {
+  color: var(--mg-ink);
+}
+
+.mg-ticket-row.is-stamped .mg-ticket-mark {
+  color: var(--mg-gold);
+}
+
+.mg-ticket-foot {
+  margin: 0;
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--mg-line-soft);
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .hall-game {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .hall-game__stub {
+    padding: 10px 5px;
+    font-size: 0.44rem;
+  }
+
+  .hall-game__body {
+    padding: 14px;
+  }
+
+  .hall-game__title {
+    font-size: 1.25rem;
+  }
+
+  .hall-game__lede {
+    font-size: 0.84rem;
+  }
+
+  .mg-stage {
+    padding: 14px 12px;
+  }
+
+  .mg-head {
+    padding: 13px 14px 10px;
+  }
+
+  .mg-foot {
+    padding: 10px 12px 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-actions {
+    width: 100%;
+  }
+
+  .mg-actions button {
+    flex: 1;
+  }
+
+  .mg-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mg-reel__cell {
+    height: 54px;
+    font-size: 0.64rem;
+  }
+
+  .mg-pad {
+    min-height: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-bar i,
+  .mg-pad,
+  .mg-close {
+    transition: none;
+  }
+}
+
+.mg-ticket-row.is-visited .mg-ticket-no {
+  color: var(--mg-gold);
+}
+
+.mg-ticket-row.is-visited .mg-ticket-name::after {
+  margin-left: 6px;
+  color: var(--mg-muted);
+  content: "·";
+}
+
+.mg-ticket-last {
+  margin: 0;
+  padding: 10px 18px 0;
+  border-top: 1px solid var(--mg-line-soft);
+  font-size: 0.78rem;
+}
+
+.mg-ticket-last:empty {
+  display: none;
+}
+
+.mg-ticket-last a {
+  color: var(--mg-gold);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.music-official {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.music-official a {
+  color: var(--fv-accent, #c9a84a);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}

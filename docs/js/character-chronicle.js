@@ -115,7 +115,8 @@ function renderLedger() {
       image.alt = name;
       image.width = 160;
       image.height = 220;
-      image.loading = 'eager';
+      image.loading = index < 3 ? 'eager' : 'lazy';
+      if (index < 3) image.fetchPriority = 'high';
       image.decoding = 'async';
       image.dataset.character = character.id;
       portrait.append(image);

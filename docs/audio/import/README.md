@@ -22,3 +22,9 @@
 | 14 | Ая и ведьма (`earwig`) | **Don't Disturb Me** | Sherina Munaf / Satoshi Takebe | `earwig.mp3` |
 
 Если найдётся другой вариант главной темы — кладите с тем же именем файла, подпишем в `audio.json` по факту.
+
+Когда файлы на месте, подключение одной командой из корня репозитория:
+
+```bash
+python tools/import-main-tracks.py
+```

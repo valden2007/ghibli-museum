@@ -14,6 +14,7 @@ import { renderHallCharacters } from './hall-characters.js?v=20261212-chars2';
 import { mountWingSwitch } from './wing-switch.js?v=20261210-stage2';
 import { mountHallGuide } from './hall-guide.js?v=20261211-grave4';
 import { enhanceFilmVisuals } from './film-visuals.js?v=20261211-grave8';
+import { mountMinigames } from './minigames.js?v=20261226-games5';
 
 // Scene modules are imported dynamically, so a stale browser cache would keep
 // an old hall alive under new page markup. Bump this when a scene changes; the
@@ -321,10 +322,41 @@ function hideSection(id) {
   if (navLink) navLink.hidden = true;
 }
 
+function setMeta(attr, key, content) {
+  let node = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!node) {
+    node = document.createElement('meta');
+    node.setAttribute(attr, key);
+    document.head.append(node);
+  }
+  node.setAttribute('content', content);
+}
+
+function updateFilmSeo(film, lang) {
+  const title = film.title?.[lang] || film.title?.ru || film.id;
+  const raw = (film.tagline?.[lang] || film.tagline?.ru || film.synopsis?.[lang] || film.synopsis?.ru || '');
+  const description = raw.replace(/\s+/g, ' ').trim().slice(0, 160);
+  const pageTitle = `${title} — ${film.year || ''} — Ghibli Museum`;
+  document.title = pageTitle;
+  setMeta('name', 'description', description);
+  setMeta('property', 'og:title', pageTitle);
+  setMeta('property', 'og:description', description);
+  setMeta('property', 'og:type', 'website');
+  setMeta('property', 'og:site_name', 'Ghibli Museum');
+  try {
+    const cover = film.cover || `img/scenes/${film.id}/hero.webp`;
+    setMeta('property', 'og:image', new URL(cover, location.href).href);
+  } catch (error) { /* relative image remains usable */ }
+  setMeta('name', 'twitter:card', 'summary_large_image');
+  setMeta('name', 'twitter:title', pageTitle);
+  setMeta('name', 'twitter:description', description);
+}
+
 function renderText() {
   if (!currentFilm) return;
   const lang = getLang();
   const film = currentFilm;
+  updateFilmSeo(film, lang);
 
   if (titleEl) {
     const span = titleEl.querySelector('span');
@@ -439,9 +471,25 @@ function renderText() {
     showSection('music');
     if (!musicPlayerHandle) musicPlayerHandle = mountMusicPlayer(musicSlot, soundtrack, lang, () => {});
     else musicPlayerHandle.setLang(lang);
+  } else if (musicSlot) {
+    showSection('music');
+    musicSlot.replaceChildren();
+    const note = document.createElement('p');
+    note.className = 'music-official';
+    const link = document.createElement('a');
+    const title = film.title?.[lang] || film.title?.ru || film.id;
+    link.href = `https://music.apple.com/search?term=${encodeURIComponent(`${title} soundtrack`)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = lang === 'en'
+      ? 'Listen to the full soundtrack on Apple Music →'
+      : 'Слушать полный саундтрек на Apple Music →';
+    note.append(link);
+    musicSlot.append(note);
+    musicPlayerHandle?.destroy();
+    musicPlayerHandle = null;
   } else {
     hideSection('music');
-    if (musicSlot) musicSlot.replaceChildren();
     musicPlayerHandle?.destroy();
     musicPlayerHandle = null;
   }
@@ -628,6 +676,7 @@ async function init() {
   // Build the visual chapters before the text column becomes visible, so the
   // vitrine does not push the page down after first paint.
   if (currentFilm) enhanceFilmVisuals(currentFilm, getLang());
+  if (currentFilm) mountMinigames(currentFilm, getLang());
 
   if (contentEl) contentEl.hidden = false;
   if (emptyEl) emptyEl.hidden = true;
@@ -680,6 +729,7 @@ async function init() {
 
   onLangChange(() => {
     if (currentFilm) enhanceFilmVisuals(currentFilm, getLang());
+    if (currentFilm) mountMinigames(currentFilm, getLang());
     renderText();
     syncAct2();
   });
